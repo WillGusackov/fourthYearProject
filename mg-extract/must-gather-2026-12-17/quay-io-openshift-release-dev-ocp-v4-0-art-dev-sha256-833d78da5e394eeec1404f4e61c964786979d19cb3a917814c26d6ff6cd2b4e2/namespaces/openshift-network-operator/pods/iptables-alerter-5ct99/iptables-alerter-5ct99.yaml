@@ -1,0 +1,353 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    cluster-autoscaler.kubernetes.io/enable-ds-eviction: "false"
+  creationTimestamp: "2026-12-17T13:46:25Z"
+  generateName: iptables-alerter-
+  generation: 1
+  labels:
+    app: iptables-alerter
+    component: network
+    controller-revision-hash: f94dd5995
+    openshift.io/component: network
+    pod-template-generation: "1"
+    type: infra
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:cluster-autoscaler.kubernetes.io/enable-ds-eviction: {}
+          f:target.workload.openshift.io/management: {}
+        f:generateName: {}
+        f:labels:
+          .: {}
+          f:app: {}
+          f:component: {}
+          f:controller-revision-hash: {}
+          f:openshift.io/component: {}
+          f:pod-template-generation: {}
+          f:type: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"e33d532d-a9ce-40d2-b18b-30d015e7d72b"}: {}
+      f:spec:
+        f:affinity:
+          .: {}
+          f:nodeAffinity:
+            .: {}
+            f:requiredDuringSchedulingIgnoredDuringExecution: {}
+        f:containers:
+          k:{"name":"iptables-alerter"}:
+            .: {}
+            f:command: {}
+            f:env:
+              .: {}
+              k:{"name":"ALERTER_POD_NAME"}:
+                .: {}
+                f:name: {}
+                f:valueFrom:
+                  .: {}
+                  f:fieldRef: {}
+              k:{"name":"CONTAINER_RUNTIME_ENDPOINT"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources:
+              .: {}
+              f:limits:
+                .: {}
+                f:cpu: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:securityContext:
+              .: {}
+              f:privileged: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/host"}:
+                .: {}
+                f:mountPath: {}
+                f:mountPropagation: {}
+                f:name: {}
+                f:readOnly: {}
+              k:{"mountPath":"/iptables-alerter"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+        f:dnsPolicy: {}
+        f:enableServiceLinks: {}
+        f:hostNetwork: {}
+        f:hostPID: {}
+        f:nodeSelector: {}
+        f:priorityClassName: {}
+        f:restartPolicy: {}
+        f:schedulerName: {}
+        f:securityContext: {}
+        f:serviceAccount: {}
+        f:serviceAccountName: {}
+        f:terminationGracePeriodSeconds: {}
+        f:tolerations: {}
+        f:volumes:
+          .: {}
+          k:{"name":"host-slash"}:
+            .: {}
+            f:hostPath:
+              .: {}
+              f:path: {}
+              f:type: {}
+            f:name: {}
+          k:{"name":"iptables-alerter-script"}:
+            .: {}
+            f:configMap:
+              .: {}
+              f:defaultMode: {}
+              f:name: {}
+            f:name: {}
+    manager: kube-controller-manager
+    operation: Update
+    time: "2026-12-17T13:46:25Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ContainersReady"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Initialized"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodReadyToStartContainers"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodScheduled"}:
+            f:observedGeneration: {}
+          k:{"type":"Ready"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+        f:containerStatuses: {}
+        f:hostIP: {}
+        f:hostIPs: {}
+        f:observedGeneration: {}
+        f:phase: {}
+        f:podIP: {}
+        f:podIPs:
+          .: {}
+          k:{"ip":"10.0.1.34"}:
+            .: {}
+            f:ip: {}
+        f:startTime: {}
+    manager: kubelet
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:46:53Z"
+  name: iptables-alerter-5ct99
+  namespace: openshift-network-operator
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: DaemonSet
+    name: iptables-alerter
+    uid: e33d532d-a9ce-40d2-b18b-30d015e7d72b
+  resourceVersion: "23935"
+  uid: 8c9f4126-221d-444b-badd-0da5d1ccdff4
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchFields:
+          - key: metadata.name
+            operator: In
+            values:
+            - ip-10-0-1-34.us-west-1.compute.internal
+  containers:
+  - command:
+    - /iptables-alerter/iptables-alerter.sh
+    env:
+    - name: CONTAINER_RUNTIME_ENDPOINT
+      value: unix:///run/crio/crio.sock
+    - name: ALERTER_POD_NAME
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: metadata.name
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2
+    imagePullPolicy: IfNotPresent
+    name: iptables-alerter
+    resources:
+      limits:
+        cpu: 10m
+      requests:
+        cpu: 10m
+        memory: 65Mi
+    securityContext:
+      privileged: true
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /iptables-alerter
+      name: iptables-alerter-script
+    - mountPath: /host
+      mountPropagation: HostToContainer
+      name: host-slash
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-99zpr
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  hostNetwork: true
+  hostPID: true
+  imagePullSecrets:
+  - name: iptables-alerter-dockercfg-d5bw2
+  nodeName: ip-10-0-1-34.us-west-1.compute.internal
+  nodeSelector:
+    kubernetes.io/os: linux
+  preemptionPolicy: PreemptLowerPriority
+  priority: 1000000000
+  priorityClassName: openshift-user-critical
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: iptables-alerter
+  serviceAccountName: iptables-alerter
+  terminationGracePeriodSeconds: 10
+  tolerations:
+  - operator: Exists
+  volumes:
+  - configMap:
+      defaultMode: 484
+      name: iptables-alerter-script
+    name: iptables-alerter-script
+  - hostPath:
+      path: /
+      type: ""
+    name: host-slash
+  - name: kube-api-access-99zpr
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+      - configMap:
+          items:
+          - key: service-ca.crt
+            path: service-ca.crt
+          name: openshift-service-ca.crt
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:46:53Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:46:25Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:46:53Z"
+    observedGeneration: 1
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:46:53Z"
+    observedGeneration: 1
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:46:25Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 10m
+      memory: 65Mi
+    containerID: cri-o://3cb9d3399dbf24a74e008dad84e1a188b895f30b4585f0061c1ba6ec72fec748
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2
+    lastState: {}
+    name: iptables-alerter
+    ready: true
+    resources:
+      limits:
+        cpu: 10m
+      requests:
+        cpu: 10m
+        memory: 65Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-17T13:46:53Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /iptables-alerter
+      name: iptables-alerter-script
+    - mountPath: /host
+      name: host-slash
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-99zpr
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 10.0.1.34
+  hostIPs:
+  - ip: 10.0.1.34
+  observedGeneration: 1
+  phase: Running
+  podIP: 10.0.1.34
+  podIPs:
+  - ip: 10.0.1.34
+  qosClass: Burstable
+  startTime: "2026-12-17T13:46:25Z"

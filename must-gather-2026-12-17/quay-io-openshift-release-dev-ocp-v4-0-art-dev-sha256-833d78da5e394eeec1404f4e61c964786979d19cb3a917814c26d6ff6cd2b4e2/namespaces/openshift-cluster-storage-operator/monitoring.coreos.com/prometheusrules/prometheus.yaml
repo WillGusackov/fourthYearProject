@@ -1,0 +1,252 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  annotations:
+    capability.openshift.io/name: Storage
+    include.release.openshift.io/hypershift: "true"
+    include.release.openshift.io/ibm-cloud-managed: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+    include.release.openshift.io/single-node-developer: "true"
+  creationTimestamp: "2026-12-17T13:34:07Z"
+  generation: 1
+  labels:
+    role: alert-rules
+  managedFields:
+  - apiVersion: monitoring.coreos.com/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:capability.openshift.io/name: {}
+          f:include.release.openshift.io/hypershift: {}
+          f:include.release.openshift.io/ibm-cloud-managed: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:include.release.openshift.io/single-node-developer: {}
+        f:labels:
+          .: {}
+          f:role: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec:
+        .: {}
+        f:groups:
+          .: {}
+          k:{"name":"default-storage-classes.rules"}:
+            .: {}
+            f:name: {}
+            f:rules: {}
+          k:{"name":"kubernetes-storage"}:
+            .: {}
+            f:name: {}
+            f:rules: {}
+          k:{"name":"storage-operations.rules"}:
+            .: {}
+            f:name: {}
+            f:rules: {}
+          k:{"name":"storage-selinux.rules"}:
+            .: {}
+            f:name: {}
+            f:rules: {}
+          k:{"name":"volume-attributes-class.rules"}:
+            .: {}
+            f:name: {}
+            f:rules: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:34:07Z"
+  name: prometheus
+  namespace: openshift-cluster-storage-operator
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    controller: true
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "11840"
+  uid: 81e69f73-eabe-4654-badd-25f50a68941e
+spec:
+  groups:
+  - name: default-storage-classes.rules
+    rules:
+    - alert: MultipleDefaultStorageClasses
+      annotations:
+        description: |
+          Cluster storage operator monitors all storage classes configured in the cluster
+          and checks there is not more than one default StorageClass configured.
+        message: StorageClass count check is failing (there should not be more than
+          one default StorageClass)
+        summary: More than one default StorageClass detected.
+      expr: min_over_time(default_storage_class_count[5m]) > 1
+      for: 10m
+      labels:
+        severity: warning
+  - name: volume-attributes-class.rules
+    rules:
+    - alert: VolumeAttributesClassParameterMismatch
+      annotations:
+        description: |
+          VolumeAttributeClasses (VAC) for driver {{ $labels.driver }} have mismatching parameters. Please make sure that all VACs of the CSI driver {{ $labels.driver }} have the same parameter names specified.
+        message: VolumeAttributeClasses (VAC) for driver {{ $labels.driver }} have
+          mismatching parameters. Please make sure that all VACs of the CSI driver
+          {{ $labels.driver }} have the same parameter names specified.
+        summary: VAC parameters mismatch detected for a CSI driver
+      expr: max_over_time(openshift_cluster_storage_vac_mismatch_parameters[5m]) >
+        0
+      for: 10m
+      labels:
+        severity: warning
+  - name: storage-operations.rules
+    rules:
+    - alert: PodStartupStorageOperationsFailing
+      annotations:
+        description: |
+          Failing storage operation "{{ $labels.operation_name }}" of volume plugin {{ $labels.volume_plugin }} was preventing Pods{{ if $labels.node }} on node {{ $labels.node }}{{ end }}
+          from starting for past 5 minutes.
+          {{ if eq $labels.operation_name "volume_mount" -}}
+          Please investigate Pods that are "ContainerCreating" on the node: "oc get pod --field-selector=spec.nodeName={{ $labels.node }} --all-namespaces | grep ContainerCreating".
+          {{- else if eq $labels.operation_name "volume_attach" -}}
+          Please investigate Pods that are "ContainerCreating" across all nodes: "oc get pod --all-namespaces | grep ContainerCreating".
+          Check volume attachment status: "oc get volumeattachment" and controller manager logs.
+          {{- else -}}
+          Please investigate Pods that are "ContainerCreating"{{ if $labels.node }} on node {{ $labels.node }}{{ end }}.
+          {{- end }}
+          Events of the Pods should contain exact error message: "oc describe pod -n <pod namespace> <pod name>".
+        summary: Pods can't start because {{ $labels.operation_name }} of volume plugin
+          {{ $labels.volume_plugin }} is permanently failing{{ if $labels.node }}
+          on node {{ $labels.node }}{{ end }}.
+      expr: |
+        increase(storage_operation_duration_seconds_count{status != "success", operation_name =~"volume_attach|volume_mount"}[5m]) > 0
+          and ignoring(status) (sum without(status)
+            (increase(storage_operation_duration_seconds_count{status = "success", operation_name =~"volume_attach|volume_mount"}[5m])
+              or increase(storage_operation_duration_seconds_count{status != "success", operation_name =~"volume_attach|volume_mount"}[5m]) * 0)
+            ) == 0
+      for: 5m
+      labels:
+        severity: info
+  - name: storage-selinux.rules
+    rules:
+    - expr: sum(volume_manager_selinux_pod_context_mismatch_warnings_total) + sum(volume_manager_selinux_pod_context_mismatch_errors_total)
+      record: cluster:volume_manager_selinux_pod_context_mismatch_total
+    - expr: sum by(volume_plugin) (volume_manager_selinux_volume_context_mismatch_warnings_total{volume_plugin
+        !~".*-e2e-.*"})
+      record: cluster:volume_manager_selinux_volume_context_mismatch_warnings_total
+    - expr: sum by(volume_plugin) (volume_manager_selinux_volume_context_mismatch_errors_total{volume_plugin
+        !~".*-e2e-.*"})
+      record: cluster:volume_manager_selinux_volume_context_mismatch_errors_total
+    - expr: sum by(volume_plugin) (volume_manager_selinux_volumes_admitted_total{volume_plugin
+        !~".*-e2e-.*"})
+      record: cluster:volume_manager_selinux_volumes_admitted_total
+    - expr: sum by(property) (selinux_warning_controller_selinux_volume_conflict{property
+        =~ "SELinuxLabel|SELinuxChangePolicy"})
+      record: cluster:selinux_warning_controller_selinux_volume_conflict:count
+  - name: kubernetes-storage
+    rules:
+    - alert: KubePersistentVolumeFillingUp
+      annotations:
+        description: The PersistentVolume claimed by {{ $labels.persistentvolumeclaim
+          }} in Namespace {{ $labels.namespace }} {{ with $labels.cluster -}} on Cluster
+          {{ . }} {{- end }} is only {{ $value | humanizePercentage }} free.
+        runbook_url: https://github.com/openshift/runbooks/blob/master/alerts/cluster-monitoring-operator/KubePersistentVolumeFillingUp.md
+        summary: PersistentVolume is filling up.
+      expr: |
+        (
+          kubelet_volume_stats_available_bytes{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"}
+            /
+          kubelet_volume_stats_capacity_bytes{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"}
+        ) < 0.03
+        and
+        kubelet_volume_stats_used_bytes{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"} > 0
+        unless on(cluster, namespace, persistentvolumeclaim)
+        kube_persistentvolumeclaim_access_mode{namespace=~"(openshift-.*|kube-.*|default)", access_mode="ReadOnlyMany"} == 1
+        unless on(cluster, namespace, persistentvolumeclaim)
+        kube_persistentvolumeclaim_labels{namespace=~"(openshift-.*|kube-.*|default)",label_alerts_k8s_io_kube_persistent_volume_filling_up="disabled"} == 1
+      for: 1m
+      labels:
+        severity: critical
+    - alert: KubePersistentVolumeFillingUp
+      annotations:
+        description: Based on recent sampling, the PersistentVolume claimed by {{
+          $labels.persistentvolumeclaim }} in Namespace {{ $labels.namespace }} {{
+          with $labels.cluster -}} on Cluster {{ . }} {{- end }} is expected to fill
+          up within four days. Currently {{ $value | humanizePercentage }} is available.
+        runbook_url: https://github.com/openshift/runbooks/blob/master/alerts/cluster-monitoring-operator/KubePersistentVolumeFillingUp.md
+        summary: PersistentVolume is filling up.
+      expr: |
+        (
+          kubelet_volume_stats_available_bytes{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"}
+            /
+          kubelet_volume_stats_capacity_bytes{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"}
+        ) < 0.15
+        and
+        kubelet_volume_stats_used_bytes{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"} > 0
+        and
+        predict_linear(kubelet_volume_stats_available_bytes{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"}[6h], 4 * 24 * 3600) < 0
+        unless on(cluster, namespace, persistentvolumeclaim)
+        kube_persistentvolumeclaim_access_mode{namespace=~"(openshift-.*|kube-.*|default)", access_mode="ReadOnlyMany"} == 1
+        unless on(cluster, namespace, persistentvolumeclaim)
+        kube_persistentvolumeclaim_labels{namespace=~"(openshift-.*|kube-.*|default)",label_alerts_k8s_io_kube_persistent_volume_filling_up="disabled"} == 1
+      for: 1h
+      labels:
+        severity: warning
+    - alert: KubePersistentVolumeInodesFillingUp
+      annotations:
+        description: The PersistentVolume claimed by {{ $labels.persistentvolumeclaim
+          }} in Namespace {{ $labels.namespace }} {{ with $labels.cluster -}} on Cluster
+          {{ . }} {{- end }} only has {{ $value | humanizePercentage }} free inodes.
+        runbook_url: https://github.com/openshift/runbooks/blob/master/alerts/cluster-monitoring-operator/KubePersistentVolumeInodesFillingUp.md
+        summary: PersistentVolumeInodes are filling up.
+      expr: |
+        (
+          kubelet_volume_stats_inodes_free{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"}
+            /
+          kubelet_volume_stats_inodes{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"}
+        ) < 0.03
+        and
+        kubelet_volume_stats_inodes_used{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"} > 0
+        unless on(cluster, namespace, persistentvolumeclaim)
+        kube_persistentvolumeclaim_access_mode{namespace=~"(openshift-.*|kube-.*|default)", access_mode="ReadOnlyMany"} == 1
+        unless on(cluster, namespace, persistentvolumeclaim)
+        kube_persistentvolumeclaim_labels{namespace=~"(openshift-.*|kube-.*|default)",label_alerts_k8s_io_kube_persistent_volume_filling_up="disabled"} == 1
+      for: 1m
+      labels:
+        severity: critical
+    - alert: KubePersistentVolumeInodesFillingUp
+      annotations:
+        description: Based on recent sampling, the PersistentVolume claimed by {{
+          $labels.persistentvolumeclaim }} in Namespace {{ $labels.namespace }} {{
+          with $labels.cluster -}} on Cluster {{ . }} {{- end }} is expected to run
+          out of inodes within four days. Currently {{ $value | humanizePercentage
+          }} of its inodes are free.
+        runbook_url: https://github.com/openshift/runbooks/blob/master/alerts/cluster-monitoring-operator/KubePersistentVolumeInodesFillingUp.md
+        summary: PersistentVolumeInodes are filling up.
+      expr: |
+        (
+          kubelet_volume_stats_inodes_free{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"}
+            /
+          kubelet_volume_stats_inodes{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"}
+        ) < 0.15
+        and
+        kubelet_volume_stats_inodes_used{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"} > 0
+        and
+        predict_linear(kubelet_volume_stats_inodes_free{namespace=~"(openshift-.*|kube-.*|default)",job="kubelet", metrics_path="/metrics"}[6h], 4 * 24 * 3600) < 0
+        unless on(cluster, namespace, persistentvolumeclaim)
+        kube_persistentvolumeclaim_access_mode{namespace=~"(openshift-.*|kube-.*|default)", access_mode="ReadOnlyMany"} == 1
+        unless on(cluster, namespace, persistentvolumeclaim)
+        kube_persistentvolumeclaim_labels{namespace=~"(openshift-.*|kube-.*|default)",label_alerts_k8s_io_kube_persistent_volume_filling_up="disabled"} == 1
+      for: 1h
+      labels:
+        severity: warning
+    - alert: KubePersistentVolumeErrors
+      annotations:
+        description: The persistent volume {{ $labels.persistentvolume }} {{ with
+          $labels.cluster -}} on Cluster {{ . }} {{- end }} has status {{ $labels.phase
+          }}.
+        summary: PersistentVolume is having issues with provisioning.
+      expr: |
+        kube_persistentvolume_status_phase{phase=~"Failed|Pending",namespace=~"(openshift-.*|kube-.*|default)",job="kube-state-metrics"} > 0
+      for: 5m
+      labels:
+        severity: warning

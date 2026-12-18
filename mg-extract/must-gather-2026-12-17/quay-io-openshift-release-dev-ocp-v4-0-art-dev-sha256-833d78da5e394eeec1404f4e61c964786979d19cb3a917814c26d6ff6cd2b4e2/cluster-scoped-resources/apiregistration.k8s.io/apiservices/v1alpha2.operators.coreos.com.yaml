@@ -1,0 +1,38 @@
+---
+apiVersion: apiregistration.k8s.io/v1
+kind: APIService
+metadata:
+  creationTimestamp: "2026-12-17T13:28:56Z"
+  labels:
+    kube-aggregator.kubernetes.io/automanaged: "true"
+  managedFields:
+  - apiVersion: apiregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          .: {}
+          f:kube-aggregator.kubernetes.io/automanaged: {}
+      f:spec:
+        f:group: {}
+        f:groupPriorityMinimum: {}
+        f:version: {}
+        f:versionPriority: {}
+    manager: kube-apiserver
+    operation: Update
+    time: "2026-12-17T13:28:56Z"
+  name: v1alpha2.operators.coreos.com
+  resourceVersion: "1663"
+  uid: f6cf4332-56f8-4bf3-8d58-0346c1d271d1
+spec:
+  group: operators.coreos.com
+  groupPriorityMinimum: 1000
+  version: v1alpha2
+  versionPriority: 100
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:28:56Z"
+    message: Local APIServices are always available
+    reason: Local
+    status: "True"
+    type: Available

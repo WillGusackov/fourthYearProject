@@ -1,0 +1,101 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.0.3.90
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: kube-apiserver-ip-10-0-3-90.us-west-1.compute.internal
+      namespace: openshift-kube-apiserver
+      uid: d20d3b8b-6b6e-4aab-b61d-c9ffcdc74d51
+    zone: us-west-1a
+  - addresses:
+    - 10.0.44.181
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: kube-apiserver-ip-10-0-44-181.us-west-1.compute.internal
+      namespace: openshift-kube-apiserver
+      uid: dde842af-f58d-40be-bd08-d50c33142f6e
+    zone: us-west-1a
+  - addresses:
+    - 10.0.96.3
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: kube-apiserver-ip-10-0-96-3.us-west-1.compute.internal
+      namespace: openshift-kube-apiserver
+      uid: af904a31-1d4a-469d-8fb2-d2b5b0f61eb4
+    zone: us-west-1c
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:58:17Z"
+    creationTimestamp: "2026-12-17T13:32:00Z"
+    generateName: apiserver-
+    generation: 26
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: apiserver
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"75f760f9-4306-4be7-b679-a4145c35f8aa"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:58:17Z"
+    name: apiserver-th874
+    namespace: openshift-kube-apiserver
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: apiserver
+      uid: 75f760f9-4306-4be7-b679-a4145c35f8aa
+    resourceVersion: "30847"
+    uid: 0f7ade8b-49da-4b22-988a-bc262e7cbab2
+  ports:
+  - name: check-endpoints
+    port: 17697
+    protocol: TCP
+  - name: https
+    port: 6443
+    protocol: TCP
+  - name: insecure-readyz
+    port: 6080
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42263"

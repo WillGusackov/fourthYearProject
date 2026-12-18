@@ -1,0 +1,29 @@
+---
+apiVersion: networking.k8s.io/v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-12-17T13:28:08Z"
+    generation: 1
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:spec:
+          f:policyTypes: {}
+      manager: cluster-bootstrap
+      operation: Update
+      time: "2026-12-17T13:28:08Z"
+    name: default-deny
+    namespace: openshift-cluster-version
+    resourceVersion: "674"
+    uid: 922273fe-0569-4e4d-a334-f7f05dcab5a0
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+kind: NetworkPolicyList
+metadata:
+  resourceVersion: "41992"

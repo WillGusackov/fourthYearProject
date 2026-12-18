@@ -1,0 +1,71 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.0.18
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: ingress-operator-6fb4977c69-ggb25
+      namespace: openshift-ingress-operator
+      uid: 6079e7f9-b560-4041-91f6-eb72f88cda3d
+    zone: us-west-1c
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:46:34Z"
+    creationTimestamp: "2026-12-17T13:29:11Z"
+    generateName: metrics-
+    generation: 12
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: metrics
+      name: ingress-operator
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+            f:name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"7d6c8b9d-9a81-4ebc-9210-e38157563af8"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:34Z"
+    name: metrics-4ns22
+    namespace: openshift-ingress-operator
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: metrics
+      uid: 7d6c8b9d-9a81-4ebc-9210-e38157563af8
+    resourceVersion: "22747"
+    uid: ed1828b1-519b-4433-b2a1-d83bb35f6116
+  ports:
+  - name: metrics
+    port: 9393
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42241"

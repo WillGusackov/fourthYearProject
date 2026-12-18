@@ -1,0 +1,83 @@
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  annotations:
+    openshift.io/display-name: PostgreSQL
+    openshift.io/image.dockerRepositoryCheck: "2026-12-17T13:46:40Z"
+    samples.operator.openshift.io/version: 4.21.42
+  creationTimestamp: "2026-12-17T13:46:34Z"
+  generation: 2
+  labels:
+    samples.operator.openshift.io/managed: "true"
+  managedFields:
+  - apiVersion: image.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/display-name: {}
+          f:samples.operator.openshift.io/version: {}
+        f:labels:
+          .: {}
+          f:samples.operator.openshift.io/managed: {}
+      f:spec:
+        f:tags:
+          .: {}
+          k:{"name":"13-el8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+    manager: cluster-samples-operator
+    operation: Update
+    time: "2026-12-17T13:46:34Z"
+  name: postgresql13-for-sso76-openshift-rhel8
+  namespace: openshift
+  resourceVersion: "23233"
+  uid: 9b33efe3-757a-4aaf-9700-b0cc3223f441
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+  - annotations:
+      description: Provides a PostgreSQL 13 database on RHEL 8. For more information
+        about using this database image, including OpenShift considerations, see https://github.com/sclorg/postgresql-container/blob/master/README.md.
+      iconClass: icon-postgresql
+      openshift.io/display-name: PostgreSQL 13 (RHEL 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: database,postgresql
+      version: "13"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/rhel8/postgresql-13:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 13-el8
+    referencePolicy:
+      type: Local
+status:
+  dockerImageRepository: image-registry.openshift-image-registry.svc:5000/openshift/postgresql13-for-sso76-openshift-rhel8
+  tags:
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.redhat.io/rhel8/postgresql-13@sha256:7502d6ee47423a1eb9b1a5466a4d50ddab0eb15181255590571c63913b892284
+      generation: 2
+      image: sha256:7502d6ee47423a1eb9b1a5466a4d50ddab0eb15181255590571c63913b892284
+    tag: 13-el8

@@ -1,0 +1,26 @@
+2026-12-17T13:31:15.626044929Z + [[ -f /env/_master ]]
+2026-12-17T13:31:15.626044929Z + . /ovnkube-lib/ovnkube-lib.sh
+2026-12-17T13:31:15.626123700Z ++ set -x
+2026-12-17T13:31:15.626123700Z ++ [[ -f /env/_global ]]
+2026-12-17T13:31:15.626123700Z ++ K8S_NODE=
+2026-12-17T13:31:15.626123700Z ++ [[ -n '' ]]
+2026-12-17T13:31:15.626136621Z ++ northd_pidfile=/var/run/ovn/ovn-northd.pid
+2026-12-17T13:31:15.626136621Z ++ controller_pidfile=/var/run/ovn/ovn-controller.pid
+2026-12-17T13:31:15.626147271Z ++ controller_logfile=/var/log/ovn/acl-audit-log.log
+2026-12-17T13:31:15.626156981Z ++ vswitch_dbsock=/var/run/openvswitch/db.sock
+2026-12-17T13:31:15.626156981Z ++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid
+2026-12-17T13:31:15.626166932Z ++ nbdb_sock=/var/run/ovn/ovnnb_db.sock
+2026-12-17T13:31:15.626166932Z ++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl
+2026-12-17T13:31:15.626166932Z ++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid
+2026-12-17T13:31:15.626177632Z ++ sbdb_sock=/var/run/ovn/ovnsb_db.sock
+2026-12-17T13:31:15.626177632Z ++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl
+2026-12-17T13:31:15.627328791Z + trap quit-sbdb TERM INT
+2026-12-17T13:31:15.627364731Z + start-sbdb info
+2026-12-17T13:31:15.627364731Z + local log_level=info
+2026-12-17T13:31:15.627376542Z + [[ 1 -ne 1 ]]
+2026-12-17T13:31:15.627576387Z + wait 3898
+2026-12-17T13:31:15.627628298Z + exec /usr/share/ovn/scripts/ovn-ctl --no-monitor --db-sb-sock=/var/run/ovn/ovnsb_db.sock '--ovn-sb-log=-vconsole:info -vfile:off -vPATTERN:console:%D{%Y-%m-%dT%H:%M:%S.###Z}|%05N|%c%T|%p|%m' run_sb_ovsdb
+2026-12-17T13:31:15.702720650Z 2026-12-17T13:31:15.702Z|00001|vlog|INFO|opened log file /var/log/ovn/ovsdb-server-sb.log
+2026-12-17T13:31:15.714145996Z 2026-12-17T13:31:15.714Z|00002|ovsdb_server|INFO|ovsdb-server (Open vSwitch) 3.5.2-72.el9fdp.3
+2026-12-17T13:31:25.718197070Z 2026-12-17T13:31:25.718Z|00003|memory|INFO|16984 kB peak resident set size after 10.0 seconds
+2026-12-17T13:31:25.718325503Z 2026-12-17T13:31:25.718Z|00004|memory|INFO|atoms:12465 cells:12136 json-caches:2 monitors:5 n-weak-refs:78 sessions:3

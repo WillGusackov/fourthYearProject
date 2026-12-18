@@ -1,0 +1,188 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.0.82
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: apiserver-787f64c946-2q5cz
+      namespace: openshift-apiserver
+      uid: 72cdaf5d-7a86-40f2-9b27-979dac6e5879
+    zone: us-west-1c
+  - addresses:
+    - 10.130.0.67
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: apiserver-787f64c946-vjzt5
+      namespace: openshift-apiserver
+      uid: ed22982d-e349-45cd-8ac0-c012d05df74c
+    zone: us-west-1a
+  - addresses:
+    - 10.129.0.67
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: apiserver-787f64c946-7slrz
+      namespace: openshift-apiserver
+      uid: ce89fdd6-08df-4eb6-81dc-92fa11dfa350
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:52:38Z"
+    creationTimestamp: "2026-12-17T13:31:53Z"
+    generateName: api-
+    generation: 60
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: api
+      prometheus: openshift-apiserver
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+            f:prometheus: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"335a1b0d-f855-4bf3-8190-be9985691bda"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:52:38Z"
+    name: api-qfrbw
+    namespace: openshift-apiserver
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: api
+      uid: 335a1b0d-f855-4bf3-8190-be9985691bda
+    resourceVersion: "28869"
+    uid: 26879e75-ff25-408b-8e01-244eb4b1ce4b
+  ports:
+  - name: https
+    port: 8443
+    protocol: TCP
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.0.82
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: apiserver-787f64c946-2q5cz
+      namespace: openshift-apiserver
+      uid: 72cdaf5d-7a86-40f2-9b27-979dac6e5879
+    zone: us-west-1c
+  - addresses:
+    - 10.130.0.67
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: apiserver-787f64c946-vjzt5
+      namespace: openshift-apiserver
+      uid: ed22982d-e349-45cd-8ac0-c012d05df74c
+    zone: us-west-1a
+  - addresses:
+    - 10.129.0.67
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: apiserver-787f64c946-7slrz
+      namespace: openshift-apiserver
+      uid: ce89fdd6-08df-4eb6-81dc-92fa11dfa350
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:52:38Z"
+    creationTimestamp: "2026-12-17T13:31:56Z"
+    generateName: check-endpoints-
+    generation: 60
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: check-endpoints
+      prometheus: openshift-apiserver-check-endpoints
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+            f:prometheus: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"25308cb7-0f80-4a80-a08b-29c5c8f6b470"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:52:38Z"
+    name: check-endpoints-tz2mk
+    namespace: openshift-apiserver
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: check-endpoints
+      uid: 25308cb7-0f80-4a80-a08b-29c5c8f6b470
+    resourceVersion: "28868"
+    uid: 723cdcfd-639a-46cf-8eee-b59cec19c060
+  ports:
+  - name: check-endpoints
+    port: 17698
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42360"

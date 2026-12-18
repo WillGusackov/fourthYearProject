@@ -1,0 +1,66 @@
+---
+apiVersion: monitoring.coreos.com/v1
+items:
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    annotations:
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-12-17T13:31:57Z"
+    generation: 1
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:exclude.release.openshift.io/internal-openshift-hosted: {}
+            f:include.release.openshift.io/self-managed-high-availability: {}
+            f:include.release.openshift.io/single-node-developer: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:selector: {}
+      manager: cluster-version-operator
+      operation: Update
+      time: "2026-12-17T13:31:57Z"
+    name: openshift-route-controller-manager
+    namespace: openshift-route-controller-manager
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+    resourceVersion: "6376"
+    uid: 92078790-dfab-4683-a43c-81fb5df102ef
+  spec:
+    endpoints:
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      honorLabels: true
+      interval: 30s
+      metricRelabelings:
+      - action: drop
+        regex: etcd_(debugging|disk|request|server).*
+        sourceLabels:
+        - __name__
+      port: https
+      scheme: https
+      tlsConfig:
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        certFile: /etc/prometheus/secrets/metrics-client-certs/tls.crt
+        keyFile: /etc/prometheus/secrets/metrics-client-certs/tls.key
+        serverName: route-controller-manager.openshift-route-controller-manager.svc
+    selector:
+      matchLabels:
+        prometheus: route-controller-manager
+kind: ServiceMonitorList
+metadata:
+  continue: ""
+  resourceVersion: "42368"

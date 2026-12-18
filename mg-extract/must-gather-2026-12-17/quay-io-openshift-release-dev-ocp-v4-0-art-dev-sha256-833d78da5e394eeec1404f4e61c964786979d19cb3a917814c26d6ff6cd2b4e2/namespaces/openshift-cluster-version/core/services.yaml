@@ -1,0 +1,100 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      exclude.release.openshift.io/internal-openshift-hosted: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      kubernetes.io/description: Expose cluster-version operator metrics to other
+        in-cluster consumers.  Access requires a prometheus-k8s RoleBinding in this
+        namespace.
+      service.alpha.openshift.io/serving-cert-signed-by: openshift-service-serving-signer@1797514308
+      service.beta.openshift.io/serving-cert-secret-name: cluster-version-operator-serving-cert
+      service.beta.openshift.io/serving-cert-signed-by: openshift-service-serving-signer@1797514308
+    creationTimestamp: "2026-12-17T13:28:09Z"
+    labels:
+      k8s-app: cluster-version-operator
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:exclude.release.openshift.io/internal-openshift-hosted: {}
+            f:include.release.openshift.io/self-managed-high-availability: {}
+            f:kubernetes.io/description: {}
+            f:service.beta.openshift.io/serving-cert-secret-name: {}
+          f:labels:
+            .: {}
+            f:k8s-app: {}
+        f:spec:
+          f:internalTrafficPolicy: {}
+          f:ports:
+            .: {}
+            k:{"port":9099,"protocol":"TCP"}:
+              .: {}
+              f:name: {}
+              f:port: {}
+              f:protocol: {}
+              f:targetPort: {}
+          f:selector: {}
+          f:sessionAffinity: {}
+          f:type: {}
+      manager: cluster-bootstrap
+      operation: Update
+      time: "2026-12-17T13:28:09Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      manager: cluster-version-operator
+      operation: Update
+      time: "2026-12-17T13:29:37Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:service.alpha.openshift.io/serving-cert-signed-by: {}
+            f:service.beta.openshift.io/serving-cert-signed-by: {}
+      manager: service-ca-operator
+      operation: Update
+      time: "2026-12-17T13:31:57Z"
+    name: cluster-version-operator
+    namespace: openshift-cluster-version
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+    resourceVersion: "6373"
+    uid: 41816898-a8a2-46c4-95d1-449de2440b67
+  spec:
+    clusterIP: 172.30.164.66
+    clusterIPs:
+    - 172.30.164.66
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: metrics
+      port: 9099
+      protocol: TCP
+      targetPort: metrics
+    selector:
+      k8s-app: cluster-version-operator
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: ServiceList
+metadata:
+  resourceVersion: "41989"

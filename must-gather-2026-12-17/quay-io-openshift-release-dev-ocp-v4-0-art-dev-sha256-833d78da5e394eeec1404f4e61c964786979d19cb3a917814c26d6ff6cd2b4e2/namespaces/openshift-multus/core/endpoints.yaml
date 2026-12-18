@@ -1,0 +1,132 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    creationTimestamp: "2026-12-17T13:30:28Z"
+    labels:
+      app: multus-admission-controller
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:44Z"
+    name: multus-admission-controller
+    namespace: openshift-multus
+    resourceVersion: "11146"
+    uid: 4728e1db-da33-4392-a55d-ddb6f62bd854
+  subsets:
+  - addresses:
+    - ip: 10.128.0.48
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: multus-admission-controller-86db569f69-2ksvg
+        namespace: openshift-multus
+        uid: f872b819-0ed3-4dc5-a5c5-42d67e9f015d
+    - ip: 10.130.0.24
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: multus-admission-controller-86db569f69-87w6f
+        namespace: openshift-multus
+        uid: 47dfd3f2-fc3b-43ea-8245-df33c0e2554b
+    ports:
+    - name: metrics
+      port: 8443
+      protocol: TCP
+    - name: webhook
+      port: 6443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:33Z"
+    creationTimestamp: "2026-12-17T13:30:28Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      service: network-metrics-service
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:service: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:33Z"
+    name: network-metrics-service
+    namespace: openshift-multus
+    resourceVersion: "25784"
+    uid: 6475017e-3b3d-41fe-ad98-fea8745bca14
+  subsets:
+  - addresses:
+    - ip: 10.128.0.5
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-metrics-daemon-z9j8q
+        namespace: openshift-multus
+        uid: 54ccd76f-e54a-4574-84e2-e59380071e00
+    - ip: 10.128.2.3
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-metrics-daemon-74lsk
+        namespace: openshift-multus
+        uid: 33d3a009-c015-4f58-9edf-7ca450e7b894
+    - ip: 10.129.0.3
+      nodeName: ip-10-0-3-90.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-metrics-daemon-qjl56
+        namespace: openshift-multus
+        uid: 5953d547-50e2-416b-895f-b4f9d6bb6c5a
+    - ip: 10.129.2.5
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-metrics-daemon-lnmj9
+        namespace: openshift-multus
+        uid: a7d98dfe-1eb4-4d84-8000-26122771bf47
+    - ip: 10.130.0.4
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-metrics-daemon-hzdl5
+        namespace: openshift-multus
+        uid: 16452160-a099-45be-8706-225105876e8f
+    - ip: 10.131.0.4
+      nodeName: ip-10-0-36-117.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-metrics-daemon-wfcg2
+        namespace: openshift-multus
+        uid: c063f481-dc43-4840-b9cc-0cf357ecc4c1
+    ports:
+    - name: metrics
+      port: 8443
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42279"

@@ -1,0 +1,56 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  annotations:
+    capability.openshift.io/name: ImageRegistry
+    include.release.openshift.io/hypershift: "true"
+    include.release.openshift.io/ibm-cloud-managed: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+    include.release.openshift.io/single-node-developer: "true"
+  creationTimestamp: "2026-12-17T13:29:02Z"
+  generation: 1
+  managedFields:
+  - apiVersion: monitoring.coreos.com/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:capability.openshift.io/name: {}
+          f:include.release.openshift.io/hypershift: {}
+          f:include.release.openshift.io/ibm-cloud-managed: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:include.release.openshift.io/single-node-developer: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec:
+        .: {}
+        f:endpoints: {}
+        f:selector: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:29:02Z"
+  name: image-registry-operator
+  namespace: openshift-image-registry
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    controller: true
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "1994"
+  uid: ce7d3a58-437d-484a-aa43-553b704504e5
+spec:
+  endpoints:
+  - interval: 60s
+    path: /metrics
+    scheme: https
+    targetPort: 60000
+    tlsConfig:
+      caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+      serverName: image-registry-operator.openshift-image-registry.svc
+  selector:
+    matchLabels:
+      name: image-registry-operator

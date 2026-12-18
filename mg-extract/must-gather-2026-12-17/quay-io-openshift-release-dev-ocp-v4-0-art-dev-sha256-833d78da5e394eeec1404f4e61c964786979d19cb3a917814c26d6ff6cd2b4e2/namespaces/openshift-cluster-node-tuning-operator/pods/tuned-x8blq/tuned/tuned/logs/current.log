@@ -1,0 +1,50 @@
+2026-12-17T13:46:46.252828092Z I1217 13:46:46.252134    2808 controller.go:1667] starting in-cluster ocp-tuned 7a3e51ce
+2026-12-17T13:46:46.625450509Z I1217 13:46:46.625394    2808 controller.go:671] writing /var/lib/ocp-tuned/image.env
+2026-12-17T13:46:46.627392744Z E1217 13:46:46.627359    2808 controller.go:1712] error repacking the profile: open /etc/tuned/recommend.d/50-openshift.conf: no such file or directory
+2026-12-17T13:46:46.627392744Z I1217 13:46:46.627378    2808 controller.go:1713] deferred updates likely broken
+2026-12-17T13:46:46.627392744Z I1217 13:46:46.627385    2808 controller.go:1729] starting: profile unpacked is "" fingerprint "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-17T13:46:46.627425034Z I1217 13:46:46.627401    2808 controller.go:1425] recover: no pending deferred change
+2026-12-17T13:46:46.627425034Z I1217 13:46:46.627408    2808 controller.go:1735] starting: no pending deferred update
+2026-12-17T13:47:01.828169659Z I1217 13:47:01.828131    2808 controller.go:382] disabling system tuned...
+2026-12-17T13:47:01.927964202Z I1217 13:47:01.927666    2808 controller.go:1547] started events processors
+2026-12-17T13:47:01.928027693Z I1217 13:47:01.927996    2808 controller.go:1568] monitoring filesystem events on "/etc/tuned/bootcmdline"
+2026-12-17T13:47:01.928027693Z I1217 13:47:01.928010    2808 controller.go:1571] started controller
+2026-12-17T13:47:01.928060944Z I1217 13:47:01.928036    2808 controller.go:359] set log level 0
+2026-12-17T13:47:01.928208156Z I1217 13:47:01.928174    2808 controller.go:614] providerExtract(): extracting cloud provider name to /var/lib/ocp-tuned/provider
+2026-12-17T13:47:01.928458771Z I1217 13:47:01.928438    2808 controller.go:692] tunedRecommendFileWrite(): written "/etc/tuned/recommend.d/50-openshift.conf" to set TuneD profile openshift-node
+2026-12-17T13:47:01.928458771Z I1217 13:47:01.928454    2808 controller.go:417] profilesExtract(): extracting 1 TuneD profiles (recommended=openshift-node)
+2026-12-17T13:47:01.989867590Z I1217 13:47:01.989829    2808 controller.go:462] profilesExtract(): recommended TuneD profile openshift-node content changed [openshift]
+2026-12-17T13:47:01.989943692Z I1217 13:47:01.989925    2808 controller.go:478] profilesExtract(): fingerprint of extracted profiles: "caa493f132cc24114a421e5a3d0bc5b4874608c4f2897f3f55aac18a2f3513d6"
+2026-12-17T13:47:01.990011763Z I1217 13:47:01.989999    2808 controller.go:818] tunedReload()
+2026-12-17T13:47:01.990092974Z I1217 13:47:01.990067    2808 controller.go:745] starting tuned...
+2026-12-17T13:47:01.990092974Z I1217 13:47:01.990084    2808 run.go:121] running cmd...
+2026-12-17T13:47:02.233670770Z 2026-12-17 13:47:02,233 INFO     tuned.daemon.application: TuneD: 2.28.0, kernel: 5.14.0-570.154.1.el9_6.x86_64
+2026-12-17T13:47:02.233712901Z 2026-12-17 13:47:02,233 INFO     tuned.daemon.application: dynamic tuning is globally disabled
+2026-12-17T13:47:02.248366628Z 2026-12-17 13:47:02,248 INFO     tuned.daemon.daemon: using sleep interval of 1 second(s)
+2026-12-17T13:47:02.248596482Z 2026-12-17 13:47:02,248 INFO     tuned.daemon.daemon: Running in automatic mode, checking what profile is recommended for your configuration.
+2026-12-17T13:47:02.249138272Z 2026-12-17 13:47:02,249 INFO     tuned.daemon.daemon: Using 'openshift-node' profile
+2026-12-17T13:47:02.250066360Z 2026-12-17 13:47:02,249 INFO     tuned.profiles.loader: loading profile: openshift-node
+2026-12-17T13:47:02.318352198Z 2026-12-17 13:47:02,318 INFO     tuned.daemon.controller: starting controller
+2026-12-17T13:47:02.318352198Z 2026-12-17 13:47:02,318 INFO     tuned.daemon.controller: waiting for udev to settle
+2026-12-17T13:47:03.322466314Z 2026-12-17 13:47:03,321 INFO     tuned.daemon.controller: udev settled
+2026-12-17T13:47:03.322466314Z 2026-12-17 13:47:03,322 INFO     tuned.daemon.daemon: starting tuning
+2026-12-17T13:47:03.568680120Z 2026-12-17 13:47:03,568 INFO     tuned.plugins.base: instance cpu: assigning devices cpu1, cpu0, cpu3, cpu2
+2026-12-17T13:47:03.569378133Z 2026-12-17 13:47:03,569 INFO     tuned.plugins.plugin_cpu: We are running on an x86 AuthenticAMD platform
+2026-12-17T13:47:03.572094814Z 2026-12-17 13:47:03,572 INFO     tuned.plugins.base: instance disk: assigning devices nvme0n1, loop0
+2026-12-17T13:47:03.572270217Z 2026-12-17 13:47:03,572 WARNING  tuned.plugins.base: instance video: no matching devices available
+2026-12-17T13:47:03.573519421Z 2026-12-17 13:47:03,573 INFO     tuned.plugins.base: instance net: assigning devices ens5
+2026-12-17T13:47:03.575141822Z 2026-12-17 13:47:03,575 WARNING  tuned.plugins.plugin_cpu: Unable to set boost on cpu 'cpu1'. Neither per-policy boost nor intel_pstate no_turbo is available.
+2026-12-17T13:47:03.575206303Z 2026-12-17 13:47:03,575 WARNING  tuned.plugins.plugin_cpu: Unable to set boost on cpu 'cpu0'. Neither per-policy boost nor intel_pstate no_turbo is available.
+2026-12-17T13:47:03.575338555Z 2026-12-17 13:47:03,575 WARNING  tuned.plugins.plugin_cpu: Unable to set boost on cpu 'cpu3'. Neither per-policy boost nor intel_pstate no_turbo is available.
+2026-12-17T13:47:03.575472028Z 2026-12-17 13:47:03,575 WARNING  tuned.plugins.plugin_cpu: Unable to set boost on cpu 'cpu2'. Neither per-policy boost nor intel_pstate no_turbo is available.
+2026-12-17T13:47:03.576019348Z 2026-12-17 13:47:03,575 INFO     tuned.plugins.plugin_vm: Setting option 'dirty_ratio' to '30'.
+2026-12-17T13:47:03.576199771Z 2026-12-17 13:47:03,576 INFO     tuned.plugins.plugin_vm: Not setting option 'dirty_background_ratio' to '10', already set.
+2026-12-17T13:47:03.596447314Z 2026-12-17 13:47:03,596 INFO     tuned.plugins.plugin_sysctl: reapplying system sysctl
+2026-12-17T13:47:03.637924816Z 2026-12-17 13:47:03,637 INFO     tuned.daemon.daemon: static tuning from profile 'openshift-node' applied
+2026-12-17T13:47:03.638056639Z I1217 13:47:03.638021    2808 controller.go:702] tunedRecommendFileRead(): read "openshift-node" from "/etc/tuned/recommend.d/50-openshift.conf"
+2026-12-17T13:47:03.656941155Z I1217 13:47:03.656910    2808 controller.go:359] set log level 0
+2026-12-17T13:47:03.661507041Z I1217 13:47:03.661472    2808 controller.go:417] profilesExtract(): extracting 1 TuneD profiles (recommended=openshift-node)
+2026-12-17T13:47:03.720482914Z I1217 13:47:03.720443    2808 controller.go:462] profilesExtract(): recommended TuneD profile openshift-node content unchanged [openshift]
+2026-12-17T13:47:03.727502337Z I1217 13:47:03.727472    2808 controller.go:478] profilesExtract(): fingerprint of extracted profiles: "caa493f132cc24114a421e5a3d0bc5b4874608c4f2897f3f55aac18a2f3513d6"
+2026-12-17T13:52:46.152181581Z 2026-12-17 13:52:46,151 INFO     tuned.plugins.hotplug: device 'nvme1n1', add event
+2026-12-17T13:52:46.152251353Z 2026-12-17 13:52:46,152 INFO     tuned.plugins.hotplug: instance disk: adding new device nvme1n1

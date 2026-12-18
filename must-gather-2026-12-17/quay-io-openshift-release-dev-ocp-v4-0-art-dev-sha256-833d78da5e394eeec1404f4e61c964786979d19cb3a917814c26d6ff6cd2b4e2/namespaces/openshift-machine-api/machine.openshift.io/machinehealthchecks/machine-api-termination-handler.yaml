@@ -1,0 +1,86 @@
+---
+apiVersion: machine.openshift.io/v1beta1
+kind: MachineHealthCheck
+metadata:
+  annotations:
+    capability.openshift.io/name: MachineAPI
+    exclude.release.openshift.io/internal-openshift-hosted: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+  creationTimestamp: "2026-12-17T13:47:06Z"
+  generation: 1
+  labels:
+    api: clusterapi
+    k8s-app: termination-handler
+  managedFields:
+  - apiVersion: machine.openshift.io/v1beta1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:capability.openshift.io/name: {}
+          f:exclude.release.openshift.io/internal-openshift-hosted: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+        f:labels:
+          .: {}
+          f:api: {}
+          f:k8s-app: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec:
+        .: {}
+        f:maxUnhealthy: {}
+        f:nodeStartupTimeout: {}
+        f:selector: {}
+        f:unhealthyConditions: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:47:06Z"
+  - apiVersion: machine.openshift.io/v1beta1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:conditions:
+          .: {}
+          k:{"type":"RemediationAllowed"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+        f:currentHealthy: {}
+        f:expectedMachines: {}
+        f:remediationsAllowed: {}
+    manager: machine-healthcheck
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:47:06Z"
+  name: machine-api-termination-handler
+  namespace: openshift-machine-api
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    controller: true
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "24294"
+  uid: 3128019b-08f5-481a-afa4-e1aaa26e3fcd
+spec:
+  maxUnhealthy: 100%
+  nodeStartupTimeout: "0"
+  selector:
+    matchLabels:
+      machine.openshift.io/interruptible-instance: ""
+  unhealthyConditions:
+  - status: "True"
+    timeout: 0s
+    type: Terminating
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:47:06Z"
+    status: "True"
+    type: RemediationAllowed
+  currentHealthy: 3
+  expectedMachines: 3
+  remediationsAllowed: 3

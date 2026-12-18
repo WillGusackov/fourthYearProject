@@ -1,0 +1,456 @@
+2026-12-17T13:31:13.700296214Z ++ [[ -f /env/_global ]]
+2026-12-17T13:31:13.700296214Z ++ K8S_NODE=ip-10-0-96-3.us-west-1.compute.internal
+2026-12-17T13:31:13.700425217Z ++ [[ -n ip-10-0-96-3.us-west-1.compute.internal ]]
+2026-12-17T13:31:13.700425217Z ++ [[ -f /env/ip-10-0-96-3.us-west-1.compute.internal ]]
+2026-12-17T13:31:13.700425217Z ++ northd_pidfile=/var/run/ovn/ovn-northd.pid
+2026-12-17T13:31:13.700425217Z ++ controller_pidfile=/var/run/ovn/ovn-controller.pid
+2026-12-17T13:31:13.700425217Z ++ controller_logfile=/var/log/ovn/acl-audit-log.log
+2026-12-17T13:31:13.700425217Z ++ vswitch_dbsock=/var/run/openvswitch/db.sock
+2026-12-17T13:31:13.700425217Z ++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid
+2026-12-17T13:31:13.700425217Z ++ nbdb_sock=/var/run/ovn/ovnnb_db.sock
+2026-12-17T13:31:13.700425217Z ++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl
+2026-12-17T13:31:13.700425217Z ++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid
+2026-12-17T13:31:13.700425217Z ++ sbdb_sock=/var/run/ovn/ovnsb_db.sock
+2026-12-17T13:31:13.700425217Z ++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl
+2026-12-17T13:31:13.701364542Z + start-ovn-controller info
+2026-12-17T13:31:13.701364542Z + local log_level=info
+2026-12-17T13:31:13.701384112Z + [[ 1 -ne 1 ]]
+2026-12-17T13:31:13.701715511Z ++ date -Iseconds
+2026-12-17T13:31:13.703573299Z + echo '2026-12-17T13:31:13+00:00 - starting ovn-controller'
+2026-12-17T13:31:13.703594170Z 2026-12-17T13:31:13+00:00 - starting ovn-controller
+2026-12-17T13:31:13.703640721Z + exec ovn-controller unix:/var/run/openvswitch/db.sock -vfile:off --no-chdir --pidfile=/var/run/ovn/ovn-controller.pid --syslog-method=null --log-file=/var/log/ovn/acl-audit-log.log -vFACILITY:local0 -vconsole:info -vconsole:acl_log:off '-vPATTERN:console:%D{%Y-%m-%dT%H:%M:%S.###Z}|%05N|%c%T|%p|%m' -vsyslog:acl_log:info -vfile:acl_log:info
+2026-12-17T13:31:13.708071727Z 2026-12-17T13:31:13Z|00001|vlog|INFO|opened log file /var/log/ovn/acl-audit-log.log
+2026-12-17T13:31:13.709268098Z 2026-12-17T13:31:13.709Z|00002|reconnect|INFO|unix:/var/run/openvswitch/db.sock: connecting...
+2026-12-17T13:31:13.709268098Z 2026-12-17T13:31:13.709Z|00003|reconnect|INFO|unix:/var/run/openvswitch/db.sock: connected
+2026-12-17T13:31:13.711963189Z 2026-12-17T13:31:13.711Z|00004|main|INFO|OVN internal version is : [26.03.4-57.el9fdp-21.8.0-82.14]
+2026-12-17T13:31:13.711963189Z 2026-12-17T13:31:13.711Z|00005|main|INFO|OVS IDL reconnected, force recompute.
+2026-12-17T13:31:13.712020490Z 2026-12-17T13:31:13.711Z|00006|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connecting...
+2026-12-17T13:31:13.712020490Z 2026-12-17T13:31:13.712Z|00007|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connection attempt failed (No such file or directory)
+2026-12-17T13:31:13.712034660Z 2026-12-17T13:31:13.712Z|00008|main|INFO|OVNSB IDL reconnected, force recompute.
+2026-12-17T13:31:13.712034660Z 2026-12-17T13:31:13.712Z|00009|ovn_util|INFO|statctrl: connecting to switch: "unix:/var/run/openvswitch/br-int.mgmt"
+2026-12-17T13:31:13.712045171Z 2026-12-17T13:31:13.712Z|00010|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: connecting...
+2026-12-17T13:31:13.712290027Z 2026-12-17T13:31:13.712Z|00011|ovn_util|INFO|pinctrl: connecting to switch: "unix:/var/run/openvswitch/br-int.mgmt"
+2026-12-17T13:31:13.712290027Z 2026-12-17T13:31:13.712Z|00012|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: connecting...
+2026-12-17T13:31:13.712367779Z 2026-12-17T13:31:13.712Z|00001|rconn(ovn_statctrl3)|INFO|unix:/var/run/openvswitch/br-int.mgmt: connected
+2026-12-17T13:31:13.712472872Z 2026-12-17T13:31:13.712Z|00001|rconn(ovn_pinctrl0)|INFO|unix:/var/run/openvswitch/br-int.mgmt: connected
+2026-12-17T13:31:14.713169434Z 2026-12-17T13:31:14.713Z|00013|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connecting...
+2026-12-17T13:31:14.713252886Z 2026-12-17T13:31:14.713Z|00014|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connection attempt failed (No such file or directory)
+2026-12-17T13:31:14.713289667Z 2026-12-17T13:31:14.713Z|00015|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: waiting 2 seconds before reconnect
+2026-12-17T13:31:16.715582383Z 2026-12-17T13:31:16.715Z|00016|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connecting...
+2026-12-17T13:31:16.715637854Z 2026-12-17T13:31:16.715Z|00017|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connected
+2026-12-17T13:31:16.729417134Z 2026-12-17T13:31:16.729Z|00018|ovn_util|INFO|features: connecting to switch: "unix:/var/run/openvswitch/br-int.mgmt"
+2026-12-17T13:31:16.729417134Z 2026-12-17T13:31:16.729Z|00019|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: connecting...
+2026-12-17T13:31:16.729857215Z 2026-12-17T13:31:16.729Z|00020|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: connected
+2026-12-17T13:31:16.729913816Z 2026-12-17T13:31:16.729Z|00021|features|INFO|OVS Feature: ct_zero_snat, state: supported
+2026-12-17T13:31:16.729913816Z 2026-12-17T13:31:16.729Z|00022|features|INFO|OVS Feature: ct_flush, state: supported
+2026-12-17T13:31:16.729913816Z 2026-12-17T13:31:16.729Z|00023|features|INFO|OVS Feature: dp_hash_l4_sym_support, state: supported
+2026-12-17T13:31:16.729913816Z 2026-12-17T13:31:16.729Z|00024|main|INFO|OVS feature set changed, force recompute.
+2026-12-17T13:31:16.729913816Z 2026-12-17T13:31:16.729Z|00025|ovn_util|INFO|ofctrl: connecting to switch: "unix:/var/run/openvswitch/br-int.mgmt"
+2026-12-17T13:31:16.729913816Z 2026-12-17T13:31:16.729Z|00026|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: connecting...
+2026-12-17T13:31:16.730502572Z 2026-12-17T13:31:16.730Z|00027|features|INFO|OVS Feature: meter_support, state: supported
+2026-12-17T13:31:16.730502572Z 2026-12-17T13:31:16.730Z|00028|features|INFO|OVS Feature: group_support, state: supported
+2026-12-17T13:31:16.730524332Z 2026-12-17T13:31:16.730Z|00029|features|INFO|OVS Feature: sample_action_with_registers, state: supported
+2026-12-17T13:31:16.730524332Z 2026-12-17T13:31:16.730Z|00030|main|INFO|OVS feature set changed, force recompute.
+2026-12-17T13:31:16.736967931Z 2026-12-17T13:31:16.736Z|00031|features|INFO|OVS Feature: ct_label_flush, state: supported
+2026-12-17T13:31:16.736967931Z 2026-12-17T13:31:16.736Z|00032|main|INFO|OVS feature set changed, force recompute.
+2026-12-17T13:31:16.737259348Z 2026-12-17T13:31:16.737Z|00033|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: connected
+2026-12-17T13:31:16.737273279Z 2026-12-17T13:31:16.737Z|00034|main|INFO|OVS OpenFlow connection reconnected,force recompute.
+2026-12-17T13:31:27.120949480Z 2026-12-17T13:31:27.120Z|00035|memory|INFO|19200 kB peak resident set size after 13.4 seconds
+2026-12-17T13:31:27.120977341Z 2026-12-17T13:31:27.120Z|00036|memory|INFO|idl-cells-OVN_Southbound:10437 idl-cells-Open_vSwitch:528 lflow-cache-entries-cache-expr:206 lflow-cache-entries-cache-matches:496 lflow-cache-size-KB:906 local_datapath_usage-KB:2 ofctrl_desired_flow_usage-KB:505 ofctrl_installed_flow_usage-KB:348 ofctrl_sb_flow_ref_usage-KB:177
+2026-12-17T13:31:28.056628003Z 2026-12-17T13:31:28.056Z|00037|binding|INFO|Claiming lport openshift-cluster-olm-operator_cluster-olm-operator-668bdb57c-7vhrb for this chassis.
+2026-12-17T13:31:28.056628003Z 2026-12-17T13:31:28.056Z|00038|binding|INFO|openshift-cluster-olm-operator_cluster-olm-operator-668bdb57c-7vhrb: Claiming 0a:58:0a:80:00:07 10.128.0.7
+2026-12-17T13:31:28.066850920Z 2026-12-17T13:31:28.066Z|00039|binding|INFO|Setting lport openshift-cluster-olm-operator_cluster-olm-operator-668bdb57c-7vhrb ovn-installed in OVS
+2026-12-17T13:31:28.066850920Z 2026-12-17T13:31:28.066Z|00040|binding|INFO|Setting lport openshift-cluster-olm-operator_cluster-olm-operator-668bdb57c-7vhrb up in Southbound
+2026-12-17T13:31:28.137968418Z 2026-12-17T13:31:28.137Z|00041|binding|INFO|Claiming lport openshift-kube-controller-manager-operator_kube-controller-manager-operator-6df947b6ff-mmltr for this chassis.
+2026-12-17T13:31:28.137968418Z 2026-12-17T13:31:28.137Z|00042|binding|INFO|openshift-kube-controller-manager-operator_kube-controller-manager-operator-6df947b6ff-mmltr: Claiming 0a:58:0a:80:00:0a 10.128.0.10
+2026-12-17T13:31:28.147587349Z 2026-12-17T13:31:28.147Z|00043|binding|INFO|Setting lport openshift-kube-controller-manager-operator_kube-controller-manager-operator-6df947b6ff-mmltr ovn-installed in OVS
+2026-12-17T13:31:28.147587349Z 2026-12-17T13:31:28.147Z|00044|binding|INFO|Setting lport openshift-kube-controller-manager-operator_kube-controller-manager-operator-6df947b6ff-mmltr up in Southbound
+2026-12-17T13:31:28.172423448Z 2026-12-17T13:31:28.172Z|00045|binding|INFO|Claiming lport openshift-etcd-operator_etcd-operator-5c9fccb56d-b7t77 for this chassis.
+2026-12-17T13:31:28.172469659Z 2026-12-17T13:31:28.172Z|00046|binding|INFO|openshift-etcd-operator_etcd-operator-5c9fccb56d-b7t77: Claiming 0a:58:0a:80:00:0b 10.128.0.11
+2026-12-17T13:31:28.183411235Z 2026-12-17T13:31:28.183Z|00047|binding|INFO|Setting lport openshift-etcd-operator_etcd-operator-5c9fccb56d-b7t77 ovn-installed in OVS
+2026-12-17T13:31:28.183508937Z 2026-12-17T13:31:28.183Z|00048|binding|INFO|Setting lport openshift-etcd-operator_etcd-operator-5c9fccb56d-b7t77 up in Southbound
+2026-12-17T13:31:28.231237564Z 2026-12-17T13:31:28.231Z|00049|binding|INFO|Claiming lport openshift-kube-scheduler-operator_openshift-kube-scheduler-operator-6967f4c-4q6qk for this chassis.
+2026-12-17T13:31:28.231237564Z 2026-12-17T13:31:28.231Z|00050|binding|INFO|openshift-kube-scheduler-operator_openshift-kube-scheduler-operator-6967f4c-4q6qk: Claiming 0a:58:0a:80:00:15 10.128.0.21
+2026-12-17T13:31:28.245635180Z 2026-12-17T13:31:28.245Z|00051|binding|INFO|Setting lport openshift-kube-scheduler-operator_openshift-kube-scheduler-operator-6967f4c-4q6qk ovn-installed in OVS
+2026-12-17T13:31:28.245696182Z 2026-12-17T13:31:28.245Z|00052|binding|INFO|Setting lport openshift-kube-scheduler-operator_openshift-kube-scheduler-operator-6967f4c-4q6qk up in Southbound
+2026-12-17T13:31:28.255345224Z 2026-12-17T13:31:28.255Z|00053|binding|INFO|Claiming lport openshift-kube-storage-version-migrator-operator_kube-storage-version-migrator-operator-c869c95cb-dbr9w for this chassis.
+2026-12-17T13:31:28.255389235Z 2026-12-17T13:31:28.255Z|00054|binding|INFO|openshift-kube-storage-version-migrator-operator_kube-storage-version-migrator-operator-c869c95cb-dbr9w: Claiming 0a:58:0a:80:00:0c 10.128.0.12
+2026-12-17T13:31:28.267692397Z 2026-12-17T13:31:28.267Z|00055|binding|INFO|Setting lport openshift-kube-storage-version-migrator-operator_kube-storage-version-migrator-operator-c869c95cb-dbr9w ovn-installed in OVS
+2026-12-17T13:31:28.267692397Z 2026-12-17T13:31:28.267Z|00056|binding|INFO|Setting lport openshift-kube-storage-version-migrator-operator_kube-storage-version-migrator-operator-c869c95cb-dbr9w up in Southbound
+2026-12-17T13:31:28.293546152Z 2026-12-17T13:31:28.293Z|00057|binding|INFO|Claiming lport openshift-service-ca-operator_service-ca-operator-5d8b74df6-pn7zp for this chassis.
+2026-12-17T13:31:28.293592383Z 2026-12-17T13:31:28.293Z|00058|binding|INFO|openshift-service-ca-operator_service-ca-operator-5d8b74df6-pn7zp: Claiming 0a:58:0a:80:00:19 10.128.0.25
+2026-12-17T13:31:28.316650316Z 2026-12-17T13:31:28.316Z|00059|binding|INFO|Setting lport openshift-service-ca-operator_service-ca-operator-5d8b74df6-pn7zp ovn-installed in OVS
+2026-12-17T13:31:28.316650316Z 2026-12-17T13:31:28.316Z|00060|binding|INFO|Setting lport openshift-service-ca-operator_service-ca-operator-5d8b74df6-pn7zp up in Southbound
+2026-12-17T13:31:28.381248773Z 2026-12-17T13:31:28.381Z|00061|binding|INFO|Claiming lport openshift-controller-manager-operator_openshift-controller-manager-operator-d678ccf5-wn8xs for this chassis.
+2026-12-17T13:31:28.381299524Z 2026-12-17T13:31:28.381Z|00062|binding|INFO|openshift-controller-manager-operator_openshift-controller-manager-operator-d678ccf5-wn8xs: Claiming 0a:58:0a:80:00:0e 10.128.0.14
+2026-12-17T13:31:28.400602339Z 2026-12-17T13:31:28.400Z|00063|binding|INFO|Setting lport openshift-controller-manager-operator_openshift-controller-manager-operator-d678ccf5-wn8xs ovn-installed in OVS
+2026-12-17T13:31:28.400823974Z 2026-12-17T13:31:28.400Z|00064|binding|INFO|Setting lport openshift-controller-manager-operator_openshift-controller-manager-operator-d678ccf5-wn8xs up in Southbound
+2026-12-17T13:31:28.432423960Z 2026-12-17T13:31:28.432Z|00065|binding|INFO|Claiming lport openshift-authentication-operator_authentication-operator-5b4c467c95-tjmlc for this chassis.
+2026-12-17T13:31:28.432721538Z 2026-12-17T13:31:28.432Z|00066|binding|INFO|openshift-authentication-operator_authentication-operator-5b4c467c95-tjmlc: Claiming 0a:58:0a:80:00:18 10.128.0.24
+2026-12-17T13:31:28.446910849Z 2026-12-17T13:31:28.446Z|00067|binding|INFO|Setting lport openshift-authentication-operator_authentication-operator-5b4c467c95-tjmlc ovn-installed in OVS
+2026-12-17T13:31:28.446980410Z 2026-12-17T13:31:28.446Z|00068|binding|INFO|Setting lport openshift-authentication-operator_authentication-operator-5b4c467c95-tjmlc up in Southbound
+2026-12-17T13:31:28.484636774Z 2026-12-17T13:31:28.484Z|00069|binding|INFO|Claiming lport openshift-apiserver-operator_openshift-apiserver-operator-7cfb897f48-jr2g4 for this chassis.
+2026-12-17T13:31:28.484683105Z 2026-12-17T13:31:28.484Z|00070|binding|INFO|openshift-apiserver-operator_openshift-apiserver-operator-7cfb897f48-jr2g4: Claiming 0a:58:0a:80:00:0f 10.128.0.15
+2026-12-17T13:31:28.484739217Z 2026-12-17T13:31:28.484Z|00071|binding|INFO|Claiming lport openshift-config-operator_openshift-config-operator-6c6d5f8594-wsmdr for this chassis.
+2026-12-17T13:31:28.484763707Z 2026-12-17T13:31:28.484Z|00072|binding|INFO|openshift-config-operator_openshift-config-operator-6c6d5f8594-wsmdr: Claiming 0a:58:0a:80:00:1a 10.128.0.26
+2026-12-17T13:31:28.515485660Z 2026-12-17T13:31:28.515Z|00073|binding|INFO|Setting lport openshift-apiserver-operator_openshift-apiserver-operator-7cfb897f48-jr2g4 ovn-installed in OVS
+2026-12-17T13:31:28.515552471Z 2026-12-17T13:31:28.515Z|00074|binding|INFO|Setting lport openshift-apiserver-operator_openshift-apiserver-operator-7cfb897f48-jr2g4 up in Southbound
+2026-12-17T13:31:28.515602383Z 2026-12-17T13:31:28.515Z|00075|binding|INFO|Setting lport openshift-config-operator_openshift-config-operator-6c6d5f8594-wsmdr ovn-installed in OVS
+2026-12-17T13:31:28.515627424Z 2026-12-17T13:31:28.515Z|00076|binding|INFO|Setting lport openshift-config-operator_openshift-config-operator-6c6d5f8594-wsmdr up in Southbound
+2026-12-17T13:31:28.529392523Z 2026-12-17T13:31:28.529Z|00077|binding|INFO|Claiming lport openshift-cloud-network-config-controller_cloud-network-config-controller-7b86bd89f6-szgkt for this chassis.
+2026-12-17T13:31:28.529438054Z 2026-12-17T13:31:28.529Z|00078|binding|INFO|openshift-cloud-network-config-controller_cloud-network-config-controller-7b86bd89f6-szgkt: Claiming 0a:58:0a:80:00:1f 10.128.0.31
+2026-12-17T13:31:28.541735495Z 2026-12-17T13:31:28.541Z|00079|binding|INFO|Setting lport openshift-cloud-network-config-controller_cloud-network-config-controller-7b86bd89f6-szgkt ovn-installed in OVS
+2026-12-17T13:31:28.541735495Z 2026-12-17T13:31:28.541Z|00080|binding|INFO|Setting lport openshift-cloud-network-config-controller_cloud-network-config-controller-7b86bd89f6-szgkt up in Southbound
+2026-12-17T13:31:28.604410593Z 2026-12-17T13:31:28.604Z|00081|binding|INFO|Claiming lport openshift-kube-apiserver-operator_kube-apiserver-operator-84fd85d96d-hmvq6 for this chassis.
+2026-12-17T13:31:28.604458104Z 2026-12-17T13:31:28.604Z|00082|binding|INFO|openshift-kube-apiserver-operator_kube-apiserver-operator-84fd85d96d-hmvq6: Claiming 0a:58:0a:80:00:17 10.128.0.23
+2026-12-17T13:31:28.618135262Z 2026-12-17T13:31:28.618Z|00083|binding|INFO|Setting lport openshift-kube-apiserver-operator_kube-apiserver-operator-84fd85d96d-hmvq6 ovn-installed in OVS
+2026-12-17T13:31:28.619866716Z 2026-12-17T13:31:28.619Z|00084|binding|INFO|Setting lport openshift-kube-apiserver-operator_kube-apiserver-operator-84fd85d96d-hmvq6 up in Southbound
+2026-12-17T13:31:28.679289859Z 2026-12-17T13:31:28.679Z|00085|binding|INFO|Claiming lport openshift-machine-config-operator_machine-config-operator-b5bdb8dd6-8wfdr for this chassis.
+2026-12-17T13:31:28.679338790Z 2026-12-17T13:31:28.679Z|00086|binding|INFO|openshift-machine-config-operator_machine-config-operator-b5bdb8dd6-8wfdr: Claiming 0a:58:0a:80:00:14 10.128.0.20
+2026-12-17T13:31:28.698067539Z 2026-12-17T13:31:28.698Z|00087|binding|INFO|Setting lport openshift-machine-config-operator_machine-config-operator-b5bdb8dd6-8wfdr ovn-installed in OVS
+2026-12-17T13:31:28.698115671Z 2026-12-17T13:31:28.698Z|00088|binding|INFO|Setting lport openshift-machine-config-operator_machine-config-operator-b5bdb8dd6-8wfdr up in Southbound
+2026-12-17T13:31:28.705505544Z 2026-12-17T13:31:28.705Z|00089|binding|INFO|Claiming lport openshift-console-operator_console-operator-5df6c7959d-2s9jt for this chassis.
+2026-12-17T13:31:28.705552645Z 2026-12-17T13:31:28.705Z|00090|binding|INFO|openshift-console-operator_console-operator-5df6c7959d-2s9jt: Claiming 0a:58:0a:80:00:1c 10.128.0.28
+2026-12-17T13:31:28.718675518Z 2026-12-17T13:31:28.718Z|00091|binding|INFO|Setting lport openshift-console-operator_console-operator-5df6c7959d-2s9jt ovn-installed in OVS
+2026-12-17T13:31:28.718675518Z 2026-12-17T13:31:28.718Z|00092|binding|INFO|Setting lport openshift-console-operator_console-operator-5df6c7959d-2s9jt up in Southbound
+2026-12-17T13:31:47.834223423Z 2026-12-17T13:31:47.834Z|00093|binding|INFO|Claiming lport openshift-network-diagnostics_network-check-target-nj8dk for this chassis.
+2026-12-17T13:31:47.834274865Z 2026-12-17T13:31:47.834Z|00094|binding|INFO|openshift-network-diagnostics_network-check-target-nj8dk: Claiming 0a:58:0a:80:00:04 10.128.0.4
+2026-12-17T13:31:47.869487025Z 2026-12-17T13:31:47.869Z|00095|binding|INFO|Setting lport openshift-network-diagnostics_network-check-target-nj8dk ovn-installed in OVS
+2026-12-17T13:31:47.869487025Z 2026-12-17T13:31:47.869Z|00096|binding|INFO|Setting lport openshift-network-diagnostics_network-check-target-nj8dk up in Southbound
+2026-12-17T13:31:59.220527905Z 2026-12-17T13:31:59.220Z|00097|binding|INFO|Claiming lport openshift-cluster-storage-operator_csi-snapshot-controller-operator-7ccffd9c66-vwql8 for this chassis.
+2026-12-17T13:31:59.220527905Z 2026-12-17T13:31:59.220Z|00098|binding|INFO|openshift-cluster-storage-operator_csi-snapshot-controller-operator-7ccffd9c66-vwql8: Claiming 0a:58:0a:80:00:10 10.128.0.16
+2026-12-17T13:31:59.246617037Z 2026-12-17T13:31:59.246Z|00099|binding|INFO|Setting lport openshift-cluster-storage-operator_csi-snapshot-controller-operator-7ccffd9c66-vwql8 ovn-installed in OVS
+2026-12-17T13:31:59.246617037Z 2026-12-17T13:31:59.246Z|00100|binding|INFO|Setting lport openshift-cluster-storage-operator_csi-snapshot-controller-operator-7ccffd9c66-vwql8 up in Southbound
+2026-12-17T13:31:59.304202003Z 2026-12-17T13:31:59.304Z|00101|binding|INFO|Claiming lport openshift-cluster-node-tuning-operator_cluster-node-tuning-operator-6d94ffc958-qxgq5 for this chassis.
+2026-12-17T13:31:59.304251175Z 2026-12-17T13:31:59.304Z|00102|binding|INFO|openshift-cluster-node-tuning-operator_cluster-node-tuning-operator-6d94ffc958-qxgq5: Claiming 0a:58:0a:80:00:20 10.128.0.32
+2026-12-17T13:31:59.319810942Z 2026-12-17T13:31:59.319Z|00103|binding|INFO|Setting lport openshift-cluster-node-tuning-operator_cluster-node-tuning-operator-6d94ffc958-qxgq5 ovn-installed in OVS
+2026-12-17T13:31:59.319861853Z 2026-12-17T13:31:59.319Z|00104|binding|INFO|Setting lport openshift-cluster-node-tuning-operator_cluster-node-tuning-operator-6d94ffc958-qxgq5 up in Southbound
+2026-12-17T13:31:59.374352808Z 2026-12-17T13:31:59.374Z|00105|binding|INFO|Claiming lport openshift-cluster-storage-operator_cluster-storage-operator-6857d766fc-cs774 for this chassis.
+2026-12-17T13:31:59.375094568Z 2026-12-17T13:31:59.375Z|00106|binding|INFO|openshift-cluster-storage-operator_cluster-storage-operator-6857d766fc-cs774: Claiming 0a:58:0a:80:00:22 10.128.0.34
+2026-12-17T13:31:59.401593461Z 2026-12-17T13:31:59.401Z|00107|binding|INFO|Setting lport openshift-cluster-storage-operator_cluster-storage-operator-6857d766fc-cs774 ovn-installed in OVS
+2026-12-17T13:31:59.401642672Z 2026-12-17T13:31:59.401Z|00108|binding|INFO|Setting lport openshift-cluster-storage-operator_cluster-storage-operator-6857d766fc-cs774 up in Southbound
+2026-12-17T13:31:59.411216632Z 2026-12-17T13:31:59.411Z|00109|binding|INFO|Claiming lport openshift-dns-operator_dns-operator-64fcf588d8-slklc for this chassis.
+2026-12-17T13:31:59.411257773Z 2026-12-17T13:31:59.411Z|00110|binding|INFO|openshift-dns-operator_dns-operator-64fcf588d8-slklc: Claiming 0a:58:0a:80:00:09 10.128.0.9
+2026-12-17T13:31:59.426150232Z 2026-12-17T13:31:59.426Z|00111|binding|INFO|Setting lport openshift-dns-operator_dns-operator-64fcf588d8-slklc ovn-installed in OVS
+2026-12-17T13:31:59.426191944Z 2026-12-17T13:31:59.426Z|00112|binding|INFO|Setting lport openshift-dns-operator_dns-operator-64fcf588d8-slklc up in Southbound
+2026-12-17T13:31:59.520529821Z 2026-12-17T13:31:59.520Z|00113|binding|INFO|Claiming lport openshift-cloud-credential-operator_cloud-credential-operator-5488695b9d-hfr56 for this chassis.
+2026-12-17T13:31:59.521158797Z 2026-12-17T13:31:59.521Z|00114|binding|INFO|openshift-cloud-credential-operator_cloud-credential-operator-5488695b9d-hfr56: Claiming 0a:58:0a:80:00:1b 10.128.0.27
+2026-12-17T13:31:59.557490947Z 2026-12-17T13:31:59.556Z|00115|binding|INFO|Setting lport openshift-cloud-credential-operator_cloud-credential-operator-5488695b9d-hfr56 ovn-installed in OVS
+2026-12-17T13:31:59.557490947Z 2026-12-17T13:31:59.556Z|00116|binding|INFO|Setting lport openshift-cloud-credential-operator_cloud-credential-operator-5488695b9d-hfr56 up in Southbound
+2026-12-17T13:32:14.669270426Z 2026-12-17T13:32:14.669Z|00117|binding|INFO|Claiming lport openshift-oauth-apiserver_apiserver-55c769f7f8-jdwvk for this chassis.
+2026-12-17T13:32:14.669314917Z 2026-12-17T13:32:14.669Z|00118|binding|INFO|openshift-oauth-apiserver_apiserver-55c769f7f8-jdwvk: Claiming 0a:58:0a:80:00:2a 10.128.0.42
+2026-12-17T13:32:14.717235940Z 2026-12-17T13:32:14.716Z|00119|binding|INFO|Setting lport openshift-oauth-apiserver_apiserver-55c769f7f8-jdwvk ovn-installed in OVS
+2026-12-17T13:32:14.718894984Z 2026-12-17T13:32:14.718Z|00120|binding|INFO|Setting lport openshift-oauth-apiserver_apiserver-55c769f7f8-jdwvk up in Southbound
+2026-12-17T13:32:15.786839452Z 2026-12-17T13:32:15.784Z|00121|binding|INFO|Claiming lport openshift-dns_dns-default-sfvmb for this chassis.
+2026-12-17T13:32:15.786839452Z 2026-12-17T13:32:15.784Z|00122|binding|INFO|openshift-dns_dns-default-sfvmb: Claiming 0a:58:0a:80:00:2b 10.128.0.43
+2026-12-17T13:32:15.808505529Z 2026-12-17T13:32:15.807Z|00123|binding|INFO|Setting lport openshift-dns_dns-default-sfvmb ovn-installed in OVS
+2026-12-17T13:32:15.808505529Z 2026-12-17T13:32:15.807Z|00124|binding|INFO|Setting lport openshift-dns_dns-default-sfvmb up in Southbound
+2026-12-17T13:32:15.843230587Z 2026-12-17T13:32:15.843Z|00125|binding|INFO|Claiming lport openshift-cluster-storage-operator_csi-snapshot-controller-5556f7f876-zbhs2 for this chassis.
+2026-12-17T13:32:15.843230587Z 2026-12-17T13:32:15.843Z|00126|binding|INFO|openshift-cluster-storage-operator_csi-snapshot-controller-5556f7f876-zbhs2: Claiming 0a:58:0a:80:00:2c 10.128.0.44
+2026-12-17T13:32:15.871857466Z 2026-12-17T13:32:15.871Z|00127|binding|INFO|Setting lport openshift-cluster-storage-operator_csi-snapshot-controller-5556f7f876-zbhs2 ovn-installed in OVS
+2026-12-17T13:32:15.871900697Z 2026-12-17T13:32:15.871Z|00128|binding|INFO|Setting lport openshift-cluster-storage-operator_csi-snapshot-controller-5556f7f876-zbhs2 up in Southbound
+2026-12-17T13:32:15.992614744Z 2026-12-17T13:32:15.992Z|00129|binding|INFO|Claiming lport openshift-console_downloads-5f4f7459-ff64p for this chassis.
+2026-12-17T13:32:15.992660935Z 2026-12-17T13:32:15.992Z|00130|binding|INFO|openshift-console_downloads-5f4f7459-ff64p: Claiming 0a:58:0a:80:00:2d 10.128.0.45
+2026-12-17T13:32:16.013269914Z 2026-12-17T13:32:16.012Z|00131|binding|INFO|Setting lport openshift-console_downloads-5f4f7459-ff64p ovn-installed in OVS
+2026-12-17T13:32:16.013269914Z 2026-12-17T13:32:16.012Z|00132|binding|INFO|Setting lport openshift-console_downloads-5f4f7459-ff64p up in Southbound
+2026-12-17T13:32:20.700806412Z 2026-12-17T13:32:20.700Z|00133|binding|INFO|Claiming lport openshift-apiserver_apiserver-6b48695df7-l65pv for this chassis.
+2026-12-17T13:32:20.700858853Z 2026-12-17T13:32:20.700Z|00134|binding|INFO|openshift-apiserver_apiserver-6b48695df7-l65pv: Claiming 0a:58:0a:80:00:2e 10.128.0.46
+2026-12-17T13:32:20.758485850Z 2026-12-17T13:32:20.758Z|00135|binding|INFO|Setting lport openshift-apiserver_apiserver-6b48695df7-l65pv ovn-installed in OVS
+2026-12-17T13:32:20.758535311Z 2026-12-17T13:32:20.758Z|00136|binding|INFO|Setting lport openshift-apiserver_apiserver-6b48695df7-l65pv up in Southbound
+2026-12-17T13:32:37.166886029Z 2026-12-17T13:32:37.162Z|00137|binding|INFO|Claiming lport openshift-machine-api_cluster-autoscaler-operator-7f9dfb4d5b-dkcgs for this chassis.
+2026-12-17T13:32:37.166886029Z 2026-12-17T13:32:37.162Z|00138|binding|INFO|openshift-machine-api_cluster-autoscaler-operator-7f9dfb4d5b-dkcgs: Claiming 0a:58:0a:80:00:16 10.128.0.22
+2026-12-17T13:32:37.238943354Z 2026-12-17T13:32:37.238Z|00139|binding|INFO|Setting lport openshift-machine-api_cluster-autoscaler-operator-7f9dfb4d5b-dkcgs ovn-installed in OVS
+2026-12-17T13:32:37.239014476Z 2026-12-17T13:32:37.239Z|00140|binding|INFO|Setting lport openshift-machine-api_cluster-autoscaler-operator-7f9dfb4d5b-dkcgs up in Southbound
+2026-12-17T13:32:37.297690010Z 2026-12-17T13:32:37.297Z|00141|binding|INFO|Claiming lport openshift-image-registry_cluster-image-registry-operator-7bb479b4f9-s9vs5 for this chassis.
+2026-12-17T13:32:37.297740011Z 2026-12-17T13:32:37.297Z|00142|binding|INFO|openshift-image-registry_cluster-image-registry-operator-7bb479b4f9-s9vs5: Claiming 0a:58:0a:80:00:1e 10.128.0.30
+2026-12-17T13:32:37.440361801Z 2026-12-17T13:32:37.440Z|00143|binding|INFO|Setting lport openshift-image-registry_cluster-image-registry-operator-7bb479b4f9-s9vs5 ovn-installed in OVS
+2026-12-17T13:32:37.440418593Z 2026-12-17T13:32:37.440Z|00144|binding|INFO|Setting lport openshift-image-registry_cluster-image-registry-operator-7bb479b4f9-s9vs5 up in Southbound
+2026-12-17T13:32:37.500978776Z 2026-12-17T13:32:37.495Z|00145|binding|INFO|Claiming lport openshift-operator-lifecycle-manager_catalog-operator-545fdf5bbf-r6c6t for this chassis.
+2026-12-17T13:32:37.500978776Z 2026-12-17T13:32:37.495Z|00146|binding|INFO|openshift-operator-lifecycle-manager_catalog-operator-545fdf5bbf-r6c6t: Claiming 0a:58:0a:80:00:21 10.128.0.33
+2026-12-17T13:32:37.500978776Z 2026-12-17T13:32:37.495Z|00147|binding|INFO|Claiming lport openshift-machine-api_machine-api-operator-5c95457854-vcp9q for this chassis.
+2026-12-17T13:32:37.500978776Z 2026-12-17T13:32:37.495Z|00148|binding|INFO|openshift-machine-api_machine-api-operator-5c95457854-vcp9q: Claiming 0a:58:0a:80:00:08 10.128.0.8
+2026-12-17T13:32:37.669546695Z 2026-12-17T13:32:37.667Z|00149|binding|INFO|Claiming lport openshift-machine-api_cluster-baremetal-operator-76df6cf4db-rvfzz for this chassis.
+2026-12-17T13:32:37.669546695Z 2026-12-17T13:32:37.667Z|00150|binding|INFO|openshift-machine-api_cluster-baremetal-operator-76df6cf4db-rvfzz: Claiming 0a:58:0a:80:00:06 10.128.0.6
+2026-12-17T13:32:37.669546695Z 2026-12-17T13:32:37.667Z|00151|binding|INFO|Claiming lport openshift-cluster-csi-drivers_aws-ebs-csi-driver-controller-86b98f775b-6mbcx for this chassis.
+2026-12-17T13:32:37.669546695Z 2026-12-17T13:32:37.667Z|00152|binding|INFO|openshift-cluster-csi-drivers_aws-ebs-csi-driver-controller-86b98f775b-6mbcx: Claiming 0a:58:0a:80:00:2f 10.128.0.47
+2026-12-17T13:32:37.669546695Z 2026-12-17T13:32:37.667Z|00153|binding|INFO|Claiming lport openshift-multus_network-metrics-daemon-z9j8q for this chassis.
+2026-12-17T13:32:37.669546695Z 2026-12-17T13:32:37.667Z|00154|binding|INFO|openshift-multus_network-metrics-daemon-z9j8q: Claiming 0a:58:0a:80:00:05 10.128.0.5
+2026-12-17T13:32:37.669546695Z 2026-12-17T13:32:37.668Z|00155|binding|INFO|Claiming lport openshift-monitoring_cluster-monitoring-operator-68f54fd848-j8r2j for this chassis.
+2026-12-17T13:32:37.669546695Z 2026-12-17T13:32:37.668Z|00156|binding|INFO|openshift-monitoring_cluster-monitoring-operator-68f54fd848-j8r2j: Claiming 0a:58:0a:80:00:11 10.128.0.17
+2026-12-17T13:32:37.775313261Z 2026-12-17T13:32:37.775Z|00157|binding|INFO|Claiming lport openshift-operator-lifecycle-manager_package-server-manager-6b5684bd5c-766st for this chassis.
+2026-12-17T13:32:37.775313261Z 2026-12-17T13:32:37.775Z|00158|binding|INFO|openshift-operator-lifecycle-manager_package-server-manager-6b5684bd5c-766st: Claiming 0a:58:0a:80:00:23 10.128.0.35
+2026-12-17T13:32:37.775361052Z 2026-12-17T13:32:37.775Z|00159|binding|INFO|Claiming lport openshift-marketplace_marketplace-operator-9df85df9d-mvft2 for this chassis.
+2026-12-17T13:32:37.775404023Z 2026-12-17T13:32:37.775Z|00160|binding|INFO|openshift-marketplace_marketplace-operator-9df85df9d-mvft2: Claiming 0a:58:0a:80:00:0d 10.128.0.13
+2026-12-17T13:32:37.775447964Z 2026-12-17T13:32:37.775Z|00161|binding|INFO|Claiming lport openshift-multus_multus-admission-controller-5f744b94d7-24w7s for this chassis.
+2026-12-17T13:32:37.775471285Z 2026-12-17T13:32:37.775Z|00162|binding|INFO|openshift-multus_multus-admission-controller-5f744b94d7-24w7s: Claiming 0a:58:0a:80:00:24 10.128.0.36
+2026-12-17T13:32:37.800240662Z 2026-12-17T13:32:37.800Z|00163|binding|INFO|Setting lport openshift-operator-lifecycle-manager_catalog-operator-545fdf5bbf-r6c6t ovn-installed in OVS
+2026-12-17T13:32:37.800291984Z 2026-12-17T13:32:37.800Z|00164|binding|INFO|Setting lport openshift-operator-lifecycle-manager_catalog-operator-545fdf5bbf-r6c6t up in Southbound
+2026-12-17T13:32:37.800350776Z 2026-12-17T13:32:37.800Z|00165|binding|INFO|Setting lport openshift-machine-api_machine-api-operator-5c95457854-vcp9q ovn-installed in OVS
+2026-12-17T13:32:37.800380456Z 2026-12-17T13:32:37.800Z|00166|binding|INFO|Setting lport openshift-machine-api_machine-api-operator-5c95457854-vcp9q up in Southbound
+2026-12-17T13:32:37.926824293Z 2026-12-17T13:32:37.922Z|00167|binding|INFO|Claiming lport openshift-multus_multus-admission-controller-5f744b94d7-94rdr for this chassis.
+2026-12-17T13:32:37.926824293Z 2026-12-17T13:32:37.922Z|00168|binding|INFO|openshift-multus_multus-admission-controller-5f744b94d7-94rdr: Claiming 0a:58:0a:80:00:25 10.128.0.37
+2026-12-17T13:32:37.926824293Z 2026-12-17T13:32:37.922Z|00169|binding|INFO|Claiming lport openshift-operator-lifecycle-manager_olm-operator-54bd7f5c54-2dgk8 for this chassis.
+2026-12-17T13:32:37.926824293Z 2026-12-17T13:32:37.922Z|00170|binding|INFO|openshift-operator-lifecycle-manager_olm-operator-54bd7f5c54-2dgk8: Claiming 0a:58:0a:80:00:13 10.128.0.19
+2026-12-17T13:32:37.926824293Z 2026-12-17T13:32:37.922Z|00171|binding|INFO|Claiming lport openshift-ingress-operator_ingress-operator-6fb4977c69-ggb25 for this chassis.
+2026-12-17T13:32:37.926824293Z 2026-12-17T13:32:37.922Z|00172|binding|INFO|openshift-ingress-operator_ingress-operator-6fb4977c69-ggb25: Claiming 0a:58:0a:80:00:12 10.128.0.18
+2026-12-17T13:32:37.926824293Z 2026-12-17T13:32:37.922Z|00173|binding|INFO|Claiming lport openshift-machine-api_control-plane-machine-set-operator-79f97ccd6-nbgcf for this chassis.
+2026-12-17T13:32:37.926824293Z 2026-12-17T13:32:37.922Z|00174|binding|INFO|openshift-machine-api_control-plane-machine-set-operator-79f97ccd6-nbgcf: Claiming 0a:58:0a:80:00:1d 10.128.0.29
+2026-12-17T13:32:37.956007286Z 2026-12-17T13:32:37.955Z|00175|binding|INFO|Setting lport openshift-machine-api_cluster-baremetal-operator-76df6cf4db-rvfzz ovn-installed in OVS
+2026-12-17T13:32:37.956007286Z 2026-12-17T13:32:37.955Z|00176|binding|INFO|Setting lport openshift-machine-api_cluster-baremetal-operator-76df6cf4db-rvfzz up in Southbound
+2026-12-17T13:32:37.956007286Z 2026-12-17T13:32:37.955Z|00177|binding|INFO|Setting lport openshift-cluster-csi-drivers_aws-ebs-csi-driver-controller-86b98f775b-6mbcx ovn-installed in OVS
+2026-12-17T13:32:37.956007286Z 2026-12-17T13:32:37.955Z|00178|binding|INFO|Setting lport openshift-cluster-csi-drivers_aws-ebs-csi-driver-controller-86b98f775b-6mbcx up in Southbound
+2026-12-17T13:32:37.956007286Z 2026-12-17T13:32:37.955Z|00179|binding|INFO|Setting lport openshift-multus_network-metrics-daemon-z9j8q ovn-installed in OVS
+2026-12-17T13:32:37.956007286Z 2026-12-17T13:32:37.956Z|00180|binding|INFO|Setting lport openshift-multus_network-metrics-daemon-z9j8q up in Southbound
+2026-12-17T13:32:37.956050537Z 2026-12-17T13:32:37.956Z|00181|binding|INFO|Setting lport openshift-monitoring_cluster-monitoring-operator-68f54fd848-j8r2j ovn-installed in OVS
+2026-12-17T13:32:37.956050537Z 2026-12-17T13:32:37.956Z|00182|binding|INFO|Setting lport openshift-monitoring_cluster-monitoring-operator-68f54fd848-j8r2j up in Southbound
+2026-12-17T13:32:38.206397934Z 2026-12-17T13:32:38.206Z|00183|binding|INFO|Setting lport openshift-operator-lifecycle-manager_olm-operator-54bd7f5c54-2dgk8 ovn-installed in OVS
+2026-12-17T13:32:38.206397934Z 2026-12-17T13:32:38.206Z|00184|binding|INFO|Setting lport openshift-operator-lifecycle-manager_olm-operator-54bd7f5c54-2dgk8 up in Southbound
+2026-12-17T13:32:38.206397934Z 2026-12-17T13:32:38.206Z|00185|binding|INFO|Setting lport openshift-operator-lifecycle-manager_package-server-manager-6b5684bd5c-766st ovn-installed in OVS
+2026-12-17T13:32:38.206397934Z 2026-12-17T13:32:38.206Z|00186|binding|INFO|Setting lport openshift-operator-lifecycle-manager_package-server-manager-6b5684bd5c-766st up in Southbound
+2026-12-17T13:32:38.206441505Z 2026-12-17T13:32:38.206Z|00187|binding|INFO|Setting lport openshift-machine-api_control-plane-machine-set-operator-79f97ccd6-nbgcf ovn-installed in OVS
+2026-12-17T13:32:38.206441505Z 2026-12-17T13:32:38.206Z|00188|binding|INFO|Setting lport openshift-machine-api_control-plane-machine-set-operator-79f97ccd6-nbgcf up in Southbound
+2026-12-17T13:32:38.206441505Z 2026-12-17T13:32:38.206Z|00189|binding|INFO|Setting lport openshift-ingress-operator_ingress-operator-6fb4977c69-ggb25 ovn-installed in OVS
+2026-12-17T13:32:38.206441505Z 2026-12-17T13:32:38.206Z|00190|binding|INFO|Setting lport openshift-ingress-operator_ingress-operator-6fb4977c69-ggb25 up in Southbound
+2026-12-17T13:32:38.206441505Z 2026-12-17T13:32:38.206Z|00191|binding|INFO|Setting lport openshift-multus_multus-admission-controller-5f744b94d7-24w7s ovn-installed in OVS
+2026-12-17T13:32:38.206441505Z 2026-12-17T13:32:38.206Z|00192|binding|INFO|Setting lport openshift-multus_multus-admission-controller-5f744b94d7-24w7s up in Southbound
+2026-12-17T13:32:38.206464726Z 2026-12-17T13:32:38.206Z|00193|binding|INFO|Setting lport openshift-marketplace_marketplace-operator-9df85df9d-mvft2 ovn-installed in OVS
+2026-12-17T13:32:38.206464726Z 2026-12-17T13:32:38.206Z|00194|binding|INFO|Setting lport openshift-marketplace_marketplace-operator-9df85df9d-mvft2 up in Southbound
+2026-12-17T13:32:38.206464726Z 2026-12-17T13:32:38.206Z|00195|binding|INFO|Setting lport openshift-multus_multus-admission-controller-5f744b94d7-94rdr ovn-installed in OVS
+2026-12-17T13:32:38.206464726Z 2026-12-17T13:32:38.206Z|00196|binding|INFO|Setting lport openshift-multus_multus-admission-controller-5f744b94d7-94rdr up in Southbound
+2026-12-17T13:33:36.553157263Z 2026-12-17T13:33:36.553Z|00197|binding|INFO|Claiming lport openshift-e2e-loki_loki-promtail-4n2nd for this chassis.
+2026-12-17T13:33:36.553213265Z 2026-12-17T13:33:36.553Z|00198|binding|INFO|openshift-e2e-loki_loki-promtail-4n2nd: Claiming 0a:58:0a:80:00:03 10.128.0.3
+2026-12-17T13:33:36.610211495Z 2026-12-17T13:33:36.610Z|00199|binding|INFO|Setting lport openshift-e2e-loki_loki-promtail-4n2nd ovn-installed in OVS
+2026-12-17T13:33:36.610211495Z 2026-12-17T13:33:36.610Z|00200|binding|INFO|Setting lport openshift-e2e-loki_loki-promtail-4n2nd up in Southbound
+2026-12-17T13:33:36.831875312Z 2026-12-17T13:33:36.831Z|00201|binding|INFO|Claiming lport openshift-multus_multus-admission-controller-86db569f69-2ksvg for this chassis.
+2026-12-17T13:33:36.831875312Z 2026-12-17T13:33:36.831Z|00202|binding|INFO|openshift-multus_multus-admission-controller-86db569f69-2ksvg: Claiming 0a:58:0a:80:00:30 10.128.0.48
+2026-12-17T13:33:36.900903188Z 2026-12-17T13:33:36.900Z|00203|binding|INFO|Setting lport openshift-multus_multus-admission-controller-86db569f69-2ksvg ovn-installed in OVS
+2026-12-17T13:33:36.900903188Z 2026-12-17T13:33:36.900Z|00204|binding|INFO|Setting lport openshift-multus_multus-admission-controller-86db569f69-2ksvg up in Southbound
+2026-12-17T13:33:42.858407575Z 2026-12-17T13:33:42.858Z|00205|binding|INFO|Claiming lport openshift-operator-lifecycle-manager_packageserver-59cdb4b8fb-d5mwk for this chassis.
+2026-12-17T13:33:42.858982690Z 2026-12-17T13:33:42.858Z|00206|binding|INFO|openshift-operator-lifecycle-manager_packageserver-59cdb4b8fb-d5mwk: Claiming 0a:58:0a:80:00:31 10.128.0.49
+2026-12-17T13:33:43.037576831Z 2026-12-17T13:33:43.036Z|00207|binding|INFO|Setting lport openshift-operator-lifecycle-manager_packageserver-59cdb4b8fb-d5mwk ovn-installed in OVS
+2026-12-17T13:33:43.037576831Z 2026-12-17T13:33:43.036Z|00208|binding|INFO|Setting lport openshift-operator-lifecycle-manager_packageserver-59cdb4b8fb-d5mwk up in Southbound
+2026-12-17T13:34:11.641763606Z 2026-12-17T13:34:11.641Z|00209|binding|INFO|Releasing lport openshift-multus_multus-admission-controller-5f744b94d7-94rdr from this chassis (sb_readonly=0)
+2026-12-17T13:34:11.641827208Z 2026-12-17T13:34:11.641Z|00210|binding|INFO|Setting lport openshift-multus_multus-admission-controller-5f744b94d7-94rdr down in Southbound
+2026-12-17T13:34:12.158315473Z 2026-12-17T13:34:12.157Z|00211|binding|INFO|Releasing lport openshift-cluster-csi-drivers_aws-ebs-csi-driver-controller-86b98f775b-6mbcx from this chassis (sb_readonly=0)
+2026-12-17T13:34:12.158315473Z 2026-12-17T13:34:12.158Z|00212|binding|INFO|Setting lport openshift-cluster-csi-drivers_aws-ebs-csi-driver-controller-86b98f775b-6mbcx down in Southbound
+2026-12-17T13:34:17.272833044Z 2026-12-17T13:34:17.272Z|00213|binding|INFO|Releasing lport openshift-multus_multus-admission-controller-5f744b94d7-24w7s from this chassis (sb_readonly=0)
+2026-12-17T13:34:17.272918546Z 2026-12-17T13:34:17.272Z|00214|binding|INFO|Setting lport openshift-multus_multus-admission-controller-5f744b94d7-24w7s down in Southbound
+2026-12-17T13:34:54.306231657Z 2026-12-17T13:34:54.306Z|00215|binding|INFO|Releasing lport openshift-oauth-apiserver_apiserver-55c769f7f8-jdwvk from this chassis (sb_readonly=0)
+2026-12-17T13:34:54.306314770Z 2026-12-17T13:34:54.306Z|00216|binding|INFO|Setting lport openshift-oauth-apiserver_apiserver-55c769f7f8-jdwvk down in Southbound
+2026-12-17T13:34:54.858113581Z 2026-12-17T13:34:54.858Z|00217|binding|INFO|Claiming lport openshift-oauth-apiserver_apiserver-67f7758dc5-l97dw for this chassis.
+2026-12-17T13:34:54.858182013Z 2026-12-17T13:34:54.858Z|00218|binding|INFO|openshift-oauth-apiserver_apiserver-67f7758dc5-l97dw: Claiming 0a:58:0a:80:00:32 10.128.0.50
+2026-12-17T13:34:54.913916533Z 2026-12-17T13:34:54.913Z|00219|binding|INFO|Setting lport openshift-oauth-apiserver_apiserver-67f7758dc5-l97dw ovn-installed in OVS
+2026-12-17T13:34:54.913916533Z 2026-12-17T13:34:54.913Z|00220|binding|INFO|Setting lport openshift-oauth-apiserver_apiserver-67f7758dc5-l97dw up in Southbound
+2026-12-17T13:35:30.575626038Z 2026-12-17T13:35:30.575Z|00221|memory_trim|INFO|Detected inactivity (last active 30008 ms ago): trimming memory
+2026-12-17T13:35:51.753740633Z 2026-12-17T13:35:51.753Z|00222|binding|INFO|Releasing lport openshift-apiserver_apiserver-6b48695df7-l65pv from this chassis (sb_readonly=0)
+2026-12-17T13:35:51.753823775Z 2026-12-17T13:35:51.753Z|00223|binding|INFO|Setting lport openshift-apiserver_apiserver-6b48695df7-l65pv down in Southbound
+2026-12-17T13:35:52.334558258Z 2026-12-17T13:35:52.330Z|00224|binding|INFO|Claiming lport openshift-apiserver_apiserver-669cf69f75-jdbr4 for this chassis.
+2026-12-17T13:35:52.334558258Z 2026-12-17T13:35:52.330Z|00225|binding|INFO|openshift-apiserver_apiserver-669cf69f75-jdbr4: Claiming 0a:58:0a:80:00:33 10.128.0.51
+2026-12-17T13:35:52.372984695Z 2026-12-17T13:35:52.372Z|00226|binding|INFO|Setting lport openshift-apiserver_apiserver-669cf69f75-jdbr4 ovn-installed in OVS
+2026-12-17T13:35:52.373084538Z 2026-12-17T13:35:52.373Z|00227|binding|INFO|Setting lport openshift-apiserver_apiserver-669cf69f75-jdbr4 up in Southbound
+2026-12-17T13:36:20.314318646Z 2026-12-17T13:36:20.314Z|00228|binding|INFO|Claiming lport openshift-etcd_installer-3-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:36:20.315148728Z 2026-12-17T13:36:20.315Z|00229|binding|INFO|openshift-etcd_installer-3-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:34 10.128.0.52
+2026-12-17T13:36:20.367452160Z 2026-12-17T13:36:20.367Z|00230|binding|INFO|Setting lport openshift-etcd_installer-3-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:36:20.367452160Z 2026-12-17T13:36:20.367Z|00231|binding|INFO|Setting lport openshift-etcd_installer-3-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:36:36.289684562Z 2026-12-17T13:36:36.289Z|00232|binding|INFO|Claiming lport openshift-etcd_installer-4-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:36:36.289754854Z 2026-12-17T13:36:36.289Z|00233|binding|INFO|openshift-etcd_installer-4-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:35 10.128.0.53
+2026-12-17T13:36:36.362994615Z 2026-12-17T13:36:36.362Z|00234|binding|INFO|Setting lport openshift-etcd_installer-4-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:36:36.363070337Z 2026-12-17T13:36:36.363Z|00235|binding|INFO|Setting lport openshift-etcd_installer-4-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:36:41.079889144Z 2026-12-17T13:36:41.079Z|00236|binding|INFO|Releasing lport openshift-etcd_installer-4-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:36:41.079889144Z 2026-12-17T13:36:41.079Z|00237|binding|INFO|Setting lport openshift-etcd_installer-4-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:36:44.697757187Z 2026-12-17T13:36:44.696Z|00238|binding|INFO|Claiming lport openshift-etcd_installer-5-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:36:44.697757187Z 2026-12-17T13:36:44.696Z|00239|binding|INFO|openshift-etcd_installer-5-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:36 10.128.0.54
+2026-12-17T13:36:44.748298462Z 2026-12-17T13:36:44.748Z|00240|binding|INFO|Setting lport openshift-etcd_installer-5-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:36:44.748298462Z 2026-12-17T13:36:44.748Z|00241|binding|INFO|Setting lport openshift-etcd_installer-5-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:36:51.277776162Z 2026-12-17T13:36:51.277Z|00242|binding|INFO|Releasing lport openshift-etcd_installer-3-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:36:51.277776162Z 2026-12-17T13:36:51.277Z|00243|binding|INFO|Setting lport openshift-etcd_installer-3-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:37:28.044292676Z 2026-12-17T13:37:28.044Z|00244|binding|INFO|Releasing lport openshift-etcd_installer-5-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:37:28.044362728Z 2026-12-17T13:37:28.044Z|00245|binding|INFO|Setting lport openshift-etcd_installer-5-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:37:41.700852131Z 2026-12-17T13:37:41.700Z|00246|binding|INFO|Claiming lport openshift-etcd_etcd-guard-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:37:41.700852131Z 2026-12-17T13:37:41.700Z|00247|binding|INFO|openshift-etcd_etcd-guard-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:37 10.128.0.55
+2026-12-17T13:37:41.753617810Z 2026-12-17T13:37:41.753Z|00248|binding|INFO|Setting lport openshift-etcd_etcd-guard-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:37:41.753617810Z 2026-12-17T13:37:41.753Z|00249|binding|INFO|Setting lport openshift-etcd_etcd-guard-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:38:15.764873562Z 2026-12-17T13:38:15.764Z|00250|binding|INFO|Claiming lport openshift-kube-scheduler_installer-4-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:38:15.764967285Z 2026-12-17T13:38:15.764Z|00251|binding|INFO|openshift-kube-scheduler_installer-4-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:38 10.128.0.56
+2026-12-17T13:38:15.820633094Z 2026-12-17T13:38:15.820Z|00252|binding|INFO|Setting lport openshift-kube-scheduler_installer-4-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:38:15.820633094Z 2026-12-17T13:38:15.820Z|00253|binding|INFO|Setting lport openshift-kube-scheduler_installer-4-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:38:38.217900262Z 2026-12-17T13:38:38.217Z|00254|binding|INFO|Releasing lport openshift-apiserver_apiserver-669cf69f75-jdbr4 from this chassis (sb_readonly=0)
+2026-12-17T13:38:38.217992064Z 2026-12-17T13:38:38.217Z|00255|binding|INFO|Setting lport openshift-apiserver_apiserver-669cf69f75-jdbr4 down in Southbound
+2026-12-17T13:38:38.814190313Z 2026-12-17T13:38:38.814Z|00256|binding|INFO|Claiming lport openshift-apiserver_apiserver-68d4f7b5d9-tqnhz for this chassis.
+2026-12-17T13:38:38.814247315Z 2026-12-17T13:38:38.814Z|00257|binding|INFO|openshift-apiserver_apiserver-68d4f7b5d9-tqnhz: Claiming 0a:58:0a:80:00:39 10.128.0.57
+2026-12-17T13:38:38.862078120Z 2026-12-17T13:38:38.862Z|00258|binding|INFO|Setting lport openshift-apiserver_apiserver-68d4f7b5d9-tqnhz ovn-installed in OVS
+2026-12-17T13:38:38.862158962Z 2026-12-17T13:38:38.862Z|00259|binding|INFO|Setting lport openshift-apiserver_apiserver-68d4f7b5d9-tqnhz up in Southbound
+2026-12-17T13:38:41.197855479Z 2026-12-17T13:38:41.197Z|00260|binding|INFO|Claiming lport openshift-kube-controller-manager_installer-4-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:38:41.197921181Z 2026-12-17T13:38:41.197Z|00261|binding|INFO|openshift-kube-controller-manager_installer-4-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:3a 10.128.0.58
+2026-12-17T13:38:41.246211148Z 2026-12-17T13:38:41.246Z|00262|binding|INFO|Setting lport openshift-kube-controller-manager_installer-4-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:38:41.246273780Z 2026-12-17T13:38:41.246Z|00263|binding|INFO|Setting lport openshift-kube-controller-manager_installer-4-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:38:43.712793131Z 2026-12-17T13:38:43.712Z|00264|binding|INFO|Releasing lport openshift-oauth-apiserver_apiserver-67f7758dc5-l97dw from this chassis (sb_readonly=0)
+2026-12-17T13:38:43.712855452Z 2026-12-17T13:38:43.712Z|00265|binding|INFO|Setting lport openshift-oauth-apiserver_apiserver-67f7758dc5-l97dw down in Southbound
+2026-12-17T13:38:44.310051537Z 2026-12-17T13:38:44.310Z|00266|binding|INFO|Claiming lport openshift-oauth-apiserver_apiserver-7dd6c746f-fxvxl for this chassis.
+2026-12-17T13:38:44.310302814Z 2026-12-17T13:38:44.310Z|00267|binding|INFO|openshift-oauth-apiserver_apiserver-7dd6c746f-fxvxl: Claiming 0a:58:0a:80:00:3c 10.128.0.60
+2026-12-17T13:38:44.359571787Z 2026-12-17T13:38:44.359Z|00268|binding|INFO|Setting lport openshift-oauth-apiserver_apiserver-7dd6c746f-fxvxl ovn-installed in OVS
+2026-12-17T13:38:44.359616668Z 2026-12-17T13:38:44.359Z|00269|binding|INFO|Setting lport openshift-oauth-apiserver_apiserver-7dd6c746f-fxvxl up in Southbound
+2026-12-17T13:38:48.569985654Z 2026-12-17T13:38:48.569Z|00270|binding|INFO|Releasing lport openshift-kube-scheduler_installer-4-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:38:48.569985654Z 2026-12-17T13:38:48.569Z|00271|binding|INFO|Setting lport openshift-kube-scheduler_installer-4-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:38:55.266432153Z 2026-12-17T13:38:55.266Z|00272|binding|INFO|Claiming lport openshift-kube-scheduler_openshift-kube-scheduler-guard-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:38:55.266925696Z 2026-12-17T13:38:55.266Z|00273|binding|INFO|openshift-kube-scheduler_openshift-kube-scheduler-guard-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:3d 10.128.0.61
+2026-12-17T13:38:55.331282016Z 2026-12-17T13:38:55.331Z|00274|binding|INFO|Setting lport openshift-kube-scheduler_openshift-kube-scheduler-guard-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:38:55.331282016Z 2026-12-17T13:38:55.331Z|00275|binding|INFO|Setting lport openshift-kube-scheduler_openshift-kube-scheduler-guard-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:39:15.756521253Z 2026-12-17T13:39:15.756Z|00276|binding|INFO|Releasing lport openshift-kube-controller-manager_installer-4-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:39:15.756564384Z 2026-12-17T13:39:15.756Z|00277|binding|INFO|Setting lport openshift-kube-controller-manager_installer-4-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:39:24.056638912Z 2026-12-17T13:39:24.056Z|00278|binding|INFO|Claiming lport openshift-kube-controller-manager_kube-controller-manager-guard-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:39:24.056638912Z 2026-12-17T13:39:24.056Z|00279|binding|INFO|openshift-kube-controller-manager_kube-controller-manager-guard-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:3e 10.128.0.62
+2026-12-17T13:39:24.102107960Z 2026-12-17T13:39:24.102Z|00280|binding|INFO|Setting lport openshift-kube-controller-manager_kube-controller-manager-guard-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:39:24.102191682Z 2026-12-17T13:39:24.102Z|00281|binding|INFO|Setting lport openshift-kube-controller-manager_kube-controller-manager-guard-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:40:32.350016528Z 2026-12-17T13:40:32.349Z|00282|binding|INFO|Releasing lport openshift-apiserver_apiserver-68d4f7b5d9-tqnhz from this chassis (sb_readonly=0)
+2026-12-17T13:40:32.350082140Z 2026-12-17T13:40:32.350Z|00283|binding|INFO|Setting lport openshift-apiserver_apiserver-68d4f7b5d9-tqnhz down in Southbound
+2026-12-17T13:40:32.903463029Z 2026-12-17T13:40:32.903Z|00284|binding|INFO|Claiming lport openshift-apiserver_apiserver-56f4fb865f-wj7vw for this chassis.
+2026-12-17T13:40:32.903463029Z 2026-12-17T13:40:32.903Z|00285|binding|INFO|openshift-apiserver_apiserver-56f4fb865f-wj7vw: Claiming 0a:58:0a:80:00:3f 10.128.0.63
+2026-12-17T13:40:32.944738226Z 2026-12-17T13:40:32.944Z|00286|binding|INFO|Setting lport openshift-apiserver_apiserver-56f4fb865f-wj7vw ovn-installed in OVS
+2026-12-17T13:40:32.944738226Z 2026-12-17T13:40:32.944Z|00287|binding|INFO|Setting lport openshift-apiserver_apiserver-56f4fb865f-wj7vw up in Southbound
+2026-12-17T13:41:23.966700461Z 2026-12-17T13:41:23.966Z|00288|memory_trim|INFO|Detected inactivity (last active 30005 ms ago): trimming memory
+2026-12-17T13:42:05.082851127Z 2026-12-17T13:42:05.082Z|00289|memory_trim|INFO|Detected inactivity (last active 30017 ms ago): trimming memory
+2026-12-17T13:42:11.117497637Z 2026-12-17T13:42:11.117Z|00290|binding|INFO|Claiming lport openshift-controller-manager_controller-manager-68cd57859c-9ltf2 for this chassis.
+2026-12-17T13:42:11.117560209Z 2026-12-17T13:42:11.117Z|00291|binding|INFO|openshift-controller-manager_controller-manager-68cd57859c-9ltf2: Claiming 0a:58:0a:80:00:40 10.128.0.64
+2026-12-17T13:42:11.171233624Z 2026-12-17T13:42:11.171Z|00292|binding|INFO|Setting lport openshift-controller-manager_controller-manager-68cd57859c-9ltf2 ovn-installed in OVS
+2026-12-17T13:42:11.171309155Z 2026-12-17T13:42:11.171Z|00293|binding|INFO|Setting lport openshift-controller-manager_controller-manager-68cd57859c-9ltf2 up in Southbound
+2026-12-17T13:42:11.192601309Z 2026-12-17T13:42:11.192Z|00294|binding|INFO|Claiming lport openshift-route-controller-manager_route-controller-manager-5b6d885c9d-9lgv8 for this chassis.
+2026-12-17T13:42:11.192601309Z 2026-12-17T13:42:11.192Z|00295|binding|INFO|openshift-route-controller-manager_route-controller-manager-5b6d885c9d-9lgv8: Claiming 0a:58:0a:80:00:41 10.128.0.65
+2026-12-17T13:42:11.242859305Z 2026-12-17T13:42:11.242Z|00296|binding|INFO|Setting lport openshift-route-controller-manager_route-controller-manager-5b6d885c9d-9lgv8 ovn-installed in OVS
+2026-12-17T13:42:11.242969058Z 2026-12-17T13:42:11.242Z|00297|binding|INFO|Setting lport openshift-route-controller-manager_route-controller-manager-5b6d885c9d-9lgv8 up in Southbound
+2026-12-17T13:42:21.594062238Z 2026-12-17T13:42:21.594Z|00298|binding|INFO|Releasing lport openshift-route-controller-manager_route-controller-manager-5b6d885c9d-9lgv8 from this chassis (sb_readonly=0)
+2026-12-17T13:42:21.594126020Z 2026-12-17T13:42:21.594Z|00299|binding|INFO|Setting lport openshift-route-controller-manager_route-controller-manager-5b6d885c9d-9lgv8 down in Southbound
+2026-12-17T13:42:22.153057835Z 2026-12-17T13:42:22.153Z|00300|binding|INFO|Claiming lport openshift-route-controller-manager_route-controller-manager-64c7d5f59-v28b7 for this chassis.
+2026-12-17T13:42:22.153057835Z 2026-12-17T13:42:22.153Z|00301|binding|INFO|openshift-route-controller-manager_route-controller-manager-64c7d5f59-v28b7: Claiming 0a:58:0a:80:00:42 10.128.0.66
+2026-12-17T13:42:22.198012535Z 2026-12-17T13:42:22.197Z|00302|binding|INFO|Setting lport openshift-route-controller-manager_route-controller-manager-64c7d5f59-v28b7 ovn-installed in OVS
+2026-12-17T13:42:22.198012535Z 2026-12-17T13:42:22.197Z|00303|binding|INFO|Setting lport openshift-route-controller-manager_route-controller-manager-64c7d5f59-v28b7 up in Southbound
+2026-12-17T13:43:02.656429111Z 2026-12-17T13:43:02.656Z|00304|binding|INFO|Claiming lport openshift-kube-apiserver_installer-2-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:43:02.656496212Z 2026-12-17T13:43:02.656Z|00305|binding|INFO|openshift-kube-apiserver_installer-2-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:43 10.128.0.67
+2026-12-17T13:43:02.735779734Z 2026-12-17T13:43:02.735Z|00306|binding|INFO|Setting lport openshift-kube-apiserver_installer-2-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:43:02.735779734Z 2026-12-17T13:43:02.735Z|00307|binding|INFO|Setting lport openshift-kube-apiserver_installer-2-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:43:05.751727612Z 2026-12-17T13:43:05.751Z|00308|binding|INFO|Claiming lport openshift-etcd_installer-7-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:43:05.751783604Z 2026-12-17T13:43:05.751Z|00309|binding|INFO|openshift-etcd_installer-7-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:44 10.128.0.68
+2026-12-17T13:43:05.803713621Z 2026-12-17T13:43:05.803Z|00310|binding|INFO|Setting lport openshift-etcd_installer-7-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:43:05.803713621Z 2026-12-17T13:43:05.803Z|00311|binding|INFO|Setting lport openshift-etcd_installer-7-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:43:38.368032859Z 2026-12-17T13:43:38.367Z|00312|binding|INFO|Releasing lport openshift-etcd_installer-7-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:43:38.368102371Z 2026-12-17T13:43:38.368Z|00313|binding|INFO|Setting lport openshift-etcd_installer-7-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:43:42.522126732Z 2026-12-17T13:43:42.521Z|00314|binding|INFO|Releasing lport openshift-kube-apiserver_installer-2-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:43:42.522126732Z 2026-12-17T13:43:42.521Z|00315|binding|INFO|Setting lport openshift-kube-apiserver_installer-2-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:43:54.862487715Z 2026-12-17T13:43:54.862Z|00316|binding|INFO|Claiming lport openshift-kube-apiserver_kube-apiserver-guard-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:43:54.862487715Z 2026-12-17T13:43:54.862Z|00317|binding|INFO|openshift-kube-apiserver_kube-apiserver-guard-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:45 10.128.0.69
+2026-12-17T13:43:54.916673997Z 2026-12-17T13:43:54.916Z|00318|binding|INFO|Setting lport openshift-kube-apiserver_kube-apiserver-guard-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:43:54.916753279Z 2026-12-17T13:43:54.916Z|00319|binding|INFO|Setting lport openshift-kube-apiserver_kube-apiserver-guard-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:44:54.630757118Z 2026-12-17T13:44:54.630Z|00320|memory_trim|INFO|Detected inactivity (last active 30006 ms ago): trimming memory
+2026-12-17T13:46:22.538866706Z 2026-12-17T13:46:22.538Z|00321|binding|INFO|Claiming lport openshift-cloud-credential-operator_pod-identity-webhook-67bf8958d5-tdb98 for this chassis.
+2026-12-17T13:46:22.538866706Z 2026-12-17T13:46:22.538Z|00322|binding|INFO|openshift-cloud-credential-operator_pod-identity-webhook-67bf8958d5-tdb98: Claiming 0a:58:0a:80:00:46 10.128.0.70
+2026-12-17T13:46:22.687612188Z 2026-12-17T13:46:22.686Z|00323|binding|INFO|Setting lport openshift-cloud-credential-operator_pod-identity-webhook-67bf8958d5-tdb98 ovn-installed in OVS
+2026-12-17T13:46:22.687612188Z 2026-12-17T13:46:22.686Z|00324|binding|INFO|Setting lport openshift-cloud-credential-operator_pod-identity-webhook-67bf8958d5-tdb98 up in Southbound
+2026-12-17T13:46:38.569618639Z 2026-12-17T13:46:38.568Z|00325|binding|INFO|Claiming lport openshift-etcd_revision-pruner-7-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:46:38.569618639Z 2026-12-17T13:46:38.568Z|00326|binding|INFO|openshift-etcd_revision-pruner-7-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:48 10.128.0.72
+2026-12-17T13:46:38.632557762Z 2026-12-17T13:46:38.632Z|00327|binding|INFO|Setting lport openshift-etcd_revision-pruner-7-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:46:38.632557762Z 2026-12-17T13:46:38.632Z|00328|binding|INFO|Setting lport openshift-etcd_revision-pruner-7-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:46:40.695771116Z 2026-12-17T13:46:40.695Z|00329|binding|INFO|Releasing lport openshift-etcd_revision-pruner-7-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:46:40.697150422Z 2026-12-17T13:46:40.697Z|00330|binding|INFO|Setting lport openshift-etcd_revision-pruner-7-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:46:44.973633896Z 2026-12-17T13:46:44.973Z|00331|binding|INFO|Claiming lport openshift-console_console-6bd86b855-kz66f for this chassis.
+2026-12-17T13:46:44.973701467Z 2026-12-17T13:46:44.973Z|00332|binding|INFO|openshift-console_console-6bd86b855-kz66f: Claiming 0a:58:0a:80:00:49 10.128.0.73
+2026-12-17T13:46:45.036621170Z 2026-12-17T13:46:45.036Z|00333|binding|INFO|Setting lport openshift-console_console-6bd86b855-kz66f ovn-installed in OVS
+2026-12-17T13:46:45.036693012Z 2026-12-17T13:46:45.036Z|00334|binding|INFO|Setting lport openshift-console_console-6bd86b855-kz66f up in Southbound
+2026-12-17T13:46:46.132685960Z 2026-12-17T13:46:46.132Z|00335|binding|INFO|Claiming lport openshift-authentication_oauth-openshift-5cd5574967-td7vh for this chassis.
+2026-12-17T13:46:46.133314967Z 2026-12-17T13:46:46.133Z|00336|binding|INFO|openshift-authentication_oauth-openshift-5cd5574967-td7vh: Claiming 0a:58:0a:80:00:4a 10.128.0.74
+2026-12-17T13:46:46.223291194Z 2026-12-17T13:46:46.223Z|00337|binding|INFO|Setting lport openshift-authentication_oauth-openshift-5cd5574967-td7vh ovn-installed in OVS
+2026-12-17T13:46:46.223359276Z 2026-12-17T13:46:46.223Z|00338|binding|INFO|Setting lport openshift-authentication_oauth-openshift-5cd5574967-td7vh up in Southbound
+2026-12-17T13:46:56.036674753Z 2026-12-17T13:46:56.036Z|00339|physical|WARN|Failed to locate tunnel to reach main chassis e5ac7e3f-b556-470b-a323-dfc1aa435261 for port tstor-ip-10-0-123-247.us-west-1.compute.internal.
+2026-12-17T13:47:02.918842279Z 2026-12-17T13:47:02.918Z|00340|binding|INFO|Claiming lport openshift-etcd_revision-pruner-8-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:47:02.920487010Z 2026-12-17T13:47:02.920Z|00341|binding|INFO|openshift-etcd_revision-pruner-8-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:4b 10.128.0.75
+2026-12-17T13:47:02.980268528Z 2026-12-17T13:47:02.979Z|00342|binding|INFO|Setting lport openshift-etcd_revision-pruner-8-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:47:02.980268528Z 2026-12-17T13:47:02.979Z|00343|binding|INFO|Setting lport openshift-etcd_revision-pruner-8-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:47:05.803226564Z 2026-12-17T13:47:05.803Z|00344|binding|INFO|Releasing lport openshift-etcd_revision-pruner-8-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:47:05.803289606Z 2026-12-17T13:47:05.803Z|00345|binding|INFO|Setting lport openshift-etcd_revision-pruner-8-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:47:15.382383708Z 2026-12-17T13:47:15.370Z|00346|binding|INFO|Releasing lport openshift-route-controller-manager_route-controller-manager-64c7d5f59-v28b7 from this chassis (sb_readonly=0)
+2026-12-17T13:47:15.382383708Z 2026-12-17T13:47:15.370Z|00347|binding|INFO|Setting lport openshift-route-controller-manager_route-controller-manager-64c7d5f59-v28b7 down in Southbound
+2026-12-17T13:47:16.103371457Z 2026-12-17T13:47:16.103Z|00348|physical|WARN|Failed to locate tunnel to reach main chassis 812ca4e0-98ef-4bad-ba78-4341c53492e7 for port tstor-ip-10-0-1-34.us-west-1.compute.internal.
+2026-12-17T13:47:19.995629272Z 2026-12-17T13:47:19.995Z|00349|binding|INFO|Claiming lport openshift-route-controller-manager_route-controller-manager-5f8fcbf-sh9k4 for this chassis.
+2026-12-17T13:47:19.995629272Z 2026-12-17T13:47:19.995Z|00350|binding|INFO|openshift-route-controller-manager_route-controller-manager-5f8fcbf-sh9k4: Claiming 0a:58:0a:80:00:4c 10.128.0.76
+2026-12-17T13:47:20.076333925Z 2026-12-17T13:47:20.076Z|00351|binding|INFO|Setting lport openshift-route-controller-manager_route-controller-manager-5f8fcbf-sh9k4 ovn-installed in OVS
+2026-12-17T13:47:20.076499999Z 2026-12-17T13:47:20.076Z|00352|binding|INFO|Setting lport openshift-route-controller-manager_route-controller-manager-5f8fcbf-sh9k4 up in Southbound
+2026-12-17T13:47:24.362996790Z 2026-12-17T13:47:24.361Z|00353|binding|INFO|Releasing lport openshift-controller-manager_controller-manager-68cd57859c-9ltf2 from this chassis (sb_readonly=0)
+2026-12-17T13:47:24.362996790Z 2026-12-17T13:47:24.361Z|00354|binding|INFO|Setting lport openshift-controller-manager_controller-manager-68cd57859c-9ltf2 down in Southbound
+2026-12-17T13:47:25.142445452Z 2026-12-17T13:47:25.142Z|00355|binding|INFO|Claiming lport openshift-controller-manager_controller-manager-78cb6b597d-f6mpd for this chassis.
+2026-12-17T13:47:25.142445452Z 2026-12-17T13:47:25.142Z|00356|binding|INFO|openshift-controller-manager_controller-manager-78cb6b597d-f6mpd: Claiming 0a:58:0a:80:00:4d 10.128.0.77
+2026-12-17T13:47:25.250347899Z 2026-12-17T13:47:25.234Z|00357|binding|INFO|Setting lport openshift-controller-manager_controller-manager-78cb6b597d-f6mpd ovn-installed in OVS
+2026-12-17T13:47:25.250347899Z 2026-12-17T13:47:25.235Z|00358|binding|INFO|Setting lport openshift-controller-manager_controller-manager-78cb6b597d-f6mpd up in Southbound
+2026-12-17T13:47:34.424843807Z 2026-12-17T13:47:34.424Z|00359|binding|INFO|Claiming lport openshift-kube-controller-manager_installer-5-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:47:34.424895619Z 2026-12-17T13:47:34.424Z|00360|binding|INFO|openshift-kube-controller-manager_installer-5-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:4e 10.128.0.78
+2026-12-17T13:47:34.523017869Z 2026-12-17T13:47:34.519Z|00361|binding|INFO|Setting lport openshift-kube-controller-manager_installer-5-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:47:34.523017869Z 2026-12-17T13:47:34.519Z|00362|binding|INFO|Setting lport openshift-kube-controller-manager_installer-5-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:47:36.504706772Z 2026-12-17T13:47:36.504Z|00363|binding|INFO|Releasing lport openshift-oauth-apiserver_apiserver-7dd6c746f-fxvxl from this chassis (sb_readonly=0)
+2026-12-17T13:47:36.504802034Z 2026-12-17T13:47:36.504Z|00364|binding|INFO|Setting lport openshift-oauth-apiserver_apiserver-7dd6c746f-fxvxl down in Southbound
+2026-12-17T13:47:37.202624857Z 2026-12-17T13:47:37.202Z|00365|binding|INFO|Claiming lport openshift-oauth-apiserver_apiserver-67b77dd47-tmjr9 for this chassis.
+2026-12-17T13:47:37.202624857Z 2026-12-17T13:47:37.202Z|00366|binding|INFO|openshift-oauth-apiserver_apiserver-67b77dd47-tmjr9: Claiming 0a:58:0a:80:00:4f 10.128.0.79
+2026-12-17T13:47:37.269078139Z 2026-12-17T13:47:37.269Z|00367|binding|INFO|Setting lport openshift-oauth-apiserver_apiserver-67b77dd47-tmjr9 ovn-installed in OVS
+2026-12-17T13:47:37.269078139Z 2026-12-17T13:47:37.269Z|00368|binding|INFO|Setting lport openshift-oauth-apiserver_apiserver-67b77dd47-tmjr9 up in Southbound
+2026-12-17T13:47:44.491203103Z 2026-12-17T13:47:44.491Z|00369|memory|INFO|peak resident set size grew 50% in last 977.4 seconds, from 19200 kB to 28864 kB
+2026-12-17T13:47:44.491203103Z 2026-12-17T13:47:44.491Z|00370|memory|INFO|idl-cells-OVN_Southbound:20891 idl-cells-Open_vSwitch:3549 if_status_mgr_ifaces_state_usage-KB:2 if_status_mgr_ifaces_usage-KB:10 lflow-cache-entries-cache-expr:421 lflow-cache-entries-cache-matches:849 lflow-cache-size-KB:1693 local_datapath_usage-KB:2 ofctrl_desired_flow_usage-KB:1281 ofctrl_installed_flow_usage-KB:861 ofctrl_sb_flow_ref_usage-KB:438
+2026-12-17T13:47:46.073452539Z 2026-12-17T13:47:46.073Z|00371|binding|INFO|Releasing lport openshift-authentication_oauth-openshift-5cd5574967-td7vh from this chassis (sb_readonly=0)
+2026-12-17T13:47:46.073452539Z 2026-12-17T13:47:46.073Z|00372|binding|INFO|Setting lport openshift-authentication_oauth-openshift-5cd5574967-td7vh down in Southbound
+2026-12-17T13:47:46.879978821Z 2026-12-17T13:47:46.874Z|00373|binding|INFO|Claiming lport openshift-authentication_oauth-openshift-575d599748-6ng4g for this chassis.
+2026-12-17T13:47:46.879978821Z 2026-12-17T13:47:46.874Z|00374|binding|INFO|openshift-authentication_oauth-openshift-575d599748-6ng4g: Claiming 0a:58:0a:80:00:50 10.128.0.80
+2026-12-17T13:47:46.942970661Z 2026-12-17T13:47:46.940Z|00375|binding|INFO|Setting lport openshift-authentication_oauth-openshift-575d599748-6ng4g ovn-installed in OVS
+2026-12-17T13:47:46.942970661Z 2026-12-17T13:47:46.940Z|00376|binding|INFO|Setting lport openshift-authentication_oauth-openshift-575d599748-6ng4g up in Southbound
+2026-12-17T13:48:09.396923787Z 2026-12-17T13:48:09.396Z|00377|binding|INFO|Releasing lport openshift-kube-controller-manager_installer-5-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:48:09.397021679Z 2026-12-17T13:48:09.396Z|00378|binding|INFO|Setting lport openshift-kube-controller-manager_installer-5-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:48:15.632285814Z 2026-12-17T13:48:15.632Z|00379|binding|INFO|Releasing lport openshift-console_console-6bd86b855-kz66f from this chassis (sb_readonly=0)
+2026-12-17T13:48:15.632357176Z 2026-12-17T13:48:15.632Z|00380|binding|INFO|Setting lport openshift-console_console-6bd86b855-kz66f down in Southbound
+2026-12-17T13:48:16.318650388Z 2026-12-17T13:48:16.318Z|00381|binding|INFO|Claiming lport openshift-console_console-6c449c6964-pqgkl for this chassis.
+2026-12-17T13:48:16.319263104Z 2026-12-17T13:48:16.319Z|00382|binding|INFO|openshift-console_console-6c449c6964-pqgkl: Claiming 0a:58:0a:80:00:51 10.128.0.81
+2026-12-17T13:48:16.376507755Z 2026-12-17T13:48:16.376Z|00383|binding|INFO|Setting lport openshift-console_console-6c449c6964-pqgkl ovn-installed in OVS
+2026-12-17T13:48:16.376546216Z 2026-12-17T13:48:16.376Z|00384|binding|INFO|Setting lport openshift-console_console-6c449c6964-pqgkl up in Southbound
+2026-12-17T13:48:39.811557785Z 2026-12-17T13:48:39.811Z|00385|binding|INFO|Releasing lport openshift-apiserver_apiserver-56f4fb865f-wj7vw from this chassis (sb_readonly=0)
+2026-12-17T13:48:39.811624356Z 2026-12-17T13:48:39.811Z|00386|binding|INFO|Setting lport openshift-apiserver_apiserver-56f4fb865f-wj7vw down in Southbound
+2026-12-17T13:48:40.568715910Z 2026-12-17T13:48:40.568Z|00387|binding|INFO|Claiming lport openshift-apiserver_apiserver-787f64c946-2q5cz for this chassis.
+2026-12-17T13:48:40.568778261Z 2026-12-17T13:48:40.568Z|00388|binding|INFO|openshift-apiserver_apiserver-787f64c946-2q5cz: Claiming 0a:58:0a:80:00:52 10.128.0.82
+2026-12-17T13:48:40.673884439Z 2026-12-17T13:48:40.673Z|00389|binding|INFO|Setting lport openshift-apiserver_apiserver-787f64c946-2q5cz ovn-installed in OVS
+2026-12-17T13:48:40.673992522Z 2026-12-17T13:48:40.673Z|00390|binding|INFO|Setting lport openshift-apiserver_apiserver-787f64c946-2q5cz up in Southbound
+2026-12-17T13:48:56.154978583Z 2026-12-17T13:48:56.154Z|00391|binding|INFO|Claiming lport openshift-kube-scheduler_installer-5-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:48:56.155577109Z 2026-12-17T13:48:56.155Z|00392|binding|INFO|openshift-kube-scheduler_installer-5-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:53 10.128.0.83
+2026-12-17T13:48:56.222957783Z 2026-12-17T13:48:56.222Z|00393|binding|INFO|Setting lport openshift-kube-scheduler_installer-5-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:48:56.222957783Z 2026-12-17T13:48:56.222Z|00394|binding|INFO|Setting lport openshift-kube-scheduler_installer-5-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:49:28.757065952Z 2026-12-17T13:49:28.757Z|00395|memory_trim|INFO|Detected inactivity (last active 30011 ms ago): trimming memory
+2026-12-17T13:49:28.953430504Z 2026-12-17T13:49:28.953Z|00396|binding|INFO|Releasing lport openshift-kube-scheduler_installer-5-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:49:28.953430504Z 2026-12-17T13:49:28.953Z|00397|binding|INFO|Setting lport openshift-kube-scheduler_installer-5-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:50:11.194799233Z 2026-12-17T13:50:11.194Z|00398|memory_trim|INFO|Detected inactivity (last active 30009 ms ago): trimming memory
+2026-12-17T13:51:26.340436217Z 2026-12-17T13:51:26.340Z|00399|binding|INFO|Claiming lport openshift-etcd_installer-8-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:51:26.340436217Z 2026-12-17T13:51:26.340Z|00400|binding|INFO|openshift-etcd_installer-8-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:54 10.128.0.84
+2026-12-17T13:51:26.399845041Z 2026-12-17T13:51:26.399Z|00401|binding|INFO|Setting lport openshift-etcd_installer-8-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:51:26.399916223Z 2026-12-17T13:51:26.399Z|00402|binding|INFO|Setting lport openshift-etcd_installer-8-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:51:58.942898826Z 2026-12-17T13:51:58.942Z|00403|binding|INFO|Releasing lport openshift-etcd_installer-8-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:51:58.943015680Z 2026-12-17T13:51:58.942Z|00404|binding|INFO|Setting lport openshift-etcd_installer-8-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:52:14.985278223Z 2026-12-17T13:52:14.985Z|00405|binding|INFO|Claiming lport openshift-kube-controller-manager_installer-6-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:52:14.986177206Z 2026-12-17T13:52:14.986Z|00406|binding|INFO|openshift-kube-controller-manager_installer-6-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:55 10.128.0.85
+2026-12-17T13:52:15.040430791Z 2026-12-17T13:52:15.040Z|00407|binding|INFO|Setting lport openshift-kube-controller-manager_installer-6-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:52:15.040500783Z 2026-12-17T13:52:15.040Z|00408|binding|INFO|Setting lport openshift-kube-controller-manager_installer-6-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:52:49.340684876Z 2026-12-17T13:52:49.340Z|00409|binding|INFO|Releasing lport openshift-kube-controller-manager_installer-6-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:52:49.340749688Z 2026-12-17T13:52:49.340Z|00410|binding|INFO|Setting lport openshift-kube-controller-manager_installer-6-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:54:31.925064101Z 2026-12-17T13:54:31.923Z|00411|binding|INFO|Releasing lport openshift-console_console-6c449c6964-pqgkl from this chassis (sb_readonly=0)
+2026-12-17T13:54:31.925064101Z 2026-12-17T13:54:31.923Z|00412|binding|INFO|Setting lport openshift-console_console-6c449c6964-pqgkl down in Southbound
+2026-12-17T13:54:32.598620974Z 2026-12-17T13:54:32.592Z|00413|binding|INFO|Claiming lport openshift-console_console-b5f7b7fc6-j6wgv for this chassis.
+2026-12-17T13:54:32.598620974Z 2026-12-17T13:54:32.592Z|00414|binding|INFO|openshift-console_console-b5f7b7fc6-j6wgv: Claiming 0a:58:0a:80:00:56 10.128.0.86
+2026-12-17T13:54:32.655725279Z 2026-12-17T13:54:32.655Z|00415|binding|INFO|Setting lport openshift-console_console-b5f7b7fc6-j6wgv ovn-installed in OVS
+2026-12-17T13:54:32.655797411Z 2026-12-17T13:54:32.655Z|00416|binding|INFO|Setting lport openshift-console_console-b5f7b7fc6-j6wgv up in Southbound
+2026-12-17T13:55:04.806440649Z 2026-12-17T13:55:04.806Z|00417|binding|INFO|Claiming lport openshift-kube-apiserver_installer-4-ip-10-0-96-3.us-west-1.compute.internal for this chassis.
+2026-12-17T13:55:04.806994533Z 2026-12-17T13:55:04.806Z|00418|binding|INFO|openshift-kube-apiserver_installer-4-ip-10-0-96-3.us-west-1.compute.internal: Claiming 0a:58:0a:80:00:57 10.128.0.87
+2026-12-17T13:55:04.864023123Z 2026-12-17T13:55:04.863Z|00419|binding|INFO|Setting lport openshift-kube-apiserver_installer-4-ip-10-0-96-3.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:55:04.864100196Z 2026-12-17T13:55:04.864Z|00420|binding|INFO|Setting lport openshift-kube-apiserver_installer-4-ip-10-0-96-3.us-west-1.compute.internal up in Southbound
+2026-12-17T13:55:34.809737608Z 2026-12-17T13:55:34.809Z|00421|memory_trim|INFO|Detected inactivity (last active 30002 ms ago): trimming memory
+2026-12-17T13:55:44.569571446Z 2026-12-17T13:55:44.569Z|00422|binding|INFO|Releasing lport openshift-kube-apiserver_installer-4-ip-10-0-96-3.us-west-1.compute.internal from this chassis (sb_readonly=0)
+2026-12-17T13:55:44.569571446Z 2026-12-17T13:55:44.569Z|00423|binding|INFO|Setting lport openshift-kube-apiserver_installer-4-ip-10-0-96-3.us-west-1.compute.internal down in Southbound
+2026-12-17T13:56:14.740670071Z 2026-12-17T13:56:14.740Z|00424|memory_trim|INFO|Detected inactivity (last active 30002 ms ago): trimming memory
+2026-12-17T13:58:47.526104669Z 2026-12-17T13:58:47.526Z|00425|memory_trim|INFO|Detected inactivity (last active 30005 ms ago): trimming memory
+2026-12-17T14:37:56.990764597Z 2026-12-17T14:37:56.990Z|00426|memory_trim|INFO|Detected inactivity (last active 30003 ms ago): trimming memory
+2026-12-17T14:38:54.202864116Z 2026-12-17T14:38:54.202Z|00427|memory_trim|INFO|Detected inactivity (last active 30002 ms ago): trimming memory
+2026-12-17T14:41:54.594972236Z 2026-12-17T14:41:54.594Z|00428|binding|INFO|Claiming lport openshift-must-gather-qc6df_perf-node-gather-daemonset-wmjjt for this chassis.
+2026-12-17T14:41:54.595051638Z 2026-12-17T14:41:54.595Z|00429|binding|INFO|openshift-must-gather-qc6df_perf-node-gather-daemonset-wmjjt: Claiming 0a:58:0a:80:00:58 10.128.0.88
+2026-12-17T14:41:54.656573681Z 2026-12-17T14:41:54.656Z|00430|binding|INFO|Setting lport openshift-must-gather-qc6df_perf-node-gather-daemonset-wmjjt ovn-installed in OVS
+2026-12-17T14:41:54.656680864Z 2026-12-17T14:41:54.656Z|00431|binding|INFO|Setting lport openshift-must-gather-qc6df_perf-node-gather-daemonset-wmjjt up in Southbound
+2026-12-17T14:42:12.482623890Z 2026-12-17T14:42:12.481Z|00432|binding|INFO|Removing iface 3a90a58c42a25b9 ovn-installed in OVS
+2026-12-17T14:42:12.483645377Z 2026-12-17T14:42:12.482Z|00433|binding|INFO|Removing lport openshift-must-gather-qc6df_perf-node-gather-daemonset-wmjjt ovn-installed in OVS

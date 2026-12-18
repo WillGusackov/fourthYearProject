@@ -1,0 +1,83 @@
+---
+apiVersion: certificates.k8s.io/v1
+kind: CertificateSigningRequest
+metadata:
+  creationTimestamp: "2026-12-17T13:33:40Z"
+  generateName: system:openshift:openshift-monitoring-
+  labels:
+    metrics.openshift.io/csr.subject: prometheus
+  managedFields:
+  - apiVersion: certificates.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          .: {}
+          k:{"type":"Approved"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:lastUpdateTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: cluster-policy-controller
+    operation: Update
+    subresource: approval
+    time: "2026-12-17T13:33:40Z"
+  - apiVersion: certificates.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:certificate: {}
+    manager: kube-controller-manager
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:33:40Z"
+  - apiVersion: certificates.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:generateName: {}
+        f:labels:
+          .: {}
+          f:metrics.openshift.io/csr.subject: {}
+    manager: operator
+    operation: Update
+    time: "2026-12-17T13:33:40Z"
+  name: system:openshift:openshift-monitoring-dcpcj
+  resourceVersion: "10715"
+  uid: fc8eb109-e4fc-4b77-81d3-08aab98572ad
+spec:
+  extra:
+    authentication.kubernetes.io/credential-id:
+    - JTI=39a6e790-7a27-4d45-a6c9-c758e41b7ca1
+    authentication.kubernetes.io/node-name:
+    - ip-10-0-96-3.us-west-1.compute.internal
+    authentication.kubernetes.io/node-uid:
+    - 433ca764-6d27-4de2-b5b7-5c046cc22398
+    authentication.kubernetes.io/pod-name:
+    - cluster-monitoring-operator-68f54fd848-j8r2j
+    authentication.kubernetes.io/pod-uid:
+    - b67e09cc-4bd0-49d8-bc95-49bc00d5551d
+  groups:
+  - system:serviceaccounts
+  - system:serviceaccounts:openshift-monitoring
+  - system:authenticated
+  request: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURSBSRVFVRVNULS0tLS0KTUlIL01JR21BZ0VBTUVReFFqQkFCZ05WQkFNVE9YTjVjM1JsYlRwelpYSjJhV05sWVdOamIzVnVkRHB2Y0dWdQpjMmhwWm5RdGJXOXVhWFJ2Y21sdVp6cHdjbTl0WlhSb1pYVnpMV3M0Y3pCWk1CTUdCeXFHU000OUFnRUdDQ3FHClNNNDlBd0VIQTBJQUJQejhxMGFLOFlaZjRpZG4rbFJMSG5FTzdUaFhzcU53K00zZXZ5c0JCUGE4cHk0MXlsQWUKTW11RFBrRnMwdTVEZ2ZzNjZyTzMvNmUyRk8rZ3Vpd1FtcUtnQURBS0JnZ3Foa2pPUFFRREFnTklBREJGQWlFQQpoaGZXUU1nYWdiQ25oNmtIZzh4bzRqVzhoSVI1eGRQdlMyazJWTUpEMFFnQ0lIRWtXY0d2Q09zWEliemJ2WnFtCnl0bnRxWkNiU0ZJNDEyVlpDWk5VWms4dAotLS0tLUVORCBDRVJUSUZJQ0FURSBSRVFVRVNULS0tLS0K
+  signerName: kubernetes.io/kube-apiserver-client
+  uid: 0a4694ec-aa2c-4aa7-afdf-6673df11f6f1
+  usages:
+  - digital signature
+  - key encipherment
+  - client auth
+  username: system:serviceaccount:openshift-monitoring:cluster-monitoring-operator
+status:
+  certificate: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNoakNDQVc2Z0F3SUJBZ0lRWG90ZTdTOGJYc2g1cy83dVllRVRUekFOQmdrcWhraUc5dzBCQVFzRkFEQXQKTVJJd0VBWURWUVFMRXdsdmNHVnVjMmhwWm5ReEZ6QVZCZ05WQkFNVERtdDFZbVZzWlhRdGMybG5ibVZ5TUI0WApEVEkyTVRJeE56RXpNamcwTUZvWERUSTJNVEl4T0RFek1UY3dORm93UkRGQ01FQUdBMVVFQXhNNWMzbHpkR1Z0Ck9uTmxjblpwWTJWaFkyTnZkVzUwT205d1pXNXphR2xtZEMxdGIyNXBkRzl5YVc1bk9uQnliMjFsZEdobGRYTXQKYXpoek1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRS9QeXJSb3J4aGwvaUoyZjZWRXNlY1E3dApPRmV5bzNENHpkNi9Ld0VFOXJ5bkxqWEtVQjR5YTRNK1FXelM3a09CK3pycXM3Zi9wN1lVNzZDNkxCQ2FvcU5XCk1GUXdEZ1lEVlIwUEFRSC9CQVFEQWdXZ01CTUdBMVVkSlFRTU1Bb0dDQ3NHQVFVRkJ3TUNNQXdHQTFVZEV3RUIKL3dRQ01BQXdId1lEVlIwakJCZ3dGb0FVL3Ywd0gwcEhwYzN5V1NuSXRFaUFuQ20yT2tRd0RRWUpLb1pJaHZjTgpBUUVMQlFBRGdnRUJBTXVzZys0U2Zlb1pwRUZwNlB4VEw0QmlhaGdvMzV3VldYV09OY3N0aTZzT285Q3VyWFJlClZjUzUzMmloV2FkMEEvNGZwVXBlOHc1OTM3Y252SGhOMDNkT3ZOaHFIeTZwaTduakl5Q2NLSHl0a0xJOUZaMTkKdUU0ZTg5NTRzV2tnZkFDcUJVanZyMHl0TWtha2FKckdZZnYxTGlUMzBPVm84ejlmYW94UkRWVi9XNzJja3k5dQpRclZUVkUvVitDV0VCZFpwSTRoR2hhVEVRb0c3VG5uMnM4SFZmSnA0Zlo5QjBNOXU3am1YbHhXZ0hEdUZsTEVsCkJxbHVVaDhERW9KNDdoZUpiZWNKU3ZPM0ZnL0hlMVhiV2dEcUt2NlU3VmdxMUd2MmRIdGNhS0tmc0V0N0NLY28KVERibC93cHg4R2YwTDA0cGhxOGJyMTNqaVVYYXFjbkt3OWM9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:33:40Z"
+    lastUpdateTime: "2026-12-17T13:33:40Z"
+    message: Auto-approved CSR "system:openshift:openshift-monitoring-dcpcj"
+    reason: AutoApproved
+    status: "True"
+    type: Approved

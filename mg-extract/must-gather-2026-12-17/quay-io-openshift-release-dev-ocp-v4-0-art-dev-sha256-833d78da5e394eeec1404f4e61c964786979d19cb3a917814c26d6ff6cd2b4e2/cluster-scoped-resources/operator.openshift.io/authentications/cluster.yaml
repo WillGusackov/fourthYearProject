@@ -1,0 +1,1137 @@
+---
+apiVersion: operator.openshift.io/v1
+kind: Authentication
+metadata:
+  annotations:
+    include.release.openshift.io/self-managed-high-availability: "true"
+    include.release.openshift.io/single-node-developer: "true"
+    release.openshift.io/create-only: "true"
+  creationTimestamp: "2026-12-17T13:28:49Z"
+  generation: 9
+  managedFields:
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthClientsController_SwitchedControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: OAuthClientsController_SwitchedController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:48Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"WebhookAuthenticatorCertApprover_OpenShiftAuthenticatorDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: WebhookAuthenticatorCertApprover_OpenShiftAuthenticator-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:48Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ManagementStateDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: authentication-ManagementState
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:48Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"UnsupportedConfigOverridesUpgradeable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-authentication-UnsupportedConfigOverrides
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:48Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"Encrypted"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-oauth-apiserver-EncryptionCondition
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"EncryptionKeyControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-oauth-apiserver-EncryptionKey
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"EncryptionMigrationControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"EncryptionMigrationControllerProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-oauth-apiserver-EncryptionMigration
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"EncryptionPruneControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-oauth-apiserver-EncryptionPrune
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"EncryptionStateControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-oauth-apiserver-EncryptionState
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthAPIServerConfigObservationDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: oauth-apiserver-ConfigObserver
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:50Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ExternalOIDCControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: ExternalOIDCController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:51Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ResourceSyncControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: oauth-server-ResourceSync
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:54Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"AuditPolicyDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: oauth-apiserver-AuditPolicy
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:55Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"RouterCertsDomainValidationControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: RouterCertsDomainValidationController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:56Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"AuthenticatorCertKeyProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-authentication-WebhookAuthenticator
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:32:01Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"APIServerStaticResourcesDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: APIServerStaticResources-StaticResources
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:32:06Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"RevisionControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: RevisionController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:32:07Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:latestAvailableRevision: {}
+    manager: oauth-apiserver-RevisionController
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:32:07Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthServiceDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"SystemServiceCAConfigDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-authentication-ServiceCA
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:32:21Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OpenshiftAuthenticationStaticResourcesDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: OpenshiftAuthenticationStaticResources-StaticResources
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:32:23Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"WebhookAuthenticatorControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: WebhookAuthenticatorController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:33:53Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthServerConfigObservationDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: oauth-server-ConfigObserver
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:33:56Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"RouterCertsDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-authentication-RouterCertsDomainValidation
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:33:56Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ReadyIngressNodesAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-authentication-IngressNodesAvailable
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:38:22Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"AuthConfigDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"IngressConfigDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"OAuthSystemMetadataDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-authentication-Metadata
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:24Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"CustomRouteControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: CustomRouteController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:25Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ProxyConfigControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: ProxyConfigController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:27Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthClientsControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: OAuthClientsController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:29Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"APIServicesAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"APIServicesDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-apiserver-APIService
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:29Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthConfigDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"OAuthConfigIngressDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"OAuthConfigRouteDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"OAuthConfigServiceDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"OAuthSessionSecretDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-authentication-PayloadConfig
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:39Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthServerServiceEndpointAccessibleControllerAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: OAuthServerService-EndpointAccessible
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:52Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthServerServiceEndpointsEndpointAccessibleControllerAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: OAuthServerServiceEndpoints-EndpointAccessible
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:52Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthServerServiceEndpointsEndpointAccessibleControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: OAuthServerServiceEndpointsEndpointAccessibleController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:52Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthServerRouteEndpointAccessibleControllerAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: OAuthServerRoute-EndpointAccessible
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:53Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthServerRouteEndpointAccessibleControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: OAuthServerRouteEndpointAccessibleController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:53Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthServerServiceEndpointAccessibleControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: OAuthServerServiceEndpointAccessibleController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:53Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"IngressStateEndpointsDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"IngressStatePodsDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-authentication-IngressState
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:56Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OAuthServerDeploymentAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"OAuthServerDeploymentDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"OAuthServerDeploymentProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"OAuthServerWorkloadDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+        f:generations:
+          k:{"group":"apps","name":"oauth-openshift","namespace":"openshift-authentication","resource":"deployments"}:
+            .: {}
+            f:group: {}
+            f:lastGeneration: {}
+            f:name: {}
+            f:namespace: {}
+            f:resource: {}
+    manager: OAuthServer-Workload
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:47:50Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"APIServerDeploymentAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"APIServerDeploymentDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"APIServerDeploymentProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"APIServerWorkloadDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+        f:generations:
+          k:{"group":"apps","name":"apiserver","namespace":"openshift-oauth-apiserver","resource":"deployments"}:
+            .: {}
+            f:group: {}
+            f:lastGeneration: {}
+            f:name: {}
+            f:namespace: {}
+            f:resource: {}
+    manager: OAuthAPIServerController-Workload
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:49:41Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"WellKnownReadyControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: WellKnownReadyController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:58:02Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"WellKnownAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"WellKnownReadyControllerProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-authentication-WellKnownReady
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:58:02Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:include.release.openshift.io/single-node-developer: {}
+          f:release.openshift.io/create-only: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec:
+        .: {}
+        f:logLevel: {}
+        f:managementState: {}
+        f:operatorLogLevel: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:28:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        f:observedConfig:
+          .: {}
+          f:oauthAPIServer:
+            .: {}
+            f:apiServerArguments:
+              .: {}
+              f:api-audiences: {}
+              f:cors-allowed-origins: {}
+              f:etcd-servers: {}
+              f:feature-gates: {}
+              f:tls-cipher-suites: {}
+              f:tls-min-version: {}
+          f:oauthServer:
+            .: {}
+            f:corsAllowedOrigins: {}
+            f:oauthConfig:
+              .: {}
+              f:assetPublicURL: {}
+              f:loginURL: {}
+              f:templates:
+                .: {}
+                f:error: {}
+                f:login: {}
+                f:providerSelection: {}
+              f:tokenConfig:
+                .: {}
+                f:accessTokenMaxAgeSeconds: {}
+                f:authorizeTokenMaxAgeSeconds: {}
+            f:serverArguments:
+              .: {}
+              f:audit-log-format: {}
+              f:audit-log-maxbackup: {}
+              f:audit-log-maxsize: {}
+              f:audit-log-path: {}
+              f:audit-policy-file: {}
+            f:servingInfo:
+              .: {}
+              f:cipherSuites: {}
+              f:minTLSVersion: {}
+              f:namedCertificates: {}
+            f:volumesToMount:
+              .: {}
+              f:identityProviders: {}
+        f:unsupportedConfigOverrides: {}
+    manager: authentication-operator
+    operation: Update
+    time: "2026-12-17T13:46:44Z"
+  name: cluster
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "30778"
+  uid: 41a92e0b-6e19-4a5b-bd2f-c8544b944f69
+spec:
+  logLevel: Normal
+  managementState: Managed
+  observedConfig:
+    oauthAPIServer:
+      apiServerArguments:
+        api-audiences:
+        - https://kubernetes.default.svc
+        cors-allowed-origins:
+        - //127\.0\.0\.1(:|$)
+        - //localhost(:|$)
+        etcd-servers:
+        - https://10.0.3.90:2379
+        - https://10.0.44.181:2379
+        - https://10.0.96.3:2379
+        feature-gates:
+        - CBORServingAndStorage=false
+        - ClientsAllowCBOR=false
+        - ClientsPreferCBOR=false
+        tls-cipher-suites:
+        - TLS_AES_128_GCM_SHA256
+        - TLS_AES_256_GCM_SHA384
+        - TLS_CHACHA20_POLY1305_SHA256
+        - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+        - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+        - TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+        - TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+        tls-min-version: VersionTLS12
+    oauthServer:
+      corsAllowedOrigins:
+      - //127\.0\.0\.1(:|$)
+      - //localhost(:|$)
+      oauthConfig:
+        assetPublicURL: https://console-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+        loginURL: https://api.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org:6443
+        templates:
+          error: /var/config/system/secrets/v4-0-config-system-ocp-branding-template/errors.html
+          login: /var/config/system/secrets/v4-0-config-system-ocp-branding-template/login.html
+          providerSelection: /var/config/system/secrets/v4-0-config-system-ocp-branding-template/providers.html
+        tokenConfig:
+          accessTokenMaxAgeSeconds: 86400
+          authorizeTokenMaxAgeSeconds: 300
+      serverArguments:
+        audit-log-format:
+        - json
+        audit-log-maxbackup:
+        - "10"
+        audit-log-maxsize:
+        - "100"
+        audit-log-path:
+        - /var/log/oauth-server/audit.log
+        audit-policy-file:
+        - /var/run/configmaps/audit/audit.yaml
+      servingInfo:
+        cipherSuites:
+        - TLS_AES_128_GCM_SHA256
+        - TLS_AES_256_GCM_SHA384
+        - TLS_CHACHA20_POLY1305_SHA256
+        - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+        - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+        - TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+        - TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+        minTLSVersion: VersionTLS12
+        namedCertificates:
+        - certFile: /var/config/system/secrets/v4-0-config-system-router-certs/apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+          keyFile: /var/config/system/secrets/v4-0-config-system-router-certs/apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+          names:
+          - '*.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org'
+      volumesToMount:
+        identityProviders: '{}'
+  operatorLogLevel: Normal
+  unsupportedConfigOverrides: null
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:31:48Z"
+    reason: NoUnsupportedConfigOverrides
+    status: "True"
+    type: UnsupportedConfigOverridesUpgradeable
+  - lastTransitionTime: "2026-12-17T13:31:48Z"
+    reason: AsExpected
+    status: "False"
+    type: OAuthClientsController_SwitchedControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:48Z"
+    reason: AsExpected
+    status: "False"
+    type: WebhookAuthenticatorCertApprover_OpenShiftAuthenticatorDegraded
+  - lastTransitionTime: "2026-12-17T13:31:48Z"
+    status: "False"
+    type: ManagementStateDegraded
+  - lastTransitionTime: "2026-12-17T13:38:22Z"
+    message: ""
+    reason: ""
+    status: "True"
+    type: ReadyIngressNodesAvailable
+  - lastTransitionTime: "2026-12-17T13:46:29Z"
+    status: "True"
+    type: APIServicesAvailable
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: APIServicesDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionPruneControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionStateControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionKeyControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:32:26Z"
+    reason: AsExpected
+    status: "True"
+    type: APIServerDeploymentAvailable
+  - lastTransitionTime: "2026-12-17T13:32:13Z"
+    reason: AsExpected
+    status: "False"
+    type: APIServerDeploymentDegraded
+  - lastTransitionTime: "2026-12-17T13:49:41Z"
+    reason: AsExpected
+    status: "False"
+    type: APIServerDeploymentProgressing
+  - lastTransitionTime: "2026-12-17T13:32:13Z"
+    status: "False"
+    type: APIServerWorkloadDegraded
+  - lastTransitionTime: "2026-12-17T13:32:07Z"
+    reason: AsExpected
+    status: "False"
+    type: RevisionControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: Encrypted
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionMigrationControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionMigrationControllerProgressing
+  - lastTransitionTime: "2026-12-17T13:31:50Z"
+    status: "False"
+    type: OAuthAPIServerConfigObservationDegraded
+  - lastTransitionTime: "2026-12-17T13:33:53Z"
+    reason: AsExpected
+    status: "False"
+    type: WebhookAuthenticatorControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:51Z"
+    reason: AsExpected
+    status: "False"
+    type: ExternalOIDCControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:33:56Z"
+    status: "False"
+    type: OAuthServerConfigObservationDegraded
+  - lastTransitionTime: "2026-12-17T13:46:52Z"
+    reason: AsExpected
+    status: "True"
+    type: OAuthServerServiceEndpointsEndpointAccessibleControllerAvailable
+  - lastTransitionTime: "2026-12-17T13:46:52Z"
+    reason: AsExpected
+    status: "False"
+    type: OAuthServerServiceEndpointsEndpointAccessibleControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:46:52Z"
+    reason: AsExpected
+    status: "True"
+    type: OAuthServerServiceEndpointAccessibleControllerAvailable
+  - lastTransitionTime: "2026-12-17T13:32:18Z"
+    message: ""
+    reason: ""
+    status: "False"
+    type: OAuthServiceDegraded
+  - lastTransitionTime: "2026-12-17T13:32:21Z"
+    message: ""
+    reason: ""
+    status: "False"
+    type: SystemServiceCAConfigDegraded
+  - lastTransitionTime: "2026-12-17T13:46:53Z"
+    reason: AsExpected
+    status: "False"
+    type: OAuthServerServiceEndpointAccessibleControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:54Z"
+    status: "False"
+    type: ResourceSyncControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:46:56Z"
+    message: ""
+    reason: ""
+    status: "False"
+    type: IngressStateEndpointsDegraded
+  - lastTransitionTime: "2026-12-17T13:31:54Z"
+    message: ""
+    reason: ""
+    status: "False"
+    type: IngressStatePodsDegraded
+  - lastTransitionTime: "2026-12-17T13:31:55Z"
+    status: "False"
+    type: AuditPolicyDegraded
+  - lastTransitionTime: "2026-12-17T13:33:56Z"
+    message: ""
+    reason: AsExpected
+    status: "False"
+    type: RouterCertsDegraded
+  - lastTransitionTime: "2026-12-17T13:31:56Z"
+    reason: AsExpected
+    status: "False"
+    type: RouterCertsDomainValidationControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:32:01Z"
+    message: All is well
+    reason: AsExpected
+    status: "False"
+    type: AuthenticatorCertKeyProgressing
+  - lastTransitionTime: "2026-12-17T13:32:06Z"
+    message: ""
+    reason: AsExpected
+    status: "False"
+    type: APIServerStaticResourcesDegraded
+  - lastTransitionTime: "2026-12-17T13:32:23Z"
+    message: ""
+    reason: AsExpected
+    status: "False"
+    type: OpenshiftAuthenticationStaticResourcesDegraded
+  - lastTransitionTime: "2026-12-17T13:46:24Z"
+    message: ""
+    reason: ""
+    status: "False"
+    type: AuthConfigDegraded
+  - lastTransitionTime: "2026-12-17T13:46:24Z"
+    message: ""
+    reason: ""
+    status: "False"
+    type: IngressConfigDegraded
+  - lastTransitionTime: "2026-12-17T13:46:24Z"
+    message: ""
+    reason: ""
+    status: "False"
+    type: OAuthSystemMetadataDegraded
+  - lastTransitionTime: "2026-12-17T13:46:25Z"
+    reason: AsExpected
+    status: "False"
+    type: CustomRouteControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:58:02Z"
+    reason: AsExpected
+    status: "True"
+    type: WellKnownAvailable
+  - lastTransitionTime: "2026-12-17T13:58:02Z"
+    status: "False"
+    type: WellKnownReadyControllerProgressing
+  - lastTransitionTime: "2026-12-17T13:46:27Z"
+    reason: AsExpected
+    status: "False"
+    type: ProxyConfigControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:46:52Z"
+    reason: AsExpected
+    status: "True"
+    type: OAuthServerRouteEndpointAccessibleControllerAvailable
+  - lastTransitionTime: "2026-12-17T13:58:02Z"
+    reason: AsExpected
+    status: "False"
+    type: WellKnownReadyControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:46:53Z"
+    reason: AsExpected
+    status: "False"
+    type: OAuthServerRouteEndpointAccessibleControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:46:29Z"
+    reason: AsExpected
+    status: "False"
+    type: OAuthClientsControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:46:56Z"
+    reason: AsExpected
+    status: "True"
+    type: OAuthServerDeploymentAvailable
+  - lastTransitionTime: "2026-12-17T13:46:30Z"
+    reason: AsExpected
+    status: "False"
+    type: OAuthServerDeploymentDegraded
+  - lastTransitionTime: "2026-12-17T13:47:50Z"
+    reason: AsExpected
+    status: "False"
+    type: OAuthServerDeploymentProgressing
+  - lastTransitionTime: "2026-12-17T13:46:30Z"
+    status: "False"
+    type: OAuthServerWorkloadDegraded
+  - lastTransitionTime: "2026-12-17T13:46:39Z"
+    message: ""
+    reason: ""
+    status: "False"
+    type: OAuthConfigDegraded
+  - lastTransitionTime: "2026-12-17T13:46:39Z"
+    message: ""
+    reason: ""
+    status: "False"
+    type: OAuthConfigIngressDegraded
+  - lastTransitionTime: "2026-12-17T13:46:39Z"
+    message: ""
+    reason: ""
+    status: "False"
+    type: OAuthConfigRouteDegraded
+  - lastTransitionTime: "2026-12-17T13:46:39Z"
+    message: ""
+    reason: ""
+    status: "False"
+    type: OAuthConfigServiceDegraded
+  - lastTransitionTime: "2026-12-17T13:46:39Z"
+    message: ""
+    reason: ""
+    status: "False"
+    type: OAuthSessionSecretDegraded
+  generations:
+  - group: apps
+    lastGeneration: 5
+    name: apiserver
+    namespace: openshift-oauth-apiserver
+    resource: deployments
+  - group: apps
+    lastGeneration: 4
+    name: oauth-openshift
+    namespace: openshift-authentication
+    resource: deployments
+  latestAvailableRevision: 1

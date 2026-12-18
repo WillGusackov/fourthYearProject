@@ -1,0 +1,44 @@
+---
+apiVersion: v1
+imagePullSecrets:
+- name: iptables-alerter-dockercfg-d5bw2
+kind: ServiceAccount
+metadata:
+  annotations:
+    openshift.io/internal-registry-pull-secret-ref: iptables-alerter-dockercfg-d5bw2
+  creationTimestamp: "2026-12-17T13:30:46Z"
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:ownerReferences:
+          k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+    manager: cluster-network-operator/operconfig
+    operation: Apply
+    time: "2026-12-17T13:30:46Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:imagePullSecrets: {}
+      f:metadata:
+        f:annotations:
+          f:openshift.io/internal-registry-pull-secret-ref: {}
+      f:secrets:
+        k:{"name":"iptables-alerter-dockercfg-d5bw2"}: {}
+    manager: openshift.io/image-registry-pull-secrets_service-account-controller
+    operation: Apply
+    time: "2026-12-17T13:42:33Z"
+  name: iptables-alerter
+  namespace: openshift-network-operator
+  ownerReferences:
+  - apiVersion: operator.openshift.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Network
+    name: cluster
+    uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+  resourceVersion: "18933"
+  uid: 1f55e69b-2040-4dfd-acf1-b1753e4ee2e4
+secrets:
+- name: iptables-alerter-dockercfg-d5bw2

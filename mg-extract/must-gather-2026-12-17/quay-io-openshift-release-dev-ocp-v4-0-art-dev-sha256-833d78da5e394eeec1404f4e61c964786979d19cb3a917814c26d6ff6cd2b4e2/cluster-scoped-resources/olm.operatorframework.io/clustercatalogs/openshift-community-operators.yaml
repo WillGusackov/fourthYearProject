@@ -1,0 +1,103 @@
+---
+apiVersion: olm.operatorframework.io/v1
+kind: ClusterCatalog
+metadata:
+  creationTimestamp: "2026-12-17T13:46:23Z"
+  finalizers:
+  - olm.operatorframework.io/delete-server-cache
+  generation: 1
+  labels:
+    olm.operatorframework.io/metadata.name: openshift-community-operators
+  managedFields:
+  - apiVersion: olm.operatorframework.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        f:priority: {}
+        f:source:
+          f:image:
+            f:pollIntervalMinutes: {}
+            f:ref: {}
+          f:type: {}
+    manager: CatalogdClusterCatalogOpenshiftCommunityOperators
+    operation: Apply
+    time: "2026-12-17T13:46:23Z"
+  - apiVersion: olm.operatorframework.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:finalizers:
+          .: {}
+          v:"olm.operatorframework.io/delete-server-cache": {}
+    manager: catalogd
+    operation: Update
+    time: "2026-12-17T13:46:23Z"
+  - apiVersion: olm.operatorframework.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:conditions:
+          .: {}
+          k:{"type":"Progressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:observedGeneration: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Serving"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:observedGeneration: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+        f:lastUnpacked: {}
+        f:resolvedSource:
+          .: {}
+          f:image:
+            .: {}
+            f:ref: {}
+          f:type: {}
+        f:urls:
+          .: {}
+          f:base: {}
+    manager: catalogd
+    operation: Update
+    subresource: status
+    time: "2026-12-17T14:27:29Z"
+  name: openshift-community-operators
+  resourceVersion: "38102"
+  uid: d82942f7-b4c5-41cb-bf14-14197f7c9b59
+spec:
+  availabilityMode: Available
+  priority: -400
+  source:
+    image:
+      pollIntervalMinutes: 10
+      ref: registry.redhat.io/redhat/community-operator-index:v4.21
+    type: Image
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:46:55Z"
+    message: Successfully unpacked and stored content from resolved source
+    observedGeneration: 1
+    reason: Succeeded
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-12-17T13:46:55Z"
+    message: Serving desired content from resolved source
+    observedGeneration: 1
+    reason: Available
+    status: "True"
+    type: Serving
+  lastUnpacked: "2026-12-17T14:27:26Z"
+  resolvedSource:
+    image:
+      ref: registry.redhat.io/redhat/community-operator-index@sha256:91e11fa0dc967ebcb75e4e89aa298d580c70eebbe5777a68e88df5254f0bc58f
+    type: Image
+  urls:
+    base: https://catalogd-service.openshift-catalogd.svc/catalogs/openshift-community-operators

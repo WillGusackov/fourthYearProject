@@ -1,0 +1,1758 @@
+\documentclass[12pt,a4paper]{report}
+
+% ---------------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\onehalfspacing
+
+\graphicspath{{shot/}{./}} % folder containing the screenshots
+
+% \shot{file}{caption}{label}
+\newcommand{\shot}[3]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{#1}
+    \caption{#2}
+    \label{#3}
+  \end{figure}}
+
+% ---------------------------------------------------------------------------
+% FILL THESE IN -- anything still in brackets will stand out in the PDF
+% ---------------------------------------------------------------------------
+\newcommand{\fillme}[1]{\textbf{[#1]}}
+\newcommand{\institution}{South East Technological University}
+\newcommand{\school}{School of Science}
+\newcommand{\department}{Department of Computing and Mathematics}
+\newcommand{\programme}{\fillme{BSc. (Hons) in ...}}
+\newcommand{\supervisorname}{\fillme{supervisor name}}
+\newcommand{\studentid}{\fillme{student number}}
+
+\title{Visualising OpenShift Pod and Node Networking\\from Packet Captures and Logs}
+\author{Will Gusackov}
+\date{December 2026}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% Title page
+% ---------------------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\large Final Year Project: Report One\par}
+\vspace{1.2cm}
+{\large \institution\par}
+{\large \school\par}
+{\large \department\par}
+\vspace{2.2cm}
+{\LARGE\bfseries Visualising OpenShift Pod and Node Networking\\[0.3em]
+from Packet Captures and Logs\par}
+\vspace{2.5cm}
+\begin{tabular}{ll}
+\textbf{Author:} & Will Gusackov \\
+\textbf{Student ID:} & \studentid \\
+\textbf{Supervisor:} & \supervisorname \\
+\textbf{Programme:} & \programme \\
+\end{tabular}
+\vfill
+{\large December 2026\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------------------
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+
+I certify that this report is all my own work and contains no plagiarism. Any
+text, diagrams, code or other material taken from other sources, including
+books, journals, documentation and websites, has been clearly acknowledged and
+referenced as such in the text, and confirmed by a fuller reference in the
+bibliography. I have read the sections on referencing and plagiarism in the
+student handbook and in the \institution{} plagiarism policy, and I understand
+that only work which is free of plagiarism will be awarded marks.
+
+The prototype described in Chapter~\ref{ch:method} was written by me. It runs
+three existing open-source analysers (Wireshark's \texttt{tshark}, Zeek and
+Suricata) as external programs rather than reimplementing them; those tools and
+their licences are credited in the bibliography.
+
+\vspace{1cm}
+\noindent Signed: Will Gusackov \hfill Dated: \fillme{date}
+
+% ---------------------------------------------------------------------------
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Diagnosing network faults and prioritising security patches in container
+platforms such as OpenShift requires evidence from several sources that are
+currently examined in isolation. Packet captures can be taken from pods, but
+their analysis is left to separate tools. Wireshark, Zeek and Suricata each
+implement their own reassembly and protocol dissection; used on their own they
+do not know which pod or service a flow belongs to, and vulnerability scan
+results are typically reported separately. Some Kubernetes platforms add parts
+of this context, but correlating existing captures, logs and scan results can
+still require manual work.
+
+This project designs and develops, in three phases, a tool that unifies these
+sources at the data and interface level. Phase~1, which is complete in
+prototype form, delivers a browser-based front end that presents pods, nodes,
+flows and known vulnerabilities in one interactive topology, together with a
+Python pipeline that builds its input from an OpenShift \texttt{must-gather},
+packet captures, Zeek logs and Trivy reports. The front end also reads those
+files directly, so for the formats it understands the pipeline is no longer a
+required first step. Phase~2 introduces a Neo4j graph database to store and
+query the combined model behind an API. Phase~3 adds an
+analysis engine, written in Rust, that runs Zeek, Suricata and \texttt{tshark},
+reduces large captures and normalises the results using Community ID, a
+deterministic flow hash, and then evaluates the tool by fault injection.
+
+The approach is intended to reduce manual correlation by providing a single
+view in which network behaviour, alerts and known vulnerabilities appear
+together. Ranking pods by vulnerability severity combined with observed network
+exposure is intended to direct patching to the workloads that matter most, and
+linking each flow to its packets should shorten the path from symptom to root
+cause. The tool will be evaluated by injecting known faults into a test cluster
+and comparing time to diagnosis against manual inspection with Wireshark and
+\texttt{oc}. Because it works offline from open file formats and open-source
+analysers, it is intended to be applied to any OpenShift cluster without
+modifying the platform.
+
+% ---------------------------------------------------------------------------
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+This is the first of two reports on the project. It sets out the problem,
+reviews the tools and research that already address parts of it, describes the
+method and the architecture, and presents the working Phase~1 prototype. The
+results, discussion and conclusions chapters are deliberately short at this
+stage; they record what has been established so far and will be completed once
+the evaluation in Phase~3 has been carried out. The project plan in
+Chapter~\ref{ch:plan} gives the blocks of time and milestones for that work.
+
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+% ---------------------------------------------------------------------------
+\chapter*{Definitions of Key Terms}
+\addcontentsline{toc}{chapter}{Definitions of Key Terms}
+
+\begin{longtable}{@{}p{0.22\textwidth}p{0.72\textwidth}@{}}
+\caption{Definitions of key terms used in this report.}\label{tab:terms}\\
+\toprule
+\textbf{Term} & \textbf{Definition} \\ \midrule
+\endfirsthead
+\caption[]{Definitions of key terms (continued).}\\
+\toprule
+\textbf{Term} & \textbf{Definition} \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+pcap / pcapng & Packet capture file formats read and written by libpcap-based tools. \\
+BPF & Berkeley Packet Filter; kernel-level packet filtering used for capture filters. \\
+SPAN / TAP & Port mirroring / physical tap used to copy traffic for capture. \\
+Pod & Smallest deployable unit in Kubernetes/OpenShift; one or more containers sharing a network namespace. \\
+Node & A worker or control-plane machine in the cluster. \\
+Namespace (Kubernetes) & A named grouping that scopes pods, services and other objects within a cluster. \\
+Service / Route & Stable virtual endpoint (Service) and external ingress (Route) in OpenShift. \\
+CNI & Container Network Interface; the plugin providing pod networking. \\
+OVN-Kubernetes & The default CNI plugin in recent OpenShift releases, built on Open Virtual Network. \\
+Flow & One direction, or one conversation, identified by source and destination address, ports and protocol. \\
+Five-tuple & Source IP, source port, destination IP, destination port and protocol. \\
+Community ID & Deterministic flow hash used to correlate records across Zeek, Suricata and Wireshark. \\
+\texttt{conn\_state} & Zeek's summary of how a connection ended, for example \texttt{SF} (normal), \texttt{S0} (no reply) or \texttt{REJ} (refused). \\
+L2 to L7 & Layers of the network stack, from link layer to application layer. \\
+must-gather & OpenShift command that collects cluster state and logs for troubleshooting. \\
+eBPF & Kernel technology for running small verified programs, used to observe network traffic. \\
+Neo4j & Graph database that stores data as nodes and relationships. \\
+Cypher & Query language used by Neo4j. \\
+CVE & Common Vulnerabilities and Exposures; a public identifier for a known security flaw. \\
+CVSS & Common Vulnerability Scoring System; the severity score usually attached to a CVE. \\
+Trivy & Open-source scanner that lists the CVEs present in a container image. \\
+Image digest & The \texttt{sha256:} identifier that names an exact container image build. \\
+\end{longtable}
+
+% ===========================================================================
+\chapter{Introduction}
+
+\section{Objective}
+Diagnosing network problems in a container platform such as OpenShift is
+difficult because traffic crosses several layers: containers inside pods, pods
+on nodes, nodes connected by an overlay network, and services and routes on
+top. When captures are analysed in general-purpose tools, the engineer has to
+work out which pod, node or service each flow belongs to.
+
+The objective of this project is to design, build and evaluate a tool that
+ingests packet captures (pcap/pcapng files), cluster data and vulnerability
+scan reports, and automatically produces a visual representation of the pods,
+nodes and the traffic between them, with each pod's known vulnerabilities shown
+in the same view. The aim is to help engineers find faults, and decide what to
+patch first, faster than by manual inspection.
+
+\section{Motivation}
+The motivation comes from how this evidence is handled in practice today. A
+capture taken from a pod is a file of IP addresses and ports. The cluster data
+that explains those addresses is in a different place, usually a
+\texttt{must-gather} archive or a series of \texttt{oc} commands, and the
+vulnerability report for the images those pods run is in a third place, usually
+the output of a scanner such as Trivy \cite{trivy}. Nothing joins them. The
+engineer does the join by hand, copying an IP address out of Wireshark, finding
+the pod that had it, then checking separately whether that pod's image is
+vulnerable. Pod IP addresses are reused as pods are rescheduled, so this manual
+join is also easy to get wrong if the capture and the pod list were not
+collected at about the same time.
+
+That manual work matters for two reasons. The first is time: during an
+incident, the slow step is often not understanding the packets but working out
+whose packets they are. The second is prioritisation. A scanner will happily
+report hundreds of CVEs across a namespace, ranked only by severity. Severity
+alone does not say which of those workloads is actually reachable, or actually
+talking to anything. Bufalino et al.\ analysed 287 open-source Helm charts and
+found 634 network misconfigurations relevant to lateral movement, with missing
+network policies among the most common \cite{bufalino}, which suggests that
+what a cluster is configured to allow and what it actually does are not the
+same thing. A view that shows observed traffic beside known vulnerabilities
+lets patching be ordered by exposure as well as by severity. This project is an
+attempt to build that view from evidence that clusters already produce, without
+installing anything on the cluster being examined.
+
+\section{Scope}
+\subsection{In Scope}
+\begin{itemize}
+  \item Offline analysis of packet captures, Zeek logs and cluster data
+  collected from OpenShift.
+  \item A browser-based topology of nodes, pods, services and observed flows.
+  \item Mapping vulnerability scan results to the pods that run affected
+  images, and ranking those pods by severity combined with observed exposure.
+  \item A graph database back end and an API over it (Phase~2).
+  \item A Rust analysis engine that drives Zeek, Suricata and \texttt{tshark}
+  and joins their output (Phase~3).
+  \item Evaluation by fault injection against manual inspection (Phase~3).
+\end{itemize}
+
+\subsection{Out of Scope}
+\begin{itemize}
+  \item Writing new packet dissectors, a new intrusion detection engine or a
+  new vulnerability scanner.
+  \item Live capture from a running cluster, or continuous monitoring. The tool
+  reads files that have already been collected.
+  \item Automatically blocking traffic, generating network policies or patching
+  workloads.
+  \item Replacing live monitoring platforms such as the Network Observability
+  Operator \cite{redhat-netobserv}.
+  \item Decrypting TLS. Encrypted payloads are treated as opaque; only the flow
+  metadata is used.
+  \item Host-network pods, which share the node's IP address and so cannot be
+  told apart from the node in a capture.
+\end{itemize}
+
+\section{Research Questions}
+\begin{description}
+  \item[RQ1] To what extent can pcap files combined with cluster data be used
+  to reconstruct the pod/node/service communication topology of an OpenShift
+  cluster, and where does that reconstruction break down?
+  \item[RQ2] Does an automatically generated visual, combining flows and
+  vulnerability data, reduce the time needed to locate network faults and
+  identify the pods that most need patching, compared with manual inspection
+  (for example Wireshark together with \texttt{oc get} and \texttt{oc logs})?
+  \item[RQ3] How can very large captures be reduced (filtering, flow
+  summarisation, selective retention) without losing the evidence needed for
+  diagnosis?
+\end{description}
+
+\section{Success Criteria}\label{sec:success}
+The project will be judged against the criteria in Table~\ref{tab:success}.
+Each criterion is stated so that it can be shown to be met or not met, rather
+than argued.
+
+\begin{longtable}{@{}p{0.06\textwidth}p{0.50\textwidth}p{0.36\textwidth}@{}}
+\caption{Success criteria.}\label{tab:success}\\
+\toprule
+\textbf{ID} & \textbf{Criterion} & \textbf{How it is checked} \\ \midrule
+\endfirsthead
+\caption[]{Success criteria (continued).}\\
+\toprule
+\textbf{ID} & \textbf{Criterion} & \textbf{How it is checked} \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+S1 & The tool builds a topology from a real OpenShift namespace without
+manual editing of its input. & Run the pipeline on a capture and
+\texttt{must-gather} from the test cluster. \\
+S2 & Every flow shown is attributed to a pod, a service or an explicit
+``unknown'' bucket; nothing is attributed silently or wrongly. & Compare
+attributions against the pod list used to build them. \\
+S3 & Selecting a flow shows the packets behind it. & Inspect the packet pane
+for a selected flow. \\
+S4 & Pods that run an image with a known CVE are marked, and can be ordered by
+severity combined with observed traffic. & Compare against the Trivy report
+for the same images. \\
+S5 & At least five injected faults are found with the tool, and the time taken
+is recorded against the time taken by manual inspection. & Fault-injection
+study, Section~\ref{sec:validate}. \\
+S6 & A capture of at least one gigabyte is processed within a stated time and
+memory budget, with the reduction applied recorded. & Timed run on a large
+capture, addressing RQ3. \\
+S7 & Nothing is installed on the cluster being examined and no privileged
+component runs there. & Review of the collection steps actually used. \\
+\end{longtable}
+
+\section{Assumptions}
+\begin{itemize}
+  \item The engineer using the tool can already obtain a capture and a
+  \texttt{must-gather} or \texttt{oc adm inspect} archive from the cluster, and
+  has the rights to do so. Collection is treated as a prerequisite, not as part
+  of the tool.
+  \item The capture and the cluster data are collected at about the same time.
+  Pod IP addresses are reused, so a stale pod list produces wrong attributions.
+  This assumption is made explicit in the tool's output and is itself part of
+  what RQ1 tests.
+  \item Container images are identified by digest where the cluster records
+  one, so a scan result can be tied to the exact image a pod runs.
+  \item Severity ratings come from the scanner's own data; this project does
+  not assess whether a CVE is reachable inside the image, only whether the pod
+  that runs the image is reachable on the network.
+  \item The test cluster is a disposable, single-tenant OpenShift installation
+  built for this project, so faults can be injected safely and its archives can
+  be published as fixtures.
+  \item Captures and generated data files taken from any cluster other than
+  that one would have to be treated as sensitive, because they can contain
+  credentials and personal data in cleartext payloads. The tool is designed on
+  that assumption: it runs offline and makes no network calls.
+\end{itemize}
+
+\section{Structure of the Report}
+Chapter~\ref{ch:sota} reviews the tools and research that already cover parts
+of the problem: packet analysers, flow correlation, OpenShift networking,
+capture inside pods, the existing OpenShift observability and security
+products, and graph-based security tooling. It ends with the gap this project
+addresses. Chapter~\ref{ch:method} sets out the method: the data used, how it
+is joined, how findings are discovered and how they will be validated,
+followed by the feasibility and risk assessment, the target architecture and
+the Phase~1 prototype as it stands. Chapter~\ref{ch:plan} gives the project
+plan: the three phases, the blocks of time and milestones, the supervisor
+feedback received and how it was acted on, and the version control and test
+plans. Chapters~\ref{ch:results} to \ref{ch:conclusions} record progress to
+date, discuss it against the research questions, and state the conclusions that
+can be drawn so far.
+
+% ===========================================================================
+\chapter{State of the Art}\label{ch:sota}
+
+\section{Packet Capture and Analysis Tools}\label{sec:analysers}
+Packet capture on Linux is built on libpcap and its capture filters, and
+\texttt{tcpdump} is the standard command line front end for writing pcap files
+\cite{tcpdump}. The resulting file is the common input to everything that
+follows, which is what makes an offline tool chain possible at all.
+
+Three analysers dominate the analysis of those files, and each answers a
+different question.
+
+\textbf{Wireshark and \texttt{tshark}} dissect individual packets. Wireshark's
+command line form, \texttt{tshark}, reads a capture, applies a display filter
+and prints selected fields, which makes it usable as a component inside another
+program rather than only as an interactive tool \cite{wireshark}. It is the
+right tool for the last step of an investigation, when the question is what
+exactly was in a particular exchange, and the wrong tool for the first step,
+because it has no notion of a cluster.
+
+\textbf{Zeek} turns a capture into logs about connections and application
+protocols rather than about packets. Its \texttt{conn.log} summarises each
+connection with the five-tuple, byte counts and a \texttt{conn\_state} field
+that records how the connection ended \cite{zeek}. That state field is directly
+useful for fault finding: a connection that was never answered, refused or
+reset is visible without reading any packets. Zeek will write its logs as
+tab-separated values or as JSON, both of which are straightforward to parse.
+
+\textbf{Suricata} is an intrusion detection and network security monitoring
+engine. Run over a capture file it evaluates its rule set and writes alerts and
+protocol records to \texttt{eve.json} \cite{suricata}. It answers a third
+question: whether anything in the traffic matches a known-bad pattern.
+
+The three overlap but do not agree on an output format, and none of them knows
+anything about Kubernetes. Reimplementing their reassembly and dissection is
+not a realistic undertaking for a final year project, and would be a poor use
+of the time even if it were; the useful work is in joining their output and
+giving it cluster context.
+
+\section{Flow Correlation}\label{sec:flowcorr}
+Joining those three outputs is not as simple as matching on the five-tuple.
+Each tool has its own internal identifier: Zeek assigns a \texttt{uid} per
+connection, Suricata a \texttt{flow\_id}, and \texttt{tshark} has only frame
+numbers. The five-tuple itself is ambiguous because it is directional: the same
+conversation appears as one tuple from the client's point of view and the
+reverse from the server's.
+
+Community ID is the usual answer. It is an open specification for hashing a
+flow into a single string that is the same in both directions and the same
+across tools, by ordering the address and port pair canonically before hashing
+\cite{communityid}. It is implemented in Zeek, Suricata and Wireshark, which
+means a record from each can be joined on one key without any heuristics. This
+project adopts it as the join key for Phase~3, and the choice is the main
+reason the three analysers can be treated as interchangeable sources of
+evidence about the same flow.
+
+Community ID does not solve everything. It identifies a flow, not a workload,
+and it is computed from addresses that may have been translated. The mapping
+from a flow to a pod still has to come from the cluster data, and is discussed
+in Section~\ref{sec:k8snet}.
+
+\section{OpenShift and Kubernetes Networking}\label{sec:k8snet}
+In Kubernetes every pod gets its own IP address and the containers in a pod
+share one network namespace, so traffic between containers in the same pod
+never reaches the network, while traffic between pods does \cite{k8s-net}. The
+address is supplied by a CNI plugin, which is the interface Kubernetes uses to
+delegate pod networking to an implementation \cite{cni}. Recent OpenShift
+releases default to OVN-Kubernetes, which builds the pod network as an overlay
+using Open Virtual Network \cite{ovnk}.
+
+Three consequences of this design shape what a capture can and cannot tell you,
+and each one is a real constraint on RQ1.
+
+First, \textbf{where the capture is taken decides what it contains}. A capture
+on a node's physical interface sees encapsulated overlay traffic between nodes;
+a capture inside a pod's namespace sees that pod's traffic in the clear.
+
+Second, \textbf{Services introduce address translation}. A Service is a stable
+virtual IP that load balances to a set of pod endpoints \cite{k8s-net}. Traffic
+captured before translation shows the Service address as the destination, and
+traffic captured after translation shows the real pod address. The same logical
+connection therefore has two different destinations depending on where it was
+observed, and both have to be resolvable to a name for the topology to make
+sense.
+
+Third, \textbf{pod IP addresses are recycled}. When a pod is deleted its
+address returns to the pool and may be given to an unrelated pod minutes later.
+Any mapping from address to pod is therefore only valid for a window of time,
+which is why the assumption about simultaneous collection in Chapter~1 matters
+and why Phase~2 has to decide how to represent change over time.
+
+\section{Capturing Traffic in OpenShift}
+Red Hat documents ksniff, a community tool for running packet captures inside
+Kubernetes pods, and notes that version 1.5.0 added support for OpenShift~4
+with CRI-O \cite{redhat-ksniff}. Using the \texttt{oc sniff} command with the
+privileged flag, a capture is taken by a privileged pod and saved to a local
+pcap file \cite{redhat-ksniff}. Red Hat states that ksniff is a community
+project and is not a supported Red Hat product \cite{redhat-ksniff}; the
+project itself is maintained on GitHub \cite{ksniff}. A manual alternative is
+to run \texttt{tcpdump} inside a pod \cite{redhat-ksniff}, or to use
+\texttt{oc debug node/...} to get a shell on the node and capture there, which
+is the route used for the test data in this project.
+
+Cluster state is collected separately. OpenShift's \texttt{oc adm must-gather}
+writes a tree of YAML and logs describing the cluster \cite{redhat-mustgather},
+and \texttt{oc adm inspect ns/<name>} does the same for a single namespace,
+which is the more useful form here because a default \texttt{must-gather}
+concentrates on the \texttt{openshift-*} namespaces rather than on user
+workloads.
+
+This shows that both halves of the input, the capture and the cluster state,
+can already be obtained with supported or community tooling. The sources cited
+here describe the \emph{collection} step, not the analysis of the resulting
+files alongside one another. Tools that do add this context are reviewed in
+Section~\ref{sec:tools}.
+
+\section{Vulnerability Scanning and Prioritisation}
+Container image scanners read the package metadata inside an image and report
+the CVEs affecting the versions installed. Trivy is a widely used open-source
+example, and its JSON report lists each vulnerability with its identifier,
+package, installed version, fixed version and severity \cite{trivy}. The
+severity usually derives from CVSS, which scores a vulnerability on its
+intrinsic characteristics \cite{cvss}.
+
+The limitation relevant here is in the CVSS specification's own framing: the
+base score describes a vulnerability's qualities, not the importance or
+exposure of the affected system \cite{cvss}. A scanner therefore produces a
+list ordered by a number that knows nothing about whether the workload is
+reachable, whether it is talking to anything, or what it is talking to. The
+environmental metrics exist to let an organisation adjust for that, but they
+have to be supplied from somewhere. Observed traffic is one source of that
+information, and using it this way is the basis of the ranking described in
+Section~\ref{sec:discover}.
+
+Vulnerability data is also published independently of any scanner. Red Hat's
+Security Data API serves CVE records as JSON, each carrying a severity, a
+CVSS vector and a CWE classification \cite{redhat-secdata}, where CWE is
+MITRE's taxonomy of weakness types \cite{cwe}. A feed of that kind says
+nothing about which images are affected, so it cannot replace a scanner, but
+the weakness classification it carries supports a different use: inferring
+what an attempt to exploit a class of flaw would look like in traffic. That
+is the basis of the experiment in Section~\ref{sec:cvefeed}.
+
+\section{Extending the OpenShift Console}
+OpenShift's web console can be extended with dynamic plugins, which are loaded
+at runtime from remote sources and can add custom pages and navigation items
+\cite{redhat-plugins}. A plugin is registered with the console through a
+\texttt{ConsolePlugin} resource and enabled by a cluster administrator
+\cite{redhat-plugins}. The documentation recommends PatternFly components for a
+consistent look and advises against other CSS libraries such as Bootstrap or
+Tailwind \cite{redhat-plugins}. In the 4.11 documentation, Red Hat states that
+it does not support custom plugin code and that only community support is
+available \cite{redhat-plugins}.
+
+This route would integrate the tool into the console, but it also requires
+cluster administrator rights to enable and contradicts the ``install nothing on
+the cluster'' constraint. It is therefore recorded as a possible extension
+rather than as the main delivery mechanism.
+
+\section{Existing Observability and Visualisation Tools}\label{sec:tools}
+OpenShift is not without networking tools, and this project must be positioned
+against them.
+
+\subsection{Network Observability Operator}
+Red Hat's Network Observability Operator adds a topology view to the web
+console that shows traffic by node, namespace, owner, pod or service, among
+other levels, and can analyse DNS behaviour and packet drops
+\cite{redhat-netobserv}. It requires cluster administrator rights to install,
+expects OVN-Kubernetes as the network plugin, and needs Loki for its most
+detailed flow storage \cite{redhat-netobserv}. Its command line tool can
+capture packets from a live cluster into a file that opens in Wireshark, and is
+intended for short runs \cite{redhat-netobserv-cli}. The documentation reviewed
+for that tool describes live capture only, not the import of existing capture
+files \cite{redhat-netobserv-cli}.
+
+\subsection{Red Hat Advanced Cluster Security}
+Advanced Cluster Security provides a network graph of observed traffic between
+deployments, separates baseline from anomalous flows and helps generate network
+policies \cite{rhacs-demo}. The product also scans images and lists the
+deployments affected by a CVE \cite{redhat-rhacs}. It is the closest existing
+product to the combination this project is aiming at, because it has both the
+network graph and the vulnerability data. Its graph, however, works at
+deployment level rather than at the level of individual packets
+\cite{rhacs-demo}, and it is a platform that is installed into the cluster
+rather than a reader of files collected from it.
+
+\subsection{Kubeshark}
+Kubeshark is a traffic analysis tool for Kubernetes that keeps pod, service,
+namespace and node metadata with captured traffic and lets PCAP files be
+downloaded and opened in Wireshark \cite{kubeshark-l7}. It also describes an
+offline mode for exploring traffic it has recorded \cite{kubeshark-offline}.
+The pages reviewed do not describe importing captures made with other tools, or
+showing vulnerability data, so the offline mode applies to Kubeshark's own
+recordings rather than to arbitrary pcap files.
+
+\subsection{Graph-Based Security Tools}
+Cartography, a CNCF sandbox project, loads infrastructure assets, including
+Kubernetes pods and containers, into Neo4j and has modules for vulnerability
+data \cite{cartography}. KubeHound builds a graph of attack paths through a
+Kubernetes cluster \cite{kubehound}. Pelofske et al.\ use Neo4j to link open
+source intelligence with CVE identifiers for vulnerability analysis
+\cite{pelofske}. These show that a graph is a practical model for security
+relationships. What they model is configuration and asset data rather than
+observed packet-level traffic, which is the element this project adds, and they
+are the starting point for the Phase~2 research.
+
+\subsection{Related Research}
+Soldani and Brogi survey anomaly detection and root cause analysis for
+microservice applications, where many interacting services make failures and
+their causes hard to find \cite{soldani}. Bufalino et al.\ analysed 287
+open-source Helm charts and found 634 network misconfigurations relevant to
+lateral movement, with a lack of network policies among the most common
+\cite{bufalino}. This suggests value in showing which pods actually
+communicate, not only which are configured to.
+
+\section{Comparison}
+Table~\ref{tab:compare} summarises the tools above against the properties this
+project is aiming at. The entries describe what the cited documentation states;
+``not described'' means the reviewed pages do not mention the capability, which
+is weaker than saying the tool lacks it. Confirming these entries by trialling
+the tools directly is a task in Phase~2 (Section~\ref{sec:schedule}).
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\caption{Existing tools against the properties targeted by this project.}\label{tab:compare}\\
+\toprule
+\textbf{Tool} & \textbf{Imports existing pcap} & \textbf{Pod/node context} & \textbf{Packet detail} & \textbf{CVE data} & \textbf{No cluster install} \\ \midrule
+\endfirsthead
+\caption[]{Existing tools (continued).}\\
+\toprule
+\textbf{Tool} & \textbf{Imports existing pcap} & \textbf{Pod/node context} & \textbf{Packet detail} & \textbf{CVE data} & \textbf{No cluster install} \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+Wireshark / \texttt{tshark} \cite{wireshark} & Yes & No & Yes & No & Yes \\
+Zeek \cite{zeek} & Yes & No & Summaries & No & Yes \\
+Suricata \cite{suricata} & Yes & No & Alerts & No & Yes \\
+Network Observability \cite{redhat-netobserv,redhat-netobserv-cli} & Not described & Yes & Via export & No & No \\
+Advanced Cluster Security \cite{rhacs-demo,redhat-rhacs} & Not described & Yes (deployment level) & No & Yes & No \\
+Kubeshark \cite{kubeshark-l7,kubeshark-offline} & Not described & Yes & Yes & Not described & No \\
+Cartography / KubeHound \cite{cartography,kubehound} & No & Yes & No & Yes (Cartography) & Yes \\
+\textbf{This project} & Yes & Yes & Yes & Yes & Yes \\
+\end{longtable}
+
+\section{Research Gaps}
+The gap is therefore not an absence of networking tools in OpenShift. Each
+column of Table~\ref{tab:compare} is covered by something. What the reviewed
+sources do not describe is a single offline view that:
+\begin{itemize}
+  \item loads existing packet captures, Zeek logs and collected cluster data,
+  whoever produced them;
+  \item links a pod in the topology down to its individual packets and log
+  records;
+  \item shows that pod's known vulnerabilities in the same place, so that
+  patching can be ordered by exposure as well as severity; and
+  \item runs without installing anything on the cluster, which matters when the
+  cluster is someone else's or the investigation is after the fact.
+\end{itemize}
+This is a provisional finding from an initial review. It will be tested
+further, including by trialling these tools directly rather than relying on
+their documentation.
+
+% ===========================================================================
+\chapter{Methodology}\label{ch:method}
+
+\section{Research Approach}
+The project is design science: an artefact is built, and the research questions
+are answered by what the artefact can and cannot do, measured against stated
+criteria. Development is iterative, in the three phases set out in
+Chapter~\ref{ch:plan}, and each phase ends in something that runs. Phase~1 is
+already usable on its own, which limits the risk of an incomplete project: if
+later phases run out of time, what exists still demonstrates the idea.
+
+The three research questions map onto the work as follows. RQ1 is answered by
+building the join and recording where it fails, which is why the limitations in
+Section~\ref{sec:limits} are treated as results rather than as defects. RQ2 is
+answered by the fault-injection study in Section~\ref{sec:validate}. RQ3 is
+answered by the reduction strategy in Phase~3, measured against criterion S6.
+
+\section{Data}
+The tool takes five inputs. All are files, all are produced by tools that
+already exist, and none requires the tool to be installed on the cluster.
+
+\begin{longtable}{@{}p{0.20\textwidth}p{0.26\textwidth}p{0.44\textwidth}@{}}
+\caption{Inputs to the tool and what is taken from each.}\label{tab:inputs}\\
+\toprule
+\textbf{Input} & \textbf{Produced by} & \textbf{What is taken from it} \\ \midrule
+\endfirsthead
+\caption[]{Inputs to the tool (continued).}\\
+\toprule
+\textbf{Input} & \textbf{Produced by} & \textbf{What is taken from it} \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+Cluster state & \texttt{oc adm must-gather} or \texttt{oc adm inspect ns/<name>}
+\cite{redhat-mustgather} & Node names, roles and internal IPs; pod names,
+namespaces, node placement, pod IP, phase, restart counts, container images and
+image digests; Service cluster IPs. \\
+Packet capture & \texttt{tcpdump} on the node or inside the pod
+\cite{tcpdump,redhat-ksniff} & Per-packet timestamp, addresses, ports, length,
+protocol, summary and TCP flags, read with \texttt{tshark} \cite{wireshark}. \\
+Zeek logs & \texttt{zeek -C -r capture.pcap} \cite{zeek} & One record per
+connection: five-tuple, byte counts and \texttt{conn\_state}. \\
+Vulnerability reports & \texttt{trivy image --format json} \cite{trivy} & CVE
+identifier, severity, package, installed and fixed versions, title, and the
+image name or digest scanned. \\
+Expected connections & Written by the engineer & Rules of the form
+\{source, destination, destination port\} describing the connections the
+application is supposed to make. \\
+CVE feed & Red Hat Security Data API \cite{redhat-secdata}, via
+\texttt{cve\_\allowbreak pattern\_\allowbreak generator.sh} & CVE identifier,
+severity, CVSS vector and CWE class, mapped to payload patterns
+(Section~\ref{sec:cvefeed}). \\
+\end{longtable}
+
+Suricata's \texttt{eve.json} \cite{suricata} is a sixth input, added in
+Phase~3, and the CVE feed described in Section~\ref{sec:cvefeed} is a seventh.
+
+Test data comes from a disposable OpenShift cluster built by the author for
+this project, so that the correct answer is known before the tool is run and
+so that faults can be injected without consequence. The first collection from
+it, a full \texttt{must-gather} taken on 17 December 2026, is described in
+Section~\ref{sec:realrun}. Because the cluster is purpose-built and carries no
+real workload, its archives can be kept with the code and used as test
+fixtures. Public captures are used for scale testing, where only volume
+matters. No production or third-party cluster data is used at any point; were
+it to be, it would have to be treated as sensitive, because cleartext payloads
+routinely contain credentials.
+
+\subsection{CVE Feed and Traffic Patterns}\label{sec:cvefeed}
+Alongside the image scanner, a second source of vulnerability data is being
+trialled: Red Hat's Security Data API, which serves CVE records as JSON,
+each with a severity, a CVSS vector and a CWE classification
+\cite{redhat-secdata}. CWE is MITRE's taxonomy of weakness types, so a CVE
+carrying \texttt{CWE-89} is an SQL injection flaw, \texttt{CWE-22} a path
+traversal flaw, and so on \cite{cwe}.
+
+This matters because a CWE class implies something about what an attempt to
+exploit it looks like on the wire. A shell script,
+\texttt{cve\_pattern\_generator.sh}, fetches a page of CVE records and maps
+the classes that have a recognisable network signature onto regular
+expressions over packet payloads: \texttt{CWE-89} to \texttt{union.*select}
+and similar, \texttt{CWE-22} to \texttt{../} and \texttt{/etc/passwd},
+\texttt{CWE-502} to serialised-object preambles and \texttt{\$\{jndi:}, and
+so on. The output is a list of \texttt{TYPE|CVE|severity|pattern} lines
+intended to be matched against a capture.
+
+The distinction from the Trivy input is worth stating. A Trivy report says a
+pod \emph{is} vulnerable because of what is installed in its image. A pattern
+match says someone \emph{tried} something that looks like an exploit for that
+class of flaw. The two answer different questions, and the value of holding
+both is that a pod which is vulnerable and also the target of matching traffic
+is a stronger signal than either on its own. This feeds the exposure ranking in
+Section~\ref{sec:discover}.
+
+The limits of the approach are measurable and are reported rather than
+glossed over. Of the 1,000 CVE records in the sample feed collected for this
+project, 998 carry a CWE class, spread over 180 distinct classes, and the
+generator maps 285 of the records (28.5\%) to a traffic pattern. That figure
+needs splitting to be honest about what it means: 203 of the 285 carry a
+literal payload signature, a string an attempt would actually put on the wire,
+while the other 82 are heuristics about the shape of traffic rather than its
+content, such as an implausibly large \texttt{Content-Length}, pathological
+input to an algorithm with bad worst-case behaviour, or a weak TLS handshake.
+The heuristics mark traffic worth inspecting; they do not show that a CVE was
+exploited. Both numbers are quoted wherever coverage is claimed.
+
+Two earlier versions set the baseline. The first reached 83 records (8.3\%),
+the second 128 (12.8\%) after the injection and request-handling classes were
+covered and a branch that tested a field the feed does not contain was
+repaired. The step to 285 came from treating the CWE field as the primary
+signal rather than matching regular expressions against the English prose of
+the bug description: 284 of the 285 are now classified by CWE and only one by
+description. This also corrected a misclassification that the prose matching
+had caused. \texttt{CVE-2026-59272} had been labelled Log4Shell because its
+description contains the string \texttt{log4j}, when it is in fact a disabled
+TLS hostname verification flaw in the Log4j2 AMQP appender, \texttt{CWE-295},
+and is now classified as a TLS trust problem. A single mislabelled record is a
+small thing, but it demonstrates the general point: the structured field was
+right where the prose was misleading.
+
+The remaining 715 records are mostly memory-safety and resource-handling
+classes with no payload signature that a regular expression could usefully
+express, and no attempt is made to invent one for them. The unmapped
+distribution is dominated by \texttt{CWE-125} (78 records), \texttt{CWE-825}
+(72), \texttt{CWE-476} (65) and \texttt{CWE-787} (64). Three further families
+are left unmapped deliberately rather than by omission. Resource exhaustion
+through inefficient expressions (\texttt{CWE-1333}) has a payload that is a
+long repeating string, so any pattern would match far more benign traffic than
+malicious. Local-only classes such as TOCTOU races and symlink handling never
+appear on the wire at all. Authorisation logic, meaning \texttt{CWE-862},
+\texttt{CWE-863} and their relatives, is excluded because a request that
+exploits a missing access check is byte-for-byte indistinguishable from a
+legitimate one, so no payload pattern can separate them. The generator prints
+its own coverage and the reasons for these exclusions, so the figure and its
+caveats are visible to whoever runs it rather than buried.
+
+The patterns are also generic to the weakness class rather than specific to
+the CVE, so a match indicates a category of attempt and not that a particular
+CVE was exploited, and matching payloads at all requires unencrypted traffic.
+This is a complement to Suricata's rule set \cite{suricata}, not a
+replacement for it, and the comparison between the two is a task for
+Phase~3.
+
+\section{How Data Is Used}
+The inputs are joined on three keys.
+
+\textbf{IP address to pod.} The pod list gives a map from pod IP to
+\texttt{namespace/name}. Every flow endpoint is looked up in that map. Service
+cluster IPs are kept in a second map so that a destination that was captured
+before translation resolves to a service name rather than to a bare address
+(Section~\ref{sec:k8snet}). Anything that resolves to neither is kept and shown
+explicitly as unknown or external rather than being discarded, because an
+unexplained address is itself often the finding. Host-network pods and
+completed pods are excluded, because their addresses cannot be attributed
+unambiguously.
+
+\textbf{Image to CVE to pod.} A scan report names the image it scanned, and the
+pod list records both the image reference and, where the cluster has resolved
+it, the \texttt{sha256:} digest. Matching on digest where available and on
+image reference otherwise gives the set of pods affected by each CVE. Matching
+on digest matters because two pods can name the same tag and run different
+builds.
+
+\textbf{Packets to flows.} Packets are grouped into connections, and
+connections are aggregated into flows keyed by source, destination,
+destination port and protocol, carrying a count, a byte total and a tally of
+connection states. Where Zeek has already summarised a connection, its record
+is preferred and the same connection is not counted twice from the capture.
+From Phase~3 this key becomes the Community ID \cite{communityid}, which
+allows Suricata alerts to be attached to the same flow.
+
+The raw packets are not duplicated into the model. They stay in the capture
+file and are read on demand with a filter derived from the selected flow, so
+that the summary stays small while the detail remains reachable.
+
+\section{How Findings Are Discovered}\label{sec:discover}
+Four kinds of finding are derived from the joined model.
+
+\textbf{Unexpected destinations.} Each observed flow is tested against the
+expected-connections rules. A flow whose source matches a rule but whose
+destination does not is marked as a mismatch. This catches a workload talking
+to the wrong place, which is the configuration problem Bufalino et al.\ found
+to be common \cite{bufalino}.
+
+\textbf{Failed connections.} Zeek's \texttt{conn\_state} \cite{zeek}, or the
+equivalent reconstructed from TCP flags when only a capture is available,
+distinguishes a normal connection from one that was never answered, refused or
+reset. These states are what turn a topology into a fault-finding view: an edge
+that exists but never completes is the usual signature of a wrong port, a
+missing network policy or a dead endpoint.
+
+\textbf{Vulnerable workloads.} Each pod is marked with the severity of the
+worst CVE affecting its image and the number of CVEs found. Because severity
+alone does not describe exposure \cite{cvss}, pods are ranked by severity
+combined with observed network exposure: how many distinct peers the pod talked
+to, whether any of them were outside the known pod and service addresses, and
+whether Suricata raised alerts on those flows (Phase~3). The intent is that a
+critical CVE on a pod that talks to nothing ranks below a high CVE on a pod
+that is reached from outside the namespace.
+
+\textbf{Exploitation attempts.} Where traffic is unencrypted, payloads are
+matched against the patterns derived from the CVE feed
+(Section~\ref{sec:cvefeed}). A pod that both runs a vulnerable image and
+receives traffic matching the corresponding weakness class ranks above one
+that only does the former. The signal is weak on its own, for the reasons
+given in Section~\ref{sec:cvefeed}, and is treated as a ranking input rather
+than as a detection in its own right.
+
+\textbf{Drill-down.} Any of the above can be followed to the underlying
+evidence: the pod's flows, the packets in a flow, and the Zeek and Suricata
+records for it. This is the part that shortens the path from symptom to root
+cause, and it is the reason the packets are kept rather than only summarised.
+
+\section{How Findings Are Validated}\label{sec:validate}
+Validation has three parts.
+
+\textbf{Correctness of the join.} For the test cluster the correct topology is
+known in advance, because the application was deployed by the author. The
+generated topology is compared against it, and any pod, flow or attribution
+that differs is recorded. This addresses RQ1 and criteria S1 and S2. The cases
+that are expected to be hard are the ones identified in
+Section~\ref{sec:k8snet}: translated Service addresses, recycled pod IPs and
+host-network pods.
+
+\textbf{Fault injection.} A set of faults is injected into the test cluster,
+each with a known cause, and each is then diagnosed twice: once using the tool
+and once using Wireshark together with \texttt{oc get} and \texttt{oc logs}.
+Time to correct diagnosis is recorded for both, along with whether the
+diagnosis was reached at all. The planned faults are a wrong destination port,
+a network policy that drops traffic, a crash-looping backend, a pod talking to
+an address outside the cluster, a Service pointing at no endpoints and a
+deliberately vulnerable image deployed on an exposed pod. This addresses RQ2
+and criterion S5. The obvious threat to validity is that the author knows the
+answers; the measure is therefore time to diagnosis on faults injected in a
+randomised order, and the design and its limits are reported honestly rather
+than presented as a controlled user study.
+
+\textbf{Scale.} Captures of increasing size, up to at least one gigabyte, are
+processed with timing and peak memory recorded, and with the amount of data
+discarded by each reduction step reported. The question is not only whether a
+large capture can be processed but whether the evidence needed for the injected
+faults survives the reduction, which is RQ3 and criterion S6.
+
+\section{Feasibility}
+\textbf{Technical.} The hard parts of packet analysis, reassembly and protocol
+dissection are done by existing tools that read a standard file format
+\cite{wireshark,zeek,suricata}, and the cluster data is already available as
+structured YAML and JSON \cite{redhat-mustgather,trivy}. The remaining work is
+parsing, joining and presentation. The Phase~1 prototype, described in
+Section~\ref{sec:phase1}, already performs the join end to end on sample data,
+so the central idea is demonstrated rather than assumed.
+
+\textbf{Operational.} Everything runs offline on one workstation. No cluster
+privileges are needed beyond those required to collect the inputs, which an
+engineer investigating an incident would have anyway.
+
+\textbf{Economic.} All of the tools used are open source and free: Wireshark,
+Zeek, Suricata, Trivy, Neo4j Community Edition, Python and Rust. The only cost
+is the test cluster, which is self-hosted.
+
+\textbf{Legal and ethical.} Captures can contain personal data and credentials.
+Only the author's own test cluster is captured, the data stays on local disk,
+and the prototype sends nothing to any network service. Any capture used for
+scale testing is a published sample rather than real traffic.
+
+\textbf{Schedule.} The three phases are sized so that each ends in a working
+deliverable, and the ordering means an overrun in Phase~3 reduces the scope of
+the evaluation rather than leaving the project with nothing to show.
+
+\section{Risk Management}
+\begin{longtable}{@{}p{0.26\textwidth}p{0.08\textwidth}p{0.08\textwidth}p{0.46\textwidth}@{}}
+\caption{Risk register.}\label{tab:risks}\\
+\toprule
+\textbf{Risk} & \textbf{Likeli\-hood} & \textbf{Impact} & \textbf{Mitigation} \\ \midrule
+\endfirsthead
+\caption[]{Risk register (continued).}\\
+\toprule
+\textbf{Risk} & \textbf{Likeli\-hood} & \textbf{Impact} & \textbf{Mitigation} \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+Rust engine takes longer than planned & Medium & High & Phase~3 is last and the
+Python pipeline already does the same job; the Rust engine replaces it rather
+than enabling it. \\
+Neo4j data model proves wrong for time-varying data & Medium & Medium & Study
+Cartography and KubeHound first \cite{cartography,kubehound}; keep the JSON
+pipeline working so the front end is never blocked on the database. \\
+Pod IP reuse makes attribution unreliable & Medium & High & Collect capture and
+cluster state together; record collection times in the data; report
+ambiguous attributions as unknown rather than guessing. This is also a
+reportable result for RQ1. \\
+Large captures exhaust memory & Medium & Medium & Stream rather than load;
+cap retained packets; measure and report the reduction (S6). \\
+Test cluster unavailable or damaged by fault injection & Low & Medium &
+Single-tenant cluster that can be rebuilt; faults applied through manifests
+kept in version control so the state can be restored. \\
+Capture contains sensitive data & Low & High & Only a purpose-built,
+disposable cluster is captured, so the risk does not arise during the project;
+the tool is nonetheless built for the case where it does, processing locally
+and making no network calls, so that a user's own captures stay on their
+machine. \\
+Scope grows (live capture, policy generation, console plugin) & Medium &
+Medium & Explicit out-of-scope list in Chapter~1; the console plugin is
+recorded as an extension, not a deliverable. \\
+Illness or loss of work & Low & High & Weekly pushes to a remote Git
+repository; the report is written in Overleaf, which keeps version history. \\
+\end{longtable}
+
+\section{Implementation Approach}
+\subsection{Overview}
+The complete tool will unify the output of three existing network analysis
+tools (Wireshark's \texttt{tshark}, Zeek and Suricata) at the data and
+interface level, rather than merging their code. The user will load a pcap
+once; the tool will run each analyser on it, reduce and normalise the results,
+join them to cluster context, and present one linked interface. Unifying the
+engines themselves is left as future work.
+
+\subsection{Target Architecture}
+The components below describe the intended system. They are delivered across
+the phases in Chapter~\ref{ch:plan}, and may change as the back end is built.
+\begin{description}
+  \item[Rust core engine.] Runs Zeek, Suricata and \texttt{tshark} as
+  subprocesses on the loaded capture. Parses Zeek's JSON logs, Suricata's
+  \texttt{eve.json} and \texttt{tshark} JSON output into typed records.
+  Normalises flows and alerts using Community ID as the join key
+  \cite{communityid}. Reduces large captures, retains the important packets and
+  applies user-chosen filters, or none. Serves an API to the front end.
+  \item[Python analysis layer.] Parses the cluster's pod and node data into a
+  topology model, maps pod IP addresses to flows, parses exported JSON CVE
+  reports, maps CVEs to container images and then to the pods that run them,
+  and computes a risk score from severity combined with observed network
+  exposure. Also runs the evaluation scripts (fault injection, timing, charts).
+  \item[Neo4j graph database.] Stores the combined model. Nodes represent
+  cluster nodes, pods, services, container images, CVEs and external hosts.
+  Relationships represent placement (pod on node), runtime (pod runs image),
+  vulnerability (image has CVE) and aggregated flows (pod communicates with
+  pod) carrying properties such as protocol, byte counts, Community ID and
+  Suricata alert counts. Rust and Python both read and write it, and the front
+  end queries it through the API \cite{neo4j}. Raw packets are not stored in
+  the graph; they stay in the retained pcap files and are read on demand with
+  \texttt{tshark}.
+  \item[Web front end.] A web application that runs in a Chromium-based
+  browser, with three linked views (below). The Phase~1 prototype is written in
+  plain JavaScript with no external libraries.
+\end{description}
+
+\subsection{Target User Interface}
+\begin{enumerate}
+  \item A topology graph of nodes, pods and services, in which edges are
+  observed flows.
+  \item A packet pane alongside the graph that shows packet-level detail for
+  the selected flow, produced by running \texttt{tshark} on the retained pcap
+  with a filter derived from the flow. This project does not embed the
+  Wireshark interface, so an ``open in Wireshark'' action is provided for the
+  full view.
+  \item A vulnerability overlay: a ring coloured by severity, with a CVE count,
+  on each pod running an affected image. Selecting it lists the CVEs, the
+  Suricata alerts and the observed traffic for that pod, so patching can be
+  prioritised by exposure as well as severity.
+\end{enumerate}
+
+\subsection{Rationale for the Technology Choices}
+Zeek, Suricata and Wireshark are mature tools that already perform packet
+reassembly and protocol dissection, so reimplementing them is out of scope
+(Section~\ref{sec:analysers}). Rust is planned for the part that manages
+untrusted capture files and large data volumes, because it offers memory safety
+and native binaries \cite{rust}; a capture file is attacker-influenced input,
+and a parser written in it is the component most worth protecting. The external
+analysers still parse the captures themselves, so they must also be kept up to
+date. Python is used for joining cluster data and for evaluation, where fast
+iteration matters more than speed, and where the YAML and JSON libraries are
+already good. A graph database suits the data because the questions asked of it
+are about relationships: which pods talk to which, which pods run a vulnerable
+image, which of those are exposed \cite{neo4j}. The front end uses plain
+JavaScript and SVG so that the prototype is a single file with no build step
+and no external scripts, which keeps it auditable and lets it run on an
+analyst's machine offline.
+
+\section{Current Implementation (Phase 1)}\label{sec:phase1}
+Phase~1 is implemented and running. It has two parts: a Python pipeline and a
+browser front end. The front end now reads the collected files itself as well,
+so for the formats it understands the pipeline is no longer a required first
+step.
+
+\subsection{The Data Pipeline}
+\texttt{build\_data.py} is a Python program of roughly 260 lines that reads the
+inputs in Table~\ref{tab:inputs} and writes a single \texttt{data.json}. It
+walks the \texttt{must-gather} tree for Node, Pod and Service objects; filters
+out host-network, completed and failed pods; reads Zeek \texttt{conn.log} in
+either tab-separated or JSON form, including gzipped; shells out to
+\texttt{tshark} for per-packet fields; reconstructs TCP connections and their
+states from the flags where no Zeek log is available; matches Trivy reports to
+pods by image digest or image reference; and expands the expected-connections
+rules, allowing a rule to name a pod by prefix so that it survives a
+redeployment. It warns rather than fails when a scan matches no pod or a rule
+matches nothing, and it caps the retained packets so that the output stays
+loadable.
+
+\subsection{The Front End}
+\texttt{topology.html} is a single file of about 1,300 lines with no external
+scripts, which sends nothing anywhere. It opens on a menu, shown in
+Figure~\ref{fig:menu}, that describes what the tool does and takes the input
+files through a file picker, a folder picker or drag and drop, one at a time or
+several together. Once a model has been loaded the topology view is shown. It
+groups pods by node, colours each pod ring by its most severe CVE and badges it
+with the CVE count, draws observed flows as edges, and marks connections that
+fail or that reach a destination other than the one in the rules file.
+Figure~\ref{fig:prototype} shows this on the built-in sample data: five pods
+across three nodes, one critical and two high CVE findings, and one flow
+leaving for an address that matches no pod.
+
+\shot{menu.png}{The menu the page opens on. It states what the tool joins
+together and that nothing leaves the browser, lists the file types it reads,
+and accepts them by picker or by drag and drop.}{fig:menu}
+
+\shot{prototype.png}{Phase~1 prototype showing artificial sample data: pods
+grouped by node, rings coloured by worst CVE severity, and a red dashed edge
+for a connection to an unexpected destination.}{fig:prototype}
+
+\subsubsection{Drawing a Real Cluster}
+The sample has five pods. The first real \texttt{must-gather} had 131, and the
+layout that suited five did not survive the change of scale: five fixed rows
+per node turned the cluster into a strip six times wider than it was tall,
+which the \emph{Fit} control then shrank until every label was illegible, and
+blunt truncation reduced a dozen distinct pods to the same string
+\texttt{apiserve}. Three changes were needed before the real view was readable.
+
+First, the layout adapts to the number of pods. Past about three dozen pods
+each pod is drawn as a row, a status disc with its name beside it, rather than
+a disc with text beneath it; both the number of columns inside a node box and
+the arrangement of the boxes themselves are searched for the shape that
+survives \emph{Fit} best in the window at hand. This raised the scale factor
+for the 131-pod cluster from 0.27 to 0.78.
+
+Second, the labels drop only what the surroundings already repeat. The node
+name that a static pod carries is removed, because the pod sits inside that
+node's box, and the \texttt{openshift-} that begins every platform namespace is
+shown as a leading ellipsis. What is kept is the part that differs, including
+the five-character replica suffix, so the five copies of the API server read
+\texttt{apiserver 2q5cz}, \texttt{apiserver vjzt5} and so on rather than five
+identical discs. A second line gives the namespace, coloured by a hash of its
+name so that pods of one namespace can be picked out across the cluster.
+
+Third, severities are folded onto one scale. Trivy writes
+\texttt{CRITICAL}/\texttt{HIGH}/\texttt{MEDIUM}, the Red Hat feed writes
+\texttt{critical}/\texttt{important}/\texttt{moderate}, and the two had been
+compared as strings, so a Red Hat \texttt{important} finding was ranked below a
+Trivy \texttt{LOW} one. Ranking and colour now use the folded value while the
+label shown stays as it arrived.
+
+\subsubsection{Zooming Into One Node}
+A cluster-wide view answers the question ``where is the problem'' and then
+stops being the right picture, because the answer is one node and the other
+five are in the way. Clicking a node box re-runs the layout for that node
+alone. This is a re-layout rather than a magnification, and that distinction is
+what makes it worth doing: with the window no longer shared six ways, the pods
+are drawn the way the five-pod sample draws them, as full discs with the name,
+namespace and pod address underneath, instead of the compact rows the
+cluster-wide view is forced into. The dashed box is dropped as well, since one
+node on its own has no neighbour to be separated from and the boundary costs
+room without enclosing anything.
+
+Figure~\ref{fig:focus} shows the busiest node of the test cluster, 48 pods
+drawn as discs where the cluster-wide view had to compress them into rows at a
+scale of 0.78. Figure~\ref{fig:focussmall} shows an 11-pod worker, which has
+room to spare and is drawn at the maximum scale of 1.40. Clicking the
+background, pressing \texttt{Escape} or the toolbar button returns to all of
+them.
+
+\shot{focus-node.png}{The busiest node of the test cluster after clicking its
+box: 48 pods as discs with no box around them, each with its replica suffix,
+namespace and address, and the orange badge marking the pod that had
+restarted.}{fig:focus}
+
+\shot{focus-small.png}{A smaller node zoomed to the same view. The red badge
+marks the pod whose connectivity probes were failing.}{fig:focussmall}
+
+\subsubsection{Faults the Archive Already Records}
+The first version read only pods, nodes and services, which are the three
+things needed to attribute traffic. That made a \texttt{must-gather} loaded on
+its own a correct but useless picture: a graph with nothing marked on it,
+because every marking came from a capture or a scan that had not been
+supplied. A \texttt{must-gather} in fact states two kinds of fault outright,
+and both are now read.
+
+The first is OpenShift's own connectivity probes. The cluster continuously
+tests reachability between its components and records the result as
+\texttt{PodNetworkConnectivityCheck} objects, so an archive carries the
+reachability failures that were live when it was taken, with their reason,
+failure count and outage history. The second is pod status: pods in the
+\texttt{Failed} phase, containers stuck in a waiting state such as
+\texttt{CrashLoopBackOff} or \texttt{ImagePullBackOff}, and pods that have
+restarted more than three times.
+
+A probe is more than a fault report. It names a source pod, a target endpoint,
+a port and an outcome, which is the same information a reconstructed TCP
+connection carries, so a probe is drawn as an edge by the same code that draws
+captured traffic. This changes what the tool is for the case where only an
+archive is available. The test cluster yields 18 edges with no capture at all:
+15 succeeding, drawn plain, and 3 failing, drawn in the dashed style used for
+unanswered connections. Their endpoints resolve through the same name table the
+capture path uses, so a target that is a node address appears as that node, a
+Service cluster address as \texttt{svc namespace/name}, and a pod address as
+the pod itself. Only a target given as an external hostname, such as the
+external API load balancer, resolves to nothing and is shown under its own
+name.
+
+Where a probe fails, the edge and the recorded fault describe one event, so the
+generic wording the capture path would generate is suppressed in favour of the
+fault entry, which names the error class and the outage. Reporting the same
+problem twice in different words would overstate how much is wrong.
+
+Failed pods are a special case. The model deliberately excludes them, because a
+dead pod sends no traffic and cannot be attributed, but a dead pod is exactly
+what somebody looking for a fault wants to see. They are therefore drawn back
+onto the graph as a distinct kind of item, with a dashed red ring and a struck
+through name, and are never counted among the live pods. A fault whose pod
+cannot be placed at all, which happens when the pod is host-networked, is
+reported as unplaced in the header rather than silently dropped.
+
+This reading is kept in a separate function from the one that builds the model,
+so that the model the browser produces still matches \texttt{build\_data.py}
+field for field, which is the property Section~\ref{sec:realrun} relies on.
+
+Selecting a pod opens a panel with tabs for its overview, CVEs, network issues,
+packets and Zeek records. Figure~\ref{fig:panel-pod} shows the panel for a pod
+that has two problems at once: it was expected to reach the ledger database on
+port 5432 but reached a different address, and that connection was never
+answered. The filter has been set to show only pods with network issues, which
+dims the rest of the graph. Figure~\ref{fig:panel-unknown} shows the same
+incident from the other end, selecting the unmatched address itself.
+
+\shot{panel-pod}{Detail panel for a pod, with the graph filtered to pods that
+have network issues. The panel lists the expectation that was violated, the
+unanswered connection, and the pod's connections with their TCP
+states.}{fig:panel-pod}
+
+The menu reads the files in the page rather than sending them anywhere. It
+contains a ZIP reader, a reader for \texttt{tar} and \texttt{tar.gz}, a parser
+for the subset of YAML that Kubernetes emits, and readers for \texttt{pcap}
+and \texttt{pcapng}, so a \texttt{must-gather} archive, an unpacked
+\texttt{must-gather} folder, a capture, a Zeek \texttt{conn.log} or a Trivy
+report can each be opened without \texttt{build\_data.py} being run first. A
+\texttt{data.json} written by the pipeline is still accepted, and remains the
+route for anything the page cannot read. An \texttt{sos} report arrives as
+\texttt{tar.xz}, which no browser can decompress, so for that case the page
+prints the command to unpack it rather than reading it.
+
+\subsection{First Run Against a Real Cluster}\label{sec:realrun}
+A full \texttt{must-gather} was collected on 17 December 2026 from an
+OpenShift 4.21 cluster running on AWS: six nodes, three control-plane and
+three worker, across 69 namespaces. The pipeline was run against it
+unmodified and completed without error, producing a model of 6 nodes, 131
+pods and 79 resolvable node and service addresses, drawn from 73 distinct
+container images. No editing of the archive was needed, which is the first
+part of criterion S1.
+
+The same archive, 24\,MB and 8,395 entries, was then opened directly in the
+front end. It read the 422 cluster files and produced the same 6 nodes, 131
+pods and 79 named addresses in 677\,ms in Chrome, and the model it built was
+byte-identical to the one \texttt{build\_data.py} produces from the same
+archive. The YAML parser was compared against PyYAML on 140 files taken from
+the archive and agreed on all 140. The capture readers were checked the same
+way: against \texttt{tshark} they produced identical values for all 17,239
+packet records of the sample capture, and the 914 TCP connections
+reconstructed from those packets matched \texttt{build\_data.py} exactly. The
+two implementations are therefore interchangeable on these inputs, which is
+what makes the browser route usable rather than merely available.
+
+\shot{real-cluster.png}{The 131-pod test cluster read straight from the
+\texttt{must-gather} archive in the browser, with no capture and no scan. The
+18 edges are the cluster's own connectivity probes: solid where they succeed,
+dashed where they fail. The three failed installer pods on
+\texttt{ip-10-0-3-90} are struck through with dashed red rings.}{fig:real}
+
+The archive was then seeded with faults to check that the tool finds what is
+there rather than only what it is told. Three of the cluster's own connectivity
+probes were failing: the \texttt{network-check-source} pod on node
+\texttt{ip-10-0-36-117} could not open a TCP connection to any of the three
+kube-apiserver endpoints on port 17697, with ten failures and one still-open
+outage each. These appear on the graph as three dashed edges leaving that one
+pod, against the 15 plain edges of the probes that were succeeding, which is
+the pattern a reader is meant to notice before reading any text. Three \texttt{installer} pods in
+\texttt{openshift-kube-controller-manager} had failed with exit code 1, and two
+operator pods had restarted five times. The front end found all eight without a
+capture, attributed seven of them to pods on the graph, and reported the eighth
+as unplaced because its pod is host-networked and therefore outside the model.
+Figure~\ref{fig:probe} shows the three probe failures in the panel of the pod
+that raised them. Setting the view filter to network issues reduces the 131
+pods to exactly those five.
+
+This is the first partial evidence for criterion~S5, which asks that at least
+five injected faults be found with the tool. Eight were found and five pods
+carry them, but the criterion is not yet met: it also requires the time taken
+to be recorded against the time taken by manual inspection, and these faults
+were already present in the archive rather than injected under a protocol that
+fixes what a fault is and when the clock starts. The controlled study remains
+the work of block~F in Table~\ref{tab:schedule}. What the run does establish is
+that the detection path exists and is exercised end to end, which was the risk
+that study would otherwise have discovered late.
+
+\shot{panel-probe.png}{The detail panel for the pod whose connectivity probes
+were failing, reached by clicking it on the graph. Each entry names the
+unreachable endpoint, the error class, and how many failures and outages were
+recorded.}{fig:probe}
+
+This also exposed a presentation fault of the tool's own. The header had read
+``0 critical $\cdot$ 0 high'', which reads as a clean bill of health, when in
+truth no scanner had run: a \texttt{must-gather} carries no vulnerability data
+at all. It now reads ``no image scan loaded'', and the same distinction is made
+wherever a count could be mistaken for a result. Reporting the absence of
+evidence as evidence of absence is the single most misleading thing a security
+view can do, and it is worth more than the feature it displaces.
+
+Two further things about that run are worth recording. The first is that the
+archive contains 269 pods and the model contains 131 of them. Ninety-five pods, 35\%
+of the total, run with \texttt{hostNetwork} and are excluded because they
+share the node's address and their traffic cannot be told apart from the
+node's; a further 43 had already completed. On this cluster, therefore, fewer
+than half of the pods can be attributed from a capture at all. That figure is
+a direct, quantified answer to part of RQ1, and it is larger than anticipated
+because platform components are disproportionately host-networked.
+
+The second is that this cluster carries no user workload: all 69 namespaces
+are platform namespaces. The traffic capture and the deployment of a
+deliberately simple application, which together make the expected-connections
+rules and the fault injection meaningful, are still outstanding and remain the
+next task in block~C of Table~\ref{tab:schedule}.
+
+\subsection{Limitations of the Current Prototype}\label{sec:limits}
+The prototype has been exercised on artificial sample data, on a single
+capture, and on the real \texttt{must-gather} described above; it has not yet
+been run on a capture and a cluster archive taken together from the same
+cluster. The known limitations are:
+\begin{itemize}
+  \item A green ring still means no CVEs were loaded for that pod, not that the
+  pod is safe. The header now says which of the two it is, but the ring colour
+  on its own cannot, and a per-pod marker for ``not scanned'' is still needed.
+  \item Host-network and completed pods are excluded, so their traffic appears
+  as unattributed. On the cluster measured in Section~\ref{sec:realrun} this
+  accounts for 138 of 269 pods. It also means a recorded fault belonging to
+  such a pod has nothing on the graph to attach to; these are counted as
+  unplaced in the header, which reports them but does not show them in context.
+  \item Faults are read from the connectivity probes and from pod status only.
+  Cluster events, which record a great deal more, are not yet read, and neither
+  are the operator conditions that summarise component health.
+  \item Pod IP reuse is not handled: the pod list is treated as valid for the
+  whole capture.
+  \item Traffic captured before address translation shows the Service address
+  and after it the pod address; both are resolved, but the tool does not yet
+  reconcile the two views of one connection.
+  \item Retention is capped at 20,000 packets and Zeek rows, which is adequate
+  for a demonstration and not for the scale target in S6. This is what Phase~3
+  addresses.
+  \item The whole data set is loaded into the browser, which is the main reason
+  for moving to a database and an API in Phase~2. Reading the archive in the
+  page as well does not change that: the limit is the size of the model held
+  in memory, not where it was built.
+  \item An \texttt{sos} report is distributed as \texttt{tar.xz} and no browser
+  can decompress xz, so it has to be unpacked with an external command before
+  anything inside it can be read in the page.
+\end{itemize}
+These are recorded here because several of them are findings for RQ1 rather
+than merely defects: they describe where capture data stops being sufficient to
+reconstruct the topology on its own.
+
+% ===========================================================================
+\chapter{Project Plan}\label{ch:plan}
+
+\section{Phases}
+The work is organised into three phases. Each ends in something that runs, so
+that an overrun reduces scope rather than leaving nothing to demonstrate.
+
+\begin{longtable}{@{}p{0.09\textwidth}p{0.26\textwidth}p{0.37\textwidth}p{0.20\textwidth}@{}}
+\caption{The three project phases.}\label{tab:phases}\\
+\toprule
+\textbf{Phase} & \textbf{Title} & \textbf{Work} & \textbf{Status} \\ \midrule
+\endfirsthead
+\caption[]{The three project phases (continued).}\\
+\toprule
+\textbf{Phase} & \textbf{Title} & \textbf{Work} & \textbf{Status} \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & Prototype and data pipeline & Ingestion of \texttt{must-gather}, pcap,
+Zeek and Trivy into one model, in Python and in the browser; browser front end
+with menu, topology, CVE overlay and drill-down; CVE feed to traffic patterns.
+& Prototype complete; both routes parse a real \texttt{must-gather}; real
+traffic capture outstanding \\
+2 & Graph back end & Neo4j data model, loader and Cypher queries behind an API;
+front end moved onto the API; trials of the comparison tools. & Planned \\
+3 & Analysis engine and evaluation & Rust engine running Zeek, Suricata and
+\texttt{tshark}, joined on Community ID; capture reduction; fault-injection
+evaluation and write-up. & Planned \\
+\end{longtable}
+
+\section{Schedule}\label{sec:schedule}
+The schedule is expressed as blocks of time with a milestone at the end of
+each. Dates are indicative and are to be aligned with the official final year
+project calendar.
+
+\begin{longtable}{@{}p{0.07\textwidth}p{0.17\textwidth}p{0.07\textwidth}p{0.36\textwidth}p{0.23\textwidth}@{}}
+\caption{Blocks of time and milestones.}\label{tab:schedule}\\
+\toprule
+\textbf{Block} & \textbf{Dates} & \textbf{Phase} & \textbf{Work} & \textbf{Milestone} \\ \midrule
+\endfirsthead
+\caption[]{Blocks of time and milestones (continued).}\\
+\toprule
+\textbf{Block} & \textbf{Dates} & \textbf{Phase} & \textbf{Work} & \textbf{Milestone} \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+A & Sep to Oct 2026 & 1 & Problem definition, literature review, choice of
+analysers and capture method. & M1 Scope and research questions agreed \\
+B & Nov to Dec 2026 & 1 & \texttt{build\_data.py} pipeline and
+\texttt{topology.html} front end; sample data set. & M2 Prototype runs end to
+end on sample data \emph{(met, 12 Dec 2026)} \\
+C & Dec 2026 to Jan 2027 & 1 & \texttt{must-gather} from the test cluster
+\emph{(collected 17 Dec 2026)}; deploy a sample workload and capture its
+traffic; first run on real data \emph{(cluster half done)}; Report One. &
+M3 Report One submitted; prototype validated against one real namespace with
+traffic \\
+D & Jan to Feb 2027 & 2 & Neo4j data model and loader; study of Cartography and
+KubeHound; trials of Network Observability, ACS and Kubeshark. & M4 Cluster and
+flow data queryable in Neo4j; comparison table confirmed \\
+E & Feb to Mar 2027 & 2 & API over the graph; front end moved onto it; drill-down
+to packets on demand. & M5 Front end runs against the API rather than a JSON
+file \\
+F & Mar to Apr 2027 & 3 & Rust engine: subprocess orchestration, parsers,
+Community ID join, Suricata alerts, capture reduction. & M6 One capture
+processed by the Rust engine with all three analysers joined \\
+G & Apr 2027 & 3 & Fault-injection study; scale tests; results and analysis. &
+M7 Six faults diagnosed with and without the tool; timings recorded \\
+H & Apr to May 2027 & 3 & Final report, demonstration, hand-over documentation. &
+M8 Final report submitted and project demonstrated \\
+\end{longtable}
+
+Blocks C and D overlap deliberately: the tool trials needed to confirm
+Table~\ref{tab:compare} do not depend on the Neo4j work and can absorb slack.
+The critical path runs through the Rust engine in block F, which is why the
+Python pipeline is kept working throughout; if F slips, the evaluation in block
+G runs against the Python pipeline instead and the Rust engine becomes a
+partial deliverable rather than a blocker.
+
+\section{Deliverables}
+\begin{longtable}{@{}p{0.12\textwidth}p{0.82\textwidth}@{}}
+\caption{Deliverables by milestone.}\label{tab:deliverables}\\
+\toprule
+\textbf{Milestone} & \textbf{Deliverable} \\ \midrule
+\endfirsthead
+\caption[]{Deliverables by milestone (continued).}\\
+\toprule
+\textbf{Milestone} & \textbf{Deliverable} \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+M2 & \texttt{build\_data.py}, \texttt{topology.html},
+\texttt{cve\_pattern\_generator.sh}, sample data set, README. \\
+M3 & This report; a \texttt{data.json} built from a real namespace; a record of
+where the attribution failed. \\
+M4 & Neo4j schema, loader and a set of Cypher queries including the exposure
+ranking. \\
+M5 & API service and the front end running against it. \\
+M6 & Rust engine binary and its parser tests. \\
+M7 & Fault-injection scripts, timing data and charts. \\
+M8 & Final report, demonstration, installation and usage documentation. \\
+\end{longtable}
+
+\section{Supervisor Feedback and Response}
+Feedback received on the draft of this report, and the action taken, is
+recorded in Table~\ref{tab:feedback}.
+
+\begin{longtable}{@{}p{0.42\textwidth}p{0.52\textwidth}@{}}
+\caption{Supervisor feedback and the resulting changes.}\label{tab:feedback}\\
+\toprule
+\textbf{Feedback} & \textbf{Action taken} \\ \midrule
+\endfirsthead
+\caption[]{Supervisor feedback (continued).}\\
+\toprule
+\textbf{Feedback} & \textbf{Action taken} \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+The phases belong in a project plan, with blocks of time and milestones, rather
+than as a list inside the methodology. & The phases moved to
+Chapter~\ref{ch:plan}; Table~\ref{tab:schedule} gives eight blocks of time,
+each with dates and a milestone, and Table~\ref{tab:deliverables} gives the
+deliverable for each milestone. \\
+Four phases are too many; use three. & The former Phase~3 (analysis engine) and
+Phase~4 (evaluation) are combined into a single Phase~3, and the console plugin
+is recorded as a possible extension rather than as a phase.
+See Table~\ref{tab:phases}. \\
+The report needs a motivation section. & Added as Section~1.2, setting out why
+the manual join between captures, cluster data and scan results is costly and
+why severity alone is a poor way to order patching. \\
+\end{longtable}
+
+\section{Version Control and Code Management}
+The code is kept in a Git repository and pushed to a remote at least weekly, so
+that a machine failure costs at most a week. Each phase is developed on its own
+branch and merged when it runs end to end. Two kinds of data set are committed
+alongside it: the made-up sample data, and the archives collected from the
+disposable test cluster described in Section~\ref{sec:realrun}, which carries
+no real workload and no real traffic and so can be published with the code.
+Having a real archive in the repository matters for the join tests in
+Table~\ref{tab:tests}, which would otherwise run only against fixtures the
+author wrote. Captures or archives from any other cluster would be excluded,
+because they can contain credentials and personal data in cleartext. The
+report is written in \LaTeX{} in Overleaf, which keeps its own history.
+
+\section{Test Plan}
+\begin{longtable}{@{}p{0.22\textwidth}p{0.72\textwidth}@{}}
+\caption{Test plan.}\label{tab:tests}\\
+\toprule
+\textbf{Level} & \textbf{Approach} \\ \midrule
+\endfirsthead
+\caption[]{Test plan (continued).}\\
+\toprule
+\textbf{Level} & \textbf{Approach} \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+Parser tests & Each input parser is tested against small fixture files,
+including malformed ones, since the inputs are produced by other programs and
+cannot be assumed well formed. The browser readers are additionally compared
+against the Python ones, and against \texttt{tshark} and PyYAML, on the same
+files. \\
+Join tests & A fixture cluster and capture with a known correct answer; the
+generated model is compared field by field. \\
+Edge cases & Recycled pod IPs, Service address translation, host-network pods,
+pods with no capture traffic, and scan reports that match no pod. \\
+Scale tests & Captures of increasing size up to at least 1\,GB, recording run
+time, peak memory and the data discarded by each reduction step. \\
+End-to-end & The fault-injection study in Section~\ref{sec:validate}, which is
+both the evaluation and the broadest functional test. \\
+\end{longtable}
+
+% ===========================================================================
+\chapter{Results}\label{ch:results}
+
+This chapter records what has been established so far. The evaluation results
+that answer RQ2 and RQ3 are produced in blocks F and G of
+Table~\ref{tab:schedule} and will be reported in the final report.
+
+\textbf{The join works end to end.} The Phase~1 pipeline takes a
+\texttt{must-gather}, a capture, a Zeek \texttt{conn.log} and a set of Trivy
+reports, and produces a single model in which every flow endpoint is either a
+named pod, a named service or an explicit unknown, and every pod carries the
+CVEs of the images it runs. That the four sources can be joined at all, with no
+manual correlation by the user, is the first result and the precondition for
+everything else.
+
+\textbf{The combined view surfaces findings that neither source shows alone.}
+In the sample data of Figure~\ref{fig:prototype}, the payments pod is marked
+both for its CVEs and for a connection that went to an address matching no pod
+and was never answered. In a packet analyser that incident is two rows of
+unexplained traffic to \texttt{10.244.3.19}; in a scanner it is two CVE
+entries; neither shows that the vulnerable workload is the one behaving
+unexpectedly. Figures~\ref{fig:panel-pod} and~\ref{fig:panel-unknown} show the
+same incident reached from each end of the connection.
+
+\textbf{The pipeline handles a real cluster archive unmodified.} Run against
+the \texttt{must-gather} of 17 December 2026 from a six-node OpenShift 4.21
+cluster, it produced 6 nodes, 131 pods, 73 container images and 79 resolvable
+addresses across 69 namespaces, with no editing of the archive and no error
+(Section~\ref{sec:realrun}). The front end reads the same archive in the page
+in 677\,ms and builds a byte-identical model, so nothing has to be prepared
+before the prototype can show something. The parsing half of the problem is
+therefore settled on real input, not only on fixtures, and settled twice in
+two independent implementations that agree.
+
+\textbf{A measured limit on attributability.} That same run quantified how
+much of a real cluster a capture can account for: 131 of 269 pods. Ninety-five
+are host-networked and so indistinguishable from their node in a capture, and
+43 had completed. This is the first numeric result for RQ1, and it argues that
+any claim to reconstruct ``the'' topology of a cluster from packets has to be
+qualified by how much of that cluster is addressable in the first place.
+
+\textbf{Reconstruction has identifiable limits.} The cases in
+Section~\ref{sec:limits}, particularly Service address translation and pod IP
+reuse, are the boundary of what a capture plus a point-in-time pod list can
+reconstruct. These are the beginnings of an answer to RQ1 and set the agenda
+for the Phase~2 data model, which has to represent time rather than a single
+snapshot.
+
+\textbf{A CVE feed can be turned into traffic patterns, within narrow
+bounds, and the structured field beats the prose.} The generator described in
+Section~\ref{sec:cvefeed} produced detection patterns for 285 of 1,000 Red
+Hat CVE records, of which 203 carry a literal payload signature and 82 are
+heuristics about the shape of traffic. The ceiling is itself the result: the
+CWE classes that carry a recognisable payload signature are a minority of
+those in a general CVE feed, and most records describe memory-safety faults
+that no payload regular expression will catch. Equally useful is how the
+figure was reached. Successive versions scored 8.3\%, then 12.8\% by widening
+the hand-written description patterns, then 28.5\% by classifying on the CWE
+field instead, which now accounts for 284 of the 285. Matching the structured
+classification rather than the English description was worth more than all the
+prose patterns put together, and it corrected a record that the prose had
+labelled wrongly. The idea is worth keeping as a narrow supplement to Suricata
+rather than as a general detection mechanism.
+
+\textbf{Not yet established.} No traffic has been captured from the real
+cluster, so the flow half of the model has been exercised only on sample and
+public data; no user workload has been deployed, so the expected-connections
+rules and the fault injection are untested in a real setting; no timing
+comparison against manual inspection has been made; no capture larger than the
+sample has been processed; and the comparison in Table~\ref{tab:compare}
+rests on documentation rather than on hands-on trials.
+
+% ===========================================================================
+\chapter{Discussion}
+
+The review in Chapter~\ref{ch:sota} suggests the contribution of this project
+is narrower than ``a network visualisation tool'' and more defensible as a
+result. Each individual capability already exists somewhere: Network
+Observability has the topology \cite{redhat-netobserv}, Advanced Cluster
+Security has the network graph and the CVE data \cite{rhacs-demo,redhat-rhacs},
+Kubeshark has pod-aware packet detail \cite{kubeshark-l7}, and Wireshark has
+the packets \cite{wireshark}. What none of the reviewed sources describes is
+the combination applied offline to files that were collected by someone else,
+with nothing installed on the cluster. That is the claim being tested, and
+Table~\ref{tab:compare} is the form in which it will be confirmed or withdrawn
+once the tools have been trialled directly.
+
+The prototype also exposed where the difficulty actually lies. It is not in
+parsing: the analysers and the cluster data are all well-structured input. It
+is in attribution. An IP address identifies a pod only for a window of time and
+only if the traffic was observed on the right side of any address translation
+(Section~\ref{sec:k8snet}). The honest version of RQ1 is therefore not whether
+the topology can be reconstructed but under which collection conditions it can,
+and the limitations in Section~\ref{sec:limits} are the first part of that
+answer. This has a direct consequence for Phase~2: a graph of a single snapshot
+is not enough, and representing time is a design question rather than an
+implementation detail.
+
+A risk worth stating early concerns the evaluation. The fault-injection study
+measures the author diagnosing faults the author injected, which is a weak
+design for a claim about other engineers. It is still worth running, because a
+large difference in time to diagnosis is informative even from one participant,
+but the result will be reported as an indication rather than as evidence of
+generalisable benefit, and the threat to validity will be stated in the final
+report rather than buried.
+
+% ===========================================================================
+\chapter{Conclusions}\label{ch:conclusions}
+
+The problem this project addresses is real and specific: the evidence needed to
+diagnose a network fault in OpenShift, or to decide which workload to patch
+first, exists in three separate places and is joined by hand. The review in
+Chapter~\ref{ch:sota} found tools covering each part and none, in the sources
+reviewed, covering the combination offline and without installing anything on
+the cluster.
+
+The Phase~1 prototype shows that the join is achievable with existing inputs:
+cluster state, a capture, Zeek logs and a scanner report become one model and
+one view, in which a pod's traffic, its failed connections and its known
+vulnerabilities are visible together and can be followed down to individual
+packets. The work also identified where the approach has real limits, in
+address translation and in the reuse of pod IP addresses over time, and those
+limits now shape the Phase~2 data model rather than being discovered late.
+
+A first run against a real cluster archive, a six-node OpenShift 4.21
+installation, confirmed that the cluster half of the input needs no special
+handling, and put a number on the main constraint: only 131 of its 269 pods
+can be attributed from a capture at all, because 95 of them share their node's
+address. Stating that limit with a figure attached is more useful than
+claiming the topology can simply be reconstructed.
+
+What remains is to capture real traffic alongside that cluster state, to move
+the model into a graph database so that exposure questions can be asked as
+queries, to
+replace the Python pipeline with an engine that can handle captures at a
+realistic scale, and to measure whether the combined view actually shortens
+time to diagnosis. Those are blocks C to H of Table~\ref{tab:schedule}, and
+they are what the final report will answer.
+
+% ===========================================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Bibliography}
+
+\bibitem{tcpdump} The Tcpdump Group, \emph{tcpdump and libpcap}.
+\url{https://www.tcpdump.org/}
+
+\bibitem{wireshark} Wireshark Foundation, \emph{tshark(1) manual page}.
+\url{https://www.wireshark.org/docs/man-pages/tshark.html}
+
+\bibitem{zeek} The Zeek Project, \emph{Zeek Documentation}.
+\url{https://docs.zeek.org/en/master/}
+
+\bibitem{suricata} Open Information Security Foundation, \emph{Suricata User
+Guide}. \url{https://docs.suricata.io/en/latest/}
+
+\bibitem{communityid} Corelight, \emph{Community ID Flow Hashing
+Specification}. \url{https://github.com/corelight/community-id-spec}
+
+\bibitem{k8s-net} The Kubernetes Authors, \emph{Services, Load Balancing, and
+Networking}, Kubernetes documentation.
+\url{https://kubernetes.io/docs/concepts/services-networking/}
+
+\bibitem{cni} CNI contributors, \emph{Container Network Interface
+Specification}. \url{https://github.com/containernetworking/cni}
+
+\bibitem{ovnk} OVN-Kubernetes contributors, \emph{ovn-kubernetes}.
+\url{https://github.com/ovn-org/ovn-kubernetes}
+
+\bibitem{trivy} Aqua Security, \emph{Trivy}. \url{https://trivy.dev/}
+
+\bibitem{cvss} FIRST, \emph{Common Vulnerability Scoring System v3.1:
+Specification Document}.
+\url{https://www.first.org/cvss/v3.1/specification-document}
+
+\bibitem{redhat-secdata} Red Hat, \emph{Red Hat Security Data API}, version
+1.0 documentation.
+\url{https://access.redhat.com/documentation/en-us/red_hat_security_data_api/1.0}
+
+\bibitem{cwe} MITRE, \emph{Common Weakness Enumeration}.
+\url{https://cwe.mitre.org/}
+
+\bibitem{neo4j} Neo4j, \emph{Cypher Manual}.
+\url{https://neo4j.com/docs/cypher-manual/current/introduction/}
+
+\bibitem{rust} The Rust Project, \emph{Rust Programming Language}.
+\url{https://www.rust-lang.org/}
+
+\bibitem{redhat-mustgather} Red Hat, \emph{Gathering data about your cluster},
+OpenShift Container Platform 4.18 documentation (Support).
+\url{https://docs.redhat.com/en/documentation/openshift_container_platform/4.18/html/support/gathering-cluster-data}
+
+\bibitem{redhat-ksniff} Red Hat, \emph{Packet capture inside Pod using community
+ksniff with OpenShift 4}, Red Hat Customer Portal, 2021.
+\url{https://access.redhat.com/articles/5436111}
+
+\bibitem{ksniff} E.~Drucker, \emph{ksniff}, project repository.
+\url{https://github.com/eldadru/ksniff}
+
+\bibitem{redhat-plugins} Red Hat, \emph{Dynamic plugins}, OpenShift Container
+Platform 4.11 documentation (Web console).
+\url{https://docs.redhat.com/en/documentation/openshift_container_platform/4.11/html/web_console/dynamic-plugins}
+
+\bibitem{redhat-netobserv} Red Hat, \emph{Network Observability}, OpenShift
+Container Platform 4.21 documentation.
+\url{https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/observability/network_observability/index}
+
+\bibitem{redhat-netobserv-cli} Red Hat, \emph{Network Observability CLI},
+OpenShift Container Platform 4.18 documentation.
+\url{https://docs.redhat.com/en/documentation/openshift_container_platform/4.18/html/network_observability/network-observability-cli}
+
+\bibitem{redhat-rhacs} Red Hat, \emph{Managing vulnerabilities}, Red Hat
+Advanced Cluster Security for Kubernetes 4.6 documentation.
+\url{https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.6/html/operating/managing-vulnerabilities}
+
+\bibitem{rhacs-demo} Red Hat Demo Platform, \emph{Module 06: Network graph},
+RHACS demonstration guide.
+\url{https://rhpds.github.io/rhacs-demo/modules/06-network-graph.html}
+
+\bibitem{cartography} Cartography contributors, \emph{Cartography}, project
+README. \url{https://github.com/cartography-cncf/cartography}
+
+\bibitem{kubehound} Datadog, \emph{KubeHound}. \url{https://kubehound.io/}
+
+\bibitem{pelofske} E.~Pelofske, L.~M. Liebrock and V.~Urias, \emph{Cybersecurity
+Threat Hunting and Vulnerability Analysis Using a Neo4j Graph Database of Open
+Source Intelligence}, arXiv:2301.12013.
+\url{https://arxiv.org/abs/2301.12013}
+
+\bibitem{soldani} J.~Soldani and A.~Brogi, \emph{Anomaly Detection and Failure
+Root Cause Analysis in (Micro)Service-Based Cloud Applications: A Survey}, ACM
+Computing Surveys 55(3), 2022. \url{https://arxiv.org/abs/2105.12378}
+
+\bibitem{bufalino} J.~Bufalino, J.~L. Martin-Navarro, M.~Di~Francesco and
+T.~Aura, \emph{Inside Job: Defending Kubernetes Clusters Against Network
+Misconfigurations}, arXiv:2506.21134, 2025.
+\url{https://arxiv.org/abs/2506.21134}
+
+\bibitem{kubeshark-l7} Kubeshark, \emph{L4 to L7 \& PCAP Viewer},
+documentation. \url{https://docs.kubeshark.com/en/v2/l4_to_l7}
+
+\bibitem{kubeshark-offline} Kubeshark, \emph{Traffic Recording \& Offline
+Analysis}, documentation. \url{https://docs.kubeshark.co/en/cloud_forensics}
+
+\end{thebibliography}
+
+% ===========================================================================
+\appendix
+\chapter{Additional Material}
+
+\section{Prototype Screenshots}
+\shot{panel-unknown}{The same incident selected from the other end: the
+unmatched address \texttt{10.244.3.19}, showing the inbound connection from the
+payments pod, the expectation it violated and its TCP
+state.}{fig:panel-unknown}
+
+\section{Building the Input}
+The commands below are the ones used to produce the data for the prototype. The
+first collects the namespace, the second captures traffic on a node, the third
+summarises it with Zeek, and the fourth scans an image.
+
+\begin{quote}\ttfamily\small
+oc adm inspect ns/bank --dest-dir=./mg \\
+oc debug node/worker-2 \\
+\ \ \ \ \# then, in the debug shell: \\
+\ \ \ \ tcpdump -nn -i any -w /host/tmp/w2.pcap \\
+zeek -C -r w2.pcap \\
+trivy image --format json -o scan1.json IMAGE
+\end{quote}
+
+\noindent The pipeline is then run over the collected files:
+
+\begin{quote}\ttfamily\small
+python3 build\_data.py --must-gather mg -n bank \textbackslash \\
+\ \ --pcap w2.pcap --zeek conn.log \textbackslash \\
+\ \ --trivy scan1.json --trivy scan2.json \textbackslash \\
+\ \ --expected expected.json
+\end{quote}
+
+\noindent \texttt{--list-images} prints the images that need scanning, so that
+the Trivy step can be driven from the pod list rather than written out by hand.
+
+\noindent The same collected files can instead be given to the front end's
+menu, which reads them in the page and skips this step. The pipeline is still
+the route for an \texttt{sos} report, which is compressed with xz, and for
+\texttt{--list-images}.
+
+\noindent The CVE feed and its patterns are produced separately:
+
+\begin{quote}\ttfamily\small
+./cve\_pattern\_generator.sh \\
+\ \ \ \ \# writes network\_cves.json and cve\_patterns.txt
+\end{quote}
+
+\noindent Each line of \texttt{cve\_patterns.txt} has the form
+\texttt{TYPE|CVE|severity|regex}, where \texttt{TYPE} is the weakness class
+(\texttt{SQL\_INJECTION}, \texttt{PATH\_TRAVERSAL}, \texttt{SSRF} and so on)
+derived from the CWE field of the record.
+
+\section{Generated Model}
+\texttt{data.json} contains: \texttt{nodes} (name, internal IP, roles);
+\texttt{pods} (namespace-qualified id, node, pod IP, phase, restart count,
+images and image digests); \texttt{names} (a map from IP to node or service
+name); \texttt{cves} (one entry per pod and CVE, with severity, package,
+installed and fixed versions); \texttt{flows} (source, destination,
+destination port, protocol, connection count, bytes and a tally of connection
+states); \texttt{packets} (timestamp, addresses, ports, length, protocol and
+summary); \texttt{zeek} (the \texttt{conn.log} records that involve a known
+pod); and \texttt{expected} (the expanded rules).
+
+\end{document}

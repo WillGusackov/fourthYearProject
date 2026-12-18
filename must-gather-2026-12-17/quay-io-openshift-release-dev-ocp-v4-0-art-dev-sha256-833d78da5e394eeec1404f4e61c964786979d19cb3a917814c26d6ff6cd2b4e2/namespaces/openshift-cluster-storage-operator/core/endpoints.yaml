@@ -1,0 +1,90 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:14Z"
+    creationTimestamp: "2026-12-17T13:29:11Z"
+    labels:
+      app: cluster-storage-operator-metrics
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: cluster-storage-operator-metrics
+    namespace: openshift-cluster-storage-operator
+    resourceVersion: "7764"
+    uid: b8a9bc5f-6e73-4252-aeb2-42fef169f542
+  subsets:
+  - addresses:
+    - ip: 10.128.0.34
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: cluster-storage-operator-6857d766fc-cs774
+        namespace: openshift-cluster-storage-operator
+        uid: 13eafc34-a90c-4b62-9295-4f212f287c81
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:14Z"
+    creationTimestamp: "2026-12-17T13:28:52Z"
+    labels:
+      app: csi-snapshot-controller-operator
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: csi-snapshot-controller-operator-metrics
+    namespace: openshift-cluster-storage-operator
+    resourceVersion: "7755"
+    uid: 81bc0b5f-e302-4430-a2ac-e5d4e38c8a97
+  subsets:
+  - addresses:
+    - ip: 10.128.0.16
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: csi-snapshot-controller-operator-7ccffd9c66-vwql8
+        namespace: openshift-cluster-storage-operator
+        uid: 6f9fdb21-6cd8-4c21-b8eb-d0da57e7cb60
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42194"

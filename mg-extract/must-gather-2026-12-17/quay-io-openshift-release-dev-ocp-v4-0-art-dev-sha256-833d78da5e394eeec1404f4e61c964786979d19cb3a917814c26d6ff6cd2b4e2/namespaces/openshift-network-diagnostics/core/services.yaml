@@ -1,0 +1,119 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      include.release.openshift.io/self-managed-high-availability: "true"
+    creationTimestamp: "2026-12-17T13:30:42Z"
+    labels:
+      app: network-check-source
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:include.release.openshift.io/self-managed-high-availability: {}
+          f:labels:
+            f:app: {}
+          f:ownerReferences:
+            k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+        f:spec:
+          f:clusterIP: {}
+          f:ports:
+            k:{"port":17698,"protocol":"TCP"}:
+              .: {}
+              f:name: {}
+              f:port: {}
+              f:targetPort: {}
+          f:selector: {}
+          f:type: {}
+      manager: cluster-network-operator/operconfig
+      operation: Apply
+      time: "2026-12-17T13:30:42Z"
+    name: network-check-source
+    namespace: openshift-network-diagnostics
+    ownerReferences:
+    - apiVersion: operator.openshift.io/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Network
+      name: cluster
+      uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+    resourceVersion: "3806"
+    uid: 6132565c-f8cb-49be-9b90-90cc9245a374
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: check-endpoints
+      port: 17698
+      protocol: TCP
+      targetPort: 17698
+    selector:
+      app: network-check-source
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-12-17T13:30:43Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:ownerReferences:
+            k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+        f:spec:
+          f:ports:
+            k:{"port":80,"protocol":"TCP"}:
+              .: {}
+              f:port: {}
+              f:protocol: {}
+              f:targetPort: {}
+          f:selector: {}
+      manager: cluster-network-operator/operconfig
+      operation: Apply
+      time: "2026-12-17T13:30:43Z"
+    name: network-check-target
+    namespace: openshift-network-diagnostics
+    ownerReferences:
+    - apiVersion: operator.openshift.io/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Network
+      name: cluster
+      uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+    resourceVersion: "3841"
+    uid: dbecb79f-321f-4056-be31-ec09eecf55e6
+  spec:
+    clusterIP: 172.30.199.221
+    clusterIPs:
+    - 172.30.199.221
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: network-check-target
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: ServiceList
+metadata:
+  resourceVersion: "42332"

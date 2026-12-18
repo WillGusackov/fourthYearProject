@@ -1,0 +1,109 @@
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  annotations:
+    include.release.openshift.io/hypershift: "true"
+    include.release.openshift.io/ibm-cloud-managed: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+    include.release.openshift.io/single-node-developer: "true"
+    openshift.io/image.dockerRepositoryCheck: "2026-12-17T13:45:39Z"
+  creationTimestamp: "2026-12-17T13:45:33Z"
+  generation: 2
+  managedFields:
+  - apiVersion: image.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:include.release.openshift.io/hypershift: {}
+          f:include.release.openshift.io/ibm-cloud-managed: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:include.release.openshift.io/single-node-developer: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec:
+        f:tags:
+          .: {}
+          k:{"name":"9.6.20261104-0"}:
+            .: {}
+            f:annotations: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+              f:scheduled: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"latest"}:
+            .: {}
+            f:annotations: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+              f:scheduled: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:45:33Z"
+  name: driver-toolkit
+  namespace: openshift
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    controller: true
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "21056"
+  uid: a1a5b018-2fc9-456c-8693-a27f64124d93
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+  - annotations: null
+    from:
+      kind: DockerImage
+      name: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a2d56f856ca150744813f444cdd8ea70fc1cb2fe070582a9b4aebe8048936618
+    generation: 2
+    importPolicy:
+      importMode: PreserveOriginal
+      scheduled: true
+    name: 9.6.20261104-0
+    referencePolicy:
+      type: Source
+  - annotations: null
+    from:
+      kind: DockerImage
+      name: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a2d56f856ca150744813f444cdd8ea70fc1cb2fe070582a9b4aebe8048936618
+    generation: 2
+    importPolicy:
+      importMode: PreserveOriginal
+      scheduled: true
+    name: latest
+    referencePolicy:
+      type: Source
+status:
+  dockerImageRepository: image-registry.openshift-image-registry.svc:5000/openshift/driver-toolkit
+  tags:
+  - items:
+    - created: "2026-12-17T13:45:39Z"
+      dockerImageReference: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a2d56f856ca150744813f444cdd8ea70fc1cb2fe070582a9b4aebe8048936618
+      generation: 2
+      image: sha256:a2d56f856ca150744813f444cdd8ea70fc1cb2fe070582a9b4aebe8048936618
+    tag: 9.6.20261104-0
+  - items:
+    - created: "2026-12-17T13:45:39Z"
+      dockerImageReference: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a2d56f856ca150744813f444cdd8ea70fc1cb2fe070582a9b4aebe8048936618
+      generation: 2
+      image: sha256:a2d56f856ca150744813f444cdd8ea70fc1cb2fe070582a9b4aebe8048936618
+    tag: latest

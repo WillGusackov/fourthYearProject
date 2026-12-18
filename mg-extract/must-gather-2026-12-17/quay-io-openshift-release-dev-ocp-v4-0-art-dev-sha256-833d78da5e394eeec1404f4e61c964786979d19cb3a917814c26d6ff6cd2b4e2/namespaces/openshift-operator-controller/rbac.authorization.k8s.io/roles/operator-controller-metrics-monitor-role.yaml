@@ -1,0 +1,41 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  annotations:
+    olm.operatorframework.io/feature-set: experimental
+  creationTimestamp: "2026-12-17T13:32:07Z"
+  labels:
+    app.kubernetes.io/name: operator-controller
+    app.kubernetes.io/part-of: olm
+  managedFields:
+  - apiVersion: rbac.authorization.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:olm.operatorframework.io/feature-set: {}
+        f:labels:
+          .: {}
+          f:app.kubernetes.io/name: {}
+          f:app.kubernetes.io/part-of: {}
+      f:rules: {}
+    manager: cluster-olm-operator
+    operation: Update
+    time: "2026-12-17T13:32:07Z"
+  name: operator-controller-metrics-monitor-role
+  namespace: openshift-operator-controller
+  resourceVersion: "7226"
+  uid: 1932cbe2-1f77-4dcb-b166-4d0d0dda76b5
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch

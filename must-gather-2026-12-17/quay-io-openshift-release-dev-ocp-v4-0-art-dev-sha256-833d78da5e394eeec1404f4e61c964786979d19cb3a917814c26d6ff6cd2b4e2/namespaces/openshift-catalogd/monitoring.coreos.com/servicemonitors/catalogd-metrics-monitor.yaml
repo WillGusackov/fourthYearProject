@@ -1,0 +1,57 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  annotations:
+    olm.operatorframework.io/feature-set: experimental
+  creationTimestamp: "2026-12-17T13:32:06Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/name: catalogd
+    app.kubernetes.io/part-of: olm
+    openshift.io/cluster-monitoring: "true"
+  managedFields:
+  - apiVersion: monitoring.coreos.com/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:olm.operatorframework.io/feature-set: {}
+        f:labels:
+          .: {}
+          f:app.kubernetes.io/name: {}
+          f:app.kubernetes.io/part-of: {}
+          f:openshift.io/cluster-monitoring: {}
+      f:spec:
+        .: {}
+        f:endpoints: {}
+        f:namespaceSelector:
+          .: {}
+          f:matchNames: {}
+        f:selector: {}
+    manager: cluster-olm-operator
+    operation: Update
+    time: "2026-12-17T13:32:06Z"
+  name: catalogd-metrics-monitor
+  namespace: openshift-catalogd
+  resourceVersion: "7159"
+  uid: 17685dc8-a2f7-4795-a2d1-540599e88274
+spec:
+  endpoints:
+  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+    interval: 30s
+    path: /metrics
+    port: metrics
+    scheme: https
+    tlsConfig:
+      caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+      certFile: /etc/prometheus/secrets/metrics-client-certs/tls.crt
+      keyFile: /etc/prometheus/secrets/metrics-client-certs/tls.key
+      serverName: catalogd-service.openshift-catalogd.svc
+  namespaceSelector:
+    matchNames:
+    - openshift-catalogd
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: catalogd

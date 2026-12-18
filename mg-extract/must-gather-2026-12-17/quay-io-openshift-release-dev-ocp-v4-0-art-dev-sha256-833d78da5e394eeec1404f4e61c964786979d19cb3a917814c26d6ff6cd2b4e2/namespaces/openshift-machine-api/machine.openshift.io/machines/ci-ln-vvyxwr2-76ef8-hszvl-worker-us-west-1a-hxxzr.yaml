@@ -1,0 +1,248 @@
+---
+apiVersion: machine.openshift.io/v1beta1
+kind: Machine
+metadata:
+  annotations:
+    machine.openshift.io/instance-state: running
+  creationTimestamp: "2026-12-17T13:34:01Z"
+  finalizers:
+  - machine.machine.openshift.io
+  generateName: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a-
+  generation: 2
+  labels:
+    machine.openshift.io/cluster-api-cluster: ci-ln-vvyxwr2-76ef8-hszvl
+    machine.openshift.io/cluster-api-machine-role: worker
+    machine.openshift.io/cluster-api-machine-type: worker
+    machine.openshift.io/cluster-api-machineset: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+    machine.openshift.io/instance-type: m6a.xlarge
+    machine.openshift.io/interruptible-instance: ""
+    machine.openshift.io/region: us-west-1
+    machine.openshift.io/zone: us-west-1a
+  managedFields:
+  - apiVersion: machine.openshift.io/v1beta1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:generateName: {}
+        f:labels:
+          .: {}
+          f:machine.openshift.io/cluster-api-cluster: {}
+          f:machine.openshift.io/cluster-api-machine-role: {}
+          f:machine.openshift.io/cluster-api-machine-type: {}
+          f:machine.openshift.io/cluster-api-machineset: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"7294532e-427d-4dff-b947-d504adbf1700"}: {}
+      f:spec:
+        .: {}
+        f:lifecycleHooks: {}
+        f:metadata: {}
+        f:providerSpec:
+          .: {}
+          f:value:
+            .: {}
+            f:ami:
+              .: {}
+              f:id: {}
+            f:apiVersion: {}
+            f:blockDevices: {}
+            f:capacityReservationId: {}
+            f:credentialsSecret:
+              .: {}
+              f:name: {}
+            f:deviceIndex: {}
+            f:iamInstanceProfile:
+              .: {}
+              f:id: {}
+            f:instanceType: {}
+            f:kind: {}
+            f:metadata: {}
+            f:metadataServiceOptions: {}
+            f:placement:
+              .: {}
+              f:availabilityZone: {}
+              f:region: {}
+            f:securityGroups: {}
+            f:spotMarketOptions:
+              .: {}
+              f:maxPrice: {}
+            f:subnet:
+              .: {}
+              f:filters: {}
+            f:tags: {}
+            f:userDataSecret:
+              .: {}
+              f:name: {}
+    manager: machineset-controller
+    operation: Update
+    time: "2026-12-17T13:34:01Z"
+  - apiVersion: machine.openshift.io/v1beta1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:machine.openshift.io/instance-state: {}
+        f:finalizers:
+          .: {}
+          v:"machine.machine.openshift.io": {}
+        f:labels:
+          f:machine.openshift.io/instance-type: {}
+          f:machine.openshift.io/interruptible-instance: {}
+          f:machine.openshift.io/region: {}
+          f:machine.openshift.io/zone: {}
+      f:spec:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:machine.openshift.io/interruptible-instance: {}
+        f:providerID: {}
+    manager: machine-controller-manager
+    operation: Update
+    time: "2026-12-17T13:34:44Z"
+  - apiVersion: machine.openshift.io/v1beta1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:addresses: {}
+        f:conditions:
+          .: {}
+          k:{"type":"Drainable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"InstanceExists"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Terminable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+        f:phase: {}
+        f:providerStatus:
+          .: {}
+          f:conditions: {}
+          f:instanceId: {}
+          f:instanceState: {}
+    manager: machine-controller-manager
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:37:39Z"
+  - apiVersion: machine.openshift.io/v1beta1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:lastUpdated: {}
+        f:nodeRef: {}
+    manager: nodelink-controller
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:38:22Z"
+  name: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a-hxxzr
+  namespace: openshift-machine-api
+  ownerReferences:
+  - apiVersion: machine.openshift.io/v1beta1
+    blockOwnerDeletion: true
+    controller: true
+    kind: MachineSet
+    name: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+    uid: 7294532e-427d-4dff-b947-d504adbf1700
+  resourceVersion: "15273"
+  uid: 383d0643-69d9-4b9c-84fa-dcf3599db683
+spec:
+  lifecycleHooks: {}
+  metadata:
+    labels:
+      machine.openshift.io/interruptible-instance: ""
+  providerID: aws:///us-west-1a/i-00323035932b9f376
+  providerSpec:
+    value:
+      ami:
+        id: ami-09f72239ee85165c7
+      apiVersion: machine.openshift.io/v1beta1
+      blockDevices:
+      - ebs:
+          encrypted: true
+          iops: 0
+          kmsKey:
+            arn: ""
+          volumeSize: 120
+          volumeType: gp3
+      capacityReservationId: ""
+      credentialsSecret:
+        name: aws-cloud-credentials
+      deviceIndex: 0
+      iamInstanceProfile:
+        id: ci-ln-vvyxwr2-76ef8-hszvl-worker-profile
+      instanceType: m6a.xlarge
+      kind: AWSMachineProviderConfig
+      metadata: {}
+      metadataServiceOptions: {}
+      placement:
+        availabilityZone: us-west-1a
+        region: us-west-1
+      securityGroups:
+      - filters:
+        - name: tag:Name
+          values:
+          - ci-ln-vvyxwr2-76ef8-hszvl-node
+      - filters:
+        - name: tag:Name
+          values:
+          - ci-ln-vvyxwr2-76ef8-hszvl-lb
+      spotMarketOptions:
+        maxPrice: ""
+      subnet:
+        filters:
+        - name: tag:Name
+          values:
+          - ci-ln-vvyxwr2-76ef8-hszvl-subnet-private-us-west-1a
+      tags:
+      - name: kubernetes.io/cluster/ci-ln-vvyxwr2-76ef8-hszvl
+        value: owned
+      - name: ci-nat-replace
+        value: "true"
+      - name: clusterName
+        value: ci-ln-vvyxwr2-76ef8
+      - name: expirationDate
+        value: 2026-12-17T21:11+00:00
+      userDataSecret:
+        name: worker-user-data
+status:
+  addresses:
+  - address: 10.0.36.117
+    type: InternalIP
+  - address: ip-10-0-36-117.us-west-1.compute.internal
+    type: InternalDNS
+  - address: ip-10-0-36-117.us-west-1.compute.internal
+    type: Hostname
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:34:33Z"
+    status: "True"
+    type: Drainable
+  - lastTransitionTime: "2026-12-17T13:34:54Z"
+    status: "True"
+    type: InstanceExists
+  - lastTransitionTime: "2026-12-17T13:34:33Z"
+    status: "True"
+    type: Terminable
+  lastUpdated: "2026-12-17T13:38:22Z"
+  nodeRef:
+    kind: Node
+    name: ip-10-0-36-117.us-west-1.compute.internal
+    uid: dd88ac88-90f2-4c9c-a8fa-134b9a6c5216
+  phase: Running
+  providerStatus:
+    conditions:
+    - lastTransitionTime: "2026-12-17T13:34:37Z"
+      message: Machine successfully created
+      reason: MachineCreationSucceeded
+      status: "True"
+      type: MachineCreation
+    instanceId: i-00323035932b9f376
+    instanceState: running

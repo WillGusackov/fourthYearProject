@@ -1,0 +1,26 @@
+---
+apiVersion: snapshot.storage.k8s.io/v1
+deletionPolicy: Delete
+driver: ebs.csi.aws.com
+kind: VolumeSnapshotClass
+metadata:
+  annotations:
+    snapshot.storage.kubernetes.io/is-default-class: "true"
+  creationTimestamp: "2026-12-17T13:32:29Z"
+  generation: 1
+  managedFields:
+  - apiVersion: snapshot.storage.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:deletionPolicy: {}
+      f:driver: {}
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:snapshot.storage.kubernetes.io/is-default-class: {}
+    manager: aws-ebs-csi-driver-operator
+    operation: Update
+    time: "2026-12-17T13:32:29Z"
+  name: csi-aws-vsc
+  resourceVersion: "9029"
+  uid: 4dbfd1c4-0e49-43bc-8151-02318fbe6475

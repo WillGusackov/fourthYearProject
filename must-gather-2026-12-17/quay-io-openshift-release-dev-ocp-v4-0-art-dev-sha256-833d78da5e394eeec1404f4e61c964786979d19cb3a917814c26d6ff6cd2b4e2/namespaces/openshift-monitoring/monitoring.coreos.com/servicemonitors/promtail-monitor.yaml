@@ -1,0 +1,43 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  creationTimestamp: "2026-12-17T13:28:59Z"
+  generation: 1
+  managedFields:
+  - apiVersion: monitoring.coreos.com/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        .: {}
+        f:endpoints: {}
+        f:namespaceSelector:
+          .: {}
+          f:matchNames: {}
+        f:selector: {}
+    manager: cluster-bootstrap
+    operation: Update
+    time: "2026-12-17T13:28:59Z"
+  name: promtail-monitor
+  namespace: openshift-monitoring
+  resourceVersion: "1889"
+  uid: 96807e44-bc8e-4bc4-8313-90185685eb01
+spec:
+  endpoints:
+  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+    bearerTokenSecret:
+      key: ""
+      name: ""
+    interval: 30s
+    port: metrics
+    scheme: https
+    targetPort: 9001
+    tlsConfig:
+      ca: {}
+      caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+      cert: {}
+      serverName: promtail.openshift-e2e-loki.svc
+  namespaceSelector:
+    matchNames:
+    - openshift-e2e-loki
+  selector: {}

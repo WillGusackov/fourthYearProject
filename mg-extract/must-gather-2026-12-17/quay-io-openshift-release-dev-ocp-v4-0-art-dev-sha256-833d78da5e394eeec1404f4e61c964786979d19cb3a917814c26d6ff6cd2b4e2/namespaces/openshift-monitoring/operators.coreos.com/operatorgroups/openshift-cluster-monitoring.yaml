@@ -1,0 +1,170 @@
+---
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  annotations:
+    capability.openshift.io/name: OperatorLifecycleManager
+    include.release.openshift.io/hypershift: "true"
+    include.release.openshift.io/ibm-cloud-managed: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+    include.release.openshift.io/single-node-developer: "true"
+    olm.providedAPIs: Alertmanager.v1.monitoring.coreos.com,PodMonitor.v1.monitoring.coreos.com,Probe.v1.monitoring.coreos.com,Prometheus.v1.monitoring.coreos.com,PrometheusRule.v1.monitoring.coreos.com,ServiceMonitor.v1.monitoring.coreos.com,ThanosRuler.v1.monitoring.coreos.com,AlertmanagerConfig.v1alpha1.monitoring.coreos.com
+  creationTimestamp: "2026-12-17T13:29:25Z"
+  generation: 1
+  managedFields:
+  - apiVersion: operators.coreos.com/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:capability.openshift.io/name: {}
+          f:include.release.openshift.io/hypershift: {}
+          f:include.release.openshift.io/ibm-cloud-managed: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:include.release.openshift.io/single-node-developer: {}
+          f:olm.providedAPIs: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec:
+        .: {}
+        f:selector: {}
+        f:staticProvidedAPIs: {}
+        f:upgradeStrategy: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:29:25Z"
+  - apiVersion: operators.coreos.com/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:lastUpdated: {}
+        f:namespaces:
+          .: {}
+          v:"openshift-apiserver": {}
+          v:"openshift-apiserver-operator": {}
+          v:"openshift-authentication": {}
+          v:"openshift-authentication-operator": {}
+          v:"openshift-catalogd": {}
+          v:"openshift-cloud-controller-manager": {}
+          v:"openshift-cloud-controller-manager-operator": {}
+          v:"openshift-cloud-credential-operator": {}
+          v:"openshift-cloud-network-config-controller": {}
+          v:"openshift-cluster-csi-drivers": {}
+          v:"openshift-cluster-machine-approver": {}
+          v:"openshift-cluster-node-tuning-operator": {}
+          v:"openshift-cluster-samples-operator": {}
+          v:"openshift-cluster-storage-operator": {}
+          v:"openshift-cluster-version": {}
+          v:"openshift-config-operator": {}
+          v:"openshift-console": {}
+          v:"openshift-console-operator": {}
+          v:"openshift-controller-manager": {}
+          v:"openshift-controller-manager-operator": {}
+          v:"openshift-dns": {}
+          v:"openshift-dns-operator": {}
+          v:"openshift-etcd-operator": {}
+          v:"openshift-image-registry": {}
+          v:"openshift-ingress": {}
+          v:"openshift-ingress-operator": {}
+          v:"openshift-insights": {}
+          v:"openshift-kube-apiserver": {}
+          v:"openshift-kube-apiserver-operator": {}
+          v:"openshift-kube-controller-manager": {}
+          v:"openshift-kube-controller-manager-operator": {}
+          v:"openshift-kube-scheduler": {}
+          v:"openshift-kube-scheduler-operator": {}
+          v:"openshift-kube-storage-version-migrator": {}
+          v:"openshift-kube-storage-version-migrator-operator": {}
+          v:"openshift-machine-api": {}
+          v:"openshift-machine-config-operator": {}
+          v:"openshift-marketplace": {}
+          v:"openshift-monitoring": {}
+          v:"openshift-multus": {}
+          v:"openshift-network-console": {}
+          v:"openshift-network-diagnostics": {}
+          v:"openshift-network-node-identity": {}
+          v:"openshift-network-operator": {}
+          v:"openshift-oauth-apiserver": {}
+          v:"openshift-operator-controller": {}
+          v:"openshift-operator-lifecycle-manager": {}
+          v:"openshift-ovn-kubernetes": {}
+          v:"openshift-route-controller-manager": {}
+          v:"openshift-service-ca-operator": {}
+          v:"openshift-user-workload-monitoring": {}
+    manager: olm
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:38:04Z"
+  name: openshift-cluster-monitoring
+  namespace: openshift-monitoring
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    controller: true
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "14973"
+  uid: 33ef0956-e1db-45ab-be85-a67c6b8b934b
+spec:
+  selector:
+    matchLabels:
+      openshift.io/cluster-monitoring: "true"
+  staticProvidedAPIs: true
+  upgradeStrategy: Default
+status:
+  lastUpdated: "2026-12-17T13:38:04Z"
+  namespaces:
+  - openshift-monitoring
+  - openshift-ingress-operator
+  - openshift-cloud-controller-manager
+  - openshift-dns-operator
+  - openshift-apiserver-operator
+  - openshift-cloud-network-config-controller
+  - openshift-kube-scheduler-operator
+  - openshift-ingress
+  - openshift-controller-manager-operator
+  - openshift-network-node-identity
+  - openshift-config-operator
+  - openshift-route-controller-manager
+  - openshift-oauth-apiserver
+  - openshift-network-operator
+  - openshift-machine-api
+  - openshift-cluster-machine-approver
+  - openshift-cluster-samples-operator
+  - openshift-cluster-version
+  - openshift-network-console
+  - openshift-insights
+  - openshift-kube-storage-version-migrator-operator
+  - openshift-user-workload-monitoring
+  - openshift-catalogd
+  - openshift-console
+  - openshift-operator-lifecycle-manager
+  - openshift-cluster-node-tuning-operator
+  - openshift-apiserver
+  - openshift-kube-controller-manager
+  - openshift-dns
+  - openshift-cloud-controller-manager-operator
+  - openshift-network-diagnostics
+  - openshift-authentication
+  - openshift-console-operator
+  - openshift-kube-scheduler
+  - openshift-kube-storage-version-migrator
+  - openshift-marketplace
+  - openshift-service-ca-operator
+  - openshift-kube-controller-manager-operator
+  - openshift-authentication-operator
+  - openshift-multus
+  - openshift-cluster-csi-drivers
+  - openshift-cluster-storage-operator
+  - openshift-machine-config-operator
+  - openshift-controller-manager
+  - openshift-etcd-operator
+  - openshift-image-registry
+  - openshift-ovn-kubernetes
+  - openshift-cloud-credential-operator
+  - openshift-kube-apiserver
+  - openshift-operator-controller
+  - openshift-kube-apiserver-operator

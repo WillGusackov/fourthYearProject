@@ -1,0 +1,103 @@
+---
+apiVersion: config.openshift.io/v1
+kind: Authentication
+metadata:
+  annotations:
+    include.release.openshift.io/self-managed-high-availability: "true"
+    release.openshift.io/create-only: "true"
+  creationTimestamp: "2026-12-17T13:28:51Z"
+  generation: 2
+  managedFields:
+  - apiVersion: config.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:oidcClients:
+          k:{"componentName":"cli","componentNamespace":"openshift-console"}:
+            .: {}
+            f:componentName: {}
+            f:componentNamespace: {}
+    manager: CLIOIDCClientStatusController
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:32:15Z"
+  - apiVersion: config.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:oidcClients:
+          k:{"componentName":"console","componentNamespace":"openshift-console"}:
+            .: {}
+            f:componentName: {}
+            f:componentNamespace: {}
+    manager: console-operator
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:32:15Z"
+  - apiVersion: config.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:release.openshift.io/create-only: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:28:51Z"
+  - apiVersion: config.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        f:oauthMetadata:
+          .: {}
+          f:name: {}
+        f:serviceAccountIssuer: {}
+        f:type: {}
+        f:webhookTokenAuthenticator:
+          .: {}
+          f:kubeConfig:
+            .: {}
+            f:name: {}
+    manager: authentication-operator
+    operation: Update
+    time: "2026-12-17T13:33:53Z"
+  - apiVersion: config.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:integratedOAuthMetadata:
+          .: {}
+          f:name: {}
+    manager: authentication-operator
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:46:31Z"
+  name: cluster
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "22239"
+  uid: de4134ff-3529-4bd8-a9a9-e38c9e494e1b
+spec:
+  oauthMetadata:
+    name: ""
+  serviceAccountIssuer: ""
+  type: ""
+  webhookTokenAuthenticator:
+    kubeConfig:
+      name: webhook-authentication-integrated-oauth
+status:
+  integratedOAuthMetadata:
+    name: oauth-openshift
+  oidcClients:
+  - componentName: console
+    componentNamespace: openshift-console
+  - componentName: cli
+    componentNamespace: openshift-console

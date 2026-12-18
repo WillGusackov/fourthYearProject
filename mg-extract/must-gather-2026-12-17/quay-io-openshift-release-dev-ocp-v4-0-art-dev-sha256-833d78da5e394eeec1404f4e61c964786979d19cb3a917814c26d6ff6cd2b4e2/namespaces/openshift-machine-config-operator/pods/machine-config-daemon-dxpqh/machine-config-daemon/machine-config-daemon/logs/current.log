@@ -1,0 +1,178 @@
+2026-12-17T13:32:15.704300218Z I1217 13:32:15.704235    4694 start.go:71] Options parsed: {kubeconfig: nodeName: rootMount:/rootfs hypershiftDesiredConfigMap: onceFrom: skipReboot:false fromIgnition:false kubeletHealthzEnabled:true kubeletHealthzEndpoint:http://localhost:10248/healthz promMetricsURL:127.0.0.1:8797 tlsCipherSuites:[TLS_AES_128_GCM_SHA256 TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256] tlsMinVersion:VersionTLS12}
+2026-12-17T13:32:15.704300218Z I1217 13:32:15.704273    4694 start.go:74] Version: 75da70f8 (3d2a579a78b323cddbb0c5d3dedb5ac3c4963748)
+2026-12-17T13:32:15.704997664Z I1217 13:32:15.704964    4694 update.go:2920] Running: mount --rbind /run/secrets /rootfs/run/secrets
+2026-12-17T13:32:15.709432966Z I1217 13:32:15.709416    4694 update.go:2920] Running: mount --rbind /usr/bin /rootfs/run/machine-config-daemon-bin
+2026-12-17T13:32:15.713134911Z I1217 13:32:15.713112    4694 daemon.go:550] using appropriate binary for source=rhel-9 target=rhel-9
+2026-12-17T13:32:15.894830824Z I1217 13:32:15.894794    4694 daemon.go:603] Invoking re-exec /run/bin/machine-config-daemon
+2026-12-17T13:32:15.947484111Z I1217 13:32:15.947433    4694 start.go:71] Options parsed: {kubeconfig: nodeName: rootMount:/ hypershiftDesiredConfigMap: onceFrom: skipReboot:false fromIgnition:false kubeletHealthzEnabled:true kubeletHealthzEndpoint:http://localhost:10248/healthz promMetricsURL:127.0.0.1:8797 tlsCipherSuites:[TLS_AES_128_GCM_SHA256 TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256] tlsMinVersion:VersionTLS12}
+2026-12-17T13:32:15.947484111Z I1217 13:32:15.947463    4694 start.go:74] Version: 75da70f8 (3d2a579a78b323cddbb0c5d3dedb5ac3c4963748)
+2026-12-17T13:32:15.947835509Z I1217 13:32:15.947812    4694 update.go:2920] Running: systemctl daemon-reload
+2026-12-17T13:32:16.723205546Z I1217 13:32:16.723169    4694 rpm-ostree.go:68] Enabled workaround for bug 2111817
+2026-12-17T13:32:16.723437861Z E1217 13:32:16.723421    4694 image_manager_helper.go:65] Merged secret file does not exist; defaulting to cluster pull secret
+2026-12-17T13:32:16.723511083Z I1217 13:32:16.723492    4694 image_manager_helper.go:126] Linking rpm-ostree authfile to /var/lib/kubelet/config.json
+2026-12-17T13:32:17.162936792Z I1217 13:32:17.162898    4694 daemon.go:330] Booted osImageURL: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7ef643292ed5f9f6f920d2d1116f87d9e89b68733630958bffa2d4e5dc849659 (9.6.20261104-0) 8199588727579e55889c2556228a72f9a43d4010bf8a93077d3de573969cafe8
+2026-12-17T13:32:17.164137969Z I1217 13:32:17.164117    4694 start.go:140] overriding kubernetes api to https://api-int.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org:6443
+2026-12-17T13:32:17.164806425Z I1217 13:32:17.164786    4694 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:32:17.164842946Z I1217 13:32:17.164832    4694 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:32:17.164870546Z I1217 13:32:17.164861    4694 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:32:17.164896107Z I1217 13:32:17.164885    4694 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:32:17.164923757Z I1217 13:32:17.164913    4694 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:32:17.166436962Z I1217 13:32:17.166414    4694 metrics.go:134] Registering Prometheus metrics
+2026-12-17T13:32:17.166593116Z I1217 13:32:17.166559    4694 metrics.go:144] Starting metrics listener on 127.0.0.1:8797 with TLS min version: VersionTLS12
+2026-12-17T13:32:17.180049164Z I1217 13:32:17.180029    4694 simple_featuregate_reader.go:171] Starting feature-gate-detector
+2026-12-17T13:32:17.183281728Z I1217 13:32:17.183259    4694 reflector.go:436] "Caches populated" type="*v1.FeatureGate" reflector="github.com/openshift/client-go/config/informers/externalversions/factory.go:125"
+2026-12-17T13:32:17.183616916Z I1217 13:32:17.183553    4694 featuregates.go:112] FeatureGates initialized: enabled=[AdditionalRoutingCapabilities AdminNetworkPolicy AlibabaPlatform AzureWorkloadIdentity BuildCSIVolumes CPMSMachineNamePrefix ConsolePluginContentSecurityPolicy EventTTL ExternalOIDC ExternalOIDCWithUIDAndExtraClaimMappings GCPClusterHostedDNSInstall GatewayAPI GatewayAPIController GatewayAPIWithoutOLM HighlyAvailableArbiter ImageStreamImportMode ImageVolume KMSv1 MachineConfigNodes ManagedBootImages ManagedBootImagesAWS ManagedBootImagesAzure ManagedBootImagesvSphere MetricsCollectionProfiles NetworkDiagnosticsConfig NetworkLiveMigration NetworkSegmentation NewOLM NewOLMWebhookProviderOpenshiftServiceCA PinnedImages PreconfiguredUDNAddresses ProcMountType RouteAdvertisements RouteExternalCertificate ServiceAccountTokenNodeBinding SigstoreImageVerification SigstoreImageVerificationPKI StoragePerformantSecurityPolicy UpgradeStatus UserNamespacesPodSecurityStandards UserNamespacesSupport VSphereMultiDisk VSphereMultiNetworks VolumeAttributesClass], disabled=[AWSClusterHostedDNS AWSClusterHostedDNSInstall AWSDedicatedHosts AWSDualStackInstall AWSServiceLBNetworkSecurityGroup AutomatedEtcdBackup AzureClusterHostedDNSInstall AzureDedicatedHosts AzureDualStackInstall AzureMultiDisk BootImageSkewEnforcement BootcNodeManagement CBORServingAndStorage CRDCompatibilityRequirementOperator ClientsAllowCBOR ClientsPreferCBOR ClusterAPIInstall ClusterAPIInstallIBMCloud ClusterAPIMachineManagement ClusterAPIMachineManagementVSphere ClusterMonitoringConfig ClusterVersionOperatorConfiguration DNSNameResolver DualReplica DyanmicServiceEndpointIBMCloud EtcdBackendQuota EventedPLEG Example Example2 ExternalSnapshotMetadata GCPClusterHostedDNS GCPCustomAPIEndpoints GCPCustomAPIEndpointsInstall GCPDualStackInstall HyperShiftOnlyDynamicResourceAllocation ImageModeStatusReporting IngressControllerDynamicConfigurationManager InsightsConfig InsightsOnDemandDataGather IrreconcilableMachineConfig KMSEncryption KMSEncryptionProvider MachineAPIMigration MachineAPIOperatorDisableMachineHealthCheckController ManagedBootImagesCPMS MaxUnavailableStatefulSet MinimumKubeletVersion MixedCPUsAllocation MultiArchInstallAzure MultiDiskSetup MutableCSINodeAllocatableCount MutatingAdmissionPolicy NewOLMBoxCutterRuntime NewOLMCatalogdAPIV1Metas NewOLMOwnSingleNamespace NewOLMPreflightPermissionChecks NoRegistryClusterInstall NutanixMultiSubnets OSStreams OVNObservability OnPremDNSRecords OpenShiftPodSecurityAdmission ProvisioningRequestAvailable SELinuxMount ShortCertRotation SignatureStores TranslateStreamCloseWebsocketRequests VSphereConfigurableMaxAllowedBlockVolumesPerNode VSphereHostVMGroupZonal VSphereMixedNodeEnv VSphereMultiVCenterDay2 VolumeGroupSnapshot]
+2026-12-17T13:32:17.183920763Z I1217 13:32:17.183886    4694 event.go:377] Event(v1.ObjectReference{Kind:"Node", Namespace:"openshift-machine-config-operator", Name:"ip-10-0-3-90.us-west-1.compute.internal", UID:"00315835-bb17-48dd-a81f-e402a28c0f88", APIVersion:"v1", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'FeatureGatesInitialized' FeatureGates updated to featuregates.Features{Enabled:[]v1.FeatureGateName{"AdditionalRoutingCapabilities", "AdminNetworkPolicy", "AlibabaPlatform", "AzureWorkloadIdentity", "BuildCSIVolumes", "CPMSMachineNamePrefix", "ConsolePluginContentSecurityPolicy", "EventTTL", "ExternalOIDC", "ExternalOIDCWithUIDAndExtraClaimMappings", "GCPClusterHostedDNSInstall", "GatewayAPI", "GatewayAPIController", "GatewayAPIWithoutOLM", "HighlyAvailableArbiter", "ImageStreamImportMode", "ImageVolume", "KMSv1", "MachineConfigNodes", "ManagedBootImages", "ManagedBootImagesAWS", "ManagedBootImagesAzure", "ManagedBootImagesvSphere", "MetricsCollectionProfiles", "NetworkDiagnosticsConfig", "NetworkLiveMigration", "NetworkSegmentation", "NewOLM", "NewOLMWebhookProviderOpenshiftServiceCA", "PinnedImages", "PreconfiguredUDNAddresses", "ProcMountType", "RouteAdvertisements", "RouteExternalCertificate", "ServiceAccountTokenNodeBinding", "SigstoreImageVerification", "SigstoreImageVerificationPKI", "StoragePerformantSecurityPolicy", "UpgradeStatus", "UserNamespacesPodSecurityStandards", "UserNamespacesSupport", "VSphereMultiDisk", "VSphereMultiNetworks", "VolumeAttributesClass"}, Disabled:[]v1.FeatureGateName{"AWSClusterHostedDNS", "AWSClusterHostedDNSInstall", "AWSDedicatedHosts", "AWSDualStackInstall", "AWSServiceLBNetworkSecurityGroup", "AutomatedEtcdBackup", "AzureClusterHostedDNSInstall", "AzureDedicatedHosts", "AzureDualStackInstall", "AzureMultiDisk", "BootImageSkewEnforcement", "BootcNodeManagement", "CBORServingAndStorage", "CRDCompatibilityRequirementOperator", "ClientsAllowCBOR", "ClientsPreferCBOR", "ClusterAPIInstall", "ClusterAPIInstallIBMCloud", "ClusterAPIMachineManagement", "ClusterAPIMachineManagementVSphere", "ClusterMonitoringConfig", "ClusterVersionOperatorConfiguration", "DNSNameResolver", "DualReplica", "DyanmicServiceEndpointIBMCloud", "EtcdBackendQuota", "EventedPLEG", "Example", "Example2", "ExternalSnapshotMetadata", "GCPClusterHostedDNS", "GCPCustomAPIEndpoints", "GCPCustomAPIEndpointsInstall", "GCPDualStackInstall", "HyperShiftOnlyDynamicResourceAllocation", "ImageModeStatusReporting", "IngressControllerDynamicConfigurationManager", "InsightsConfig", "InsightsOnDemandDataGather", "IrreconcilableMachineConfig", "KMSEncryption", "KMSEncryptionProvider", "MachineAPIMigration", "MachineAPIOperatorDisableMachineHealthCheckController", "ManagedBootImagesCPMS", "MaxUnavailableStatefulSet", "MinimumKubeletVersion", "MixedCPUsAllocation", "MultiArchInstallAzure", "MultiDiskSetup", "MutableCSINodeAllocatableCount", "MutatingAdmissionPolicy", "NewOLMBoxCutterRuntime", "NewOLMCatalogdAPIV1Metas", "NewOLMOwnSingleNamespace", "NewOLMPreflightPermissionChecks", "NoRegistryClusterInstall", "NutanixMultiSubnets", "OSStreams", "OVNObservability", "OnPremDNSRecords", "OpenShiftPodSecurityAdmission", "ProvisioningRequestAvailable", "SELinuxMount", "ShortCertRotation", "SignatureStores", "TranslateStreamCloseWebsocketRequests", "VSphereConfigurableMaxAllowedBlockVolumesPerNode", "VSphereHostVMGroupZonal", "VSphereMixedNodeEnv", "VSphereMultiVCenterDay2", "VolumeGroupSnapshot"}}
+2026-12-17T13:32:17.184328302Z I1217 13:32:17.184302    4694 reflector.go:436] "Caches populated" type="*v1.ClusterVersion" reflector="github.com/openshift/client-go/config/informers/externalversions/factory.go:125"
+2026-12-17T13:32:17.185512889Z I1217 13:32:17.185493    4694 writer.go:87] NodeWriter initialized with credentials from /var/lib/kubelet/kubeconfig
+2026-12-17T13:32:17.189336097Z I1217 13:32:17.189296    4694 start.go:225] Feature enabled: PinnedImages
+2026-12-17T13:32:17.189909810Z I1217 13:32:17.189890    4694 update.go:2965] "Starting to manage node: ip-10-0-44-181.us-west-1.compute.internal"
+2026-12-17T13:32:17.194028054Z I1217 13:32:17.194008    4694 reflector.go:436] "Caches populated" type="*v1.Node" reflector="k8s.io/client-go/informers/factory.go:160"
+2026-12-17T13:32:17.194585517Z I1217 13:32:17.194555    4694 reflector.go:436] "Caches populated" type="*v1.MachineConfig" reflector="github.com/openshift/client-go/machineconfiguration/informers/externalversions/factory.go:125"
+2026-12-17T13:32:17.194669879Z I1217 13:32:17.194648    4694 reflector.go:436] "Caches populated" type="*v1.MachineConfigPool" reflector="github.com/openshift/client-go/machineconfiguration/informers/externalversions/factory.go:125"
+2026-12-17T13:32:17.194836313Z I1217 13:32:17.194802    4694 reflector.go:436] "Caches populated" type="*v1.PinnedImageSet" reflector="github.com/openshift/client-go/machineconfiguration/informers/externalversions/factory.go:125"
+2026-12-17T13:32:17.195288203Z I1217 13:32:17.195271    4694 reflector.go:436] "Caches populated" type="*v1.MachineConfiguration" reflector="github.com/openshift/client-go/operator/informers/externalversions/factory.go:125"
+2026-12-17T13:32:17.195892907Z I1217 13:32:17.195873    4694 reflector.go:436] "Caches populated" type="*v1.ControllerConfig" reflector="github.com/openshift/client-go/machineconfiguration/informers/externalversions/factory.go:125"
+2026-12-17T13:32:17.196853129Z I1217 13:32:17.196831    4694 command_runner.go:24] Running captured: rpm-ostree status
+2026-12-17T13:32:17.198878265Z I1217 13:32:17.198719    4694 reflector.go:436] "Caches populated" type="*v1.Node" reflector="k8s.io/client-go/informers/factory.go:160"
+2026-12-17T13:32:17.291963538Z I1217 13:32:17.291927    4694 pinned_image_set.go:819] Starting PinnedImageSet Manager
+2026-12-17T13:32:17.307368711Z I1217 13:32:17.307334    4694 daemon.go:1819] State: idle
+2026-12-17T13:32:17.307368711Z Deployments:
+2026-12-17T13:32:17.307368711Z * ostree-unverified-registry:quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7ef643292ed5f9f6f920d2d1116f87d9e89b68733630958bffa2d4e5dc849659
+2026-12-17T13:32:17.307368711Z                    Digest: sha256:7ef643292ed5f9f6f920d2d1116f87d9e89b68733630958bffa2d4e5dc849659
+2026-12-17T13:32:17.307368711Z                   Version: 9.6.20261104-0 (2026-11-04T21:23:16Z)
+2026-12-17T13:32:17.307368711Z 
+2026-12-17T13:32:17.307368711Z   ostree-image-signed:oci-archive:/rhcos-9.6.20261027-0-ostree.x86_64.ociarchive
+2026-12-17T13:32:17.307368711Z                    Digest: sha256:12f821cbee507ad814134eef933fceadbfe3c61073f82081f0c575847c5e2e7e
+2026-12-17T13:32:17.307368711Z                   Version: 9.6.20261027-0 (2026-10-27T16:17:17Z)
+2026-12-17T13:32:17.308138919Z I1217 13:32:17.308106    4694 coreos.go:53] CoreOS aleph version: mtime=2022-08-01 23:42:11 +0000 UTC
+2026-12-17T13:32:17.308138919Z {
+2026-12-17T13:32:17.308138919Z    "container-image": {
+2026-12-17T13:32:17.308138919Z       "image-digest": "sha256:86413e467e3d2d91cfd74df4e68c33b4819b25465dce1b309ece8cbd05bb2b37",
+2026-12-17T13:32:17.308138919Z       "image-labels": {
+2026-12-17T13:32:17.308138919Z          "com.coreos.osname": "rhcos",
+2026-12-17T13:32:17.308138919Z          "containers.bootc": "1",
+2026-12-17T13:32:17.308138919Z          "coreos-assembler.image-config-checksum": "b444a32e2801642f1e41777fd51fa53304496c58a3a6b15e5964a1f86f866507",
+2026-12-17T13:32:17.308138919Z          "io.openshift.build.version-display-names": "machine-os=Red Hat Enterprise Linux CoreOS",
+2026-12-17T13:32:17.308138919Z          "io.openshift.build.versions": "machine-os=9.6.20261027-0",
+2026-12-17T13:32:17.308138919Z          "org.opencontainers.image.revision": "18906496e11af417f75d80108657e3c4a434bdb1",
+2026-12-17T13:32:17.308138919Z          "org.opencontainers.image.source": "https://github.com/coreos/rhel-coreos-config.git",
+2026-12-17T13:32:17.308138919Z          "org.opencontainers.image.version": "9.6.20261027-0",
+2026-12-17T13:32:17.308138919Z          "ostree.bootable": "true",
+2026-12-17T13:32:17.308138919Z          "ostree.commit": "7ae256c0ef468a24a197427d1f81607f7f4d04e802dcc0fcdee1592e7c352d7c",
+2026-12-17T13:32:17.308138919Z          "ostree.final-diffid": "sha256:12787d84fa137cd5649a9005efe98ec9d05ea46245fdc50aecb7dd007f2035b1",
+2026-12-17T13:32:17.308138919Z          "ostree.linux": "5.14.0-570.152.1.el9_6.x86_64",
+2026-12-17T13:32:17.308138919Z          "rpmostree.inputhash": "62bcc75ccf37d2e437bc93c9a1a05b516f548869e2f828e4b0181a9e1704772c"
+2026-12-17T13:32:17.308138919Z       },
+2026-12-17T13:32:17.308138919Z       "image-name": "oci-archive:/rhcos-9.6.20261027-0-ostree.x86_64.ociarchive"
+2026-12-17T13:32:17.308138919Z    },
+2026-12-17T13:32:17.308138919Z    "osbuild-version": "185",
+2026-12-17T13:32:17.308138919Z    "ostree-commit": "7ae256c0ef468a24a197427d1f81607f7f4d04e802dcc0fcdee1592e7c352d7c",
+2026-12-17T13:32:17.308138919Z    "ref": "ostree-image-signed:oci-archive:/rhcos-9.6.20261027-0-ostree.x86_64.ociarchive",
+2026-12-17T13:32:17.308138919Z    "version": "9.6.20261027-0"
+2026-12-17T13:32:17.308138919Z }
+2026-12-17T13:32:17.308253222Z I1217 13:32:17.308237    4694 coreos.go:70] Ignition provisioning: time=2026-12-17T13:26:39Z
+2026-12-17T13:32:17.308284992Z I1217 13:32:17.308274    4694 command_runner.go:24] Running captured: journalctl --list-boots
+2026-12-17T13:32:17.314846683Z I1217 13:32:17.314827    4694 daemon.go:1828] journalctl --list-boots:
+2026-12-17T13:32:17.314846683Z IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+2026-12-17T13:32:17.314846683Z  -1 216af91a77f94d00a0892b4ec478dacd Thu 2026-12-17 13:23:39 UTC Thu 2026-12-17 13:28:14 UTC
+2026-12-17T13:32:17.314846683Z   0 471a939c80f64a0294e6cf31ebfff369 Thu 2026-12-17 13:28:29 UTC Thu 2026-12-17 13:32:17 UTC
+2026-12-17T13:32:17.314888574Z I1217 13:32:17.314876    4694 command_runner.go:24] Running captured: systemctl list-units --state=failed --no-legend
+2026-12-17T13:32:17.322801905Z I1217 13:32:17.322785    4694 daemon.go:1844] systemd service state: OK
+2026-12-17T13:32:17.322840576Z I1217 13:32:17.322830    4694 daemon.go:1369] Starting MachineConfigDaemon
+2026-12-17T13:32:17.322902927Z I1217 13:32:17.322891    4694 daemon.go:1376] Enabling Kubelet Healthz Monitor
+2026-12-17T13:32:17.375121934Z I1217 13:32:17.375086    4694 daemon.go:2977] Found 0 requested local packages in the booted deployment
+2026-12-17T13:32:18.195536843Z I1217 13:32:18.195495    4694 daemon.go:701] Node ip-10-0-44-181.us-west-1.compute.internal is part of the control plane
+2026-12-17T13:32:18.214678422Z E1217 13:32:18.214642    4694 writer.go:231] Marking Degraded due to: "could not get ControllerConfig: controllerconfig.machineconfiguration.openshift.io \"machine-config-controller\" not found"
+2026-12-17T13:32:18.235531080Z I1217 13:32:18.235495    4694 daemon.go:643] Error syncing node ip-10-0-44-181.us-west-1.compute.internal (retries 2): could not get ControllerConfig: controllerconfig.machineconfiguration.openshift.io "machine-config-controller" not found
+2026-12-17T13:32:20.223967893Z I1217 13:32:20.223931    4694 daemon.go:796] Transitioned from state:  -> Degraded
+2026-12-17T13:32:20.224018784Z I1217 13:32:20.224007    4694 daemon.go:799] Transitioned from degraded/unreconcilable reason  -> could not get ControllerConfig: controllerconfig.machineconfiguration.openshift.io "machine-config-controller" not found
+2026-12-17T13:32:20.224077666Z E1217 13:32:20.224049    4694 writer.go:231] Marking Degraded due to: "could not get ControllerConfig: controllerconfig.machineconfiguration.openshift.io \"machine-config-controller\" not found"
+2026-12-17T13:32:20.238489906Z I1217 13:32:20.238465    4694 daemon.go:643] Error syncing node ip-10-0-44-181.us-west-1.compute.internal (retries 3): could not get ControllerConfig: controllerconfig.machineconfiguration.openshift.io "machine-config-controller" not found
+2026-12-17T13:32:22.484120273Z I1217 13:32:22.484083    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 8646
+2026-12-17T13:32:22.500741134Z I1217 13:32:22.500689    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 8649
+2026-12-17T13:32:22.527536738Z I1217 13:32:22.527504    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 8652
+2026-12-17T13:32:24.035940222Z I1217 13:32:24.035889    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 8760
+2026-12-17T13:32:28.241451148Z I1217 13:32:28.241414    4694 daemon.go:2044] Persisting NIC names for RHEL9 host system (RHEL9→10 transition)
+2026-12-17T13:32:28.241525549Z I1217 13:32:28.241512    4694 daemon.go:2056] Running: /run/machine-config-daemon-bin/nmstatectl persist-nic-names --root / --kargs-out /tmp/nmstate-kargs3158422478
+2026-12-17T13:32:28.273231226Z [2026-12-17T13:32:28Z INFO  nmstatectl] Nmstate version: 2.2.60
+2026-12-17T13:32:28.277662478Z [2026-12-17T13:32:28Z INFO  nmstatectl::persist_nic] /etc/systemd/network/.nmstate-persist.stamp exists; nothing to do
+2026-12-17T13:32:28.278474816Z 
+2026-12-17T13:32:28.279874738Z I1217 13:32:28.279834    4694 node.go:23] No machineconfiguration.openshift.io/currentConfig annotation on node ip-10-0-44-181.us-west-1.compute.internal: map[k8s.ovn.org/host-cidrs:["10.0.44.181/18"] k8s.ovn.org/l3-gateway-config:{"default":{"mode":"shared","bridge-id":"br-ex","interface-id":"br-ex_ip-10-0-44-181.us-west-1.compute.internal","mac-address":"02:37:a0:f8:d8:31","ip-addresses":["10.0.44.181/18"],"ip-address":"10.0.44.181/18","next-hops":["10.0.0.1"],"next-hop":"10.0.0.1","node-port-enable":"true","vlan-id":"0"}} k8s.ovn.org/layer2-topology-version:2.0 k8s.ovn.org/node-chassis-id:a9e1ef4f-82b1-49e4-85d8-c1ef68f5a067 k8s.ovn.org/node-encap-ips:["10.0.44.181"] k8s.ovn.org/node-id:3 k8s.ovn.org/node-masquerade-subnet:{"ipv4":"169.254.0.0/17","ipv6":"fd69::/112"} k8s.ovn.org/node-primary-ifaddr:{"ipv4":"10.0.44.181/18"} k8s.ovn.org/node-subnets:{"default":["10.130.0.0/23"]} k8s.ovn.org/node-transit-switch-port-ifaddr:{"ipv4":"100.88.0.3/16"} machineconfiguration.openshift.io/lastObservedServerCAAnnotation:false machineconfiguration.openshift.io/lastSyncedControllerConfigResourceVersion:8760 machineconfiguration.openshift.io/reason:could not get ControllerConfig: controllerconfig.machineconfiguration.openshift.io "machine-config-controller" not found machineconfiguration.openshift.io/state:Degraded volumes.kubernetes.io/controller-managed-attach-detach:true], in cluster bootstrap, loading initial node annotation from /etc/machine-config-daemon/node-annotations.json
+2026-12-17T13:32:28.280351639Z I1217 13:32:28.280332    4694 node.go:52] Setting initial node config: rendered-master-215d3333c1d64d37524f19a232cedbf5
+2026-12-17T13:32:28.288538297Z I1217 13:32:28.288322    4694 daemon.go:1702] In bootstrap mode
+2026-12-17T13:32:28.296921059Z I1217 13:32:28.296036    4694 daemon.go:1640] Previous boot ostree-finalize-staged.service appears successful
+2026-12-17T13:32:28.296921059Z I1217 13:32:28.296051    4694 daemon.go:1774] Current+desired config: rendered-master-215d3333c1d64d37524f19a232cedbf5
+2026-12-17T13:32:28.296921059Z I1217 13:32:28.296092    4694 update.go:2920] Running: rpm-ostree cleanup -r
+2026-12-17T13:32:42.024151405Z Bootloader updated; bootconfig swap: yes; bootversion: boot.1.1, deployment count change: -1
+2026-12-17T13:33:29.078471812Z Pruned images: 1 (layers: 17)
+2026-12-17T13:33:34.441406481Z Freed: 255.5?MB (pkgcache branches: 0)
+2026-12-17T13:33:34.449395271Z I1217 13:33:34.449364    4694 update.go:2965] "No bootstrap pivot required; unlinking bootstrap node annotations"
+2026-12-17T13:33:34.451861810Z I1217 13:33:34.451841    4694 daemon.go:2258] Validating against current config rendered-master-215d3333c1d64d37524f19a232cedbf5
+2026-12-17T13:33:34.452196308Z I1217 13:33:34.452179    4694 daemon.go:2166] SSH key location ("/home/core/.ssh/authorized_keys.d/ignition") up-to-date!
+2026-12-17T13:33:34.452229149Z I1217 13:33:34.452220    4694 command_runner.go:24] Running captured: rpm-ostree kargs
+2026-12-17T13:33:34.524588554Z I1217 13:33:34.524538    4694 command_runner.go:24] Running captured: systemctl is-enabled NetworkManager-clean-initrd-state.service
+2026-12-17T13:33:34.535303899Z I1217 13:33:34.535277    4694 command_runner.go:24] Running captured: systemctl is-enabled aws-kubelet-nodename.service
+2026-12-17T13:33:34.545264076Z I1217 13:33:34.545243    4694 command_runner.go:24] Running captured: systemctl is-enabled aws-kubelet-providerid.service
+2026-12-17T13:33:34.554798653Z I1217 13:33:34.554776    4694 command_runner.go:24] Running captured: systemctl is-enabled aws-update-dns.service
+2026-12-17T13:33:34.566593804Z I1217 13:33:34.566571    4694 command_runner.go:24] Running captured: systemctl is-enabled configure-ipsec-connect.service
+2026-12-17T13:33:34.576023399Z I1217 13:33:34.575997    4694 command_runner.go:24] Running captured: systemctl is-enabled firstboot-osupdate.target
+2026-12-17T13:33:34.584353338Z I1217 13:33:34.584335    4694 command_runner.go:24] Running captured: systemctl is-enabled kubelet-auto-node-size.service
+2026-12-17T13:33:34.592686436Z I1217 13:33:34.592657    4694 command_runner.go:24] Running captured: systemctl is-enabled kubelet.service
+2026-12-17T13:33:34.600939643Z I1217 13:33:34.600920    4694 command_runner.go:24] Running captured: systemctl is-enabled kubens.service
+2026-12-17T13:33:34.611243599Z I1217 13:33:34.611223    4694 command_runner.go:24] Running captured: systemctl is-enabled machine-config-daemon-firstboot.service
+2026-12-17T13:33:34.620534340Z I1217 13:33:34.620502    4694 command_runner.go:24] Running captured: systemctl is-enabled machine-config-daemon-pull.service
+2026-12-17T13:33:34.629150675Z I1217 13:33:34.629128    4694 command_runner.go:24] Running captured: systemctl is-enabled nmstate-configuration.service
+2026-12-17T13:33:34.638754514Z I1217 13:33:34.638545    4694 command_runner.go:24] Running captured: systemctl is-enabled nmstate.service
+2026-12-17T13:33:34.648093137Z I1217 13:33:34.647957    4694 command_runner.go:24] Running captured: systemctl is-enabled node-valid-hostname.service
+2026-12-17T13:33:34.656716322Z I1217 13:33:34.656692    4694 command_runner.go:24] Running captured: systemctl is-enabled nodeip-configuration.service
+2026-12-17T13:33:34.667327425Z I1217 13:33:34.666939    4694 command_runner.go:24] Running captured: systemctl is-enabled ovs-configuration.service
+2026-12-17T13:33:34.675991922Z I1217 13:33:34.675966    4694 command_runner.go:24] Running captured: systemctl is-enabled wait-for-ipsec-connect.service
+2026-12-17T13:33:34.683986682Z I1217 13:33:34.683960    4694 command_runner.go:24] Running captured: systemctl is-enabled wait-for-primary-ip.service
+2026-12-17T13:33:34.692195898Z I1217 13:33:34.692171    4694 command_runner.go:24] Running captured: systemctl is-enabled kubelet-cleanup.service
+2026-12-17T13:33:34.700635879Z I1217 13:33:34.700618    4694 update.go:2965] "Validated on-disk state"
+2026-12-17T13:33:34.737274022Z I1217 13:33:34.737216    4694 daemon.go:2379] System state unchanged: MachineConfig: rendered-master-215d3333c1d64d37524f19a232cedbf5
+2026-12-17T13:33:44.758686069Z I1217 13:33:44.758641    4694 update.go:2965] "Update completed for config rendered-master-215d3333c1d64d37524f19a232cedbf5 and node has been successfully uncordoned"
+2026-12-17T13:33:44.763577160Z I1217 13:33:44.763535    4694 event.go:377] Event(v1.ObjectReference{Kind:"Node", Namespace:"openshift-machine-config-operator", Name:"ip-10-0-44-181.us-west-1.compute.internal", UID:"09f21adb-053f-41dc-890d-02ec8d095238", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'Uncordon' Update completed for config rendered-master-215d3333c1d64d37524f19a232cedbf5 and node has been uncordoned
+2026-12-17T13:33:44.763658432Z I1217 13:33:44.763629    4694 event.go:377] Event(v1.ObjectReference{Kind:"Node", Namespace:"openshift-machine-config-operator", Name:"ip-10-0-44-181.us-west-1.compute.internal", UID:"09f21adb-053f-41dc-890d-02ec8d095238", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'NodeDone' Setting node ip-10-0-44-181.us-west-1.compute.internal, currentConfig rendered-master-215d3333c1d64d37524f19a232cedbf5 to Done
+2026-12-17T13:33:44.799583186Z I1217 13:33:44.799528    4694 daemon.go:2398] state: Done
+2026-12-17T13:33:44.799583186Z I1217 13:33:44.799552    4694 daemon.go:2417] In desired state MachineConfig: rendered-master-215d3333c1d64d37524f19a232cedbf5
+2026-12-17T13:33:44.900609494Z I1217 13:33:44.900540    4694 config_drift_monitor.go:246] Config Drift Monitor started
+2026-12-17T13:33:44.900768567Z I1217 13:33:44.900733    4694 daemon.go:799] Transitioned from degraded/unreconcilable reason could not get ControllerConfig: controllerconfig.machineconfiguration.openshift.io "machine-config-controller" not found -> 
+2026-12-17T13:33:44.901278999Z I1217 13:33:44.901250    4694 event.go:377] Event(v1.ObjectReference{Kind:"Node", Namespace:"openshift-machine-config-operator", Name:"ip-10-0-44-181.us-west-1.compute.internal", UID:"09f21adb-053f-41dc-890d-02ec8d095238", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'ConfigDriftMonitorStarted' Config Drift Monitor started, watching against rendered-master-215d3333c1d64d37524f19a232cedbf5
+2026-12-17T13:36:20.762596741Z I1217 13:36:20.762552    4694 certificate_writer.go:176] Unable to decode cert into a pem block. Cert is either empty or invalid.
+2026-12-17T13:36:20.762636702Z I1217 13:36:20.762591    4694 update.go:2965] "Cert not found in kubeconfig. This means we need to write to disk. Subject is: kube-apiserver-lb-signer"
+2026-12-17T13:36:20.764893374Z I1217 13:36:20.764872    4694 update.go:2965] "Skipping kubelet restart"
+2026-12-17T13:36:20.767313560Z I1217 13:36:20.767277    4694 update.go:2965] "Cert not found in kubeconfig. This means we need to write to disk. Subject is: kube-apiserver-localhost-signer"
+2026-12-17T13:36:20.769155842Z I1217 13:36:20.769124    4694 update.go:2965] "Skipping kubelet restart"
+2026-12-17T13:36:20.770932293Z I1217 13:36:20.770903    4694 update.go:2965] "Cert not found in kubeconfig. This means we need to write to disk. Subject is: openshift-kube-apiserver-operator_localhost-recovery-serving-signer@1797514307"
+2026-12-17T13:36:20.772707604Z I1217 13:36:20.772682    4694 update.go:2965] "Skipping kubelet restart"
+2026-12-17T13:36:20.775335584Z I1217 13:36:20.775311    4694 certificate_writer.go:224] Writing new Data to /etc/kubernetes/kubeconfig
+2026-12-17T13:36:20.787199247Z I1217 13:36:20.786542    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 13396
+2026-12-17T13:36:27.245050563Z I1217 13:36:27.245016    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 13489
+2026-12-17T13:44:11.214314959Z I1217 13:44:11.214275    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 20296
+2026-12-17T13:44:11.239146392Z I1217 13:44:11.238676    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 20297
+2026-12-17T13:44:11.282020242Z I1217 13:44:11.281980    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 20305
+2026-12-17T13:44:12.444590494Z I1217 13:44:12.444452    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 20317
+2026-12-17T13:46:19.108666345Z I1217 13:46:19.108617    4694 reflector.go:436] "Caches populated" type="*v1.PinnedImageSet" reflector="github.com/openshift/client-go/machineconfiguration/informers/externalversions/factory.go:125"
+2026-12-17T13:46:22.762148841Z I1217 13:46:22.761719    4694 reflector.go:436] "Caches populated" type="*v1.MachineConfig" reflector="github.com/openshift/client-go/machineconfiguration/informers/externalversions/factory.go:125"
+2026-12-17T13:46:22.793729244Z I1217 13:46:22.793686    4694 reflector.go:436] "Caches populated" type="*v1.FeatureGate" reflector="github.com/openshift/client-go/config/informers/externalversions/factory.go:125"
+2026-12-17T13:46:22.819448512Z I1217 13:46:22.818864    4694 reflector.go:436] "Caches populated" type="*v1.ClusterVersion" reflector="github.com/openshift/client-go/config/informers/externalversions/factory.go:125"
+2026-12-17T13:46:22.829564784Z I1217 13:46:22.829535    4694 reflector.go:436] "Caches populated" type="*v1.MachineConfiguration" reflector="github.com/openshift/client-go/operator/informers/externalversions/factory.go:125"
+2026-12-17T13:47:24.008709931Z I1217 13:47:24.008655    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 25133
+2026-12-17T13:47:24.110110601Z I1217 13:47:24.109051    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 25143
+2026-12-17T13:47:24.285712338Z I1217 13:47:24.283634    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 25167
+2026-12-17T13:47:25.312413612Z I1217 13:47:25.310685    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 25237
+2026-12-17T13:56:19.918325880Z I1217 13:56:19.918277    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 25237
+2026-12-17T13:57:55.919161058Z I1217 13:57:55.919115    4694 reflector.go:436] "Caches populated" type="*v1.MachineConfiguration" reflector="github.com/openshift/client-go/operator/informers/externalversions/factory.go:125"
+2026-12-17T13:57:55.939995505Z I1217 13:57:55.939965    4694 reflector.go:436] "Caches populated" type="*v1.ClusterVersion" reflector="github.com/openshift/client-go/config/informers/externalversions/factory.go:125"
+2026-12-17T13:57:56.324217828Z I1217 13:57:56.324173    4694 reflector.go:436] "Caches populated" type="*v1.FeatureGate" reflector="github.com/openshift/client-go/config/informers/externalversions/factory.go:125"
+2026-12-17T13:57:56.722410921Z I1217 13:57:56.722363    4694 reflector.go:436] "Caches populated" type="*v1.PinnedImageSet" reflector="github.com/openshift/client-go/machineconfiguration/informers/externalversions/factory.go:125"
+2026-12-17T13:57:57.223928640Z I1217 13:57:57.223879    4694 reflector.go:436] "Caches populated" type="*v1.MachineConfig" reflector="github.com/openshift/client-go/machineconfiguration/informers/externalversions/factory.go:125"
+2026-12-17T13:57:57.813912413Z I1217 13:57:57.813869    4694 reflector.go:436] "Caches populated" type="*v1.MachineConfigPool" reflector="github.com/openshift/client-go/machineconfiguration/informers/externalversions/factory.go:125"
+2026-12-17T13:57:57.934511263Z I1217 13:57:57.934436    4694 reflector.go:436] "Caches populated" type="*v1.ControllerConfig" reflector="github.com/openshift/client-go/machineconfiguration/informers/externalversions/factory.go:125"
+2026-12-17T13:57:57.940897019Z I1217 13:57:57.940862    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 25237
+2026-12-17T14:22:00.655692834Z I1217 14:22:00.655643    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 25237
+2026-12-17T14:22:38.954561956Z I1217 14:22:38.954511    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 36954
+2026-12-17T14:22:38.999382331Z I1217 14:22:38.999342    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 36955
+2026-12-17T14:22:39.816183248Z I1217 14:22:39.815174    4694 certificate_writer.go:294] Certificate was synced from controllerconfig resourceVersion 36969

@@ -1,0 +1,35 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  creationTimestamp: "2026-12-17T13:30:44Z"
+  managedFields:
+  - apiVersion: rbac.authorization.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:ownerReferences:
+          k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+      f:roleRef: {}
+      f:subjects: {}
+    manager: cluster-network-operator/operconfig
+    operation: Apply
+    time: "2026-12-17T13:30:44Z"
+  name: network-node-identity
+  ownerReferences:
+  - apiVersion: operator.openshift.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Network
+    name: cluster
+    uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+  resourceVersion: "3869"
+  uid: d659b7a2-3e16-4d8c-af47-90682e8177fd
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: network-node-identity
+subjects:
+- kind: ServiceAccount
+  name: network-node-identity
+  namespace: openshift-network-node-identity

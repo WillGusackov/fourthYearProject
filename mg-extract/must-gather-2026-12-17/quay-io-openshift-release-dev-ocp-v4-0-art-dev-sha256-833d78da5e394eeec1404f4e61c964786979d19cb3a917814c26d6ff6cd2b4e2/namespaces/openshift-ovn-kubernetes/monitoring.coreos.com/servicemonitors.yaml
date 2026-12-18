@@ -1,0 +1,126 @@
+---
+apiVersion: monitoring.coreos.com/v1
+items:
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    annotations:
+      networkoperator.openshift.io/ignore-errors: ""
+    creationTimestamp: "2026-12-17T13:30:38Z"
+    generation: 1
+    labels:
+      app: ovnkube-control-plane
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:networkoperator.openshift.io/ignore-errors: {}
+          f:labels:
+            f:app: {}
+          f:ownerReferences:
+            k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+        f:spec:
+          f:endpoints: {}
+          f:jobLabel: {}
+          f:namespaceSelector:
+            f:matchNames: {}
+          f:selector: {}
+      manager: cluster-network-operator/operconfig
+      operation: Apply
+      time: "2026-12-17T13:30:38Z"
+    name: monitor-ovn-control-plane-metrics
+    namespace: openshift-ovn-kubernetes
+    ownerReferences:
+    - apiVersion: operator.openshift.io/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Network
+      name: cluster
+      uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+    resourceVersion: "3676"
+    uid: acddd9fa-934a-4dd8-b060-da311e66246c
+  spec:
+    endpoints:
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      interval: 30s
+      port: metrics
+      scheme: https
+      tlsConfig:
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        serverName: ovn-kubernetes-control-plane.openshift-ovn-kubernetes.svc
+    jobLabel: app
+    namespaceSelector:
+      matchNames:
+      - openshift-ovn-kubernetes
+    selector:
+      matchLabels:
+        app: ovnkube-control-plane
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    annotations:
+      networkoperator.openshift.io/ignore-errors: ""
+    creationTimestamp: "2026-12-17T13:30:38Z"
+    generation: 1
+    labels:
+      app: ovnkube-node
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:networkoperator.openshift.io/ignore-errors: {}
+          f:labels:
+            f:app: {}
+          f:ownerReferences:
+            k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+        f:spec:
+          f:endpoints: {}
+          f:jobLabel: {}
+          f:namespaceSelector:
+            f:matchNames: {}
+          f:selector: {}
+      manager: cluster-network-operator/operconfig
+      operation: Apply
+      time: "2026-12-17T13:30:38Z"
+    name: monitor-ovn-node
+    namespace: openshift-ovn-kubernetes
+    ownerReferences:
+    - apiVersion: operator.openshift.io/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Network
+      name: cluster
+      uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+    resourceVersion: "3681"
+    uid: af6d67d9-fde8-4c36-94b0-79318a7cf48d
+  spec:
+    endpoints:
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      interval: 30s
+      port: metrics
+      scheme: https
+      tlsConfig:
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        serverName: ovn-kubernetes-node.openshift-ovn-kubernetes.svc
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      interval: 30s
+      port: ovn-metrics
+      scheme: https
+      tlsConfig:
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        serverName: ovn-kubernetes-node.openshift-ovn-kubernetes.svc
+    jobLabel: app
+    namespaceSelector:
+      matchNames:
+      - openshift-ovn-kubernetes
+    selector:
+      matchLabels:
+        app: ovnkube-node
+kind: ServiceMonitorList
+metadata:
+  continue: ""
+  resourceVersion: "42328"

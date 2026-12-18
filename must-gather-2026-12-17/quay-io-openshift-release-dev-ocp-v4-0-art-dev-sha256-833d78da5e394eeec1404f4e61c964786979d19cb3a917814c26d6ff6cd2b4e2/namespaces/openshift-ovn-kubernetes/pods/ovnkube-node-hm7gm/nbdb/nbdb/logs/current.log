@@ -1,0 +1,29 @@
+2026-12-17T13:38:09.554677479Z + [[ -f /env/_master ]]
+2026-12-17T13:38:09.554883585Z + . /ovnkube-lib/ovnkube-lib.sh
+2026-12-17T13:38:09.555106061Z ++ set -x
+2026-12-17T13:38:09.555106061Z ++ [[ -f /env/_global ]]
+2026-12-17T13:38:09.555106061Z ++ K8S_NODE=ip-10-0-36-117.us-west-1.compute.internal
+2026-12-17T13:38:09.555106061Z ++ [[ -n ip-10-0-36-117.us-west-1.compute.internal ]]
+2026-12-17T13:38:09.555106061Z ++ [[ -f /env/ip-10-0-36-117.us-west-1.compute.internal ]]
+2026-12-17T13:38:09.555106061Z ++ northd_pidfile=/var/run/ovn/ovn-northd.pid
+2026-12-17T13:38:09.555121171Z ++ controller_pidfile=/var/run/ovn/ovn-controller.pid
+2026-12-17T13:38:09.555121171Z ++ controller_logfile=/var/log/ovn/acl-audit-log.log
+2026-12-17T13:38:09.555131221Z ++ vswitch_dbsock=/var/run/openvswitch/db.sock
+2026-12-17T13:38:09.555131221Z ++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid
+2026-12-17T13:38:09.555141302Z ++ nbdb_sock=/var/run/ovn/ovnnb_db.sock
+2026-12-17T13:38:09.555151242Z ++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl
+2026-12-17T13:38:09.555151242Z ++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid
+2026-12-17T13:38:09.555161412Z ++ sbdb_sock=/var/run/ovn/ovnsb_db.sock
+2026-12-17T13:38:09.555161412Z ++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl
+2026-12-17T13:38:09.559208757Z + trap quit-nbdb TERM INT
+2026-12-17T13:38:09.559274409Z + start-nbdb info
+2026-12-17T13:38:09.559287089Z + local log_level=info
+2026-12-17T13:38:09.559287089Z + [[ 1 -ne 1 ]]
+2026-12-17T13:38:09.559533486Z + wait 3185
+2026-12-17T13:38:09.559621708Z + exec /usr/share/ovn/scripts/ovn-ctl --no-monitor --db-nb-sock=/var/run/ovn/ovnnb_db.sock '--ovn-nb-log=-vconsole:info -vfile:off -vPATTERN:console:%D{%Y-%m-%dT%H:%M:%S.###Z}|%05N|%c%T|%p|%m' run_nb_ovsdb
+2026-12-17T13:38:09.640853030Z /etc/ovn/ovnnb_db.db does not exist ... (warning).
+2026-12-17T13:38:09.679034923Z Creating empty database /etc/ovn/ovnnb_db.db.
+2026-12-17T13:38:09.729034204Z 2026-12-17T13:38:09.728Z|00001|vlog|INFO|opened log file /var/log/ovn/ovsdb-server-nb.log
+2026-12-17T13:38:09.738609942Z 2026-12-17T13:38:09.738Z|00002|ovsdb_server|INFO|ovsdb-server (Open vSwitch) 3.5.2-72.el9fdp.3
+2026-12-17T13:38:19.741549281Z 2026-12-17T13:38:19.741Z|00003|memory|INFO|13824 kB peak resident set size after 10.0 seconds
+2026-12-17T13:38:19.741668074Z 2026-12-17T13:38:19.741Z|00004|memory|INFO|atoms:7898 cells:4888 json-caches:2 monitors:4 n-weak-refs:88 sessions:2

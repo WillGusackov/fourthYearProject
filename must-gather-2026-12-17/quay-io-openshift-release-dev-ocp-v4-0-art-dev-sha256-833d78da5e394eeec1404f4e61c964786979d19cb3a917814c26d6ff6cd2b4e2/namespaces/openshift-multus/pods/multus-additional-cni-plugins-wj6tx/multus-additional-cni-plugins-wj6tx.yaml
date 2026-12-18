@@ -1,0 +1,1054 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    cluster-autoscaler.kubernetes.io/enable-ds-eviction: "false"
+  creationTimestamp: "2026-12-17T13:46:25Z"
+  generateName: multus-additional-cni-plugins-
+  generation: 1
+  labels:
+    app: multus-additional-cni-plugins
+    component: network
+    controller-revision-hash: 68bf797bbb
+    openshift.io/component: network
+    pod-template-generation: "1"
+    type: infra
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:cluster-autoscaler.kubernetes.io/enable-ds-eviction: {}
+          f:target.workload.openshift.io/management: {}
+        f:generateName: {}
+        f:labels:
+          .: {}
+          f:app: {}
+          f:component: {}
+          f:controller-revision-hash: {}
+          f:openshift.io/component: {}
+          f:pod-template-generation: {}
+          f:type: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"90107206-f13e-4cb8-81c4-ac7635884ab5"}: {}
+      f:spec:
+        f:affinity:
+          .: {}
+          f:nodeAffinity:
+            .: {}
+            f:requiredDuringSchedulingIgnoredDuringExecution: {}
+        f:containers:
+          k:{"name":"kube-multus-additional-cni-plugins"}:
+            .: {}
+            f:args: {}
+            f:command: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources:
+              .: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:securityContext:
+              .: {}
+              f:privileged: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+        f:dnsPolicy: {}
+        f:enableServiceLinks: {}
+        f:hostNetwork: {}
+        f:initContainers:
+          .: {}
+          k:{"name":"bond-cni-plugin"}:
+            .: {}
+            f:command: {}
+            f:env:
+              .: {}
+              k:{"name":"SOURCE_DIRECTORY"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/entrypoint"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/host/opt/cni/bin"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+          k:{"name":"cni-plugins"}:
+            .: {}
+            f:command: {}
+            f:env:
+              .: {}
+              k:{"name":"SOURCE_DIRECTORY"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/entrypoint"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/host/etc/cni/tuning/"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/host/opt/cni/bin"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/sysctls"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+          k:{"name":"egress-router-binary-copy"}:
+            .: {}
+            f:command: {}
+            f:env:
+              .: {}
+              k:{"name":"SOURCE_DIRECTORY"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/entrypoint"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/host/opt/cni/bin"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+          k:{"name":"routeoverride-cni"}:
+            .: {}
+            f:command: {}
+            f:env:
+              .: {}
+              k:{"name":"SOURCE_DIRECTORY"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/entrypoint"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/host/opt/cni/bin"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+          k:{"name":"whereabouts-cni"}:
+            .: {}
+            f:command: {}
+            f:env:
+              .: {}
+              k:{"name":"CNI_BIN_DIR"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"CNI_CONF_DIR"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"KUBERNETES_SERVICE_HOST"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"KUBERNETES_SERVICE_PORT"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"NODENAME"}:
+                .: {}
+                f:name: {}
+                f:valueFrom:
+                  .: {}
+                  f:fieldRef: {}
+              k:{"name":"SLEEP"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"WHEREABOUTS_NAMESPACE"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources:
+              .: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/etc/whereabouts/config"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/host/etc/cni/net.d"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/host/opt/cni/bin"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+          k:{"name":"whereabouts-cni-bincopy"}:
+            .: {}
+            f:command: {}
+            f:env:
+              .: {}
+              k:{"name":"SOURCE_DIRECTORY"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources:
+              .: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/entrypoint"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/host/opt/cni/bin"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+        f:nodeSelector: {}
+        f:priorityClassName: {}
+        f:restartPolicy: {}
+        f:schedulerName: {}
+        f:securityContext: {}
+        f:serviceAccount: {}
+        f:serviceAccountName: {}
+        f:terminationGracePeriodSeconds: {}
+        f:tolerations: {}
+        f:volumes:
+          .: {}
+          k:{"name":"cni-binary-copy"}:
+            .: {}
+            f:configMap:
+              .: {}
+              f:defaultMode: {}
+              f:name: {}
+            f:name: {}
+          k:{"name":"cni-sysctl-allowlist"}:
+            .: {}
+            f:configMap:
+              .: {}
+              f:defaultMode: {}
+              f:name: {}
+            f:name: {}
+          k:{"name":"cnibin"}:
+            .: {}
+            f:hostPath:
+              .: {}
+              f:path: {}
+              f:type: {}
+            f:name: {}
+          k:{"name":"multus-cni-dir"}:
+            .: {}
+            f:hostPath:
+              .: {}
+              f:path: {}
+              f:type: {}
+            f:name: {}
+          k:{"name":"system-cni-dir"}:
+            .: {}
+            f:hostPath:
+              .: {}
+              f:path: {}
+              f:type: {}
+            f:name: {}
+          k:{"name":"tuning-conf-dir"}:
+            .: {}
+            f:hostPath:
+              .: {}
+              f:path: {}
+              f:type: {}
+            f:name: {}
+          k:{"name":"whereabouts-flatfile-configmap"}:
+            .: {}
+            f:configMap:
+              .: {}
+              f:defaultMode: {}
+              f:name: {}
+            f:name: {}
+    manager: kube-controller-manager
+    operation: Update
+    time: "2026-12-17T13:46:25Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ContainersReady"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Initialized"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodReadyToStartContainers"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodScheduled"}:
+            f:observedGeneration: {}
+          k:{"type":"Ready"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+        f:containerStatuses: {}
+        f:hostIP: {}
+        f:hostIPs: {}
+        f:initContainerStatuses: {}
+        f:observedGeneration: {}
+        f:phase: {}
+        f:podIP: {}
+        f:podIPs:
+          .: {}
+          k:{"ip":"10.0.1.34"}:
+            .: {}
+            f:ip: {}
+        f:startTime: {}
+    manager: kubelet
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:47:23Z"
+  name: multus-additional-cni-plugins-wj6tx
+  namespace: openshift-multus
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: DaemonSet
+    name: multus-additional-cni-plugins
+    uid: 90107206-f13e-4cb8-81c4-ac7635884ab5
+  resourceVersion: "25036"
+  uid: 1f7f90de-08bb-47c5-ac8d-59f6e0dfc19e
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchFields:
+          - key: metadata.name
+            operator: In
+            values:
+            - ip-10-0-1-34.us-west-1.compute.internal
+  containers:
+  - args:
+    - |
+      trap : TERM INT; sleep infinity & wait
+    command:
+    - /bin/bash
+    - -ec
+    - --
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:88310b686a349f16a3342c21a8c234e95cb91e5f629b0ed362593b497c0a4f76
+    imagePullPolicy: IfNotPresent
+    name: kube-multus-additional-cni-plugins
+    resources:
+      requests:
+        cpu: 10m
+        memory: 10Mi
+    securityContext:
+      privileged: true
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  hostNetwork: true
+  imagePullSecrets:
+  - name: multus-ancillary-tools-dockercfg-zwcwb
+  initContainers:
+  - command:
+    - /entrypoint/cnibincopy.sh
+    env:
+    - name: SOURCE_DIRECTORY
+      value: /usr/src/egress-router-cni/bin/
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:46cbc217a98ff9204857cf4261011a0ab983bacb2be6d45c5c6480ddc6bdee99
+    imagePullPolicy: IfNotPresent
+    name: egress-router-binary-copy
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /entrypoint
+      name: cni-binary-copy
+    - mountPath: /host/opt/cni/bin
+      name: cnibin
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+  - command:
+    - /bin/bash
+    - -c
+    - /entrypoint/cnibincopy.sh && cp -n /sysctls/allowlist.conf /host/etc/cni/tuning/
+    env:
+    - name: SOURCE_DIRECTORY
+      value: /usr/src/plugins/bin/
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8424e6fa63d1d866ed6b1ecfcc15f6b7b91e15803d24969f096f40789a7ed8df
+    imagePullPolicy: IfNotPresent
+    name: cni-plugins
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /entrypoint
+      name: cni-binary-copy
+    - mountPath: /host/opt/cni/bin
+      name: cnibin
+    - mountPath: /host/etc/cni/tuning/
+      name: tuning-conf-dir
+    - mountPath: /sysctls
+      name: cni-sysctl-allowlist
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+  - command:
+    - /entrypoint/cnibincopy.sh
+    env:
+    - name: SOURCE_DIRECTORY
+      value: /bondcni/
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:10b187dd67585be93057b7ddf882d9b97a064d2a6563febdc3d58a7051fd8d22
+    imagePullPolicy: IfNotPresent
+    name: bond-cni-plugin
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /entrypoint
+      name: cni-binary-copy
+    - mountPath: /host/opt/cni/bin
+      name: cnibin
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+  - command:
+    - /entrypoint/cnibincopy.sh
+    env:
+    - name: SOURCE_DIRECTORY
+      value: /usr/src/route-override/bin/
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:46bd711e21f5067eb62bb37c3c454eae979e7df915413e71f449a67562c7d2e9
+    imagePullPolicy: IfNotPresent
+    name: routeoverride-cni
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /entrypoint
+      name: cni-binary-copy
+    - mountPath: /host/opt/cni/bin
+      name: cnibin
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+  - command:
+    - /entrypoint/cnibincopy.sh
+    env:
+    - name: SOURCE_DIRECTORY
+      value: /usr/src/whereabouts/bin/
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bf570d66c8311a0b111f2e34a1591c9bd6edeff11be59f64fc9863e1a8eda66
+    imagePullPolicy: IfNotPresent
+    name: whereabouts-cni-bincopy
+    resources:
+      requests:
+        cpu: 10m
+        memory: 10Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /entrypoint
+      name: cni-binary-copy
+    - mountPath: /host/opt/cni/bin
+      name: cnibin
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+  - command:
+    - /bin/sh
+    - -c
+    - |
+      #!/bin/sh
+
+      set -u -e
+
+      CNI_BIN_DIR=${CNI_BIN_DIR:-"/host/opt/cni/bin/"}
+      WHEREABOUTS_KUBECONFIG_FILE_HOST=${WHEREABOUTS_KUBECONFIG_FILE_HOST:-"/etc/cni/net.d/whereabouts.d/whereabouts.kubeconfig"}
+      CNI_CONF_DIR=${CNI_CONF_DIR:-"/host/etc/kubernetes/cni/net.d"}
+      WHEREABOUTS_RECONCILER_CRON=${WHEREABOUTS_RECONCILER_CRON:-30 4 * * *}
+
+      # Make a whereabouts.d directory (for our kubeconfig)
+
+      mkdir -p $CNI_CONF_DIR/whereabouts.d
+      WHEREABOUTS_KUBECONFIG=$CNI_CONF_DIR/whereabouts.d/whereabouts.kubeconfig
+      WHEREABOUTS_CONF_FILE=$CNI_CONF_DIR/whereabouts.d/whereabouts.conf
+      WHEREABOUTS_KUBECONFIG_LITERAL=$(echo "$WHEREABOUTS_KUBECONFIG" | sed -e s'|/host||')
+
+      # Write the nodename to the whereabouts.d directory for standardized hostname reference across cloud providers
+      echo $NODENAME > $CNI_CONF_DIR/whereabouts.d/nodename
+
+      SERVICE_ACCOUNT_PATH=/var/run/secrets/kubernetes.io/serviceaccount
+      KUBE_CA_FILE=${KUBE_CA_FILE:-$SERVICE_ACCOUNT_PATH/ca.crt}
+      SERVICE_ACCOUNT_TOKEN=$(cat $SERVICE_ACCOUNT_PATH/token)
+      SERVICE_ACCOUNT_TOKEN_PATH=$SERVICE_ACCOUNT_PATH/token
+      SKIP_TLS_VERIFY=${SKIP_TLS_VERIFY:-false}
+
+
+      function log()
+      {
+          echo "$(date -Iseconds) ${1}"
+      }
+
+      function error()
+      {
+          log "ERR:  {$1}"
+      }
+
+      function warn()
+      {
+          log "WARN: {$1}"
+      }
+
+
+      function generateKubeConfig {
+      # Check if we're running as a k8s pod.
+      if [ -f "$SERVICE_ACCOUNT_PATH/token" ]; then
+        # We're running as a k8d pod - expect some variables.
+        if [ -z ${KUBERNETES_SERVICE_HOST} ]; then
+          error "KUBERNETES_SERVICE_HOST not set"; exit 1;
+        fi
+        if [ -z ${KUBERNETES_SERVICE_PORT} ]; then
+          error "KUBERNETES_SERVICE_PORT not set"; exit 1;
+        fi
+
+        if [ "$SKIP_TLS_VERIFY" == "true" ]; then
+          TLS_CFG="insecure-skip-tls-verify: true"
+        elif [ -f "$KUBE_CA_FILE" ]; then
+          TLS_CFG="certificate-authority-data: $(cat $KUBE_CA_FILE | base64 | tr -d '\n')"
+        fi
+
+        # Kubernetes service address must be wrapped if it is IPv6 address
+        KUBERNETES_SERVICE_HOST_WRAP=$KUBERNETES_SERVICE_HOST
+        if [ "$KUBERNETES_SERVICE_HOST_WRAP" != "${KUBERNETES_SERVICE_HOST_WRAP#*:[0-9a-fA-F]}" ]; then
+          KUBERNETES_SERVICE_HOST_WRAP=\[$KUBERNETES_SERVICE_HOST_WRAP\]
+        fi
+
+        # Write a kubeconfig file for the CNI plugin.  Do this
+        # to skip TLS verification for now.  We should eventually support
+        # writing more complete kubeconfig files. This is only used
+        # if the provided CNI network config references it.
+        touch $WHEREABOUTS_KUBECONFIG
+        chmod ${KUBECONFIG_MODE:-600} $WHEREABOUTS_KUBECONFIG
+        cat > $WHEREABOUTS_KUBECONFIG <<EOF
+      # Kubeconfig file for the Whereabouts CNI plugin.
+      apiVersion: v1
+      kind: Config
+      clusters:
+      - name: local
+        cluster:
+          server: ${KUBERNETES_SERVICE_PROTOCOL:-https}://${KUBERNETES_SERVICE_HOST_WRAP}:${KUBERNETES_SERVICE_PORT}
+          $TLS_CFG
+      users:
+      - name: whereabouts
+        user:
+          token: "${SERVICE_ACCOUNT_TOKEN}"
+      contexts:
+      - name: whereabouts-context
+        context:
+          cluster: local
+          user: whereabouts
+          namespace: ${WHEREABOUTS_NAMESPACE}
+      current-context: whereabouts-context
+      EOF
+
+      # Copy the config from ConfigMap to the desired directory
+      cp /etc/whereabouts/config/whereabouts.conf $WHEREABOUTS_CONF_FILE
+      chmod 600 $WHEREABOUTS_CONF_FILE
+
+      else
+        warn "Doesn't look like we're running in a kubernetes environment (no serviceaccount token)"
+      fi
+
+      }
+
+      function generateWhereaboutsConf {
+
+        touch $WHEREABOUTS_CONF_FILE
+        chmod ${KUBECONFIG_MODE:-600} $WHEREABOUTS_CONF_FILE
+        cat > $WHEREABOUTS_CONF_FILE <<EOF
+      {
+        "datastore": "kubernetes",
+        "kubernetes": {
+          "kubeconfig": "${WHEREABOUTS_KUBECONFIG_LITERAL}"
+        },
+        "reconciler_cron_expression": "${WHEREABOUTS_RECONCILER_CRON}"
+      }
+      EOF
+
+      }
+
+      generateKubeConfig
+      # ------------------ end Generate a "kube-config"
+
+      # ----------------- Generate a whereabouts conf
+      # removed because we have the configmap
+      #generateWhereaboutsConf
+      # ---------------- End generate a whereabouts conf
+
+
+      # copy whereabouts to the cni bin dir
+      # SKIPPED DUE TO FIPS COPY.
+      # cp -f /whereabouts $CNI_BIN_DIR
+
+      # ---------------------- end generate a "kube-config".
+
+      # Unless told otherwise, sleep forever.
+      # This prevents Kubernetes from restarting the pod repeatedly.
+      should_sleep=${SLEEP:-"true"}
+      echo "Done configuring CNI.  Sleep=$should_sleep"
+      while [ "$should_sleep" == "true"  ]; do
+          sleep 1000000000000
+      done
+    env:
+    - name: NODENAME
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: spec.nodeName
+    - name: KUBERNETES_SERVICE_PORT
+      value: "6443"
+    - name: KUBERNETES_SERVICE_HOST
+      value: api-int.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    - name: CNI_BIN_DIR
+      value: /host/opt/cni/bin/
+    - name: CNI_CONF_DIR
+      value: /host/etc/cni/net.d
+    - name: SLEEP
+      value: "false"
+    - name: WHEREABOUTS_NAMESPACE
+      value: openshift-multus
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bf570d66c8311a0b111f2e34a1591c9bd6edeff11be59f64fc9863e1a8eda66
+    imagePullPolicy: IfNotPresent
+    name: whereabouts-cni
+    resources:
+      requests:
+        cpu: 10m
+        memory: 10Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /host/opt/cni/bin
+      name: cnibin
+    - mountPath: /host/etc/cni/net.d
+      name: system-cni-dir
+    - mountPath: /etc/whereabouts/config
+      name: whereabouts-flatfile-configmap
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+  nodeName: ip-10-0-1-34.us-west-1.compute.internal
+  nodeSelector:
+    kubernetes.io/os: linux
+  preemptionPolicy: PreemptLowerPriority
+  priority: 2000001000
+  priorityClassName: system-node-critical
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: multus-ancillary-tools
+  serviceAccountName: multus-ancillary-tools
+  terminationGracePeriodSeconds: 10
+  tolerations:
+  - operator: Exists
+  volumes:
+  - hostPath:
+      path: /etc/kubernetes/cni/net.d
+      type: ""
+    name: system-cni-dir
+  - hostPath:
+      path: /var/run/multus/cni/net.d
+      type: ""
+    name: multus-cni-dir
+  - hostPath:
+      path: /var/lib/cni/bin
+      type: ""
+    name: cnibin
+  - configMap:
+      defaultMode: 484
+      name: cni-copy-resources
+    name: cni-binary-copy
+  - hostPath:
+      path: /etc/cni/tuning/
+      type: DirectoryOrCreate
+    name: tuning-conf-dir
+  - configMap:
+      defaultMode: 484
+      name: default-cni-sysctl-allowlist
+    name: cni-sysctl-allowlist
+  - configMap:
+      defaultMode: 420
+      name: whereabouts-flatfile-config
+    name: whereabouts-flatfile-configmap
+  - name: kube-api-access-cct5n
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+      - configMap:
+          items:
+          - key: service-ca.crt
+            path: service-ca.crt
+          name: openshift-service-ca.crt
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:46:29Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:47:22Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:47:23Z"
+    observedGeneration: 1
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:47:23Z"
+    observedGeneration: 1
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:46:25Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 10m
+      memory: 10Mi
+    containerID: cri-o://49eaf35f4eed53ee36a05e6f2659ddc0511900bf9352e302ac48022523fb9853
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:88310b686a349f16a3342c21a8c234e95cb91e5f629b0ed362593b497c0a4f76
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:88310b686a349f16a3342c21a8c234e95cb91e5f629b0ed362593b497c0a4f76
+    lastState: {}
+    name: kube-multus-additional-cni-plugins
+    ready: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 10Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-17T13:47:22Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 10.0.1.34
+  hostIPs:
+  - ip: 10.0.1.34
+  initContainerStatuses:
+  - containerID: cri-o://cec0a9344f363c211fd20aa1c19dbea849a9c28fdb623eae6428f304749026d2
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:46cbc217a98ff9204857cf4261011a0ab983bacb2be6d45c5c6480ddc6bdee99
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:46cbc217a98ff9204857cf4261011a0ab983bacb2be6d45c5c6480ddc6bdee99
+    lastState: {}
+    name: egress-router-binary-copy
+    ready: true
+    resources: {}
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: cri-o://cec0a9344f363c211fd20aa1c19dbea849a9c28fdb623eae6428f304749026d2
+        exitCode: 0
+        finishedAt: "2026-12-17T13:46:29Z"
+        reason: Completed
+        startedAt: "2026-12-17T13:46:29Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /entrypoint
+      name: cni-binary-copy
+    - mountPath: /host/opt/cni/bin
+      name: cnibin
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+      recursiveReadOnly: Disabled
+  - containerID: cri-o://a121cc24d56c414f1f8798a123b30c76c98179d124cbd44a8dc14f974875fb1f
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8424e6fa63d1d866ed6b1ecfcc15f6b7b91e15803d24969f096f40789a7ed8df
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8424e6fa63d1d866ed6b1ecfcc15f6b7b91e15803d24969f096f40789a7ed8df
+    lastState: {}
+    name: cni-plugins
+    ready: true
+    resources: {}
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: cri-o://a121cc24d56c414f1f8798a123b30c76c98179d124cbd44a8dc14f974875fb1f
+        exitCode: 0
+        finishedAt: "2026-12-17T13:46:55Z"
+        reason: Completed
+        startedAt: "2026-12-17T13:46:54Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /entrypoint
+      name: cni-binary-copy
+    - mountPath: /host/opt/cni/bin
+      name: cnibin
+    - mountPath: /host/etc/cni/tuning/
+      name: tuning-conf-dir
+    - mountPath: /sysctls
+      name: cni-sysctl-allowlist
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+      recursiveReadOnly: Disabled
+  - containerID: cri-o://54f8cb8ba07041c9926c5a2caadee83da292e1502ae136fe5d5decc0e9cbf42c
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:10b187dd67585be93057b7ddf882d9b97a064d2a6563febdc3d58a7051fd8d22
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:10b187dd67585be93057b7ddf882d9b97a064d2a6563febdc3d58a7051fd8d22
+    lastState: {}
+    name: bond-cni-plugin
+    ready: true
+    resources: {}
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: cri-o://54f8cb8ba07041c9926c5a2caadee83da292e1502ae136fe5d5decc0e9cbf42c
+        exitCode: 0
+        finishedAt: "2026-12-17T13:46:58Z"
+        reason: Completed
+        startedAt: "2026-12-17T13:46:58Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /entrypoint
+      name: cni-binary-copy
+    - mountPath: /host/opt/cni/bin
+      name: cnibin
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+      recursiveReadOnly: Disabled
+  - containerID: cri-o://36339011e4a2ffdaaa4422944d28d6d5756bd6fe89b2e8a0723b3a6173c1a109
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:46bd711e21f5067eb62bb37c3c454eae979e7df915413e71f449a67562c7d2e9
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:46bd711e21f5067eb62bb37c3c454eae979e7df915413e71f449a67562c7d2e9
+    lastState: {}
+    name: routeoverride-cni
+    ready: true
+    resources: {}
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: cri-o://36339011e4a2ffdaaa4422944d28d6d5756bd6fe89b2e8a0723b3a6173c1a109
+        exitCode: 0
+        finishedAt: "2026-12-17T13:47:13Z"
+        reason: Completed
+        startedAt: "2026-12-17T13:47:13Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /entrypoint
+      name: cni-binary-copy
+    - mountPath: /host/opt/cni/bin
+      name: cnibin
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+      recursiveReadOnly: Disabled
+  - allocatedResources:
+      cpu: 10m
+      memory: 10Mi
+    containerID: cri-o://f7a494a1c3f7d35f3fa2fa64fcec159244da51f283370807a38b9da28789c929
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bf570d66c8311a0b111f2e34a1591c9bd6edeff11be59f64fc9863e1a8eda66
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bf570d66c8311a0b111f2e34a1591c9bd6edeff11be59f64fc9863e1a8eda66
+    lastState: {}
+    name: whereabouts-cni-bincopy
+    ready: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 10Mi
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: cri-o://f7a494a1c3f7d35f3fa2fa64fcec159244da51f283370807a38b9da28789c929
+        exitCode: 0
+        finishedAt: "2026-12-17T13:47:20Z"
+        reason: Completed
+        startedAt: "2026-12-17T13:47:20Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /entrypoint
+      name: cni-binary-copy
+    - mountPath: /host/opt/cni/bin
+      name: cnibin
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+      recursiveReadOnly: Disabled
+  - allocatedResources:
+      cpu: 10m
+      memory: 10Mi
+    containerID: cri-o://5fbfc324a1d44ab3c34a230223c1e618d3dac4d10fce1194a7970859b6ff23f6
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bf570d66c8311a0b111f2e34a1591c9bd6edeff11be59f64fc9863e1a8eda66
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bf570d66c8311a0b111f2e34a1591c9bd6edeff11be59f64fc9863e1a8eda66
+    lastState: {}
+    name: whereabouts-cni
+    ready: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 10Mi
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: cri-o://5fbfc324a1d44ab3c34a230223c1e618d3dac4d10fce1194a7970859b6ff23f6
+        exitCode: 0
+        finishedAt: "2026-12-17T13:47:21Z"
+        reason: Completed
+        startedAt: "2026-12-17T13:47:21Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /host/opt/cni/bin
+      name: cnibin
+    - mountPath: /host/etc/cni/net.d
+      name: system-cni-dir
+    - mountPath: /etc/whereabouts/config
+      name: whereabouts-flatfile-configmap
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-cct5n
+      readOnly: true
+      recursiveReadOnly: Disabled
+  observedGeneration: 1
+  phase: Running
+  podIP: 10.0.1.34
+  podIPs:
+  - ip: 10.0.1.34
+  qosClass: Burstable
+  startTime: "2026-12-17T13:46:25Z"

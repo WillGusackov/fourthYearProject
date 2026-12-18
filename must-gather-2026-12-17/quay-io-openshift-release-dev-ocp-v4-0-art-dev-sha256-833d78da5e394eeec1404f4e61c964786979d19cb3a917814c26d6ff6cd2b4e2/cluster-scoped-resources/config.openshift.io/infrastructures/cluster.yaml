@@ -1,0 +1,69 @@
+---
+apiVersion: config.openshift.io/v1
+kind: Infrastructure
+metadata:
+  creationTimestamp: "2026-12-17T13:27:41Z"
+  generation: 1
+  managedFields:
+  - apiVersion: config.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        .: {}
+        f:cloudConfig:
+          .: {}
+          f:key: {}
+          f:name: {}
+        f:platformSpec:
+          .: {}
+          f:aws: {}
+          f:type: {}
+    manager: cluster-bootstrap
+    operation: Update
+    time: "2026-12-17T13:27:41Z"
+  - apiVersion: config.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:apiServerInternalURI: {}
+        f:apiServerURL: {}
+        f:controlPlaneTopology: {}
+        f:cpuPartitioning: {}
+        f:etcdDiscoveryDomain: {}
+        f:infrastructureName: {}
+        f:infrastructureTopology: {}
+        f:platform: {}
+        f:platformStatus:
+          .: {}
+          f:aws:
+            .: {}
+            f:region: {}
+          f:type: {}
+    manager: cluster-bootstrap
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:27:41Z"
+  name: cluster
+  resourceVersion: "547"
+  uid: a434dfe8-ae51-48d5-8256-4479f39ce060
+spec:
+  cloudConfig:
+    key: config
+    name: cloud-provider-config
+  platformSpec:
+    aws: {}
+    type: AWS
+status:
+  apiServerInternalURI: https://api-int.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org:6443
+  apiServerURL: https://api.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org:6443
+  controlPlaneTopology: HighlyAvailable
+  cpuPartitioning: None
+  etcdDiscoveryDomain: ""
+  infrastructureName: ci-ln-vvyxwr2-76ef8-hszvl
+  infrastructureTopology: HighlyAvailable
+  platform: AWS
+  platformStatus:
+    aws:
+      region: us-west-1
+    type: AWS

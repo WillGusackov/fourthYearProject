@@ -1,0 +1,79 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.0.96.3
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: aws-cloud-controller-manager-5bc57f8b9b-2jl2p
+      namespace: openshift-cloud-controller-manager
+      uid: 4cf2a7e4-0db7-47bd-bdbe-c2acd2b7fb0e
+    zone: us-west-1c
+  - addresses:
+    - 10.0.3.90
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: aws-cloud-controller-manager-5bc57f8b9b-htg5n
+      namespace: openshift-cloud-controller-manager
+      uid: 8d15a46a-b677-4d87-b08a-6a4fd0fc6ded
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    creationTimestamp: "2026-12-17T13:29:52Z"
+    generateName: aws-cloud-controller-manager-
+    generation: 4
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      k8s-app: aws-cloud-controller-manager
+      kubernetes.io/service-name: aws-cloud-controller-manager
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+            f:kubernetes.io/service-name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"7be10c2b-6126-4797-b89f-d8dde0300928"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:29:57Z"
+    name: aws-cloud-controller-manager-kqvhx
+    namespace: openshift-cloud-controller-manager
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: aws-cloud-controller-manager
+      uid: 7be10c2b-6126-4797-b89f-d8dde0300928
+    resourceVersion: "3110"
+    uid: 40bc8a9d-eb2a-4a1b-95ee-68befa36dcce
+  ports:
+  - name: https
+    port: 10258
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42150"

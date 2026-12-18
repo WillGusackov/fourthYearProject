@@ -1,0 +1,27 @@
+2026-12-17T13:31:17.044529713Z + [[ -f /env/_master ]]
+2026-12-17T13:31:17.044529713Z + . /ovnkube-lib/ovnkube-lib.sh
+2026-12-17T13:31:17.044616115Z ++ set -x
+2026-12-17T13:31:17.044616115Z ++ [[ -f /env/_global ]]
+2026-12-17T13:31:17.044616115Z ++ K8S_NODE=ip-10-0-44-181.us-west-1.compute.internal
+2026-12-17T13:31:17.044616115Z ++ [[ -n ip-10-0-44-181.us-west-1.compute.internal ]]
+2026-12-17T13:31:17.044629235Z ++ [[ -f /env/ip-10-0-44-181.us-west-1.compute.internal ]]
+2026-12-17T13:31:17.044639425Z ++ northd_pidfile=/var/run/ovn/ovn-northd.pid
+2026-12-17T13:31:17.044639425Z ++ controller_pidfile=/var/run/ovn/ovn-controller.pid
+2026-12-17T13:31:17.044639425Z ++ controller_logfile=/var/log/ovn/acl-audit-log.log
+2026-12-17T13:31:17.044650475Z ++ vswitch_dbsock=/var/run/openvswitch/db.sock
+2026-12-17T13:31:17.044650475Z ++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid
+2026-12-17T13:31:17.044650475Z ++ nbdb_sock=/var/run/ovn/ovnnb_db.sock
+2026-12-17T13:31:17.044661196Z ++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl
+2026-12-17T13:31:17.044661196Z ++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid
+2026-12-17T13:31:17.044661196Z ++ sbdb_sock=/var/run/ovn/ovnsb_db.sock
+2026-12-17T13:31:17.044671886Z ++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl
+2026-12-17T13:31:17.045730710Z + trap quit-nbdb TERM INT
+2026-12-17T13:31:17.045745891Z + start-nbdb info
+2026-12-17T13:31:17.045745891Z + local log_level=info
+2026-12-17T13:31:17.045753541Z + [[ 1 -ne 1 ]]
+2026-12-17T13:31:17.045952446Z + wait 3908
+2026-12-17T13:31:17.046054598Z + exec /usr/share/ovn/scripts/ovn-ctl --no-monitor --db-nb-sock=/var/run/ovn/ovnnb_db.sock '--ovn-nb-log=-vconsole:info -vfile:off -vPATTERN:console:%D{%Y-%m-%dT%H:%M:%S.###Z}|%05N|%c%T|%p|%m' run_nb_ovsdb
+2026-12-17T13:31:17.134280314Z 2026-12-17T13:31:17.134Z|00001|vlog|INFO|opened log file /var/log/ovn/ovsdb-server-nb.log
+2026-12-17T13:31:17.144412738Z 2026-12-17T13:31:17.144Z|00002|ovsdb_server|INFO|ovsdb-server (Open vSwitch) 3.5.2-72.el9fdp.3
+2026-12-17T13:31:27.150958867Z 2026-12-17T13:31:27.150Z|00003|memory|INFO|14720 kB peak resident set size after 10.0 seconds
+2026-12-17T13:31:27.151112491Z 2026-12-17T13:31:27.151Z|00004|memory|INFO|atoms:5264 cells:3425 json-caches:2 monitors:4 n-weak-refs:52 sessions:2

@@ -1,0 +1,160 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.130.0.70
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: console-b5f7b7fc6-n654c
+      namespace: openshift-console
+      uid: 13494254-d647-43d4-9f00-993aa0f1e4a4
+    zone: us-west-1a
+  - addresses:
+    - 10.128.0.86
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: console-b5f7b7fc6-j6wgv
+      namespace: openshift-console
+      uid: 3b88efa3-22ce-4d7b-9276-27ccdc21a6cd
+    zone: us-west-1c
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:54:43Z"
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    generateName: console-
+    generation: 21
+    labels:
+      app: console
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: console
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"3e5b53db-cbc9-4894-a69c-3643277a9734"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:54:43Z"
+    name: console-k2hvx
+    namespace: openshift-console
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: console
+      uid: 3e5b53db-cbc9-4894-a69c-3643277a9734
+    resourceVersion: "29908"
+    uid: 7b8e83ce-8431-41d7-b791-b948e32927b4
+  ports:
+  - name: https
+    port: 8443
+    protocol: TCP
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.0.45
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: downloads-5f4f7459-ff64p
+      namespace: openshift-console
+      uid: 8cbed781-244f-4f2d-b177-0f38c47bc43b
+    zone: us-west-1c
+  - addresses:
+    - 10.130.0.16
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: downloads-5f4f7459-nv444
+      namespace: openshift-console
+      uid: 53ecb87c-755b-4f28-8ef0-ca0ed3e6bf69
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:42Z"
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    generateName: downloads-
+    generation: 5
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: downloads
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"4c2c3bda-6ad1-4d8f-a9c8-ea573f740bd7"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:42Z"
+    name: downloads-kkpcz
+    namespace: openshift-console
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: downloads
+      uid: 4c2c3bda-6ad1-4d8f-a9c8-ea573f740bd7
+    resourceVersion: "9670"
+    uid: 85bb6c9e-13ae-488b-9b16-d1899b5bb6c3
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42193"

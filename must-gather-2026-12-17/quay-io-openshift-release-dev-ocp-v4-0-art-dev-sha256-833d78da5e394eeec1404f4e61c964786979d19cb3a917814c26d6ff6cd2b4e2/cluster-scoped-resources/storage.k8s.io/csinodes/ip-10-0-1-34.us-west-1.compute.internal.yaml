@@ -1,0 +1,49 @@
+---
+apiVersion: storage.k8s.io/v1
+kind: CSINode
+metadata:
+  annotations:
+    storage.alpha.kubernetes.io/migrated-plugins: kubernetes.io/aws-ebs,kubernetes.io/azure-disk,kubernetes.io/azure-file,kubernetes.io/cinder,kubernetes.io/gce-pd,kubernetes.io/portworx-volume,kubernetes.io/vsphere-volume
+  creationTimestamp: "2026-12-17T13:46:25Z"
+  managedFields:
+  - apiVersion: storage.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:storage.alpha.kubernetes.io/migrated-plugins: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"89c3b9bb-d508-4654-8057-951a81875427"}: {}
+      f:spec:
+        f:drivers:
+          k:{"name":"ebs.csi.aws.com"}:
+            .: {}
+            f:allocatable:
+              .: {}
+              f:count: {}
+            f:name: {}
+            f:nodeID: {}
+            f:topologyKeys: {}
+    manager: kubelet
+    operation: Update
+    time: "2026-12-17T13:46:55Z"
+  name: ip-10-0-1-34.us-west-1.compute.internal
+  ownerReferences:
+  - apiVersion: v1
+    kind: Node
+    name: ip-10-0-1-34.us-west-1.compute.internal
+    uid: 89c3b9bb-d508-4654-8057-951a81875427
+  resourceVersion: "24053"
+  uid: fb9b4e5b-682f-40d7-80c7-3aab3ac23dc1
+spec:
+  drivers:
+  - allocatable:
+      count: 26
+    name: ebs.csi.aws.com
+    nodeID: i-0c01ceb88f5413e5a
+    topologyKeys:
+    - kubernetes.io/os
+    - topology.ebs.csi.aws.com/zone
+    - topology.kubernetes.io/zone

@@ -1,0 +1,44 @@
+---
+apiVersion: v1
+imagePullSecrets:
+- name: network-diagnostics-dockercfg-xrc77
+kind: ServiceAccount
+metadata:
+  annotations:
+    openshift.io/internal-registry-pull-secret-ref: network-diagnostics-dockercfg-xrc77
+  creationTimestamp: "2026-12-17T13:30:40Z"
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:ownerReferences:
+          k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+    manager: cluster-network-operator/operconfig
+    operation: Apply
+    time: "2026-12-17T13:30:40Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:imagePullSecrets: {}
+      f:metadata:
+        f:annotations:
+          f:openshift.io/internal-registry-pull-secret-ref: {}
+      f:secrets:
+        k:{"name":"network-diagnostics-dockercfg-xrc77"}: {}
+    manager: openshift.io/image-registry-pull-secrets_service-account-controller
+    operation: Apply
+    time: "2026-12-17T13:42:33Z"
+  name: network-diagnostics
+  namespace: openshift-network-diagnostics
+  ownerReferences:
+  - apiVersion: operator.openshift.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Network
+    name: cluster
+    uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+  resourceVersion: "18919"
+  uid: 247f9ae9-8104-4878-89cd-c1a13d9db95a
+secrets:
+- name: network-diagnostics-dockercfg-xrc77

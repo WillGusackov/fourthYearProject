@@ -1,0 +1,267 @@
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  annotations:
+    openshift.io/display-name: Apache HTTP Server
+    openshift.io/image.dockerRepositoryCheck: "2026-12-17T13:46:38Z"
+    samples.operator.openshift.io/version: 4.21.42
+  creationTimestamp: "2026-12-17T13:46:33Z"
+  generation: 2
+  labels:
+    samples.operator.openshift.io/managed: "true"
+  managedFields:
+  - apiVersion: image.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/display-name: {}
+          f:samples.operator.openshift.io/version: {}
+        f:labels:
+          .: {}
+          f:samples.operator.openshift.io/managed: {}
+      f:spec:
+        f:tags:
+          .: {}
+          k:{"name":"2.4-el8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"2.4-ubi8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"2.4-ubi9"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"2.4-ubi10"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"latest"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+    manager: cluster-samples-operator
+    operation: Update
+    time: "2026-12-17T13:46:33Z"
+  name: httpd
+  namespace: openshift
+  resourceVersion: "23179"
+  uid: a59869f2-d56d-40f7-93a2-77ee9b89290c
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+  - annotations:
+      description: Build and serve static content via Apache HTTP Server (httpd) 2.4
+        on RHEL 8. For more information about using this builder image, including
+        OpenShift considerations, see https://github.com/sclorg/httpd-container/blob/master/2.4/README.md.
+      iconClass: icon-httpd
+      openshift.io/display-name: Apache HTTP Server 2.4 (RHEL 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/httpd-ex.git
+      tags: builder,httpd
+      version: "2.4"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/rhel8/httpd-24:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 2.4-el8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and serve static content via Apache HTTP Server (httpd) 2.4
+        on UBI 10. For more information about using this builder image, including
+        OpenShift considerations, see https://github.com/sclorg/httpd-container/blob/master/2.4/README.md.
+      iconClass: icon-httpd
+      openshift.io/display-name: Apache HTTP Server 2.4 (UBI 10)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/httpd-ex.git
+      tags: builder,httpd
+      version: "2.4"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi10/httpd-24:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 2.4-ubi10
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and serve static content via Apache HTTP Server (httpd) 2.4
+        on UBI 8. For more information about using this builder image, including OpenShift
+        considerations, see https://github.com/sclorg/httpd-container/blob/master/2.4/README.md.
+      iconClass: icon-httpd
+      openshift.io/display-name: Apache HTTP Server 2.4 (UBI 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/httpd-ex.git
+      tags: builder,httpd
+      version: "2.4"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi8/httpd-24:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 2.4-ubi8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and serve static content via Apache HTTP Server (httpd) 2.4
+        on UBI 9. For more information about using this builder image, including OpenShift
+        considerations, see https://github.com/sclorg/httpd-container/blob/master/2.4/README.md.
+      iconClass: icon-httpd
+      openshift.io/display-name: Apache HTTP Server 2.4 (UBI 9)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/httpd-ex.git
+      tags: builder,httpd
+      version: "2.4"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi9/httpd-24:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 2.4-ubi9
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: |
+        Build and serve static content via Apache HTTP Server (httpd) 2.4 on UBI 10. For more information about using this builder image, including OpenShift considerations, see https://github.com/sclorg/httpd-container/blob/master/2.4/README.md.
+
+        WARNING: By selecting this tag, your application will automatically update to use the latest version available on OpenShift, including major version updates.
+      iconClass: icon-httpd
+      openshift.io/display-name: Apache HTTP Server 2.4 (Latest)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/httpd-ex.git
+      tags: builder,httpd
+      version: "2.4"
+    from:
+      kind: ImageStreamTag
+      name: 2.4-ubi10
+    generation: 1
+    importPolicy:
+      importMode: Legacy
+    name: latest
+    referencePolicy:
+      type: Local
+status:
+  dockerImageRepository: image-registry.openshift-image-registry.svc:5000/openshift/httpd
+  tags:
+  - items:
+    - created: "2026-12-17T13:46:38Z"
+      dockerImageReference: registry.redhat.io/rhel8/httpd-24@sha256:4895d384d8d2e0a4e5840d545fd9a2bd87dcd8a93f2c7407e45a866c3502f60b
+      generation: 2
+      image: sha256:4895d384d8d2e0a4e5840d545fd9a2bd87dcd8a93f2c7407e45a866c3502f60b
+    tag: 2.4-el8
+  - items:
+    - created: "2026-12-17T13:46:38Z"
+      dockerImageReference: registry.redhat.io/ubi10/httpd-24@sha256:69e1431dd8298c0312d2e15df9cc33ae5b3486928d6b914e767c0bcaebb9cafa
+      generation: 2
+      image: sha256:69e1431dd8298c0312d2e15df9cc33ae5b3486928d6b914e767c0bcaebb9cafa
+    tag: 2.4-ubi10
+  - items:
+    - created: "2026-12-17T13:46:38Z"
+      dockerImageReference: registry.redhat.io/ubi8/httpd-24@sha256:4895d384d8d2e0a4e5840d545fd9a2bd87dcd8a93f2c7407e45a866c3502f60b
+      generation: 2
+      image: sha256:4895d384d8d2e0a4e5840d545fd9a2bd87dcd8a93f2c7407e45a866c3502f60b
+    tag: 2.4-ubi8
+  - items:
+    - created: "2026-12-17T13:46:38Z"
+      dockerImageReference: registry.redhat.io/ubi9/httpd-24@sha256:51b23c931084dd83bf06861a89f1848f1a3e11fb3c1a90cda7e6befa4f7f5fb3
+      generation: 2
+      image: sha256:51b23c931084dd83bf06861a89f1848f1a3e11fb3c1a90cda7e6befa4f7f5fb3
+    tag: 2.4-ubi9
+  - items:
+    - created: "2026-12-17T13:46:38Z"
+      dockerImageReference: registry.redhat.io/ubi10/httpd-24@sha256:69e1431dd8298c0312d2e15df9cc33ae5b3486928d6b914e767c0bcaebb9cafa
+      generation: 2
+      image: sha256:69e1431dd8298c0312d2e15df9cc33ae5b3486928d6b914e767c0bcaebb9cafa
+    tag: latest

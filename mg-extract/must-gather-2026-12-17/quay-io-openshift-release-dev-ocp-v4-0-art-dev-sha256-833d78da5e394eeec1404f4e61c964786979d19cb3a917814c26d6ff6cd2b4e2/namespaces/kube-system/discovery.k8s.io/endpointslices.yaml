@@ -1,0 +1,117 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.0.1.34
+    conditions:
+      ready: true
+    nodeName: ip-10-0-1-34.us-west-1.compute.internal
+    targetRef:
+      kind: Node
+      name: ip-10-0-1-34.us-west-1.compute.internal
+      uid: 89c3b9bb-d508-4654-8057-951a81875427
+  - addresses:
+    - 10.0.123.247
+    conditions:
+      ready: true
+    nodeName: ip-10-0-123-247.us-west-1.compute.internal
+    targetRef:
+      kind: Node
+      name: ip-10-0-123-247.us-west-1.compute.internal
+      uid: fab068d2-7307-4bd7-9470-8db70f1a787b
+  - addresses:
+    - 10.0.3.90
+    conditions:
+      ready: true
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    targetRef:
+      kind: Node
+      name: ip-10-0-3-90.us-west-1.compute.internal
+      uid: 00315835-bb17-48dd-a81f-e402a28c0f88
+  - addresses:
+    - 10.0.36.117
+    conditions:
+      ready: true
+    nodeName: ip-10-0-36-117.us-west-1.compute.internal
+    targetRef:
+      kind: Node
+      name: ip-10-0-36-117.us-west-1.compute.internal
+      uid: dd88ac88-90f2-4c9c-a8fa-134b9a6c5216
+  - addresses:
+    - 10.0.44.181
+    conditions:
+      ready: true
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Node
+      name: ip-10-0-44-181.us-west-1.compute.internal
+      uid: 09f21adb-053f-41dc-890d-02ec8d095238
+  - addresses:
+    - 10.0.96.3
+    conditions:
+      ready: true
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Node
+      name: ip-10-0-96-3.us-west-1.compute.internal
+      uid: 433ca764-6d27-4de2-b5b7-5c046cc22398
+  kind: EndpointSlice
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:25Z"
+    generateName: kubelet-
+    generation: 1
+    labels:
+      app.kubernetes.io/managed-by: prometheus-operator
+      app.kubernetes.io/name: kubelet
+      endpointslice.kubernetes.io/managed-by: prometheus-operator
+      k8s-app: kubelet
+      kubernetes.io/service-name: kubelet
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+            f:kubernetes.io/service-name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"d7197fb1-012c-4711-acdd-37a3caca7122"}: {}
+        f:ports: {}
+      manager: PrometheusOperator
+      operation: Update
+      time: "2026-12-17T13:47:25Z"
+    name: kubelet-trg74
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: kubelet
+      uid: d7197fb1-012c-4711-acdd-37a3caca7122
+    resourceVersion: "25272"
+    uid: 90a185ce-6db3-45df-a912-ab68a2aebc23
+  ports:
+  - name: https-metrics
+    port: 10250
+    protocol: TCP
+  - name: http-metrics
+    port: 10255
+    protocol: TCP
+  - name: cadvisor
+    port: 4194
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42286"

@@ -1,0 +1,33 @@
+---
+apiVersion: coordination.k8s.io/v1
+kind: Lease
+metadata:
+  creationTimestamp: "2026-12-17T13:28:36Z"
+  managedFields:
+  - apiVersion: coordination.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"433ca764-6d27-4de2-b5b7-5c046cc22398"}: {}
+      f:spec:
+        f:holderIdentity: {}
+        f:leaseDurationSeconds: {}
+        f:renewTime: {}
+    manager: kubelet
+    operation: Update
+    time: "2026-12-17T14:41:31Z"
+  name: ip-10-0-96-3.us-west-1.compute.internal
+  namespace: kube-node-lease
+  ownerReferences:
+  - apiVersion: v1
+    kind: Node
+    name: ip-10-0-96-3.us-west-1.compute.internal
+    uid: 433ca764-6d27-4de2-b5b7-5c046cc22398
+  resourceVersion: "41932"
+  uid: 1eea126e-0465-4ce3-9a1c-e7de09eb8bd7
+spec:
+  holderIdentity: ip-10-0-96-3.us-west-1.compute.internal
+  leaseDurationSeconds: 40
+  renewTime: "2026-12-17T14:41:31.222760Z"

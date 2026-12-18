@@ -1,0 +1,214 @@
+---
+apiVersion: operator.openshift.io/v1
+kind: CSISnapshotController
+metadata:
+  annotations:
+    capability.openshift.io/name: CSISnapshot
+    include.release.openshift.io/hypershift: "true"
+    include.release.openshift.io/ibm-cloud-managed: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+    include.release.openshift.io/single-node-developer: "true"
+    release.openshift.io/create-only: "true"
+  creationTimestamp: "2026-12-17T13:28:49Z"
+  generation: 1
+  managedFields:
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ManagementStateDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: csi-snapshot-controller-ManagementState
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:32:15Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"CSISnapshotControllerAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CSISnapshotControllerProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+        f:generations:
+          k:{"group":"apps","name":"csi-snapshot-controller","namespace":"openshift-cluster-storage-operator","resource":"deployments"}:
+            .: {}
+            f:group: {}
+            f:lastGeneration: {}
+            f:name: {}
+            f:namespace: {}
+            f:resource: {}
+    manager: CSISnapshotController-Deployment
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:32:23Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"CSISnapshotControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: CSISnapshotController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:23Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"CSISnapshotGuestStaticResourceControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: CSISnapshotGuestStaticResourceController-StaticResources
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:23Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"CSISnapshotStaticResourceControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: CSISnapshotStaticResourceController-StaticResources
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:23Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"WebhookRemovalControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: WebhookRemovalController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:47:15Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:capability.openshift.io/name: {}
+          f:include.release.openshift.io/hypershift: {}
+          f:include.release.openshift.io/ibm-cloud-managed: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:include.release.openshift.io/single-node-developer: {}
+          f:release.openshift.io/create-only: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec:
+        .: {}
+        f:logLevel: {}
+        f:managementState: {}
+        f:operatorLogLevel: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:28:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"CSISnapshotControllerUpgradeable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+        f:readyReplicas: {}
+    manager: csi-snapshot-controller-operator
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:32:15Z"
+  name: cluster
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "24490"
+  uid: 952d3b79-5ef2-452c-84a7-32e7ff596dad
+spec:
+  logLevel: Normal
+  managementState: Managed
+  operatorLogLevel: Normal
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:47:15Z"
+    reason: AsExpected
+    status: "False"
+    type: WebhookRemovalControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:32:14Z"
+    status: "True"
+    type: CSISnapshotControllerUpgradeable
+  - lastTransitionTime: "2026-12-17T13:32:15Z"
+    status: "False"
+    type: ManagementStateDegraded
+  - lastTransitionTime: "2026-12-17T13:46:23Z"
+    message: ""
+    reason: AsExpected
+    status: "False"
+    type: CSISnapshotStaticResourceControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:32:21Z"
+    message: Deployment is available
+    reason: AsExpected
+    status: "True"
+    type: CSISnapshotControllerAvailable
+  - lastTransitionTime: "2026-12-17T13:32:23Z"
+    message: Deployment is not progressing
+    reason: AsExpected
+    status: "False"
+    type: CSISnapshotControllerProgressing
+  - lastTransitionTime: "2026-12-17T13:46:23Z"
+    reason: AsExpected
+    status: "False"
+    type: CSISnapshotControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:46:23Z"
+    message: ""
+    reason: AsExpected
+    status: "False"
+    type: CSISnapshotGuestStaticResourceControllerDegraded
+  generations:
+  - group: apps
+    lastGeneration: 1
+    name: csi-snapshot-controller
+    namespace: openshift-cluster-storage-operator
+    resource: deployments
+  readyReplicas: 0

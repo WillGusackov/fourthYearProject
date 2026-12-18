@@ -1,0 +1,108 @@
+---
+apiVersion: config.openshift.io/v1
+items:
+- apiVersion: config.openshift.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: "2026-12-17T13:27:43Z"
+    generation: 1
+    managedFields:
+    - apiVersion: config.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:componentRoutes:
+            k:{"name":"oauth-openshift","namespace":"openshift-authentication"}:
+              .: {}
+              f:conditions:
+                k:{"type":"Degraded"}:
+                  .: {}
+                  f:lastTransitionTime: {}
+                  f:message: {}
+                  f:reason: {}
+                  f:status: {}
+                  f:type: {}
+                k:{"type":"Progressing"}:
+                  .: {}
+                  f:lastTransitionTime: {}
+                  f:message: {}
+                  f:reason: {}
+                  f:status: {}
+                  f:type: {}
+              f:consumingUsers: {}
+              f:currentHostnames: {}
+              f:defaultHostname: {}
+              f:name: {}
+              f:namespace: {}
+              f:relatedObjects: {}
+      manager: AuthenticationCustomRouteController
+      operation: Apply
+      subresource: status
+      time: "2026-12-17T13:46:53Z"
+    - apiVersion: config.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:spec:
+          .: {}
+          f:domain: {}
+          f:loadBalancer:
+            .: {}
+            f:platform:
+              .: {}
+              f:aws:
+                .: {}
+                f:type: {}
+              f:type: {}
+      manager: cluster-bootstrap
+      operation: Update
+      time: "2026-12-17T13:27:43Z"
+    - apiVersion: config.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          .: {}
+          f:defaultPlacement: {}
+      manager: cluster-bootstrap
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:27:43Z"
+    name: cluster
+    resourceVersion: "23904"
+    uid: 84d64bc8-8f9b-41d9-add9-80d9bab94004
+  spec:
+    domain: apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    loadBalancer:
+      platform:
+        aws:
+          type: Classic
+        type: AWS
+  status:
+    componentRoutes:
+    - conditions:
+      - lastTransitionTime: "2026-12-17T13:46:53Z"
+        message: All is well
+        reason: AsExpected
+        status: "False"
+        type: Progressing
+      - lastTransitionTime: "2026-12-17T13:46:24Z"
+        message: All is well
+        reason: AsExpected
+        status: "False"
+        type: Degraded
+      consumingUsers:
+      - system:serviceaccount:oauth-openshift:authentication-operator
+      currentHostnames:
+      - oauth-openshift.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      defaultHostname: oauth-openshift.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      name: oauth-openshift
+      namespace: openshift-authentication
+      relatedObjects:
+      - group: route.openshift.io
+        name: oauth-openshift
+        namespace: openshift-authentication
+        resource: routes
+    defaultPlacement: Workers
+kind: IngressList
+metadata:
+  continue: ""
+  resourceVersion: "42015"

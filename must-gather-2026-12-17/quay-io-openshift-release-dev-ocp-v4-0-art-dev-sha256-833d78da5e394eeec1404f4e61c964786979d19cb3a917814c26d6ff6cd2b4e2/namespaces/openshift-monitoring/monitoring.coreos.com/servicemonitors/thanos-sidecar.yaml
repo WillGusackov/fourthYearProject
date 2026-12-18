@@ -1,0 +1,59 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  creationTimestamp: "2026-12-17T13:52:41Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/component: thanos-sidecar
+    app.kubernetes.io/instance: k8s
+    app.kubernetes.io/managed-by: cluster-monitoring-operator
+    app.kubernetes.io/name: prometheus
+    app.kubernetes.io/part-of: openshift-monitoring
+    app.kubernetes.io/version: 3.7.3
+  managedFields:
+  - apiVersion: monitoring.coreos.com/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          .: {}
+          f:app.kubernetes.io/component: {}
+          f:app.kubernetes.io/instance: {}
+          f:app.kubernetes.io/managed-by: {}
+          f:app.kubernetes.io/name: {}
+          f:app.kubernetes.io/part-of: {}
+          f:app.kubernetes.io/version: {}
+      f:spec:
+        .: {}
+        f:endpoints: {}
+        f:namespaceSelector: {}
+        f:scrapeClass: {}
+        f:selector: {}
+        f:serviceDiscoveryRole: {}
+    manager: operator
+    operation: Update
+    time: "2026-12-17T13:52:41Z"
+  name: thanos-sidecar
+  namespace: openshift-monitoring
+  resourceVersion: "28936"
+  uid: f2fde9b7-f349-4713-ad58-1dde26cf635b
+spec:
+  endpoints:
+  - interval: 30s
+    port: thanos-proxy
+    scheme: https
+    tlsConfig:
+      ca: {}
+      caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+      cert: {}
+      certFile: /etc/prometheus/secrets/metrics-client-certs/tls.crt
+      insecureSkipVerify: false
+      keyFile: /etc/prometheus/secrets/metrics-client-certs/tls.key
+      serverName: prometheus-k8s-thanos-sidecar.openshift-monitoring.svc
+  namespaceSelector: {}
+  scrapeClass: tls-client-certificate-auth
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: thanos-sidecar
+  serviceDiscoveryRole: EndpointSlice

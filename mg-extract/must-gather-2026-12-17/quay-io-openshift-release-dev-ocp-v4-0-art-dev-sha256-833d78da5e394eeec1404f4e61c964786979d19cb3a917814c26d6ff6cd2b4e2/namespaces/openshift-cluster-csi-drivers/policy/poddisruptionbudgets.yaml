@@ -1,0 +1,68 @@
+---
+apiVersion: policy/v1
+items:
+- apiVersion: policy/v1
+  kind: PodDisruptionBudget
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:29Z"
+    generation: 1
+    managedFields:
+    - apiVersion: policy/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:spec:
+          f:maxUnavailable: {}
+          f:selector: {}
+          f:unhealthyPodEvictionPolicy: {}
+      manager: aws-ebs-csi-driver-operator
+      operation: Update
+      time: "2026-12-17T13:32:29Z"
+    - apiVersion: policy/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            .: {}
+            k:{"type":"DisruptionAllowed"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:observedGeneration: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+          f:currentHealthy: {}
+          f:desiredHealthy: {}
+          f:disruptionsAllowed: {}
+          f:expectedPods: {}
+          f:observedGeneration: {}
+      manager: kube-controller-manager
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:34:16Z"
+    name: aws-ebs-csi-driver-controller-pdb
+    namespace: openshift-cluster-csi-drivers
+    resourceVersion: "12009"
+    uid: 557752fc-91fa-43a3-b6b2-3163e9ed5345
+  spec:
+    maxUnavailable: 1
+    selector:
+      matchLabels:
+        app: aws-ebs-csi-driver-controller
+    unhealthyPodEvictionPolicy: AlwaysAllow
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-17T13:34:16Z"
+      message: ""
+      observedGeneration: 1
+      reason: SufficientPods
+      status: "True"
+      type: DisruptionAllowed
+    currentHealthy: 2
+    desiredHealthy: 1
+    disruptionsAllowed: 1
+    expectedPods: 2
+    observedGeneration: 1
+kind: PodDisruptionBudgetList
+metadata:
+  resourceVersion: "42380"

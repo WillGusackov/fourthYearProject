@@ -1,0 +1,136 @@
+---
+apiVersion: cloudcredential.openshift.io/v1
+kind: CredentialsRequest
+metadata:
+  annotations:
+    capability.openshift.io/name: Storage+CloudCredential
+    include.release.openshift.io/self-managed-high-availability: "true"
+    include.release.openshift.io/single-node-developer: "true"
+  creationTimestamp: "2026-12-17T13:28:49Z"
+  finalizers:
+  - cloudcredential.openshift.io/deprovision
+  generation: 1
+  managedFields:
+  - apiVersion: cloudcredential.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:finalizers:
+          .: {}
+          v:"cloudcredential.openshift.io/deprovision": {}
+    manager: cloud-credential-operator
+    operation: Update
+    time: "2026-12-17T13:28:49Z"
+  - apiVersion: cloudcredential.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:capability.openshift.io/name: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:include.release.openshift.io/single-node-developer: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec:
+        .: {}
+        f:providerSpec:
+          .: {}
+          f:apiVersion: {}
+          f:kind: {}
+          f:statementEntries: {}
+        f:secretRef: {}
+        f:serviceAccountNames: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:28:49Z"
+  - apiVersion: cloudcredential.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:lastSyncCloudCredsSecretResourceVersion: {}
+        f:lastSyncGeneration: {}
+        f:lastSyncInfrastructureResourceVersion: {}
+        f:lastSyncTimestamp: {}
+        f:providerStatus:
+          .: {}
+          f:apiVersion: {}
+          f:kind: {}
+          f:policy: {}
+          f:user: {}
+        f:provisioned: {}
+    manager: cloud-credential-operator
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:28:50Z"
+  name: aws-ebs-csi-driver-operator
+  namespace: openshift-cloud-credential-operator
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    controller: true
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "1379"
+  uid: 42c77068-8877-42a4-b682-6010700563d4
+spec:
+  providerSpec:
+    apiVersion: cloudcredential.openshift.io/v1
+    kind: AWSProviderSpec
+    statementEntries:
+    - action:
+      - ec2:AttachVolume
+      - ec2:CreateSnapshot
+      - ec2:CreateTags
+      - ec2:CreateVolume
+      - ec2:DeleteSnapshot
+      - ec2:DeleteTags
+      - ec2:DeleteVolume
+      - ec2:DescribeInstances
+      - ec2:DescribeSnapshots
+      - ec2:DescribeTags
+      - ec2:DescribeVolumes
+      - ec2:DescribeVolumesModifications
+      - ec2:DetachVolume
+      - ec2:ModifyVolume
+      - ec2:DescribeAvailabilityZones
+      - ec2:EnableFastSnapshotRestores
+      effect: Allow
+      resource: '*'
+    - action:
+      - kms:ReEncrypt*
+      - kms:Decrypt
+      - kms:Encrypt
+      - kms:GenerateDataKey
+      - kms:GenerateDataKeyWithoutPlainText
+      - kms:DescribeKey
+      effect: Allow
+      resource: '*'
+    - action:
+      - kms:RevokeGrant
+      - kms:CreateGrant
+      - kms:ListGrants
+      effect: Allow
+      policyCondition:
+        Bool:
+          kms:GrantIsForAWSResource: true
+      resource: '*'
+  secretRef:
+    name: ebs-cloud-credentials
+    namespace: openshift-cluster-csi-drivers
+  serviceAccountNames:
+  - aws-ebs-csi-driver-operator
+  - aws-ebs-csi-driver-controller-sa
+status:
+  lastSyncCloudCredsSecretResourceVersion: "761"
+  lastSyncGeneration: 1
+  lastSyncInfrastructureResourceVersion: "547"
+  lastSyncTimestamp: "2026-12-17T13:28:50Z"
+  providerStatus:
+    apiVersion: cloudcredential.openshift.io/v1
+    kind: AWSProviderStatus
+    policy: ci-ln-vvyxwr2-76ef8--aws-ebs-csi-driver-operator-kc9cq-policy
+    user: ci-ln-vvyxwr2-76ef8--aws-ebs-csi-driver-operator-kc9cq
+  provisioned: true

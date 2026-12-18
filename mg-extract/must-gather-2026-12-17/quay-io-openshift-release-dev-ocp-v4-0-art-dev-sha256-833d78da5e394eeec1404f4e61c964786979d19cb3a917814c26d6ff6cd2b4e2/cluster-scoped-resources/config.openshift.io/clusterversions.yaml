@@ -1,0 +1,258 @@
+---
+apiVersion: config.openshift.io/v1
+items:
+- apiVersion: config.openshift.io/v1
+  kind: ClusterVersion
+  metadata:
+    creationTimestamp: "2026-12-17T13:27:50Z"
+    generation: 2
+    managedFields:
+    - apiVersion: config.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:spec:
+          .: {}
+          f:channel: {}
+          f:clusterID: {}
+          f:overrides:
+            .: {}
+            k:{"group":"config.openshift.io","kind":"ClusterImagePolicy","name":"openshift","namespace":""}:
+              .: {}
+              f:group: {}
+              f:kind: {}
+              f:name: {}
+              f:namespace: {}
+              f:unmanaged: {}
+          f:upstream: {}
+      manager: cluster-bootstrap
+      operation: Update
+      time: "2026-12-17T13:27:50Z"
+    - apiVersion: config.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          .: {}
+          f:availableUpdates: {}
+          f:capabilities:
+            .: {}
+            f:enabledCapabilities: {}
+            f:knownCapabilities: {}
+          f:conditions:
+            .: {}
+            k:{"type":"Available"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Failing"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"ImplicitlyEnabledCapabilities"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Progressing"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"ReleaseAccepted"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"RetrievedUpdates"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Upgradeable"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+          f:desired:
+            .: {}
+            f:channels:
+              .: {}
+              v:"candidate-4.21": {}
+              v:"candidate-4.22": {}
+              v:"eus-4.22": {}
+              v:"fast-4.21": {}
+              v:"fast-4.22": {}
+              v:"stable-4.21": {}
+              v:"stable-4.22": {}
+            f:image: {}
+            f:url: {}
+            f:version: {}
+          f:history: {}
+          f:observedGeneration: {}
+          f:versionHash: {}
+      manager: cluster-version-operator
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:58:49Z"
+    name: version
+    resourceVersion: "31026"
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  spec:
+    channel: candidate-4.21
+    clusterID: 6ca88d22-149c-423c-81ae-f5b0f374bb30
+    overrides:
+    - group: config.openshift.io
+      kind: ClusterImagePolicy
+      name: openshift
+      namespace: ""
+      unmanaged: true
+    upstream: https://api.integration.openshift.com/api/upgrades_info/graph
+  status:
+    availableUpdates:
+    - channels:
+      - candidate-4.21
+      - candidate-4.22
+      - fast-4.21
+      - fast-4.22
+      image: quay.io/openshift-release-dev/ocp-release@sha256:728f19790058a74509409389cdc8522843dc360f03e82dac60c2c8bb2d97ecc5
+      url: https://access.redhat.com/errata/RHBA-2026:115046
+      version: 4.21.47
+    - channels:
+      - candidate-4.21
+      - candidate-4.22
+      - fast-4.21
+      - fast-4.22
+      image: quay.io/openshift-release-dev/ocp-release@sha256:3605b22d5cdf1e2c3abd578938b5985c0b1acb211ce8f73529223aa4fd844524
+      url: https://access.redhat.com/errata/RHSA-2026:113696
+      version: 4.21.46
+    - channels:
+      - candidate-4.21
+      - candidate-4.22
+      - eus-4.22
+      - fast-4.21
+      - fast-4.22
+      - stable-4.21
+      - stable-4.22
+      image: quay.io/openshift-release-dev/ocp-release@sha256:b22ce11f13d440f5fa9784ab20ee56e3122c9f1f7cf01e6b2281523543c25302
+      url: https://access.redhat.com/errata/RHSA-2026:108660
+      version: 4.21.45
+    - channels:
+      - candidate-4.21
+      - candidate-4.22
+      - eus-4.22
+      - fast-4.21
+      - fast-4.22
+      - stable-4.21
+      - stable-4.22
+      image: quay.io/openshift-release-dev/ocp-release@sha256:a31bd832f7b215b36867303b1c8b8682330cb56f96ae7f8b554bd28bd5a029a2
+      url: https://access.redhat.com/errata/RHSA-2026:102917
+      version: 4.21.44
+    - channels:
+      - candidate-4.21
+      - candidate-4.22
+      image: quay.io/openshift-release-dev/ocp-release@sha256:e394a3b725e734fa2ba3d74d0937374d9e43d6e9a2f424c8dda7ca1867b2b5bb
+      url: https://access.redhat.com/errata/RHSA-2026:99582
+      version: 4.21.43
+    capabilities:
+      enabledCapabilities:
+      - Build
+      - CSISnapshot
+      - CloudControllerManager
+      - CloudCredential
+      - Console
+      - DeploymentConfig
+      - ImageRegistry
+      - Ingress
+      - Insights
+      - MachineAPI
+      - NodeTuning
+      - OperatorLifecycleManager
+      - OperatorLifecycleManagerV1
+      - Storage
+      - baremetal
+      - marketplace
+      - openshift-samples
+      knownCapabilities:
+      - Build
+      - CSISnapshot
+      - CloudControllerManager
+      - CloudCredential
+      - Console
+      - DeploymentConfig
+      - ImageRegistry
+      - Ingress
+      - Insights
+      - MachineAPI
+      - NodeTuning
+      - OperatorLifecycleManager
+      - OperatorLifecycleManagerV1
+      - Storage
+      - baremetal
+      - marketplace
+      - openshift-samples
+    conditions:
+    - lastTransitionTime: "2026-12-17T13:28:41Z"
+      status: "True"
+      type: RetrievedUpdates
+    - lastTransitionTime: "2026-12-17T13:28:41Z"
+      message: Disabling ownership via cluster version overrides prevents upgrades.
+        Please remove overrides before continuing.
+      reason: ClusterVersionOverridesSet
+      status: "False"
+      type: Upgradeable
+    - lastTransitionTime: "2026-12-17T13:28:41Z"
+      message: Capabilities match configured spec
+      reason: AsExpected
+      status: "False"
+      type: ImplicitlyEnabledCapabilities
+    - lastTransitionTime: "2026-12-17T13:28:41Z"
+      message: Payload loaded version="4.21.42" image="registry.build05.ci.openshift.org/ci-ln-vvyxwr2/release@sha256:38312c2ae5e7dbdea4407436830372558fc0ef66a933c9bf47f06dfd7b5e4680"
+        architecture="amd64"
+      reason: PayloadLoaded
+      status: "True"
+      type: ReleaseAccepted
+    - lastTransitionTime: "2026-12-17T13:58:38Z"
+      message: Done applying 4.21.42
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-17T13:58:38Z"
+      status: "False"
+      type: Failing
+    - lastTransitionTime: "2026-12-17T13:58:38Z"
+      message: Cluster version is 4.21.42
+      status: "False"
+      type: Progressing
+    desired:
+      channels:
+      - candidate-4.21
+      - candidate-4.22
+      - eus-4.22
+      - fast-4.21
+      - fast-4.22
+      - stable-4.21
+      - stable-4.22
+      image: registry.build05.ci.openshift.org/ci-ln-vvyxwr2/release@sha256:38312c2ae5e7dbdea4407436830372558fc0ef66a933c9bf47f06dfd7b5e4680
+      url: https://access.redhat.com/errata/RHSA-2026:95409
+      version: 4.21.42
+    history:
+    - completionTime: "2026-12-17T13:58:38Z"
+      image: registry.build05.ci.openshift.org/ci-ln-vvyxwr2/release@sha256:38312c2ae5e7dbdea4407436830372558fc0ef66a933c9bf47f06dfd7b5e4680
+      startedTime: "2026-12-17T13:28:41Z"
+      state: Completed
+      verified: false
+      version: 4.21.42
+    observedGeneration: 2
+    versionHash: 3GXkQQtnYno=
+kind: ClusterVersionList
+metadata:
+  continue: ""
+  resourceVersion: "42014"

@@ -1,0 +1,97 @@
+---
+apiVersion: config.openshift.io/v1
+items:
+- apiVersion: config.openshift.io/v1
+  kind: Network
+  metadata:
+    creationTimestamp: "2026-12-17T13:27:44Z"
+    generation: 3
+    managedFields:
+    - apiVersion: config.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:spec:
+          f:clusterNetwork: {}
+          f:externalIP:
+            f:policy: {}
+          f:networkType: {}
+          f:serviceNetwork: {}
+        f:status:
+          f:clusterNetwork: {}
+          f:clusterNetworkMTU: {}
+          f:networkType: {}
+          f:serviceNetwork: {}
+      manager: cluster-network-operator/operconfig
+      operation: Apply
+      time: "2026-12-17T13:30:48Z"
+    - apiVersion: config.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"NetworkDiagnosticsAvailable"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:observedGeneration: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+      manager: cluster-network-operator/connectivity-check-controller
+      operation: Apply
+      time: "2026-12-17T13:58:38Z"
+    - apiVersion: config.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:spec:
+          .: {}
+          f:clusterNetwork: {}
+          f:externalIP:
+            .: {}
+            f:policy: {}
+          f:networkDiagnostics:
+            .: {}
+            f:mode: {}
+            f:sourcePlacement: {}
+            f:targetPlacement: {}
+          f:networkType: {}
+          f:serviceNetwork: {}
+        f:status: {}
+      manager: cluster-bootstrap
+      operation: Update
+      time: "2026-12-17T13:27:44Z"
+    name: cluster
+    resourceVersion: "30944"
+    uid: 5b310ab5-9bec-4b31-8b03-b8ebb4805ff7
+  spec:
+    clusterNetwork:
+    - cidr: 10.128.0.0/14
+      hostPrefix: 23
+    externalIP:
+      policy: {}
+    networkDiagnostics:
+      mode: ""
+      sourcePlacement: {}
+      targetPlacement: {}
+    networkType: OVNKubernetes
+    serviceNetwork:
+    - 172.30.0.0/16
+  status:
+    clusterNetwork:
+    - cidr: 10.128.0.0/14
+      hostPrefix: 23
+    clusterNetworkMTU: 8901
+    conditions:
+    - lastTransitionTime: "2026-12-17T13:58:38Z"
+      message: ""
+      observedGeneration: 0
+      reason: AsExpected
+      status: "True"
+      type: NetworkDiagnosticsAvailable
+    networkType: OVNKubernetes
+    serviceNetwork:
+    - 172.30.0.0/16
+kind: NetworkList
+metadata:
+  continue: ""
+  resourceVersion: "42015"

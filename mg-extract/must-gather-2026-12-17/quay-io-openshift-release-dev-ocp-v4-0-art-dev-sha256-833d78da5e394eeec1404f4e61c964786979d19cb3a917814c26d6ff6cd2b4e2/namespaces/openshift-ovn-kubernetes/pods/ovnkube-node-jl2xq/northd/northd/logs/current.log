@@ -1,0 +1,42 @@
+2026-12-17T13:31:16.849113742Z + [[ -f /env/_master ]]
+2026-12-17T13:31:16.849113742Z + . /ovnkube-lib/ovnkube-lib.sh
+2026-12-17T13:31:16.849243715Z ++ set -x
+2026-12-17T13:31:16.849243715Z ++ [[ -f /env/_global ]]
+2026-12-17T13:31:16.849243715Z ++ K8S_NODE=
+2026-12-17T13:31:16.849243715Z ++ [[ -n '' ]]
+2026-12-17T13:31:16.849243715Z ++ northd_pidfile=/var/run/ovn/ovn-northd.pid
+2026-12-17T13:31:16.849243715Z ++ controller_pidfile=/var/run/ovn/ovn-controller.pid
+2026-12-17T13:31:16.849243715Z ++ controller_logfile=/var/log/ovn/acl-audit-log.log
+2026-12-17T13:31:16.849258155Z ++ vswitch_dbsock=/var/run/openvswitch/db.sock
+2026-12-17T13:31:16.849258155Z ++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid
+2026-12-17T13:31:16.849258155Z ++ nbdb_sock=/var/run/ovn/ovnnb_db.sock
+2026-12-17T13:31:16.849269346Z ++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl
+2026-12-17T13:31:16.849269346Z ++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid
+2026-12-17T13:31:16.849279846Z ++ sbdb_sock=/var/run/ovn/ovnsb_db.sock
+2026-12-17T13:31:16.849289586Z ++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl
+2026-12-17T13:31:16.850297370Z + trap quit-ovn-northd TERM INT
+2026-12-17T13:31:16.850316870Z + start-ovn-northd info
+2026-12-17T13:31:16.850316870Z + local log_level=info
+2026-12-17T13:31:16.850327790Z + [[ 1 -ne 1 ]]
+2026-12-17T13:31:16.850615277Z ++ date -Iseconds
+2026-12-17T13:31:16.852251555Z + echo '2026-12-17T13:31:16+00:00 - starting ovn-northd'
+2026-12-17T13:31:16.852292236Z 2026-12-17T13:31:16+00:00 - starting ovn-northd
+2026-12-17T13:31:16.852457609Z + wait 3898
+2026-12-17T13:31:16.852520241Z + exec ovn-northd --no-chdir -vconsole:info -vfile:off '-vPATTERN:console:%D{%Y-%m-%dT%H:%M:%S.###Z}|%05N|%c%T|%p|%m' --pidfile /var/run/ovn/ovn-northd.pid --n-threads=1
+2026-12-17T13:31:16.856824681Z 2026-12-17T13:31:16.856Z|00001|ovn_northd|INFO|OVN internal version is : [26.03.4-57.el9fdp-21.8.0-82.14]
+2026-12-17T13:31:16.857257221Z 2026-12-17T13:31:16.857Z|00002|reconnect|INFO|unix:/var/run/ovn/ovnnb_db.sock: connecting...
+2026-12-17T13:31:16.857278881Z 2026-12-17T13:31:16.857Z|00003|reconnect|INFO|unix:/var/run/ovn/ovnnb_db.sock: connection attempt failed (No such file or directory)
+2026-12-17T13:31:16.857315642Z 2026-12-17T13:31:16.857Z|00004|ovn_northd|INFO|OVN NB IDL reconnected, force recompute.
+2026-12-17T13:31:16.857364503Z 2026-12-17T13:31:16.857Z|00005|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connecting...
+2026-12-17T13:31:16.857377903Z 2026-12-17T13:31:16.857Z|00006|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connection attempt failed (No such file or directory)
+2026-12-17T13:31:16.857414064Z 2026-12-17T13:31:16.857Z|00007|ovn_northd|INFO|OVN SB IDL reconnected, force recompute.
+2026-12-17T13:31:17.858728029Z 2026-12-17T13:31:17.858Z|00008|reconnect|INFO|unix:/var/run/ovn/ovnnb_db.sock: connecting...
+2026-12-17T13:31:17.858768220Z 2026-12-17T13:31:17.858Z|00009|reconnect|INFO|unix:/var/run/ovn/ovnnb_db.sock: connected
+2026-12-17T13:31:17.858856862Z 2026-12-17T13:31:17.858Z|00010|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connecting...
+2026-12-17T13:31:17.858881762Z 2026-12-17T13:31:17.858Z|00011|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connection attempt failed (No such file or directory)
+2026-12-17T13:31:17.858946844Z 2026-12-17T13:31:17.858Z|00012|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: waiting 2 seconds before reconnect
+2026-12-17T13:31:19.858918372Z 2026-12-17T13:31:19.858Z|00013|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connecting...
+2026-12-17T13:31:19.859435624Z 2026-12-17T13:31:19.859Z|00014|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connected
+2026-12-17T13:31:19.859651599Z 2026-12-17T13:31:19.859Z|00015|ovn_northd|INFO|ovn-northd lock acquired. This ovn-northd instance is now active.
+2026-12-17T13:31:32.317832420Z 2026-12-17T13:31:32.317Z|00016|memory|INFO|15744 kB peak resident set size after 15.5 seconds
+2026-12-17T13:31:32.317915082Z 2026-12-17T13:31:32.317Z|00017|memory|INFO|idl-cells-OVN_Northbound:2783 idl-cells-OVN_Southbound:10456

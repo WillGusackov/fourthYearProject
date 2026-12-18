@@ -1,0 +1,219 @@
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  annotations:
+    openshift.io/display-name: Perl
+    openshift.io/image.dockerRepositoryCheck: "2026-12-17T13:46:37Z"
+    samples.operator.openshift.io/version: 4.21.42
+  creationTimestamp: "2026-12-17T13:46:33Z"
+  generation: 2
+  labels:
+    samples.operator.openshift.io/managed: "true"
+  managedFields:
+  - apiVersion: image.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/display-name: {}
+          f:samples.operator.openshift.io/version: {}
+        f:labels:
+          .: {}
+          f:samples.operator.openshift.io/managed: {}
+      f:spec:
+        f:tags:
+          .: {}
+          k:{"name":"5.26-ubi8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"5.32-ubi9"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"5.40-ubi10"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"latest"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+    manager: cluster-samples-operator
+    operation: Update
+    time: "2026-12-17T13:46:33Z"
+  name: perl
+  namespace: openshift
+  resourceVersion: "23128"
+  uid: df7d182f-a7ab-47ed-adf7-a27539296a9a
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+  - annotations:
+      description: Build and run Perl 5.26 applications on UBI 8. For more information
+        about using this builder image, including OpenShift considerations, see https://github.com/sclorg/s2i-perl-container/blob/master/5.26/README.md.
+      iconClass: icon-perl
+      openshift.io/display-name: Perl 5.26 (UBI 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/dancer-ex.git
+      tags: builder,perl
+      version: "5.26"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi8/perl-526:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 5.26-ubi8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run Perl 5.32 applications on UBI 9. For more information
+        about using this builder image, including OpenShift considerations, see https://github.com/sclorg/s2i-perl-container/blob/master/5.32/README.md.
+      iconClass: icon-perl
+      openshift.io/display-name: Perl 5.32 (UBI 9)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/dancer-ex.git
+      tags: builder,perl
+      version: "5.32"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi9/perl-532:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 5.32-ubi9
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run Perl 5.40 applications on UBI 10. For more information
+        about using this builder image, including OpenShift considerations, see https://github.com/sclorg/s2i-perl-container/blob/master/5.40/README.md.
+      iconClass: icon-perl
+      openshift.io/display-name: Perl 5.40 (UBI 10)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/dancer-ex.git
+      tags: builder,perl
+      version: "5.40"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi10/perl-540:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 5.40-ubi10
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: |
+        Build and run Perl 5.40 applications on UBI 10. For more information about using this builder image, including OpenShift considerations, see https://github.com/sclorg/s2i-perl-container/blob/master/5.40/README.md.
+
+        WARNING: By selecting this tag, your application will automatically update to use the latest version available on OpenShift, including major version updates.
+      iconClass: icon-perl
+      openshift.io/display-name: Perl 5.40 (Latest)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/dancer-ex.git
+      tags: builder,perl
+      version: "5.40"
+    from:
+      kind: ImageStreamTag
+      name: 5.40-ubi10
+    generation: 1
+    importPolicy:
+      importMode: Legacy
+    name: latest
+    referencePolicy:
+      type: Local
+status:
+  dockerImageRepository: image-registry.openshift-image-registry.svc:5000/openshift/perl
+  tags:
+  - items:
+    - created: "2026-12-17T13:46:37Z"
+      dockerImageReference: registry.redhat.io/ubi8/perl-526@sha256:808c28bb4d93db02d95aa4e737e0a405f362139d6108e80078c0452cfea93c9c
+      generation: 2
+      image: sha256:808c28bb4d93db02d95aa4e737e0a405f362139d6108e80078c0452cfea93c9c
+    tag: 5.26-ubi8
+  - items:
+    - created: "2026-12-17T13:46:37Z"
+      dockerImageReference: registry.redhat.io/ubi9/perl-532@sha256:4540a196d2b3695d70023e8ce5b518c394788d5511ce0bde28ef7bc44eb9abad
+      generation: 2
+      image: sha256:4540a196d2b3695d70023e8ce5b518c394788d5511ce0bde28ef7bc44eb9abad
+    tag: 5.32-ubi9
+  - items:
+    - created: "2026-12-17T13:46:37Z"
+      dockerImageReference: registry.redhat.io/ubi10/perl-540@sha256:eb2001461825f4f736d40c0eb4e68f57ec3054f0699759f1b6f6220367a3532c
+      generation: 2
+      image: sha256:eb2001461825f4f736d40c0eb4e68f57ec3054f0699759f1b6f6220367a3532c
+    tag: 5.40-ubi10
+  - items:
+    - created: "2026-12-17T13:46:37Z"
+      dockerImageReference: registry.redhat.io/ubi10/perl-540@sha256:eb2001461825f4f736d40c0eb4e68f57ec3054f0699759f1b6f6220367a3532c
+      generation: 2
+      image: sha256:eb2001461825f4f736d40c0eb4e68f57ec3054f0699759f1b6f6220367a3532c
+    tag: latest

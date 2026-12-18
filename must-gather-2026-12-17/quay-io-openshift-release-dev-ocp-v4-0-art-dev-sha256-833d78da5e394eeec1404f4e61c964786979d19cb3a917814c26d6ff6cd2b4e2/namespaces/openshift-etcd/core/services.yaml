@@ -1,0 +1,131 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      operator.openshift.io/spec-hash: bf49727db96b81052331eec447cee637db3ee683bd8478b4ce68a33899ee2828
+      prometheus.io/scheme: https
+      prometheus.io/scrape: "true"
+      service.alpha.openshift.io/serving-cert-secret-name: serving-cert
+      service.alpha.openshift.io/serving-cert-signed-by: openshift-service-serving-signer@1797514308
+      service.beta.openshift.io/serving-cert-signed-by: openshift-service-serving-signer@1797514308
+    creationTimestamp: "2026-12-17T13:28:02Z"
+    labels:
+      k8s-app: etcd
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:k8s-app: {}
+        f:spec:
+          f:internalTrafficPolicy: {}
+          f:ports:
+            .: {}
+            k:{"port":2379,"protocol":"TCP"}:
+              .: {}
+              f:name: {}
+              f:port: {}
+              f:protocol: {}
+              f:targetPort: {}
+            k:{"port":9979,"protocol":"TCP"}:
+              .: {}
+              f:name: {}
+              f:port: {}
+              f:protocol: {}
+              f:targetPort: {}
+          f:sessionAffinity: {}
+          f:type: {}
+      manager: cluster-bootstrap
+      operation: Update
+      time: "2026-12-17T13:28:02Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:operator.openshift.io/spec-hash: {}
+            f:prometheus.io/scheme: {}
+            f:prometheus.io/scrape: {}
+            f:service.alpha.openshift.io/serving-cert-secret-name: {}
+        f:spec:
+          f:ports:
+            k:{"port":2380,"protocol":"TCP"}:
+              .: {}
+              f:name: {}
+              f:port: {}
+              f:protocol: {}
+              f:targetPort: {}
+            k:{"port":9978,"protocol":"TCP"}:
+              .: {}
+              f:name: {}
+              f:port: {}
+              f:protocol: {}
+              f:targetPort: {}
+            k:{"port":9980,"protocol":"TCP"}:
+              .: {}
+              f:name: {}
+              f:port: {}
+              f:protocol: {}
+              f:targetPort: {}
+          f:selector: {}
+      manager: cluster-etcd-operator
+      operation: Update
+      time: "2026-12-17T13:31:56Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:service.alpha.openshift.io/serving-cert-signed-by: {}
+            f:service.beta.openshift.io/serving-cert-signed-by: {}
+      manager: service-ca-operator
+      operation: Update
+      time: "2026-12-17T13:32:01Z"
+    name: etcd
+    namespace: openshift-etcd
+    resourceVersion: "6820"
+    uid: fe4fb76a-a746-4296-9efb-64fe4c83e8d2
+  spec:
+    clusterIP: 172.30.194.147
+    clusterIPs:
+    - 172.30.194.147
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: etcd
+      port: 2379
+      protocol: TCP
+      targetPort: 2379
+    - name: etcd-peer
+      port: 2380
+      protocol: TCP
+      targetPort: 2380
+    - name: grpc-proxy
+      port: 9978
+      protocol: TCP
+      targetPort: 9978
+    - name: etcd-metrics
+      port: 9979
+      protocol: TCP
+      targetPort: 9979
+    - name: readyz-sidecar
+      port: 9980
+      protocol: TCP
+      targetPort: 9980
+    selector:
+      etcd: "true"
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: ServiceList
+metadata:
+  resourceVersion: "42231"

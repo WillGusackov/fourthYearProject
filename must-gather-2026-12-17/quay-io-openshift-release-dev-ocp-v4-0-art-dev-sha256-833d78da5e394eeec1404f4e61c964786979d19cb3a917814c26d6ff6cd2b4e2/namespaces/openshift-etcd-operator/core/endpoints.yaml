@@ -1,0 +1,48 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:39Z"
+    creationTimestamp: "2026-12-17T13:28:51Z"
+    labels:
+      app: etcd-operator
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:39Z"
+    name: metrics
+    namespace: openshift-etcd-operator
+    resourceVersion: "10536"
+    uid: ca818774-9c58-4678-83b2-225860b65ad8
+  subsets:
+  - addresses:
+    - ip: 10.128.0.11
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: etcd-operator-5c9fccb56d-b7t77
+        namespace: openshift-etcd-operator
+        uid: 7358aec0-ef80-4cd2-a0e4-031f7ede4432
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42225"

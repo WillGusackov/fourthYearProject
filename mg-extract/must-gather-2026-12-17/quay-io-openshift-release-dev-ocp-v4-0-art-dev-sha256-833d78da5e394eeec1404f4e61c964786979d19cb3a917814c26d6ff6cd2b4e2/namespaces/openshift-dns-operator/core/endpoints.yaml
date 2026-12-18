@@ -1,0 +1,48 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:15Z"
+    creationTimestamp: "2026-12-17T13:28:55Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      name: dns-operator
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:name: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: metrics
+    namespace: openshift-dns-operator
+    resourceVersion: "8037"
+    uid: f1bb82b8-65c6-4443-bbb9-d2475b848e31
+  subsets:
+  - addresses:
+    - ip: 10.128.0.9
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: dns-operator-64fcf588d8-slklc
+        namespace: openshift-dns-operator
+        uid: 590b60fb-9153-431f-b98c-0b2d09e733b6
+    ports:
+    - name: metrics
+      port: 9393
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42196"

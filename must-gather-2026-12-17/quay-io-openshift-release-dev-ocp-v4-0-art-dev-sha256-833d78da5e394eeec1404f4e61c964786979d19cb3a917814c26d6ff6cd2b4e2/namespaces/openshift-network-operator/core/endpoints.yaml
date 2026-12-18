@@ -1,0 +1,50 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:58Z"
+    creationTimestamp: "2026-12-17T13:29:01Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      name: network-operator
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:name: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:58Z"
+    name: metrics
+    namespace: openshift-network-operator
+    resourceVersion: "9883"
+    uid: 732bee09-39e3-45cf-89f1-9fc325f7141d
+  subsets:
+  - addresses:
+    - ip: 10.0.3.90
+      nodeName: ip-10-0-3-90.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-operator-6774f894dc-xvwnl
+        namespace: openshift-network-operator
+        uid: 1169c0d3-e877-44b3-b469-77998afc2184
+    ports:
+    - name: metrics
+      port: 9104
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42343"

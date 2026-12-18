@@ -1,0 +1,351 @@
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  annotations:
+    openshift.io/display-name: PHP
+    openshift.io/image.dockerRepositoryCheck: "2026-12-17T13:46:35Z"
+    samples.operator.openshift.io/version: 4.21.42
+  creationTimestamp: "2026-12-17T13:46:32Z"
+  generation: 2
+  labels:
+    samples.operator.openshift.io/managed: "true"
+  managedFields:
+  - apiVersion: image.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/display-name: {}
+          f:samples.operator.openshift.io/version: {}
+        f:labels:
+          .: {}
+          f:samples.operator.openshift.io/managed: {}
+      f:spec:
+        f:tags:
+          .: {}
+          k:{"name":"7.4-ubi8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"8.0-ubi9"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"8.2-ubi8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"8.2-ubi9"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"8.3-ubi9"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"8.3-ubi10"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"latest"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+    manager: cluster-samples-operator
+    operation: Update
+    time: "2026-12-17T13:46:32Z"
+  name: php
+  namespace: openshift
+  resourceVersion: "22948"
+  uid: acb0e95b-b2d1-499d-81f3-4887458ab0a0
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+  - annotations:
+      description: Build and run PHP 7.4 applications on UBI 8. For more information
+        about using this builder image, including OpenShift considerations, see https://github.com/sclorg/s2i-php-container/blob/master/7.4/README.md.
+      iconClass: icon-php
+      openshift.io/display-name: PHP 7.4 (UBI 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/cakephp-ex.git
+      tags: builder,php
+      version: "7.4"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi8/php-74:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 7.4-ubi8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run PHP 8.0 applications on UBI 9. For more information
+        about using this builder image, including OpenShift considerations, see https://github.com/sclorg/s2i-php-container/blob/master/8.0/README.md.
+      iconClass: icon-php
+      openshift.io/display-name: PHP 8.0 (UBI 9)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/cakephp-ex.git
+      tags: builder,php
+      version: "8.0"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi9/php-80:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 8.0-ubi9
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run PHP 8.2 applications on UBI 8. For more information
+        about using this builder image, including OpenShift considerations, see https://github.com/sclorg/s2i-php-container/blob/master/8.2/README.md.
+      iconClass: icon-php
+      openshift.io/display-name: PHP 8.2 (UBI 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/cakephp-ex.git
+      tags: builder,php
+      version: "8.2"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi8/php-82:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 8.2-ubi8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run PHP 8.2 applications on UBI 9. For more information
+        about using this builder image, including OpenShift considerations, see https://github.com/sclorg/s2i-php-container/blob/master/8.2/README.md.
+      iconClass: icon-php
+      openshift.io/display-name: PHP 8.2 (UBI 9)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/cakephp-ex.git
+      tags: builder,php
+      version: "8.2"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi9/php-82:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 8.2-ubi9
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run PHP 8.3 applications on UBI 10. For more information
+        about using this builder image, including OpenShift considerations, see https://github.com/sclorg/s2i-php-container/blob/master/8.3/README.md.
+      iconClass: icon-php
+      openshift.io/display-name: PHP 8.3 (UBI 10)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/cakephp-ex.git
+      tags: builder,php
+      version: "8.3"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi10/php-83:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 8.3-ubi10
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run PHP 8.3 applications on UBI 9. For more information
+        about using this builder image, including OpenShift considerations, see https://github.com/sclorg/s2i-php-container/blob/master/8.3/README.md.
+      iconClass: icon-php
+      openshift.io/display-name: PHP 8.3 (UBI 9)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/cakephp-ex.git
+      tags: builder,php
+      version: "8.3"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi9/php-83:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 8.3-ubi9
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: |
+        Build and run PHP 8.3 applications on UBI 10. For more information about using this builder image, including OpenShift considerations, see https://github.com/sclorg/s2i-php-container/blob/master/8.3/README.md.
+
+        WARNING: By selecting this tag, your application will automatically update to use the latest version available on OpenShift, including major version updates.
+      iconClass: icon-php
+      openshift.io/display-name: PHP 8.3 (Latest)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/cakephp-ex.git
+      tags: builder,php
+      version: "8.3"
+    from:
+      kind: ImageStreamTag
+      name: 8.3-ubi10
+    generation: 1
+    importPolicy:
+      importMode: Legacy
+    name: latest
+    referencePolicy:
+      type: Local
+status:
+  dockerImageRepository: image-registry.openshift-image-registry.svc:5000/openshift/php
+  tags:
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/ubi8/php-74@sha256:a0e8c275c4914d9b7f51886c32b47c960cb2389fc1ea89e5cae707a450be9fee
+      generation: 2
+      image: sha256:a0e8c275c4914d9b7f51886c32b47c960cb2389fc1ea89e5cae707a450be9fee
+    tag: 7.4-ubi8
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/ubi9/php-80@sha256:7781ce322d1c1ff39af76132e561b0fe0e25e5736d21a951e459a4c70c04a7b5
+      generation: 2
+      image: sha256:7781ce322d1c1ff39af76132e561b0fe0e25e5736d21a951e459a4c70c04a7b5
+    tag: 8.0-ubi9
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/ubi8/php-82@sha256:0e1ab966bfbdd5c17ebd13fb57381d20cb0e3893ed2d10fd42e3be4581f0f1ad
+      generation: 2
+      image: sha256:0e1ab966bfbdd5c17ebd13fb57381d20cb0e3893ed2d10fd42e3be4581f0f1ad
+    tag: 8.2-ubi8
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/ubi9/php-82@sha256:37098cec8af120cd42f4d1f9953951f78c26f70e5376836f7ed8d4f004ed8bf8
+      generation: 2
+      image: sha256:37098cec8af120cd42f4d1f9953951f78c26f70e5376836f7ed8d4f004ed8bf8
+    tag: 8.2-ubi9
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/ubi10/php-83@sha256:7bdbb12c3193146abe283ac5c503952072a67d004953f270b17ae66b11b39dd2
+      generation: 2
+      image: sha256:7bdbb12c3193146abe283ac5c503952072a67d004953f270b17ae66b11b39dd2
+    tag: 8.3-ubi10
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/ubi9/php-83@sha256:22de1dc4ce3a3524b67631531cb561cda6fc824a0303e078eb78ff6e7a228f37
+      generation: 2
+      image: sha256:22de1dc4ce3a3524b67631531cb561cda6fc824a0303e078eb78ff6e7a228f37
+    tag: 8.3-ubi9
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/ubi10/php-83@sha256:7bdbb12c3193146abe283ac5c503952072a67d004953f270b17ae66b11b39dd2
+      generation: 2
+      image: sha256:7bdbb12c3193146abe283ac5c503952072a67d004953f270b17ae66b11b39dd2
+    tag: latest

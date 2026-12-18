@@ -1,0 +1,90 @@
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  creationTimestamp: "2026-12-17T13:44:49Z"
+  generation: 1
+  managedFields:
+  - apiVersion: admissionregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:ownerReferences:
+          k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+      f:webhooks:
+        k:{"name":"node.network-node-identity.openshift.io"}:
+          .: {}
+          f:admissionReviewVersions: {}
+          f:clientConfig:
+            f:caBundle: {}
+            f:url: {}
+          f:name: {}
+          f:rules: {}
+          f:sideEffects: {}
+        k:{"name":"pod.network-node-identity.openshift.io"}:
+          .: {}
+          f:admissionReviewVersions: {}
+          f:clientConfig:
+            f:caBundle: {}
+            f:url: {}
+          f:name: {}
+          f:rules: {}
+          f:sideEffects: {}
+    manager: cluster-network-operator/operconfig
+    operation: Apply
+    time: "2026-12-17T13:44:49Z"
+  name: network-node-identity.openshift.io
+  ownerReferences:
+  - apiVersion: operator.openshift.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Network
+    name: cluster
+    uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+  resourceVersion: "20764"
+  uid: 5974b862-9ab3-4da3-bd75-067e46ed7847
+webhooks:
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURnVENDQW1tZ0F3SUJBZ0lJY1c2T2s2SGRZVGN3RFFZSktvWklodmNOQVFFTEJRQXdUakZNTUVvR0ExVUUKQXd4RGIzQmxibk5vYVdaMExXNWxkSGR2Y21zdGJtOWtaUzFwWkdWdWRHbDBlVjl1WlhSM2IzSnJMVzV2WkdVdAphV1JsYm5ScGRIa3RZMkZBTVRjNU56VXhOREkwTlRBZUZ3MHlOakV5TVRjeE16TXdORFZhRncwek5qRXlNVFF4Ck16TXdORFphTUU0eFREQktCZ05WQkFNTVEyOXdaVzV6YUdsbWRDMXVaWFIzYjNKckxXNXZaR1V0YVdSbGJuUnAKZEhsZmJtVjBkMjl5YXkxdWIyUmxMV2xrWlc1MGFYUjVMV05oUURFM09UYzFNVFF5TkRVd2dnRWlNQTBHQ1NxRwpTSWIzRFFFQkFRVUFBNElCRHdBd2dnRUtBb0lCQVFEWnRsQkNzLzNyNG9TU09rMXFnem1BRkxyZGRxdFBLeGUwCmMvcmNaOHcwQk9GTjNjU0piVnlSSzVBTU9EcU03ZXNYMkNhdWt5bHd4bDdnSElsVGVLOWNvRDNOamlzb1VOa1UKQ0tnZUVwd29UbGtLczI0MXBTZnVMMVorcW9qRThld0FNeWpqL1FtVUdLY3JKM0ZiQ0t4Qnh5K3B6Wi9iUFAvUgo2MHc1QXVsT1hmQVh3aGN0Qk1QdjZ1OWw5WWV2MW4zSm43ZTYraUs5WitxWmdhcUxqTUxNeFBFK1U3OEFPcE5UCk1HK0txbnFXMjk3SUIyUFBaSFdEczM1eFZEQklMVG9HSVc2QWxVRHpZYkJJWkROQ2pJVTE0c2YvMFRSdWFGNngKWUZDc3RYbEFHKy9tTzlKcVMzYXlhVDd4U0luRi81NTlDdFM5Vm00R0lmY2MyWjRsZkNlSEFnTUJBQUdqWXpCaApNQTRHQTFVZER3RUIvd1FFQXdJQ3BEQVBCZ05WSFJNQkFmOEVCVEFEQVFIL01CMEdBMVVkRGdRV0JCUmszeUJpCkpiOTFPV3YyZ3hpVWVibVY1cWxSNFRBZkJnTlZIU01FR0RBV2dCUmszeUJpSmI5MU9XdjJneGlVZWJtVjVxbFIKNFRBTkJna3Foa2lHOXcwQkFRc0ZBQU9DQVFFQWdhK3g3TWZiOXhOWVZYK3o1LzlVOFhwZWJqd3FZZE1QeGxteAoxeU1Fdm0reTRxTU44Y3FJVm85MEdHeWltMmo0WGhTT3REM2xHUkgrNWgyWG16WUlEaVRLMTd4dlhRbUZ6a0QyCnVuYkc2UUhzZWFRQ3FtaEVlTXd0UC9CbVRVUUJtVGF2clczeExONmxJWmtlUFVhc1RweG1SblVKZkp0bTkvWTEKTGpvalRuaHA4cVcwREk1RkhWa1Y2Vkdvc0RjcGJvWk9vOWg0VHNDVzZnYWw4cVNJWVlDaGo2WEtGT2hEQVliRwpGYzMxMEx6bSswRXdPc0dVaXM3ZVFwTUdlRGtWanJvRDYxa1pYOFdQaWRGc1lrV0RBWWlSWXdBbE9IODljeXFQCmFOcDBVVk9MR1oySmQxV1lJNWFlcGVjQjAwc0l2VFMyNG5OdnZNSXZzbzNVTjFiQkhBPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+    url: https://127.0.0.1:9743/node
+  failurePolicy: Fail
+  matchPolicy: Equivalent
+  name: node.network-node-identity.openshift.io
+  namespaceSelector: {}
+  objectSelector: {}
+  rules:
+  - apiGroups:
+    - '*'
+    apiVersions:
+    - '*'
+    operations:
+    - UPDATE
+    resources:
+    - nodes/status
+    scope: '*'
+  sideEffects: None
+  timeoutSeconds: 10
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURnVENDQW1tZ0F3SUJBZ0lJY1c2T2s2SGRZVGN3RFFZSktvWklodmNOQVFFTEJRQXdUakZNTUVvR0ExVUUKQXd4RGIzQmxibk5vYVdaMExXNWxkSGR2Y21zdGJtOWtaUzFwWkdWdWRHbDBlVjl1WlhSM2IzSnJMVzV2WkdVdAphV1JsYm5ScGRIa3RZMkZBTVRjNU56VXhOREkwTlRBZUZ3MHlOakV5TVRjeE16TXdORFZhRncwek5qRXlNVFF4Ck16TXdORFphTUU0eFREQktCZ05WQkFNTVEyOXdaVzV6YUdsbWRDMXVaWFIzYjNKckxXNXZaR1V0YVdSbGJuUnAKZEhsZmJtVjBkMjl5YXkxdWIyUmxMV2xrWlc1MGFYUjVMV05oUURFM09UYzFNVFF5TkRVd2dnRWlNQTBHQ1NxRwpTSWIzRFFFQkFRVUFBNElCRHdBd2dnRUtBb0lCQVFEWnRsQkNzLzNyNG9TU09rMXFnem1BRkxyZGRxdFBLeGUwCmMvcmNaOHcwQk9GTjNjU0piVnlSSzVBTU9EcU03ZXNYMkNhdWt5bHd4bDdnSElsVGVLOWNvRDNOamlzb1VOa1UKQ0tnZUVwd29UbGtLczI0MXBTZnVMMVorcW9qRThld0FNeWpqL1FtVUdLY3JKM0ZiQ0t4Qnh5K3B6Wi9iUFAvUgo2MHc1QXVsT1hmQVh3aGN0Qk1QdjZ1OWw5WWV2MW4zSm43ZTYraUs5WitxWmdhcUxqTUxNeFBFK1U3OEFPcE5UCk1HK0txbnFXMjk3SUIyUFBaSFdEczM1eFZEQklMVG9HSVc2QWxVRHpZYkJJWkROQ2pJVTE0c2YvMFRSdWFGNngKWUZDc3RYbEFHKy9tTzlKcVMzYXlhVDd4U0luRi81NTlDdFM5Vm00R0lmY2MyWjRsZkNlSEFnTUJBQUdqWXpCaApNQTRHQTFVZER3RUIvd1FFQXdJQ3BEQVBCZ05WSFJNQkFmOEVCVEFEQVFIL01CMEdBMVVkRGdRV0JCUmszeUJpCkpiOTFPV3YyZ3hpVWVibVY1cWxSNFRBZkJnTlZIU01FR0RBV2dCUmszeUJpSmI5MU9XdjJneGlVZWJtVjVxbFIKNFRBTkJna3Foa2lHOXcwQkFRc0ZBQU9DQVFFQWdhK3g3TWZiOXhOWVZYK3o1LzlVOFhwZWJqd3FZZE1QeGxteAoxeU1Fdm0reTRxTU44Y3FJVm85MEdHeWltMmo0WGhTT3REM2xHUkgrNWgyWG16WUlEaVRLMTd4dlhRbUZ6a0QyCnVuYkc2UUhzZWFRQ3FtaEVlTXd0UC9CbVRVUUJtVGF2clczeExONmxJWmtlUFVhc1RweG1SblVKZkp0bTkvWTEKTGpvalRuaHA4cVcwREk1RkhWa1Y2Vkdvc0RjcGJvWk9vOWg0VHNDVzZnYWw4cVNJWVlDaGo2WEtGT2hEQVliRwpGYzMxMEx6bSswRXdPc0dVaXM3ZVFwTUdlRGtWanJvRDYxa1pYOFdQaWRGc1lrV0RBWWlSWXdBbE9IODljeXFQCmFOcDBVVk9MR1oySmQxV1lJNWFlcGVjQjAwc0l2VFMyNG5OdnZNSXZzbzNVTjFiQkhBPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+    url: https://127.0.0.1:9743/pod
+  failurePolicy: Fail
+  matchPolicy: Equivalent
+  name: pod.network-node-identity.openshift.io
+  namespaceSelector: {}
+  objectSelector: {}
+  rules:
+  - apiGroups:
+    - '*'
+    apiVersions:
+    - '*'
+    operations:
+    - UPDATE
+    resources:
+    - pods/status
+    scope: '*'
+  sideEffects: None
+  timeoutSeconds: 10

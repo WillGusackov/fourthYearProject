@@ -1,0 +1,1041 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:46Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Secret
+    name: canary-serving-cert
+    namespace: openshift-ingress-canary
+    resourceVersion: "23622"
+    uid: b69565f1-ebc0-4a33-964f-b867c6a0391d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:46Z"
+  message: created canary certificate
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:46Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: ingress-operator
+      operation: Update
+      time: "2026-12-17T13:46:46Z"
+    name: canary-serving-cert.18f20e8e92e246e2
+    namespace: openshift-ingress-canary
+    resourceVersion: "23623"
+    uid: e97459ea-67c5-4331-9a95-5113cfb7d20e
+  reason: CreatedCanaryCertificate
+  reportingComponent: canary_certificate_controller
+  reportingInstance: ""
+  source:
+    component: canary_certificate_controller
+  type: Normal
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:47:38.216088Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: ingress-canary-8znw7
+    namespace: openshift-ingress-canary
+    resourceVersion: "26068"
+    uid: 18ffc6c5-d277-491f-ae66-81177709b936
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-ingress-canary/ingress-canary-8znw7 to
+    ip-10-0-36-117.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:38Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:47:38Z"
+    name: ingress-canary-8znw7.18f20e9a8c5092f1
+    namespace: openshift-ingress-canary
+    resourceVersion: "26078"
+    uid: 13a5f0e3-c5d9-4fad-a9c6-e28cb949736f
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-96-3
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:38Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: ingress-canary-8znw7
+    namespace: openshift-ingress-canary
+    resourceVersion: "26084"
+    uid: 18ffc6c5-d277-491f-ae66-81177709b936
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:38Z"
+  message: Add eth0 [10.131.0.17/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:38Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:47:38Z"
+    name: ingress-canary-8znw7.18f20e9aaf212df8
+    namespace: openshift-ingress-canary
+    resourceVersion: "26105"
+    uid: e978d7aa-4f5f-42d6-bb0c-2fd2c2c31218
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:38Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{serve-healthcheck-canary}
+    kind: Pod
+    name: ingress-canary-8znw7
+    namespace: openshift-ingress-canary
+    resourceVersion: "26071"
+    uid: 18ffc6c5-d277-491f-ae66-81177709b936
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:38Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e6e84487e6ab3de56fcf39977c5c3ba164c5a8ac48fec8d415167e93c9fe7fe4"
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:38Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:38Z"
+    name: ingress-canary-8znw7.18f20e9ab1ba9855
+    namespace: openshift-ingress-canary
+    resourceVersion: "26108"
+    uid: 5f2ef01e-187c-4fab-8342-2a2158f3aabd
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:42Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{serve-healthcheck-canary}
+    kind: Pod
+    name: ingress-canary-8znw7
+    namespace: openshift-ingress-canary
+    resourceVersion: "26071"
+    uid: 18ffc6c5-d277-491f-ae66-81177709b936
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:42Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e6e84487e6ab3de56fcf39977c5c3ba164c5a8ac48fec8d415167e93c9fe7fe4"
+    in 3.194s (3.194s including waiting). Image size: 376007465 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:42Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:42Z"
+    name: ingress-canary-8znw7.18f20e9b70241dc9
+    namespace: openshift-ingress-canary
+    resourceVersion: "26254"
+    uid: f391dcb3-afde-453d-8d48-f875f2237822
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:42Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{serve-healthcheck-canary}
+    kind: Pod
+    name: ingress-canary-8znw7
+    namespace: openshift-ingress-canary
+    resourceVersion: "26071"
+    uid: 18ffc6c5-d277-491f-ae66-81177709b936
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:42Z"
+  message: 'Created container: serve-healthcheck-canary'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:42Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:42Z"
+    name: ingress-canary-8znw7.18f20e9b73855962
+    namespace: openshift-ingress-canary
+    resourceVersion: "26260"
+    uid: cc00ea4e-10b7-4f4d-aceb-bcfb68f23ecb
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:42Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{serve-healthcheck-canary}
+    kind: Pod
+    name: ingress-canary-8znw7
+    namespace: openshift-ingress-canary
+    resourceVersion: "26071"
+    uid: 18ffc6c5-d277-491f-ae66-81177709b936
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:42Z"
+  message: Started container serve-healthcheck-canary
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:42Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:42Z"
+    name: ingress-canary-8znw7.18f20e9b73fb47c1
+    namespace: openshift-ingress-canary
+    resourceVersion: "26262"
+    uid: dd81e0fb-e1e5-46ff-bc19-b532c33224f5
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:47:38.156952Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: ingress-canary-92kgg
+    namespace: openshift-ingress-canary
+    resourceVersion: "26061"
+    uid: 3ca5301a-2f7e-4830-88e5-3cb621f4f304
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-ingress-canary/ingress-canary-92kgg to
+    ip-10-0-123-247.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:38Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:47:38Z"
+    name: ingress-canary-92kgg.18f20e9a88ca4aba
+    namespace: openshift-ingress-canary
+    resourceVersion: "26070"
+    uid: d0636895-9498-4dda-8cd5-157967a19eb1
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-96-3
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:38Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: ingress-canary-92kgg
+    namespace: openshift-ingress-canary
+    resourceVersion: "26082"
+    uid: 3ca5301a-2f7e-4830-88e5-3cb621f4f304
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:38Z"
+  message: Add eth0 [10.128.2.15/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:38Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:47:38Z"
+    name: ingress-canary-92kgg.18f20e9aaaf637a6
+    namespace: openshift-ingress-canary
+    resourceVersion: "26101"
+    uid: 385caacf-f18a-419d-b3fc-02ac0e277604
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:38Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{serve-healthcheck-canary}
+    kind: Pod
+    name: ingress-canary-92kgg
+    namespace: openshift-ingress-canary
+    resourceVersion: "26067"
+    uid: 3ca5301a-2f7e-4830-88e5-3cb621f4f304
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:38Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e6e84487e6ab3de56fcf39977c5c3ba164c5a8ac48fec8d415167e93c9fe7fe4"
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:38Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:38Z"
+    name: ingress-canary-92kgg.18f20e9aac5d83af
+    namespace: openshift-ingress-canary
+    resourceVersion: "26103"
+    uid: 9f56edd3-5a03-4bb3-9855-672a16c3bc4a
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:43Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{serve-healthcheck-canary}
+    kind: Pod
+    name: ingress-canary-92kgg
+    namespace: openshift-ingress-canary
+    resourceVersion: "26067"
+    uid: 3ca5301a-2f7e-4830-88e5-3cb621f4f304
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:43Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e6e84487e6ab3de56fcf39977c5c3ba164c5a8ac48fec8d415167e93c9fe7fe4"
+    in 5.156s (5.156s including waiting). Image size: 376007465 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:43Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:43Z"
+    name: ingress-canary-92kgg.18f20e9bdfb69759
+    namespace: openshift-ingress-canary
+    resourceVersion: "26341"
+    uid: 442a319a-8aa1-4767-9483-81831aa0bcef
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:44Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{serve-healthcheck-canary}
+    kind: Pod
+    name: ingress-canary-92kgg
+    namespace: openshift-ingress-canary
+    resourceVersion: "26067"
+    uid: 3ca5301a-2f7e-4830-88e5-3cb621f4f304
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:44Z"
+  message: 'Created container: serve-healthcheck-canary'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:44Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:44Z"
+    name: ingress-canary-92kgg.18f20e9bf415ff74
+    namespace: openshift-ingress-canary
+    resourceVersion: "26351"
+    uid: 01a61a0e-e167-4273-b252-f5abbbdb566f
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:44Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{serve-healthcheck-canary}
+    kind: Pod
+    name: ingress-canary-92kgg
+    namespace: openshift-ingress-canary
+    resourceVersion: "26067"
+    uid: 3ca5301a-2f7e-4830-88e5-3cb621f4f304
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:44Z"
+  message: Started container serve-healthcheck-canary
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:44Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:44Z"
+    name: ingress-canary-92kgg.18f20e9bf5c59987
+    namespace: openshift-ingress-canary
+    resourceVersion: "26352"
+    uid: 1b72ae3d-11aa-4e2e-8b6b-5db013879000
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:47:38.135656Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: ingress-canary-n5bnk
+    namespace: openshift-ingress-canary
+    resourceVersion: "26057"
+    uid: 510b0cf4-ccd3-409e-8eef-6418585b53ac
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-ingress-canary/ingress-canary-n5bnk to
+    ip-10-0-1-34.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:38Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:47:38Z"
+    name: ingress-canary-n5bnk.18f20e9a8785492c
+    namespace: openshift-ingress-canary
+    resourceVersion: "26064"
+    uid: feea685b-0678-4132-bc5a-fbc6d0252f12
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-96-3
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:40Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: ingress-canary-n5bnk
+    namespace: openshift-ingress-canary
+    resourceVersion: "26066"
+    uid: 510b0cf4-ccd3-409e-8eef-6418585b53ac
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:40Z"
+  message: Add eth0 [10.129.2.14/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:40Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:47:40Z"
+    name: ingress-canary-n5bnk.18f20e9b0a6fb50e
+    namespace: openshift-ingress-canary
+    resourceVersion: "26181"
+    uid: afac21cb-8912-46b0-9f99-e3c464bc986b
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:40Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{serve-healthcheck-canary}
+    kind: Pod
+    name: ingress-canary-n5bnk
+    namespace: openshift-ingress-canary
+    resourceVersion: "26060"
+    uid: 510b0cf4-ccd3-409e-8eef-6418585b53ac
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:40Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e6e84487e6ab3de56fcf39977c5c3ba164c5a8ac48fec8d415167e93c9fe7fe4"
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:40Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:40Z"
+    name: ingress-canary-n5bnk.18f20e9b0d2ec5fa
+    namespace: openshift-ingress-canary
+    resourceVersion: "26195"
+    uid: 3570b987-ce48-400d-9a0b-474a4466939e
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:47Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{serve-healthcheck-canary}
+    kind: Pod
+    name: ingress-canary-n5bnk
+    namespace: openshift-ingress-canary
+    resourceVersion: "26060"
+    uid: 510b0cf4-ccd3-409e-8eef-6418585b53ac
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:47Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e6e84487e6ab3de56fcf39977c5c3ba164c5a8ac48fec8d415167e93c9fe7fe4"
+    in 6.695s (6.695s including waiting). Image size: 376007465 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:47Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:47Z"
+    name: ingress-canary-n5bnk.18f20e9c9c485ba8
+    namespace: openshift-ingress-canary
+    resourceVersion: "26439"
+    uid: 9d58672b-eb2d-4300-ab11-ce4091bc5a0e
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:47Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{serve-healthcheck-canary}
+    kind: Pod
+    name: ingress-canary-n5bnk
+    namespace: openshift-ingress-canary
+    resourceVersion: "26060"
+    uid: 510b0cf4-ccd3-409e-8eef-6418585b53ac
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:47Z"
+  message: 'Created container: serve-healthcheck-canary'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:47Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:47Z"
+    name: ingress-canary-n5bnk.18f20e9ca3a978f5
+    namespace: openshift-ingress-canary
+    resourceVersion: "26443"
+    uid: 1c270cc3-5910-46dc-94c8-c5a6519c99d2
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:47Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{serve-healthcheck-canary}
+    kind: Pod
+    name: ingress-canary-n5bnk
+    namespace: openshift-ingress-canary
+    resourceVersion: "26060"
+    uid: 510b0cf4-ccd3-409e-8eef-6418585b53ac
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:47Z"
+  message: Started container serve-healthcheck-canary
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:47Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:47Z"
+    name: ingress-canary-n5bnk.18f20e9ca5f5c777
+    namespace: openshift-ingress-canary
+    resourceVersion: "26446"
+    uid: b8f20d17-4593-4f20-8aa8-f9613e647245
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:25Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: ingress-canary
+    namespace: openshift-ingress-canary
+    resourceVersion: "23611"
+    uid: d340e61b-cc6a-40dc-8d05-a532fb576b57
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:35Z"
+  message: 'Error creating: pods "ingress-canary-" is forbidden: error fetching namespace
+    "openshift-ingress-canary": unable to find annotation openshift.io/sa.scc.uid-range'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:25Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:35Z"
+    name: ingress-canary.18f20e9779dcd862
+    namespace: openshift-ingress-canary
+    resourceVersion: "25944"
+    uid: c4271e8f-459a-41c5-b74e-3293babf1ada
+  reason: FailedCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:38Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: ingress-canary
+    namespace: openshift-ingress-canary
+    resourceVersion: "25228"
+    uid: d340e61b-cc6a-40dc-8d05-a532fb576b57
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:38Z"
+  message: 'Created pod: ingress-canary-n5bnk'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:38Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:38Z"
+    name: ingress-canary.18f20e9a8636428c
+    namespace: openshift-ingress-canary
+    resourceVersion: "26059"
+    uid: c6ba0165-9e85-4b1a-a3ff-c4c02440ff22
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:38Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: ingress-canary
+    namespace: openshift-ingress-canary
+    resourceVersion: "25228"
+    uid: d340e61b-cc6a-40dc-8d05-a532fb576b57
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:38Z"
+  message: 'Created pod: ingress-canary-92kgg'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:38Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:38Z"
+    name: ingress-canary.18f20e9a8757b9db
+    namespace: openshift-ingress-canary
+    resourceVersion: "26065"
+    uid: 5e4fbb71-745d-4de5-ba50-ba6e3a503b48
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:38Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: ingress-canary
+    namespace: openshift-ingress-canary
+    resourceVersion: "25228"
+    uid: d340e61b-cc6a-40dc-8d05-a532fb576b57
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:38Z"
+  message: 'Created pod: ingress-canary-8znw7'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:38Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:38Z"
+    name: ingress-canary.18f20e9a88ceaedb
+    namespace: openshift-ingress-canary
+    resourceVersion: "26073"
+    uid: 544042d5-8e5a-41ec-a2c9-4d955f959a6f
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+kind: EventList
+metadata:
+  resourceVersion: "42242"

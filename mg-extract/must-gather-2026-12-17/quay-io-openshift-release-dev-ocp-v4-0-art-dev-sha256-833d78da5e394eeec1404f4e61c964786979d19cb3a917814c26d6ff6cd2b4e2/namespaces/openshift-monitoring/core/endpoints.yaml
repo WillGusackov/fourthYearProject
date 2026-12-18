@@ -1,0 +1,839 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:53:39Z"
+    creationTimestamp: "2026-12-17T13:47:31Z"
+    labels:
+      app.kubernetes.io/component: alert-router
+      app.kubernetes.io/instance: main
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: alertmanager
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 0.29.0
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/instance: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:53:39Z"
+    name: alertmanager-main
+    namespace: openshift-monitoring
+    resourceVersion: "29442"
+    uid: 79e053cd-4f24-4a48-a0b0-6c8410e2e802
+  subsets:
+  - addresses:
+    - ip: 10.128.2.17
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: alertmanager-main-0
+        namespace: openshift-monitoring
+        uid: bac60341-5a2e-4d77-a3fe-4f000ed480d1
+    - ip: 10.129.2.15
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: alertmanager-main-1
+        namespace: openshift-monitoring
+        uid: e3174d3c-62d6-4361-a3d7-0d0d7f09f3dc
+    ports:
+    - name: web
+      port: 9095
+      protocol: TCP
+    - name: metrics
+      port: 9097
+      protocol: TCP
+    - name: tenancy
+      port: 9092
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:53:09Z"
+    creationTimestamp: "2026-12-17T13:47:31Z"
+    labels:
+      app.kubernetes.io/managed-by: prometheus-operator
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      managed-by: prometheus-operator
+      operated-alertmanager: "true"
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:managed-by: {}
+            f:operated-alertmanager: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:53:10Z"
+    name: alertmanager-operated
+    namespace: openshift-monitoring
+    resourceVersion: "29277"
+    uid: 834bed3c-d938-4602-8ddb-009427e03e2c
+  subsets:
+  - addresses:
+    - hostname: alertmanager-main-0
+      ip: 10.128.2.17
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: alertmanager-main-0
+        namespace: openshift-monitoring
+        uid: bac60341-5a2e-4d77-a3fe-4f000ed480d1
+    - hostname: alertmanager-main-1
+      ip: 10.129.2.15
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: alertmanager-main-1
+        namespace: openshift-monitoring
+        uid: e3174d3c-62d6-4361-a3d7-0d0d7f09f3dc
+    ports:
+    - name: web
+      port: 9095
+      protocol: TCP
+    - name: udp-mesh
+      port: 9094
+      protocol: UDP
+    - name: tcp-mesh
+      port: 9094
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:42Z"
+    creationTimestamp: "2026-12-17T13:29:09Z"
+    labels:
+      app.kubernetes.io/name: cluster-monitoring-operator
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/name: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:42Z"
+    name: cluster-monitoring-operator
+    namespace: openshift-monitoring
+    resourceVersion: "10997"
+    uid: e6110863-1a73-4d8e-8932-679790f7a601
+  subsets:
+  - addresses:
+    - ip: 10.128.0.17
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: cluster-monitoring-operator-68f54fd848-j8r2j
+        namespace: openshift-monitoring
+        uid: b67e09cc-4bd0-49d8-bc95-49bc00d5551d
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:41Z"
+    creationTimestamp: "2026-12-17T13:47:30Z"
+    labels:
+      app.kubernetes.io/component: exporter
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: kube-state-metrics
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 2.17.0
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:41Z"
+    name: kube-state-metrics
+    namespace: openshift-monitoring
+    resourceVersion: "26231"
+    uid: 5e00151d-64be-47b5-8f69-f2b77c267da9
+  subsets:
+  - addresses:
+    - ip: 10.129.2.10
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: kube-state-metrics-55bb8b68fc-22w4j
+        namespace: openshift-monitoring
+        uid: 7a161db3-82db-4bbf-8145-030115f086f4
+    ports:
+    - name: https-main
+      port: 8443
+      protocol: TCP
+    - name: https-self
+      port: 9443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:48:06Z"
+    creationTimestamp: "2026-12-17T13:47:31Z"
+    labels:
+      app.kubernetes.io/component: metrics-server
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: metrics-server
+      app.kubernetes.io/part-of: openshift-monitoring
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:48:06Z"
+    name: metrics-server
+    namespace: openshift-monitoring
+    resourceVersion: "26674"
+    uid: 05c06b3a-01b3-4dbd-877e-b767b5d2dcf0
+  subsets:
+  - addresses:
+    - ip: 10.128.2.14
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: metrics-server-5ddf96f89b-wtkj5
+        namespace: openshift-monitoring
+        uid: 50557b60-12de-4883-b60d-5a9c9d61d1b8
+    - ip: 10.129.2.13
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: metrics-server-5ddf96f89b-6jj4g
+        namespace: openshift-monitoring
+        uid: 476dd249-26e4-43eb-a316-e8f269e34a7e
+    ports:
+    - name: https
+      port: 10250
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:45Z"
+    creationTimestamp: "2026-12-17T13:47:34Z"
+    labels:
+      app.kubernetes.io/component: monitoring-plugin
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: monitoring-plugin
+      app.kubernetes.io/part-of: openshift-monitoring
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:45Z"
+    name: monitoring-plugin
+    namespace: openshift-monitoring
+    resourceVersion: "26397"
+    uid: 8c028ebf-3e14-4ebb-b4d2-4c7da6675074
+  subsets:
+  - addresses:
+    - ip: 10.128.2.13
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: monitoring-plugin-5b69bbd4b5-rjdgl
+        namespace: openshift-monitoring
+        uid: 2ae3bd5b-a438-4fa9-ac9b-e90fe444f43b
+    - ip: 10.129.2.12
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: monitoring-plugin-5b69bbd4b5-xgp9n
+        namespace: openshift-monitoring
+        uid: e185e598-704f-469e-a9d4-7bc390b113d0
+    ports:
+    - name: https
+      port: 9443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:41Z"
+    creationTimestamp: "2026-12-17T13:47:30Z"
+    labels:
+      app.kubernetes.io/component: exporter
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: node-exporter
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 1.10.2
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:41Z"
+    name: node-exporter
+    namespace: openshift-monitoring
+    resourceVersion: "26226"
+    uid: f7869d13-6300-4a43-acef-1f032d4885cc
+  subsets:
+  - addresses:
+    - ip: 10.0.1.34
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: node-exporter-sxr6w
+        namespace: openshift-monitoring
+        uid: f1d26c70-0862-495b-996f-c15bf2aa957e
+    - ip: 10.0.123.247
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: node-exporter-hsk5b
+        namespace: openshift-monitoring
+        uid: 69af2931-5682-4afe-b580-3ff108afaad1
+    - ip: 10.0.3.90
+      nodeName: ip-10-0-3-90.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: node-exporter-plvk5
+        namespace: openshift-monitoring
+        uid: fe3a6a7e-bc97-4862-96e7-3e776649d1db
+    - ip: 10.0.36.117
+      nodeName: ip-10-0-36-117.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: node-exporter-958nn
+        namespace: openshift-monitoring
+        uid: 7015e069-0b7f-4b91-ad47-da5494fadade
+    - ip: 10.0.44.181
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: node-exporter-cvxc2
+        namespace: openshift-monitoring
+        uid: 0db7007e-e53d-44df-8f77-7766fc7698b5
+    - ip: 10.0.96.3
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: node-exporter-6hrj6
+        namespace: openshift-monitoring
+        uid: 78b1926c-aacb-459f-a045-d8d37d3e4cf4
+    ports:
+    - name: https
+      port: 9100
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:40Z"
+    creationTimestamp: "2026-12-17T13:47:30Z"
+    labels:
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/part-of: openshift-monitoring
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      k8s-app: openshift-state-metrics
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/part-of: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:40Z"
+    name: openshift-state-metrics
+    namespace: openshift-monitoring
+    resourceVersion: "26197"
+    uid: 3d416125-b283-4466-99b9-b5fc871da2e5
+  subsets:
+  - addresses:
+    - ip: 10.129.2.9
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: openshift-state-metrics-7ff9d687d9-xmcgk
+        namespace: openshift-monitoring
+        uid: ed44d85d-d11a-49a4-b83a-458888d07de2
+    ports:
+    - name: https-main
+      port: 8443
+      protocol: TCP
+    - name: https-self
+      port: 9443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:53:53Z"
+    creationTimestamp: "2026-12-17T13:52:38Z"
+    labels:
+      app.kubernetes.io/component: prometheus
+      app.kubernetes.io/instance: k8s
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: prometheus
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 3.7.3
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/instance: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:53:53Z"
+    name: prometheus-k8s
+    namespace: openshift-monitoring
+    resourceVersion: "29523"
+    uid: e58b93c0-e12e-4c69-978e-e9d7764ec0c2
+  subsets:
+  - addresses:
+    - ip: 10.128.2.16
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: prometheus-k8s-0
+        namespace: openshift-monitoring
+        uid: d797f780-18f1-4f26-8baa-9f49a4095c23
+    - ip: 10.129.2.16
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: prometheus-k8s-1
+        namespace: openshift-monitoring
+        uid: c7ae8683-55b9-43ef-b938-a74d1f157bcc
+    ports:
+    - name: metrics
+      port: 9092
+      protocol: TCP
+    - name: web
+      port: 9091
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:53:53Z"
+    creationTimestamp: "2026-12-17T13:52:38Z"
+    labels:
+      app.kubernetes.io/component: thanos-sidecar
+      app.kubernetes.io/instance: k8s
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: prometheus
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 3.7.3
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/instance: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:53:53Z"
+    name: prometheus-k8s-thanos-sidecar
+    namespace: openshift-monitoring
+    resourceVersion: "29521"
+    uid: 4bd2ba5e-3701-4cb7-bc10-5449207e65ad
+  subsets:
+  - addresses:
+    - ip: 10.128.2.16
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: prometheus-k8s-0
+        namespace: openshift-monitoring
+        uid: d797f780-18f1-4f26-8baa-9f49a4095c23
+    - ip: 10.129.2.16
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: prometheus-k8s-1
+        namespace: openshift-monitoring
+        uid: c7ae8683-55b9-43ef-b938-a74d1f157bcc
+    ports:
+    - name: thanos-proxy
+      port: 10903
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:53:53Z"
+    creationTimestamp: "2026-12-17T13:52:41Z"
+    labels:
+      app.kubernetes.io/managed-by: prometheus-operator
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      managed-by: prometheus-operator
+      operated-prometheus: "true"
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:managed-by: {}
+            f:operated-prometheus: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:53:53Z"
+    name: prometheus-operated
+    namespace: openshift-monitoring
+    resourceVersion: "29524"
+    uid: f8b13ba3-e37f-43b4-9a12-8b57f287d856
+  subsets:
+  - addresses:
+    - hostname: prometheus-k8s-0
+      ip: 10.128.2.16
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: prometheus-k8s-0
+        namespace: openshift-monitoring
+        uid: d797f780-18f1-4f26-8baa-9f49a4095c23
+    - hostname: prometheus-k8s-1
+      ip: 10.129.2.16
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: prometheus-k8s-1
+        namespace: openshift-monitoring
+        uid: c7ae8683-55b9-43ef-b938-a74d1f157bcc
+    ports:
+    - name: web
+      port: 9091
+      protocol: TCP
+    - name: grpc
+      port: 10901
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:25Z"
+    creationTimestamp: "2026-12-17T13:47:22Z"
+    labels:
+      app.kubernetes.io/component: controller
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: prometheus-operator
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 0.87.0
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:25Z"
+    name: prometheus-operator
+    namespace: openshift-monitoring
+    resourceVersion: "25285"
+    uid: 3db806a5-df12-460c-b0dd-dc972151266e
+  subsets:
+  - addresses:
+    - ip: 10.129.0.62
+      nodeName: ip-10-0-3-90.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: prometheus-operator-79f655b55b-x8n8v
+        namespace: openshift-monitoring
+        uid: 81196c4f-c054-4c10-b479-0a06f341680d
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:21Z"
+    creationTimestamp: "2026-12-17T13:33:40Z"
+    labels:
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: prometheus-operator-admission-webhook
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 0.87.0
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:21Z"
+    name: prometheus-operator-admission-webhook
+    namespace: openshift-monitoring
+    resourceVersion: "24904"
+    uid: ddafef1a-f745-4aec-b1d6-f3efc0706083
+  subsets:
+  - addresses:
+    - ip: 10.128.2.8
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: prometheus-operator-admission-webhook-64c8f56485-rxcpc
+        namespace: openshift-monitoring
+        uid: f8626026-453f-45a6-8a1a-4056be9f00de
+    - ip: 10.131.0.9
+      nodeName: ip-10-0-36-117.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: prometheus-operator-admission-webhook-64c8f56485-pzcrd
+        namespace: openshift-monitoring
+        uid: a0d10ce5-4657-4e35-b053-f48b00a8dc74
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:49Z"
+    creationTimestamp: "2026-12-17T13:47:29Z"
+    labels:
+      app.kubernetes.io/component: query-layer
+      app.kubernetes.io/instance: thanos-querier
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: thanos-query
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 0.39.2
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/instance: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:49Z"
+    name: thanos-querier
+    namespace: openshift-monitoring
+    resourceVersion: "26512"
+    uid: 5fec014f-7c8e-47ae-baf6-7b22759eca59
+  subsets:
+  - addresses:
+    - ip: 10.128.2.12
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: thanos-querier-77786c49b6-gnwd4
+        namespace: openshift-monitoring
+        uid: 4d9a81ba-8d9c-45f4-9d95-0cc21d14c748
+    - ip: 10.131.0.16
+      nodeName: ip-10-0-36-117.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: thanos-querier-77786c49b6-8vss5
+        namespace: openshift-monitoring
+        uid: 58222d0a-c020-4a91-812c-4117f90c4195
+    ports:
+    - name: tenancy-rules
+      port: 9093
+      protocol: TCP
+    - name: tenancy
+      port: 9092
+      protocol: TCP
+    - name: metrics
+      port: 9094
+      protocol: TCP
+    - name: web
+      port: 9091
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42189"

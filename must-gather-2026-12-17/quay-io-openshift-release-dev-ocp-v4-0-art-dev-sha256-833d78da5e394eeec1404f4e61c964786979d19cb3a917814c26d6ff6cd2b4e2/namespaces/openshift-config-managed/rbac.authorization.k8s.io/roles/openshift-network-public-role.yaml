@@ -1,0 +1,40 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  annotations:
+    openshift.io/description: Can read the openshift-network-features ConfigMap values
+  creationTimestamp: "2026-12-17T13:30:43Z"
+  managedFields:
+  - apiVersion: rbac.authorization.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:openshift.io/description: {}
+        f:ownerReferences:
+          k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+      f:rules: {}
+    manager: cluster-network-operator/operconfig
+    operation: Apply
+    time: "2026-12-17T13:30:43Z"
+  name: openshift-network-public-role
+  namespace: openshift-config-managed
+  ownerReferences:
+  - apiVersion: operator.openshift.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Network
+    name: cluster
+    uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+  resourceVersion: "3847"
+  uid: c184fcc3-f862-4eda-ace8-aaf75c304b1f
+rules:
+- apiGroups:
+  - ""
+  resourceNames:
+  - openshift-network-features
+  resources:
+  - configmaps
+  verbs:
+  - get

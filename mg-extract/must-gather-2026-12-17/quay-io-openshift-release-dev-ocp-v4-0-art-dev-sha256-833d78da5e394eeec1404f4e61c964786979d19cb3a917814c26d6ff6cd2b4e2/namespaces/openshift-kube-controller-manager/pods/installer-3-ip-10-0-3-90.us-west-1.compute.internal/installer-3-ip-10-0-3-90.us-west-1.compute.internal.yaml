@@ -1,0 +1,417 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.129.0.26/23"],"mac_address":"0a:58:0a:81:00:1a","gateway_ips":["10.129.0.1"],"routes":[{"dest":"10.128.0.0/14","nextHop":"10.129.0.1"},{"dest":"172.30.0.0/16","nextHop":"10.129.0.1"},{"dest":"169.254.0.5/32","nextHop":"10.129.0.1"},{"dest":"100.64.0.0/16","nextHop":"10.129.0.1"}],"ip_address":"10.129.0.26/23","gateway_ip":"10.129.0.1","role":"primary"}}'
+    k8s.v1.cni.cncf.io/network-status: |-
+      [{
+          "name": "ovn-kubernetes",
+          "interface": "eth0",
+          "ips": [
+              "10.129.0.26"
+          ],
+          "mac": "0a:58:0a:81:00:1a",
+          "default": true,
+          "dns": {}
+      }]
+  creationTimestamp: "2026-12-17T13:34:09Z"
+  generation: 1
+  labels:
+    app: installer
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          .: {}
+          f:app: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"0998c1c2-69e1-4f4d-adce-9cc08ab94337"}: {}
+      f:spec:
+        f:automountServiceAccountToken: {}
+        f:containers:
+          k:{"name":"installer"}:
+            .: {}
+            f:args: {}
+            f:command: {}
+            f:env:
+              .: {}
+              k:{"name":"NODE_NAME"}:
+                .: {}
+                f:name: {}
+                f:valueFrom:
+                  .: {}
+                  f:fieldRef: {}
+              k:{"name":"POD_NAME"}:
+                .: {}
+                f:name: {}
+                f:valueFrom:
+                  .: {}
+                  f:fieldRef: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources:
+              .: {}
+              f:limits:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:securityContext:
+              .: {}
+              f:privileged: {}
+              f:runAsUser: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/etc/kubernetes/"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/var/lock"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/var/run/secrets/kubernetes.io/serviceaccount"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+                f:readOnly: {}
+        f:dnsPolicy: {}
+        f:enableServiceLinks: {}
+        f:nodeName: {}
+        f:priorityClassName: {}
+        f:restartPolicy: {}
+        f:schedulerName: {}
+        f:securityContext:
+          .: {}
+          f:runAsUser: {}
+        f:serviceAccount: {}
+        f:serviceAccountName: {}
+        f:terminationGracePeriodSeconds: {}
+        f:tolerations: {}
+        f:volumes:
+          .: {}
+          k:{"name":"kube-api-access"}:
+            .: {}
+            f:name: {}
+            f:projected:
+              .: {}
+              f:defaultMode: {}
+              f:sources: {}
+          k:{"name":"kubelet-dir"}:
+            .: {}
+            f:hostPath:
+              .: {}
+              f:path: {}
+              f:type: {}
+            f:name: {}
+          k:{"name":"var-lock"}:
+            .: {}
+            f:hostPath:
+              .: {}
+              f:path: {}
+              f:type: {}
+            f:name: {}
+    manager: cluster-kube-controller-manager-operator
+    operation: Update
+    time: "2026-12-17T13:34:09Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:k8s.ovn.org/pod-networks: {}
+    manager: ip-10-0-3-90
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:34:09Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:k8s.v1.cni.cncf.io/network-status: {}
+    manager: multus-daemon
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:34:10Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          .: {}
+          k:{"type":"ContainersReady"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Initialized"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodReadyToStartContainers"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodScheduled"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Ready"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+        f:containerStatuses: {}
+        f:hostIP: {}
+        f:hostIPs: {}
+        f:observedGeneration: {}
+        f:phase: {}
+        f:podIP: {}
+        f:podIPs:
+          .: {}
+          k:{"ip":"10.129.0.26"}:
+            .: {}
+            f:ip: {}
+        f:startTime: {}
+    manager: kubelet
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:34:44Z"
+  name: installer-3-ip-10-0-3-90.us-west-1.compute.internal
+  namespace: openshift-kube-controller-manager
+  ownerReferences:
+  - apiVersion: v1
+    kind: ConfigMap
+    name: revision-status-3
+    uid: 0998c1c2-69e1-4f4d-adce-9cc08ab94337
+  resourceVersion: "12308"
+  uid: 42b9f432-3da4-4bd2-8a81-1d647fe28b44
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - args:
+    - -v=2
+    - --revision=3
+    - --namespace=openshift-kube-controller-manager
+    - --pod=kube-controller-manager-pod
+    - --resource-dir=/etc/kubernetes/static-pod-resources
+    - --pod-manifest-dir=/etc/kubernetes/manifests
+    - --configmaps=kube-controller-manager-pod
+    - --configmaps=config
+    - --configmaps=cluster-policy-controller-config
+    - --configmaps=controller-manager-kubeconfig
+    - --optional-configmaps=cloud-config
+    - --configmaps=kube-controller-cert-syncer-kubeconfig
+    - --configmaps=serviceaccount-ca
+    - --configmaps=service-ca
+    - --configmaps=recycler-config
+    - --secrets=service-account-private-key
+    - --optional-secrets=serving-cert
+    - --secrets=localhost-recovery-client-token
+    - --cert-dir=/etc/kubernetes/static-pod-resources/kube-controller-manager-certs
+    - --cert-configmaps=aggregator-client-ca
+    - --cert-configmaps=client-ca
+    - --optional-cert-configmaps=trusted-ca-bundle
+    - --cert-secrets=kube-controller-manager-client-cert-key
+    - --cert-secrets=csr-signer
+    command:
+    - cluster-kube-controller-manager-operator
+    - installer
+    env:
+    - name: POD_NAME
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: metadata.name
+    - name: NODE_NAME
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: spec.nodeName
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9937cf4b8bddd6a8057e4c402730040e39a434a2913043526b3ca7d3059994f1
+    imagePullPolicy: IfNotPresent
+    name: installer
+    resources:
+      limits:
+        cpu: 150m
+        memory: 200M
+      requests:
+        cpu: 150m
+        memory: 200M
+    securityContext:
+      privileged: true
+      runAsUser: 0
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /etc/kubernetes/
+      name: kubelet-dir
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access
+      readOnly: true
+    - mountPath: /var/lock
+      name: var-lock
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: ip-10-0-3-90.us-west-1.compute.internal
+  preemptionPolicy: PreemptLowerPriority
+  priority: 2000001000
+  priorityClassName: system-node-critical
+  restartPolicy: Never
+  schedulerName: default-scheduler
+  securityContext:
+    runAsUser: 0
+  serviceAccount: installer-sa
+  serviceAccountName: installer-sa
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - operator: Exists
+  volumes:
+  - hostPath:
+      path: /etc/kubernetes/
+      type: ""
+    name: kubelet-dir
+  - hostPath:
+      path: /var/lock
+      type: ""
+    name: var-lock
+  - name: kube-api-access
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3600
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:34:44Z"
+    observedGeneration: 1
+    status: "False"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:34:09Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:34:43Z"
+    observedGeneration: 1
+    reason: PodFailed
+    status: "False"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:34:43Z"
+    observedGeneration: 1
+    reason: PodFailed
+    status: "False"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:34:09Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 150m
+      memory: 200M
+    containerID: cri-o://84b22a8cdeeef0a1b30e22ca6d699cb8d0bc4864fd35e34f0f8a8eb7c7674a55
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9937cf4b8bddd6a8057e4c402730040e39a434a2913043526b3ca7d3059994f1
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9937cf4b8bddd6a8057e4c402730040e39a434a2913043526b3ca7d3059994f1
+    lastState: {}
+    name: installer
+    ready: false
+    resources:
+      limits:
+        cpu: 150m
+        memory: 200M
+      requests:
+        cpu: 150m
+        memory: 200M
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: cri-o://84b22a8cdeeef0a1b30e22ca6d699cb8d0bc4864fd35e34f0f8a8eb7c7674a55
+        exitCode: 1
+        finishedAt: "2026-12-17T13:34:42Z"
+        message: |
+          rt" ...
+          I1217 13:34:41.748610       1 sync.go:83] Atomically swapping staging directory "/etc/kubernetes/static-pod-resources/kube-controller-manager-pod-3/staging/installer/configmaps/service-ca" with target directory "/etc/kubernetes/static-pod-resources/kube-controller-manager-pod-3/configmaps/service-ca" ...
+          I1217 13:34:41.748665       1 sync.go:49] Ensuring target directory "/etc/kubernetes/static-pod-resources/kube-controller-manager-pod-3/configmaps/serviceaccount-ca" exists ...
+          I1217 13:34:41.748776       1 sync.go:54] Creating staging directory "/etc/kubernetes/static-pod-resources/kube-controller-manager-pod-3/staging/installer/configmaps/serviceaccount-ca" ...
+          I1217 13:34:41.748833       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/kube-controller-manager-pod-3/staging/installer/configmaps/serviceaccount-ca/ca-bundle.crt" ...
+          I1217 13:34:41.748943       1 sync.go:83] Atomically swapping staging directory "/etc/kubernetes/static-pod-resources/kube-controller-manager-pod-3/staging/installer/configmaps/serviceaccount-ca" with target directory "/etc/kubernetes/static-pod-resources/kube-controller-manager-pod-3/configmaps/serviceaccount-ca" ...
+          I1217 13:34:41.749007       1 cmd.go:226] Pruning staging directory "/etc/kubernetes/static-pod-resources/kube-controller-manager-certs/staging/installer" ...
+          I1217 13:34:41.749026       1 cmd.go:234] Getting secrets ...
+          I1217 13:34:41.944114       1 copy.go:32] Got secret openshift-kube-controller-manager/csr-signer
+          I1217 13:34:42.144242       1 copy.go:32] Got secret openshift-kube-controller-manager/kube-controller-manager-client-cert-key
+          I1217 13:34:42.144290       1 cmd.go:247] Getting config maps ...
+          I1217 13:34:42.344484       1 copy.go:60] Got configMap openshift-kube-controller-manager/aggregator-client-ca
+          I1217 13:34:42.544502       1 copy.go:52] Failed to get config map openshift-kube-controller-manager/client-ca: configmaps "client-ca" not found
+          F1217 13:34:42.747122       1 cmd.go:112] failed to copy: configmaps "client-ca" not found
+        reason: Error
+        startedAt: "2026-12-17T13:34:10Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /etc/kubernetes/
+      name: kubelet-dir
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/lock
+      name: var-lock
+  hostIP: 10.0.3.90
+  hostIPs:
+  - ip: 10.0.3.90
+  observedGeneration: 1
+  phase: Failed
+  podIP: 10.129.0.26
+  podIPs:
+  - ip: 10.129.0.26
+  qosClass: Guaranteed
+  startTime: "2026-12-17T13:34:09Z"

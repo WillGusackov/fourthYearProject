@@ -1,0 +1,92 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:15Z"
+    creationTimestamp: "2026-12-17T13:29:41Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: cco-metrics
+    namespace: openshift-cloud-credential-operator
+    resourceVersion: "8053"
+    uid: c65c9da6-e0a2-4424-b13b-ecea4cc84f3a
+  subsets:
+  - addresses:
+    - ip: 10.128.0.27
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: cloud-credential-operator-5488695b9d-hfr56
+        namespace: openshift-cloud-credential-operator
+        uid: 386f02b4-3240-41e1-ac7a-870e60b6464f
+    ports:
+    - name: metrics
+      port: 8443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:46:26Z"
+    creationTimestamp: "2026-12-17T13:46:00Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:26Z"
+    name: pod-identity-webhook
+    namespace: openshift-cloud-credential-operator
+    resourceVersion: "21764"
+    uid: 630ba420-6a75-4219-9432-110150263dad
+  subsets:
+  - addresses:
+    - ip: 10.128.0.70
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: pod-identity-webhook-67bf8958d5-tdb98
+        namespace: openshift-cloud-credential-operator
+        uid: 79ff5bc0-df9c-4515-8a8f-ee4f082baebd
+    - ip: 10.129.0.50
+      nodeName: ip-10-0-3-90.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: pod-identity-webhook-67bf8958d5-nt7hb
+        namespace: openshift-cloud-credential-operator
+        uid: a95af4f5-e4fb-4c46-a70f-713d5d33e76c
+    ports:
+    - port: 9443
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42159"

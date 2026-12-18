@@ -1,0 +1,73 @@
+---
+apiVersion: route.openshift.io/v1
+items:
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:24Z"
+    generation: 1
+    labels:
+      app: oauth-openshift
+    managedFields:
+    - apiVersion: route.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app: {}
+        f:spec:
+          f:host: {}
+          f:port:
+            .: {}
+            f:targetPort: {}
+          f:tls:
+            .: {}
+            f:insecureEdgeTerminationPolicy: {}
+            f:termination: {}
+          f:to:
+            f:kind: {}
+            f:name: {}
+            f:weight: {}
+          f:wildcardPolicy: {}
+      manager: authentication-operator
+      operation: Update
+      time: "2026-12-17T13:46:24Z"
+    - apiVersion: route.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:ingress: {}
+      manager: openshift-router
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:46:24Z"
+    name: oauth-openshift
+    namespace: openshift-authentication
+    resourceVersion: "21566"
+    uid: f8f6a294-77ae-49e4-b2b2-43850aa9a921
+  spec:
+    host: oauth-openshift.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    port:
+      targetPort: 6443
+    tls:
+      insecureEdgeTerminationPolicy: Redirect
+      termination: passthrough
+    to:
+      kind: Service
+      name: oauth-openshift
+      weight: 100
+    wildcardPolicy: None
+  status:
+    ingress:
+    - conditions:
+      - lastTransitionTime: "2026-12-17T13:46:24Z"
+        status: "True"
+        type: Admitted
+      host: oauth-openshift.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      routerCanonicalHostname: router-default.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      routerName: default
+      wildcardPolicy: None
+kind: RouteList
+metadata:
+  resourceVersion: "42042"

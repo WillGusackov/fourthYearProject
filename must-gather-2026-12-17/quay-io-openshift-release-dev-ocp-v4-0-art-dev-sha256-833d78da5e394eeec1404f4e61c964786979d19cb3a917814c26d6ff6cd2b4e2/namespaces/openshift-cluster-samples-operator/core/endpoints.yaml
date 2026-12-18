@@ -1,0 +1,49 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:34Z"
+    creationTimestamp: "2026-12-17T13:32:23Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      name: cluster-samples-operator
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:name: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:34Z"
+    name: metrics
+    namespace: openshift-cluster-samples-operator
+    resourceVersion: "9418"
+    uid: 9242f214-5e91-4e85-9b04-d2cd0fd3d1e3
+  subsets:
+  - addresses:
+    - ip: 10.130.0.20
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: cluster-samples-operator-578885d6b7-wqf7v
+        namespace: openshift-cluster-samples-operator
+        uid: 41baf96d-6b29-4fd2-952f-cf1cea400135
+    ports:
+    - port: 60000
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42370"

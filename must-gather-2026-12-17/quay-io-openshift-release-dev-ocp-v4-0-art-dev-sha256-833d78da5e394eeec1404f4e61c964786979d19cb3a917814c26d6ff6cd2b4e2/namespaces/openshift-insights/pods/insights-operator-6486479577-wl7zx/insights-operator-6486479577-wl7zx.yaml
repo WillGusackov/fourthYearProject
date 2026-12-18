@@ -1,0 +1,490 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.130.0.31/23"],"mac_address":"0a:58:0a:82:00:1f","gateway_ips":["10.130.0.1"],"routes":[{"dest":"10.128.0.0/14","nextHop":"10.130.0.1"},{"dest":"172.30.0.0/16","nextHop":"10.130.0.1"},{"dest":"169.254.0.5/32","nextHop":"10.130.0.1"},{"dest":"100.64.0.0/16","nextHop":"10.130.0.1"}],"ip_address":"10.130.0.31/23","gateway_ip":"10.130.0.1","role":"primary"}}'
+    k8s.v1.cni.cncf.io/network-status: |-
+      [{
+          "name": "ovn-kubernetes",
+          "interface": "eth0",
+          "ips": [
+              "10.130.0.31"
+          ],
+          "mac": "0a:58:0a:82:00:1f",
+          "default": true,
+          "dns": {}
+      }]
+    openshift.io/required-scc: restricted-v2
+    openshift.io/scc: restricted-v2
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    security.openshift.io/validated-scc-subject-type: user
+  creationTimestamp: "2026-12-17T13:33:45Z"
+  generateName: insights-operator-6486479577-
+  generation: 1
+  labels:
+    app: insights-operator
+    pod-template-hash: "6486479577"
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:k8s.ovn.org/pod-networks: {}
+    manager: ip-10-0-44-181
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:33:45Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/required-scc: {}
+          f:target.workload.openshift.io/management: {}
+        f:generateName: {}
+        f:labels:
+          .: {}
+          f:app: {}
+          f:pod-template-hash: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"344d44dc-6a7c-4ade-a51d-ba2d0c58ec72"}: {}
+      f:spec:
+        f:containers:
+          k:{"name":"insights-operator"}:
+            .: {}
+            f:args: {}
+            f:env:
+              .: {}
+              k:{"name":"POD_NAME"}:
+                .: {}
+                f:name: {}
+                f:valueFrom:
+                  .: {}
+                  f:fieldRef: {}
+              k:{"name":"POD_NAMESPACE"}:
+                .: {}
+                f:name: {}
+                f:valueFrom:
+                  .: {}
+                  f:fieldRef: {}
+              k:{"name":"RELATED_IMAGE_INSIGHTS_RUNTIME_EXPORTER"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"RELATED_IMAGE_INSIGHTS_RUNTIME_EXTRACTOR"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"RELATED_IMAGE_KUBE_RBAC_PROXY"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"RELEASE_VERSION"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:ports:
+              .: {}
+              k:{"containerPort":8443,"protocol":"TCP"}:
+                .: {}
+                f:containerPort: {}
+                f:name: {}
+                f:protocol: {}
+            f:resources:
+              .: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:securityContext:
+              .: {}
+              f:allowPrivilegeEscalation: {}
+              f:capabilities:
+                .: {}
+                f:drop: {}
+              f:readOnlyRootFilesystem: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/tmp"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/var/lib/insights-operator"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/var/run/configmaps/service-ca-bundle"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+                f:readOnly: {}
+              k:{"mountPath":"/var/run/configmaps/trusted-ca-bundle"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+                f:readOnly: {}
+              k:{"mountPath":"/var/run/secrets/serving-cert"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+        f:dnsPolicy: {}
+        f:enableServiceLinks: {}
+        f:nodeSelector: {}
+        f:priorityClassName: {}
+        f:restartPolicy: {}
+        f:schedulerName: {}
+        f:securityContext:
+          .: {}
+          f:runAsNonRoot: {}
+          f:seccompProfile:
+            .: {}
+            f:type: {}
+        f:serviceAccount: {}
+        f:serviceAccountName: {}
+        f:terminationGracePeriodSeconds: {}
+        f:tolerations: {}
+        f:volumes:
+          .: {}
+          k:{"name":"service-ca-bundle"}:
+            .: {}
+            f:configMap:
+              .: {}
+              f:defaultMode: {}
+              f:name: {}
+              f:optional: {}
+            f:name: {}
+          k:{"name":"serving-cert"}:
+            .: {}
+            f:name: {}
+            f:secret:
+              .: {}
+              f:defaultMode: {}
+              f:optional: {}
+              f:secretName: {}
+          k:{"name":"snapshots"}:
+            .: {}
+            f:emptyDir: {}
+            f:name: {}
+          k:{"name":"tmp"}:
+            .: {}
+            f:emptyDir: {}
+            f:name: {}
+          k:{"name":"trusted-ca-bundle"}:
+            .: {}
+            f:configMap:
+              .: {}
+              f:defaultMode: {}
+              f:name: {}
+              f:optional: {}
+            f:name: {}
+    manager: kube-controller-manager
+    operation: Update
+    time: "2026-12-17T13:33:45Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:k8s.v1.cni.cncf.io/network-status: {}
+    manager: multus-daemon
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:33:47Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ContainersReady"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Initialized"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodReadyToStartContainers"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodScheduled"}:
+            f:observedGeneration: {}
+          k:{"type":"Ready"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+        f:containerStatuses: {}
+        f:hostIP: {}
+        f:hostIPs: {}
+        f:observedGeneration: {}
+        f:phase: {}
+        f:podIP: {}
+        f:podIPs:
+          .: {}
+          k:{"ip":"10.130.0.31"}:
+            .: {}
+            f:ip: {}
+        f:startTime: {}
+    manager: kubelet
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:34:08Z"
+  name: insights-operator-6486479577-wl7zx
+  namespace: openshift-insights
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ReplicaSet
+    name: insights-operator-6486479577
+    uid: 344d44dc-6a7c-4ade-a51d-ba2d0c58ec72
+  resourceVersion: "11879"
+  uid: 93c0462d-bbab-4a3c-8f22-86b662a3a281
+spec:
+  containers:
+  - args:
+    - start
+    - --config=/etc/insights-operator/server.yaml
+    env:
+    - name: POD_NAME
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: metadata.name
+    - name: POD_NAMESPACE
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: metadata.namespace
+    - name: RELEASE_VERSION
+      value: 4.21.42
+    - name: RELATED_IMAGE_INSIGHTS_RUNTIME_EXTRACTOR
+      value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7cbd4d8588bd26c124fa4a363e57859fc0ae38506c1946ea44b21bbc50dee66
+    - name: RELATED_IMAGE_INSIGHTS_RUNTIME_EXPORTER
+      value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9747a389a0498908f12c5818378a936deb46dea60fcc2d06d058f30927183fc5
+    - name: RELATED_IMAGE_KUBE_RBAC_PROXY
+      value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d2f75be536a42436b47a556ac74a60ecefe666d60271923d7b18fe735e4241ef
+    imagePullPolicy: IfNotPresent
+    name: insights-operator
+    ports:
+    - containerPort: 8443
+      name: metrics
+      protocol: TCP
+    resources:
+      requests:
+        cpu: 10m
+        memory: 54Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsUser: 1000190000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /tmp
+      name: tmp
+    - mountPath: /var/lib/insights-operator
+      name: snapshots
+    - mountPath: /var/run/configmaps/trusted-ca-bundle
+      name: trusted-ca-bundle
+      readOnly: true
+    - mountPath: /var/run/configmaps/service-ca-bundle
+      name: service-ca-bundle
+      readOnly: true
+    - mountPath: /var/run/secrets/serving-cert
+      name: serving-cert
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-lhn4q
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: ip-10-0-44-181.us-west-1.compute.internal
+  nodeSelector:
+    kubernetes.io/os: linux
+    node-role.kubernetes.io/master: ""
+  preemptionPolicy: PreemptLowerPriority
+  priority: 2000000000
+  priorityClassName: system-cluster-critical
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext:
+    fsGroup: 1000190000
+    runAsNonRoot: true
+    seLinuxOptions:
+      level: s0:c14,c4
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccount: operator
+  serviceAccountName: operator
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoSchedule
+    key: node-role.kubernetes.io/master
+    operator: Exists
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 900
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 900
+  - effect: NoSchedule
+    key: node.kubernetes.io/memory-pressure
+    operator: Exists
+  volumes:
+  - emptyDir: {}
+    name: tmp
+  - emptyDir: {}
+    name: snapshots
+  - configMap:
+      defaultMode: 420
+      name: trusted-ca-bundle
+      optional: true
+    name: trusted-ca-bundle
+  - configMap:
+      defaultMode: 420
+      name: service-ca-bundle
+      optional: true
+    name: service-ca-bundle
+  - name: serving-cert
+    secret:
+      defaultMode: 420
+      optional: true
+      secretName: openshift-insights-serving-cert
+  - name: kube-api-access-lhn4q
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+      - configMap:
+          items:
+          - key: service-ca.crt
+            path: service-ca.crt
+          name: openshift-service-ca.crt
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:34:01Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:33:45Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:34:08Z"
+    observedGeneration: 1
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:34:08Z"
+    observedGeneration: 1
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:33:45Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 10m
+      memory: 54Mi
+    containerID: cri-o://c0bfbcc0d557760fee4f5214038cbcab7e1c36858144dfe1a49d2e49e3b5f079
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d2f75be536a42436b47a556ac74a60ecefe666d60271923d7b18fe735e4241ef
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d2f75be536a42436b47a556ac74a60ecefe666d60271923d7b18fe735e4241ef
+    lastState:
+      terminated:
+        containerID: cri-o://05c793e472601bc9bc75cc677f2422b67e285711db2208c204ae247951a76d13
+        exitCode: 0
+        finishedAt: "2026-12-17T13:34:06Z"
+        reason: Completed
+        startedAt: "2026-12-17T13:34:01Z"
+    name: insights-operator
+    ready: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 54Mi
+    restartCount: 1
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-17T13:34:07Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        - 1000190000
+        uid: 1000190000
+    volumeMounts:
+    - mountPath: /tmp
+      name: tmp
+    - mountPath: /var/lib/insights-operator
+      name: snapshots
+    - mountPath: /var/run/configmaps/trusted-ca-bundle
+      name: trusted-ca-bundle
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/configmaps/service-ca-bundle
+      name: service-ca-bundle
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/serving-cert
+      name: serving-cert
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-lhn4q
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 10.0.44.181
+  hostIPs:
+  - ip: 10.0.44.181
+  observedGeneration: 1
+  phase: Running
+  podIP: 10.130.0.31
+  podIPs:
+  - ip: 10.130.0.31
+  qosClass: Burstable
+  startTime: "2026-12-17T13:33:45Z"

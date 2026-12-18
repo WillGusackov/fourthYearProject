@@ -1,0 +1,97 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.0.44.181
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: kube-controller-manager-ip-10-0-44-181.us-west-1.compute.internal
+      namespace: openshift-kube-controller-manager
+      uid: c28a9a89-b345-4300-82ee-ec7baf1f3df2
+    zone: us-west-1a
+  - addresses:
+    - 10.0.3.90
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: kube-controller-manager-ip-10-0-3-90.us-west-1.compute.internal
+      namespace: openshift-kube-controller-manager
+      uid: 7fa263b9-18b4-4446-924c-9389792f74f2
+    zone: us-west-1a
+  - addresses:
+    - 10.0.96.3
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: kube-controller-manager-ip-10-0-96-3.us-west-1.compute.internal
+      namespace: openshift-kube-controller-manager
+      uid: c895eefa-59b2-4fad-82ed-2be2ecccc869
+    zone: us-west-1c
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:53:11Z"
+    creationTimestamp: "2026-12-17T13:31:54Z"
+    generateName: kube-controller-manager-
+    generation: 28
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: kube-controller-manager
+      prometheus: kube-controller-manager
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+            f:prometheus: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"9adf56e1-17ea-46cc-a55b-557fbb061c5e"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:53:11Z"
+    name: kube-controller-manager-sksk9
+    namespace: openshift-kube-controller-manager
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: kube-controller-manager
+      uid: 9adf56e1-17ea-46cc-a55b-557fbb061c5e
+    resourceVersion: "29310"
+    uid: f7ded04b-66fb-4921-9547-ad3660654676
+  ports:
+  - name: https
+    port: 10257
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42282"

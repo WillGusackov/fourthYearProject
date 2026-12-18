@@ -1,0 +1,19 @@
+2026-12-17T13:34:07.115686919Z W1217 13:34:07.115549       1 feature_gate.go:352] Setting GA feature gate Topology=true. It will be removed in a future release.
+2026-12-17T13:34:07.115813922Z W1217 13:34:07.115799       1 feature_gate.go:352] Setting GA feature gate VolumeAttributesClass=true. It will be removed in a future release.
+2026-12-17T13:34:07.115855403Z I1217 13:34:07.115838       1 feature_gate.go:385] feature gates: {map[Topology:true VolumeAttributesClass:true]}
+2026-12-17T13:34:07.115896074Z I1217 13:34:07.115882       1 csi-provisioner.go:170] "Version" version="fd8f5b887a04227f3639e5533e3a4df281955de6"
+2026-12-17T13:34:07.115925935Z I1217 13:34:07.115915       1 csi-provisioner.go:193] Building kube configs for running in cluster...
+2026-12-17T13:34:07.116290454Z I1217 13:34:07.116249       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:34:07.116326685Z I1217 13:34:07.116313       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:34:07.116433528Z I1217 13:34:07.116417       1 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:34:07.116468819Z I1217 13:34:07.116457       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:34:07.116493759Z I1217 13:34:07.116483       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:34:07.118184094Z I1217 13:34:07.118163       1 common.go:143] "Probing CSI driver for readiness"
+2026-12-17T13:34:07.119982260Z I1217 13:34:07.119896       1 csi-provisioner.go:260] Detected CSI driver ebs.csi.aws.com
+2026-12-17T13:34:07.119982260Z I1217 13:34:07.119917       1 csi-provisioner.go:270] Supports migration from in-tree plugin: kubernetes.io/aws-ebs
+2026-12-17T13:34:07.121912110Z I1217 13:34:07.121887       1 common.go:143] "Probing CSI driver for readiness"
+2026-12-17T13:34:07.124409695Z I1217 13:34:07.124387       1 csi-provisioner.go:329] CSI driver supports PUBLISH_UNPUBLISH_VOLUME, watching VolumeAttachments
+2026-12-17T13:34:07.124930718Z I1217 13:34:07.124794       1 csi-provisioner.go:632] ServeMux listening at "localhost:8202"
+2026-12-17T13:34:07.124930718Z I1217 13:34:07.124919       1 controller.go:769] "Using saving PVs to API server in background"
+2026-12-17T13:34:07.125771480Z I1217 13:34:07.125721       1 leaderelection.go:257] attempting to acquire leader lease openshift-cluster-csi-drivers/ebs-csi-aws-com...
+2026-12-17T13:46:01.630149895Z E1217 13:46:01.630100       1 leaderelection.go:448] error retrieving resource lock openshift-cluster-csi-drivers/ebs-csi-aws-com: Get "https://172.30.0.1:443/apis/coordination.k8s.io/v1/namespaces/openshift-cluster-csi-drivers/leases/ebs-csi-aws-com": stream error: stream ID 31; INTERNAL_ERROR; received from peer

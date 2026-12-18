@@ -1,0 +1,89 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:36Z"
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    labels:
+      dns.operator.openshift.io/owning-dns: default
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:dns.operator.openshift.io/owning-dns: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:36Z"
+    name: dns-default
+    namespace: openshift-dns
+    resourceVersion: "25990"
+    uid: 1c0988a7-22d4-4036-b777-a68d5ebafe2a
+  subsets:
+  - addresses:
+    - ip: 10.128.0.43
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: dns-default-sfvmb
+        namespace: openshift-dns
+        uid: 0b2cd73d-1129-4f50-9f84-2409ce3d6817
+    - ip: 10.128.2.6
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: dns-default-7j4vg
+        namespace: openshift-dns
+        uid: ecf27983-1b83-47c0-8fc9-d2319165eea4
+    - ip: 10.129.0.15
+      nodeName: ip-10-0-3-90.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: dns-default-8fwq8
+        namespace: openshift-dns
+        uid: 9e914f6b-0e28-4056-8a5a-21b96bf80c2a
+    - ip: 10.129.2.6
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: dns-default-t7pw9
+        namespace: openshift-dns
+        uid: d4f3f248-6458-45aa-ae75-0cd79d453047
+    - ip: 10.130.0.14
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: dns-default-5svvk
+        namespace: openshift-dns
+        uid: 0073c137-f6d6-475d-bcba-701006bdf13b
+    - ip: 10.131.0.6
+      nodeName: ip-10-0-36-117.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: dns-default-llq57
+        namespace: openshift-dns
+        uid: 3e79d3ff-b0be-4486-95c6-6f96312333db
+    ports:
+    - name: dns
+      port: 5353
+      protocol: UDP
+    - name: metrics
+      port: 9154
+      protocol: TCP
+    - name: dns-tcp
+      port: 5353
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42202"

@@ -1,0 +1,201 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.131.0.11
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-36-117.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: network-check-source-6957cc6d45-7t4kn
+      namespace: openshift-network-diagnostics
+      uid: 63f87c84-3fd4-48b0-8214-5a089ff59a75
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:38:29Z"
+    creationTimestamp: "2026-12-17T13:30:42Z"
+    generateName: network-check-source-
+    generation: 2
+    labels:
+      app: network-check-source
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: network-check-source
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+            f:service.kubernetes.io/headless: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"6132565c-f8cb-49be-9b90-90cc9245a374"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:38:29Z"
+    name: network-check-source-zmzln
+    namespace: openshift-network-diagnostics
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: network-check-source
+      uid: 6132565c-f8cb-49be-9b90-90cc9245a374
+    resourceVersion: "15585"
+    uid: e5d18eb0-3e3a-4753-990a-430dfa3ca766
+  ports:
+  - name: check-endpoints
+    port: 17698
+    protocol: TCP
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.130.0.3
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: network-check-target-x29g2
+      namespace: openshift-network-diagnostics
+      uid: c8c2420d-1a87-4a0f-b1a4-7219f56fa7cd
+    zone: us-west-1a
+  - addresses:
+    - 10.129.0.4
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: network-check-target-mgz9t
+      namespace: openshift-network-diagnostics
+      uid: bfc684a0-e1b5-46e2-9a84-959916be2d66
+    zone: us-west-1a
+  - addresses:
+    - 10.128.0.4
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: network-check-target-nj8dk
+      namespace: openshift-network-diagnostics
+      uid: 17f4dee2-836f-424a-a06e-d63a0863b5b5
+    zone: us-west-1c
+  - addresses:
+    - 10.131.0.3
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-36-117.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: network-check-target-cl48b
+      namespace: openshift-network-diagnostics
+      uid: 396d521c-b294-49b8-bc85-301b57d29ac9
+    zone: us-west-1a
+  - addresses:
+    - 10.128.2.4
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-123-247.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: network-check-target-74cc7
+      namespace: openshift-network-diagnostics
+      uid: d58a1283-f5ab-4873-9be5-85e6960038df
+    zone: us-west-1c
+  - addresses:
+    - 10.129.2.4
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-1-34.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: network-check-target-c4jn8
+      namespace: openshift-network-diagnostics
+      uid: f535662e-9fc4-4883-baf5-62768dc93534
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:30:43Z"
+    creationTimestamp: "2026-12-17T13:30:43Z"
+    generateName: network-check-target-
+    generation: 12
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: network-check-target
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"dbecb79f-321f-4056-be31-ec09eecf55e6"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:48:23Z"
+    name: network-check-target-cxj9z
+    namespace: openshift-network-diagnostics
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: network-check-target
+      uid: dbecb79f-321f-4056-be31-ec09eecf55e6
+    resourceVersion: "26875"
+    uid: a078941e-b0f0-455e-add4-a0d8ce6341a3
+  ports:
+  - name: ""
+    port: 8080
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42332"

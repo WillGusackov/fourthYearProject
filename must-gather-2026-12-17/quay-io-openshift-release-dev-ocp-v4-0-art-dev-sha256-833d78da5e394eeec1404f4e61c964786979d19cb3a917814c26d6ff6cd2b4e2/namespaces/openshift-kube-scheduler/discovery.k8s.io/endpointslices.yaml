@@ -1,0 +1,97 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.0.3.90
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: openshift-kube-scheduler-ip-10-0-3-90.us-west-1.compute.internal
+      namespace: openshift-kube-scheduler
+      uid: c5f7d6e9-488b-4a33-a039-ad63862c4e53
+    zone: us-west-1a
+  - addresses:
+    - 10.0.44.181
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: openshift-kube-scheduler-ip-10-0-44-181.us-west-1.compute.internal
+      namespace: openshift-kube-scheduler
+      uid: 5c7fb025-e5e9-4903-83e7-41dac4804ea1
+    zone: us-west-1a
+  - addresses:
+    - 10.0.96.3
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: openshift-kube-scheduler-ip-10-0-96-3.us-west-1.compute.internal
+      namespace: openshift-kube-scheduler
+      uid: 4884faa2-b2b5-4922-8c75-2d8eae6117cd
+    zone: us-west-1c
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:50:34Z"
+    creationTimestamp: "2026-12-17T13:31:53Z"
+    generateName: scheduler-
+    generation: 32
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: scheduler
+      prometheus: kube-scheduler
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+            f:prometheus: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"4cf43a43-90ea-4f27-b6e2-fa0757f340fa"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:50:34Z"
+    name: scheduler-blvh6
+    namespace: openshift-kube-scheduler
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: scheduler
+      uid: 4cf43a43-90ea-4f27-b6e2-fa0757f340fa
+    resourceVersion: "27889"
+    uid: 2e3fdbfe-350a-4adb-9eb5-7a2a3ce9ebef
+  ports:
+  - name: https
+    port: 10259
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42290"

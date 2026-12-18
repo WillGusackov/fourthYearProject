@@ -1,0 +1,46 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:00Z"
+    creationTimestamp: "2026-12-17T13:28:52Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:00Z"
+    name: cluster-olm-operator-metrics
+    namespace: openshift-cluster-olm-operator
+    resourceVersion: "6681"
+    uid: 733675d1-eb1f-4592-b20b-7bb7ff97a461
+  subsets:
+  - addresses:
+    - ip: 10.128.0.7
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: cluster-olm-operator-668bdb57c-7vhrb
+        namespace: openshift-cluster-olm-operator
+        uid: 88ddbffb-9fdb-4104-8705-b8bb93458525
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42351"

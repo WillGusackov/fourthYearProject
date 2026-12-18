@@ -1,0 +1,2987 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.130.0.52/23"],"mac_address":"0a:58:0a:82:00:34","gateway_ips":["10.130.0.1"],"routes":[{"dest":"10.128.0.0/14","nextHop":"10.130.0.1"},{"dest":"172.30.0.0/16","nextHop":"10.130.0.1"},{"dest":"169.254.0.5/32","nextHop":"10.130.0.1"},{"dest":"100.64.0.0/16","nextHop":"10.130.0.1"}],"ip_address":"10.130.0.52/23","gateway_ip":"10.130.0.1","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "10.130.0.52"
+            ],
+            "mac": "0a:58:0a:82:00:34",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/required-scc: restricted-v2
+      openshift.io/scc: restricted-v2
+      operatorframework.io/managed-by: marketplace-operator
+      seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      security.openshift.io/validated-scc-subject-type: user
+    creationTimestamp: "2026-12-17T13:42:32Z"
+    generateName: certified-operators-
+    generation: 1
+    labels:
+      olm.catalogSource: certified-operators
+      olm.managed: "true"
+      olm.pod-spec-hash: 7nGPbQVtYdiVz3HVsK9ljANg8nuJq07qhu3Tau
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:cluster-autoscaler.kubernetes.io/safe-to-evict: {}
+            f:openshift.io/required-scc: {}
+            f:operatorframework.io/managed-by: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:olm.catalogSource: {}
+            f:olm.managed: {}
+            f:olm.pod-spec-hash: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"721d4250-4bba-4df5-b34a-f6dbe62a72e9"}: {}
+        f:spec:
+          f:containers:
+            k:{"name":"registry-server"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:env:
+                .: {}
+                k:{"name":"GOMEMLIMIT"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:livenessProbe:
+                .: {}
+                f:exec:
+                  .: {}
+                  f:command: {}
+                f:failureThreshold: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:name: {}
+              f:ports:
+                .: {}
+                k:{"containerPort":50051,"protocol":"TCP"}:
+                  .: {}
+                  f:containerPort: {}
+                  f:name: {}
+                  f:protocol: {}
+              f:readinessProbe:
+                .: {}
+                f:exec:
+                  .: {}
+                  f:command: {}
+                f:failureThreshold: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:startupProbe:
+                .: {}
+                f:exec:
+                  .: {}
+                  f:command: {}
+                f:failureThreshold: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/extracted-catalog"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:imagePullSecrets:
+            .: {}
+            k:{"name":"certified-operators-dockercfg-gx2bv"}: {}
+          f:initContainers:
+            .: {}
+            k:{"name":"extract-content"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/extracted-catalog"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/utilities"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+            k:{"name":"extract-utilities"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/utilities"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext:
+            .: {}
+            f:seccompProfile:
+              .: {}
+              f:type: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"catalog-content"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+            k:{"name":"utilities"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+      manager: catalog
+      operation: Update
+      time: "2026-12-17T13:42:32Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.ovn.org/pod-networks: {}
+      manager: ip-10-0-44-181
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:32Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+      manager: kube-scheduler
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:32Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.v1.cni.cncf.io/network-status: {}
+      manager: multus-daemon
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:33Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:status: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:initContainerStatuses: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.130.0.52"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:44Z"
+    name: certified-operators-jfvvl
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: operators.coreos.com/v1alpha1
+      blockOwnerDeletion: false
+      controller: true
+      kind: CatalogSource
+      name: certified-operators
+      uid: 721d4250-4bba-4df5-b34a-f6dbe62a72e9
+    resourceVersion: "19688"
+    uid: 42d24b6e-9255-47aa-b1b0-018bc413e40f
+  spec:
+    containers:
+    - args:
+      - serve
+      - /extracted-catalog/catalog
+      - --cache-dir=/extracted-catalog/cache
+      command:
+      - /bin/opm
+      env:
+      - name: GOMEMLIMIT
+        value: 40MiB
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        exec:
+          command:
+          - grpc_health_probe
+          - -addr=:50051
+        failureThreshold: 3
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: registry-server
+      ports:
+      - containerPort: 50051
+        name: grpc
+        protocol: TCP
+      readinessProbe:
+        exec:
+          command:
+          - grpc_health_probe
+          - -addr=:50051
+        failureThreshold: 3
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      resources:
+        requests:
+          cpu: 10m
+          memory: 40Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000180000
+      startupProbe:
+        exec:
+          command:
+          - grpc_health_probe
+          - -addr=:50051
+        failureThreshold: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-csghr
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: certified-operators-dockercfg-gx2bv
+    initContainers:
+    - args:
+      - /bin/copy-content
+      - /utilities/copy-content
+      command:
+      - cp
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6
+      imagePullPolicy: IfNotPresent
+      name: extract-utilities
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000180000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-csghr
+        readOnly: true
+    - args:
+      - --catalog.from=/configs
+      - --catalog.to=/extracted-catalog/catalog
+      - --cache.from=/tmp/cache
+      - --cache.to=/extracted-catalog/cache
+      command:
+      - /utilities/copy-content
+      image: registry.redhat.io/redhat/certified-operator-index:v4.21
+      imagePullPolicy: Always
+      name: extract-content
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000180000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-csghr
+        readOnly: true
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    nodeSelector:
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/master: ""
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000180000
+      seLinuxOptions:
+        level: s0:c13,c12
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: certified-operators
+    serviceAccountName: certified-operators
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoSchedule
+      key: node-role.kubernetes.io/master
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 120
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 120
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - emptyDir: {}
+      name: utilities
+    - emptyDir: {}
+      name: catalog-content
+    - name: kube-api-access-csghr
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:34Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:37Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:44Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:44Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:32Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 40Mi
+      containerID: cri-o://d1eeb81b63296592870386a244e122b9ab41b320146a514c0136125a911d75ac
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519
+      lastState: {}
+      name: registry-server
+      ready: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 40Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:42:37Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-csghr
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.44.181
+    hostIPs:
+    - ip: 10.0.44.181
+    initContainerStatuses:
+    - containerID: cri-o://ff5099a7f5dcd0bec014f74bc32c625bba4d6e11d85b39d5904a0a64d64359ef
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6
+      lastState: {}
+      name: extract-utilities
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://ff5099a7f5dcd0bec014f74bc32c625bba4d6e11d85b39d5904a0a64d64359ef
+          exitCode: 0
+          finishedAt: "2026-12-17T13:42:33Z"
+          reason: Completed
+          startedAt: "2026-12-17T13:42:33Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-csghr
+        readOnly: true
+        recursiveReadOnly: Disabled
+    - containerID: cri-o://e4e35fd51ee564137f5d909f0dba357055b590c790f368da4bfe89d1883a3913
+      image: registry.redhat.io/redhat/certified-operator-index:v4.21
+      imageID: registry.redhat.io/redhat/certified-operator-index@sha256:2215deee75e89019584a9ebe1e08e9db009719cd2b5ce643af8ea0831ccc57a2
+      lastState: {}
+      name: extract-content
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://e4e35fd51ee564137f5d909f0dba357055b590c790f368da4bfe89d1883a3913
+          exitCode: 0
+          finishedAt: "2026-12-17T13:42:36Z"
+          reason: Completed
+          startedAt: "2026-12-17T13:42:34Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-csghr
+        readOnly: true
+        recursiveReadOnly: Disabled
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.130.0.52
+    podIPs:
+    - ip: 10.130.0.52
+    qosClass: Burstable
+    startTime: "2026-12-17T13:42:32Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.130.0.53/23"],"mac_address":"0a:58:0a:82:00:35","gateway_ips":["10.130.0.1"],"routes":[{"dest":"10.128.0.0/14","nextHop":"10.130.0.1"},{"dest":"172.30.0.0/16","nextHop":"10.130.0.1"},{"dest":"169.254.0.5/32","nextHop":"10.130.0.1"},{"dest":"100.64.0.0/16","nextHop":"10.130.0.1"}],"ip_address":"10.130.0.53/23","gateway_ip":"10.130.0.1","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "10.130.0.53"
+            ],
+            "mac": "0a:58:0a:82:00:35",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/required-scc: restricted-v2
+      openshift.io/scc: restricted-v2
+      operatorframework.io/managed-by: marketplace-operator
+      seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      security.openshift.io/validated-scc-subject-type: user
+    creationTimestamp: "2026-12-17T13:42:34Z"
+    generateName: community-operators-
+    generation: 1
+    labels:
+      olm.catalogSource: community-operators
+      olm.managed: "true"
+      olm.pod-spec-hash: bLiAuBQibuVCmrXfhFe6AW0wyMvwavgZaPxjhG
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:cluster-autoscaler.kubernetes.io/safe-to-evict: {}
+            f:openshift.io/required-scc: {}
+            f:operatorframework.io/managed-by: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:olm.catalogSource: {}
+            f:olm.managed: {}
+            f:olm.pod-spec-hash: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"477a9546-750c-4349-b6c1-2754fb9e87fd"}: {}
+        f:spec:
+          f:containers:
+            k:{"name":"registry-server"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:env:
+                .: {}
+                k:{"name":"GOMEMLIMIT"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:livenessProbe:
+                .: {}
+                f:exec:
+                  .: {}
+                  f:command: {}
+                f:failureThreshold: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:name: {}
+              f:ports:
+                .: {}
+                k:{"containerPort":50051,"protocol":"TCP"}:
+                  .: {}
+                  f:containerPort: {}
+                  f:name: {}
+                  f:protocol: {}
+              f:readinessProbe:
+                .: {}
+                f:exec:
+                  .: {}
+                  f:command: {}
+                f:failureThreshold: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:startupProbe:
+                .: {}
+                f:exec:
+                  .: {}
+                  f:command: {}
+                f:failureThreshold: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/extracted-catalog"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:imagePullSecrets:
+            .: {}
+            k:{"name":"community-operators-dockercfg-s69hm"}: {}
+          f:initContainers:
+            .: {}
+            k:{"name":"extract-content"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/extracted-catalog"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/utilities"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+            k:{"name":"extract-utilities"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/utilities"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext:
+            .: {}
+            f:seccompProfile:
+              .: {}
+              f:type: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"catalog-content"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+            k:{"name":"utilities"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+      manager: catalog
+      operation: Update
+      time: "2026-12-17T13:42:34Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.ovn.org/pod-networks: {}
+      manager: ip-10-0-44-181
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:34Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+      manager: kube-scheduler
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:34Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.v1.cni.cncf.io/network-status: {}
+      manager: multus-daemon
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:34Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:status: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:initContainerStatuses: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.130.0.53"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:45Z"
+    name: community-operators-z4v88
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: operators.coreos.com/v1alpha1
+      blockOwnerDeletion: false
+      controller: true
+      kind: CatalogSource
+      name: community-operators
+      uid: 477a9546-750c-4349-b6c1-2754fb9e87fd
+    resourceVersion: "19697"
+    uid: 00cf0225-3eab-43eb-a9be-e9e844aa20a6
+  spec:
+    containers:
+    - args:
+      - serve
+      - /extracted-catalog/catalog
+      - --cache-dir=/extracted-catalog/cache
+      command:
+      - /bin/opm
+      env:
+      - name: GOMEMLIMIT
+        value: 120MiB
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        exec:
+          command:
+          - grpc_health_probe
+          - -addr=:50051
+        failureThreshold: 3
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: registry-server
+      ports:
+      - containerPort: 50051
+        name: grpc
+        protocol: TCP
+      readinessProbe:
+        exec:
+          command:
+          - grpc_health_probe
+          - -addr=:50051
+        failureThreshold: 3
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      resources:
+        requests:
+          cpu: 10m
+          memory: 120Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000180000
+      startupProbe:
+        exec:
+          command:
+          - grpc_health_probe
+          - -addr=:50051
+        failureThreshold: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-k889d
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: community-operators-dockercfg-s69hm
+    initContainers:
+    - args:
+      - /bin/copy-content
+      - /utilities/copy-content
+      command:
+      - cp
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6
+      imagePullPolicy: IfNotPresent
+      name: extract-utilities
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000180000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-k889d
+        readOnly: true
+    - args:
+      - --catalog.from=/configs
+      - --catalog.to=/extracted-catalog/catalog
+      - --cache.from=/tmp/cache
+      - --cache.to=/extracted-catalog/cache
+      command:
+      - /utilities/copy-content
+      image: registry.redhat.io/redhat/community-operator-index:v4.21
+      imagePullPolicy: Always
+      name: extract-content
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000180000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-k889d
+        readOnly: true
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    nodeSelector:
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/master: ""
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000180000
+      seLinuxOptions:
+        level: s0:c13,c12
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: community-operators
+    serviceAccountName: community-operators
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoSchedule
+      key: node-role.kubernetes.io/master
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 120
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 120
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - emptyDir: {}
+      name: utilities
+    - emptyDir: {}
+      name: catalog-content
+    - name: kube-api-access-k889d
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:35Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:37Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:45Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:45Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:34Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 120Mi
+      containerID: cri-o://2d942dcd76c317f89ad9939f09d043b42d3fcb5bb530997a912db84e48c43398
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519
+      lastState: {}
+      name: registry-server
+      ready: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 120Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:42:37Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-k889d
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.44.181
+    hostIPs:
+    - ip: 10.0.44.181
+    initContainerStatuses:
+    - containerID: cri-o://ee39a904e5b9936019bda1c0f32a87201e2b8d9bd6212d04fb386018f450f1e8
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6
+      lastState: {}
+      name: extract-utilities
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://ee39a904e5b9936019bda1c0f32a87201e2b8d9bd6212d04fb386018f450f1e8
+          exitCode: 0
+          finishedAt: "2026-12-17T13:42:34Z"
+          reason: Completed
+          startedAt: "2026-12-17T13:42:34Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-k889d
+        readOnly: true
+        recursiveReadOnly: Disabled
+    - containerID: cri-o://cd8c5a4cca86acdeae2df1208aa54e755dedfa0ae856be206eec9e314643bd37
+      image: registry.redhat.io/redhat/community-operator-index:v4.21
+      imageID: registry.redhat.io/redhat/community-operator-index@sha256:249f4048f8d7d0b27a7e9c0baa58e9a2a57215297110126da25369af96e68835
+      lastState: {}
+      name: extract-content
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://cd8c5a4cca86acdeae2df1208aa54e755dedfa0ae856be206eec9e314643bd37
+          exitCode: 0
+          finishedAt: "2026-12-17T13:42:36Z"
+          reason: Completed
+          startedAt: "2026-12-17T13:42:36Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-k889d
+        readOnly: true
+        recursiveReadOnly: Disabled
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.130.0.53
+    podIPs:
+    - ip: 10.130.0.53
+    qosClass: Burstable
+    startTime: "2026-12-17T13:42:34Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.128.0.13/23"],"mac_address":"0a:58:0a:80:00:0d","gateway_ips":["10.128.0.1"],"routes":[{"dest":"10.128.0.0/14","nextHop":"10.128.0.1"},{"dest":"172.30.0.0/16","nextHop":"10.128.0.1"},{"dest":"169.254.0.5/32","nextHop":"10.128.0.1"},{"dest":"100.64.0.0/16","nextHop":"10.128.0.1"}],"ip_address":"10.128.0.13/23","gateway_ip":"10.128.0.1","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "10.128.0.13"
+            ],
+            "mac": "0a:58:0a:80:00:0d",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/required-scc: restricted-v2
+      openshift.io/scc: restricted-v2
+      seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      security.openshift.io/validated-scc-subject-type: user
+    creationTimestamp: "2026-12-17T13:28:58Z"
+    generateName: marketplace-operator-9df85df9d-
+    generation: 1
+    labels:
+      name: marketplace-operator
+      pod-template-hash: 9df85df9d
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:openshift.io/required-scc: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:name: {}
+            f:pod-template-hash: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"239a0766-4d66-4eba-9580-fd0abbd8b58b"}: {}
+        f:spec:
+          f:containers:
+            k:{"name":"marketplace-operator"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:env:
+                .: {}
+                k:{"name":"GOMEMLIMIT"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"OPERATOR_NAME"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"POD_NAME"}:
+                  .: {}
+                  f:name: {}
+                  f:valueFrom:
+                    .: {}
+                    f:fieldRef: {}
+                k:{"name":"RELEASE_VERSION"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"WATCH_NAMESPACE"}:
+                  .: {}
+                  f:name: {}
+                  f:valueFrom:
+                    .: {}
+                    f:fieldRef: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:livenessProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:name: {}
+              f:ports:
+                .: {}
+                k:{"containerPort":8080,"protocol":"TCP"}:
+                  .: {}
+                  f:containerPort: {}
+                  f:name: {}
+                  f:protocol: {}
+                k:{"containerPort":60000,"protocol":"TCP"}:
+                  .: {}
+                  f:containerPort: {}
+                  f:name: {}
+                  f:protocol: {}
+              f:readinessProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/pki/ca-trust/extracted/pem/"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/tmp"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/var/run/secrets/serving-cert"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext:
+            .: {}
+            f:runAsNonRoot: {}
+            f:seccompProfile:
+              .: {}
+              f:type: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"marketplace-operator-metrics"}:
+              .: {}
+              f:name: {}
+              f:secret:
+                .: {}
+                f:defaultMode: {}
+                f:secretName: {}
+            k:{"name":"marketplace-trusted-ca"}:
+              .: {}
+              f:configMap:
+                .: {}
+                f:defaultMode: {}
+                f:items: {}
+                f:name: {}
+                f:optional: {}
+              f:name: {}
+            k:{"name":"tmp"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:28:58Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            .: {}
+            k:{"type":"PodScheduled"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:28:58Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.ovn.org/pod-networks: {}
+      manager: ip-10-0-96-3
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:31:27Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.v1.cni.cncf.io/network-status: {}
+      manager: multus-daemon
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:32:38Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.128.0.13"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:33:41Z"
+    name: marketplace-operator-9df85df9d-mvft2
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: marketplace-operator-9df85df9d
+      uid: 239a0766-4d66-4eba-9580-fd0abbd8b58b
+    resourceVersion: "10965"
+    uid: d8aee6f1-c8b3-4b5f-9c0f-26db720838d4
+  spec:
+    containers:
+    - args:
+      - -defaultsDir=/defaults
+      - -clusterOperatorName=marketplace
+      - -tls-cert
+      - /var/run/secrets/serving-cert/tls.crt
+      - -tls-key
+      - /var/run/secrets/serving-cert/tls.key
+      command:
+      - marketplace-operator
+      env:
+      - name: WATCH_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: OPERATOR_NAME
+        value: marketplace-operator
+      - name: RELEASE_VERSION
+        value: 4.21.42
+      - name: GOMEMLIMIT
+        value: 5MiB
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a6f99f581525368f8d3dede809628af1ddbaf4bc863f226f18cde6c8d95f13e9
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: 8080
+          scheme: HTTP
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: marketplace-operator
+      ports:
+      - containerPort: 60000
+        name: metrics
+        protocol: TCP
+      - containerPort: 8080
+        name: healthz
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: 8080
+          scheme: HTTP
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        requests:
+          cpu: 1m
+          memory: 5Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsUser: 1000180000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /tmp
+        name: tmp
+      - mountPath: /etc/pki/ca-trust/extracted/pem/
+        name: marketplace-trusted-ca
+      - mountPath: /var/run/secrets/serving-cert
+        name: marketplace-operator-metrics
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-fqtc5
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    nodeSelector:
+      node-role.kubernetes.io/master: ""
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000180000
+      runAsNonRoot: true
+      seLinuxOptions:
+        level: s0:c13,c12
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: marketplace-operator
+    serviceAccountName: marketplace-operator
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoSchedule
+      key: node-role.kubernetes.io/master
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 120
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 120
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - emptyDir: {}
+      name: tmp
+    - configMap:
+        defaultMode: 420
+        items:
+        - key: ca-bundle.crt
+          path: tls-ca-bundle.pem
+        name: marketplace-trusted-ca
+        optional: true
+      name: marketplace-trusted-ca
+    - name: marketplace-operator-metrics
+      secret:
+        defaultMode: 420
+        secretName: marketplace-operator-metrics
+    - name: kube-api-access-fqtc5
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:33:41Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:31:27Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:33:41Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:33:41Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:31:27Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 1m
+        memory: 5Mi
+      containerID: cri-o://ff5d68e2945219290fea7ece3ce1dd07f19c9e48e9f7bf89835df51a5facfd70
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a6f99f581525368f8d3dede809628af1ddbaf4bc863f226f18cde6c8d95f13e9
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a6f99f581525368f8d3dede809628af1ddbaf4bc863f226f18cde6c8d95f13e9
+      lastState: {}
+      name: marketplace-operator
+      ready: true
+      resources:
+        requests:
+          cpu: 1m
+          memory: 5Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:33:38Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /tmp
+        name: tmp
+      - mountPath: /etc/pki/ca-trust/extracted/pem/
+        name: marketplace-trusted-ca
+      - mountPath: /var/run/secrets/serving-cert
+        name: marketplace-operator-metrics
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-fqtc5
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.96.3
+    hostIPs:
+    - ip: 10.0.96.3
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.128.0.13
+    podIPs:
+    - ip: 10.128.0.13
+    qosClass: Burstable
+    startTime: "2026-12-17T13:31:27Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.130.0.54/23"],"mac_address":"0a:58:0a:82:00:36","gateway_ips":["10.130.0.1"],"routes":[{"dest":"10.128.0.0/14","nextHop":"10.130.0.1"},{"dest":"172.30.0.0/16","nextHop":"10.130.0.1"},{"dest":"169.254.0.5/32","nextHop":"10.130.0.1"},{"dest":"100.64.0.0/16","nextHop":"10.130.0.1"}],"ip_address":"10.130.0.54/23","gateway_ip":"10.130.0.1","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "10.130.0.54"
+            ],
+            "mac": "0a:58:0a:82:00:36",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/required-scc: restricted-v2
+      openshift.io/scc: restricted-v2
+      operatorframework.io/managed-by: marketplace-operator
+      seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      security.openshift.io/validated-scc-subject-type: user
+    creationTimestamp: "2026-12-17T13:42:36Z"
+    generateName: redhat-marketplace-
+    generation: 1
+    labels:
+      olm.catalogSource: redhat-marketplace
+      olm.managed: "true"
+      olm.pod-spec-hash: 7aOnNkUZnHPpj85T2y4aRGfVeZGAot7wR1Xgsu
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:cluster-autoscaler.kubernetes.io/safe-to-evict: {}
+            f:openshift.io/required-scc: {}
+            f:operatorframework.io/managed-by: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:olm.catalogSource: {}
+            f:olm.managed: {}
+            f:olm.pod-spec-hash: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"6e895328-72c0-4afd-9477-3af82ef7049a"}: {}
+        f:spec:
+          f:containers:
+            k:{"name":"registry-server"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:env:
+                .: {}
+                k:{"name":"GOMEMLIMIT"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:livenessProbe:
+                .: {}
+                f:exec:
+                  .: {}
+                  f:command: {}
+                f:failureThreshold: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:name: {}
+              f:ports:
+                .: {}
+                k:{"containerPort":50051,"protocol":"TCP"}:
+                  .: {}
+                  f:containerPort: {}
+                  f:name: {}
+                  f:protocol: {}
+              f:readinessProbe:
+                .: {}
+                f:exec:
+                  .: {}
+                  f:command: {}
+                f:failureThreshold: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:startupProbe:
+                .: {}
+                f:exec:
+                  .: {}
+                  f:command: {}
+                f:failureThreshold: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/extracted-catalog"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:imagePullSecrets:
+            .: {}
+            k:{"name":"redhat-marketplace-dockercfg-2ckwr"}: {}
+          f:initContainers:
+            .: {}
+            k:{"name":"extract-content"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/extracted-catalog"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/utilities"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+            k:{"name":"extract-utilities"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/utilities"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext:
+            .: {}
+            f:seccompProfile:
+              .: {}
+              f:type: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"catalog-content"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+            k:{"name":"utilities"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+      manager: catalog
+      operation: Update
+      time: "2026-12-17T13:42:36Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.ovn.org/pod-networks: {}
+      manager: ip-10-0-44-181
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:37Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+      manager: kube-scheduler
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:37Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.v1.cni.cncf.io/network-status: {}
+      manager: multus-daemon
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:37Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:lastTransitionTime: {}
+              f:status: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:initContainerStatuses: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.130.0.54"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:48Z"
+    name: redhat-marketplace-jf2vg
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: operators.coreos.com/v1alpha1
+      blockOwnerDeletion: false
+      controller: true
+      kind: CatalogSource
+      name: redhat-marketplace
+      uid: 6e895328-72c0-4afd-9477-3af82ef7049a
+    resourceVersion: "19724"
+    uid: 6a91a593-73c3-465e-8e93-7067040a8df9
+  spec:
+    containers:
+    - args:
+      - serve
+      - /extracted-catalog/catalog
+      - --cache-dir=/extracted-catalog/cache
+      command:
+      - /bin/opm
+      env:
+      - name: GOMEMLIMIT
+        value: 20MiB
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        exec:
+          command:
+          - grpc_health_probe
+          - -addr=:50051
+        failureThreshold: 3
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: registry-server
+      ports:
+      - containerPort: 50051
+        name: grpc
+        protocol: TCP
+      readinessProbe:
+        exec:
+          command:
+          - grpc_health_probe
+          - -addr=:50051
+        failureThreshold: 3
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      resources:
+        requests:
+          cpu: 10m
+          memory: 20Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000180000
+      startupProbe:
+        exec:
+          command:
+          - grpc_health_probe
+          - -addr=:50051
+        failureThreshold: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-xh6jk
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: redhat-marketplace-dockercfg-2ckwr
+    initContainers:
+    - args:
+      - /bin/copy-content
+      - /utilities/copy-content
+      command:
+      - cp
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6
+      imagePullPolicy: IfNotPresent
+      name: extract-utilities
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000180000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-xh6jk
+        readOnly: true
+    - args:
+      - --catalog.from=/configs
+      - --catalog.to=/extracted-catalog/catalog
+      - --cache.from=/tmp/cache
+      - --cache.to=/extracted-catalog/cache
+      command:
+      - /utilities/copy-content
+      image: registry.redhat.io/redhat/redhat-marketplace-index:v4.21
+      imagePullPolicy: Always
+      name: extract-content
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000180000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-xh6jk
+        readOnly: true
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    nodeSelector:
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/master: ""
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000180000
+      seLinuxOptions:
+        level: s0:c13,c12
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: redhat-marketplace
+    serviceAccountName: redhat-marketplace
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoSchedule
+      key: node-role.kubernetes.io/master
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 120
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 120
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - emptyDir: {}
+      name: utilities
+    - emptyDir: {}
+      name: catalog-content
+    - name: kube-api-access-xh6jk
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:38Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:40Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:48Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:48Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 20Mi
+      containerID: cri-o://03dea4f445838a8dddce143c47468e565b5080064caf98e27979bbc511c06222
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519
+      lastState: {}
+      name: registry-server
+      ready: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 20Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:42:40Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-xh6jk
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.44.181
+    hostIPs:
+    - ip: 10.0.44.181
+    initContainerStatuses:
+    - containerID: cri-o://2bd0ae1f0a649be6291733462be469c4e685273bb313adc36f57d16b71e3957c
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6
+      lastState: {}
+      name: extract-utilities
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://2bd0ae1f0a649be6291733462be469c4e685273bb313adc36f57d16b71e3957c
+          exitCode: 0
+          finishedAt: "2026-12-17T13:42:37Z"
+          reason: Completed
+          startedAt: "2026-12-17T13:42:37Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-xh6jk
+        readOnly: true
+        recursiveReadOnly: Disabled
+    - containerID: cri-o://ec49eb4f6063dcb982bbcdb69de505238ee8e1f68195bb770228fa979f8ba0c9
+      image: registry.redhat.io/redhat/redhat-marketplace-index:v4.21
+      imageID: registry.redhat.io/redhat/redhat-marketplace-index@sha256:5b2b3e886dde340212502ed53131a934f19093fe02d0963b3c53b5afdfcd7c16
+      lastState: {}
+      name: extract-content
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://ec49eb4f6063dcb982bbcdb69de505238ee8e1f68195bb770228fa979f8ba0c9
+          exitCode: 0
+          finishedAt: "2026-12-17T13:42:39Z"
+          reason: Completed
+          startedAt: "2026-12-17T13:42:39Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-xh6jk
+        readOnly: true
+        recursiveReadOnly: Disabled
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.130.0.54
+    podIPs:
+    - ip: 10.130.0.54
+    qosClass: Burstable
+    startTime: "2026-12-17T13:42:37Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.130.0.55/23"],"mac_address":"0a:58:0a:82:00:37","gateway_ips":["10.130.0.1"],"routes":[{"dest":"10.128.0.0/14","nextHop":"10.130.0.1"},{"dest":"172.30.0.0/16","nextHop":"10.130.0.1"},{"dest":"169.254.0.5/32","nextHop":"10.130.0.1"},{"dest":"100.64.0.0/16","nextHop":"10.130.0.1"}],"ip_address":"10.130.0.55/23","gateway_ip":"10.130.0.1","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "10.130.0.55"
+            ],
+            "mac": "0a:58:0a:82:00:37",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/required-scc: restricted-v2
+      openshift.io/scc: restricted-v2
+      operatorframework.io/managed-by: marketplace-operator
+      seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      security.openshift.io/validated-scc-subject-type: user
+    creationTimestamp: "2026-12-17T13:42:37Z"
+    generateName: redhat-operators-
+    generation: 1
+    labels:
+      olm.catalogSource: redhat-operators
+      olm.managed: "true"
+      olm.pod-spec-hash: 8kp1eC6poUODosFGAdjVoRzjZdeZ9eJXt7x1zR
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:cluster-autoscaler.kubernetes.io/safe-to-evict: {}
+            f:openshift.io/required-scc: {}
+            f:operatorframework.io/managed-by: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:olm.catalogSource: {}
+            f:olm.managed: {}
+            f:olm.pod-spec-hash: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"ce62c027-2634-4f52-b813-9a528d4c99cd"}: {}
+        f:spec:
+          f:containers:
+            k:{"name":"registry-server"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:env:
+                .: {}
+                k:{"name":"GOMEMLIMIT"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:livenessProbe:
+                .: {}
+                f:exec:
+                  .: {}
+                  f:command: {}
+                f:failureThreshold: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:name: {}
+              f:ports:
+                .: {}
+                k:{"containerPort":50051,"protocol":"TCP"}:
+                  .: {}
+                  f:containerPort: {}
+                  f:name: {}
+                  f:protocol: {}
+              f:readinessProbe:
+                .: {}
+                f:exec:
+                  .: {}
+                  f:command: {}
+                f:failureThreshold: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:startupProbe:
+                .: {}
+                f:exec:
+                  .: {}
+                  f:command: {}
+                f:failureThreshold: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/extracted-catalog"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:imagePullSecrets:
+            .: {}
+            k:{"name":"redhat-operators-dockercfg-r6gd2"}: {}
+          f:initContainers:
+            .: {}
+            k:{"name":"extract-content"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/extracted-catalog"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/utilities"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+            k:{"name":"extract-utilities"}:
+              .: {}
+              f:args: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources: {}
+              f:securityContext:
+                .: {}
+                f:allowPrivilegeEscalation: {}
+                f:capabilities:
+                  .: {}
+                  f:drop: {}
+                f:readOnlyRootFilesystem: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/utilities"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext:
+            .: {}
+            f:seccompProfile:
+              .: {}
+              f:type: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"catalog-content"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+            k:{"name":"utilities"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+      manager: catalog
+      operation: Update
+      time: "2026-12-17T13:42:37Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.ovn.org/pod-networks: {}
+      manager: ip-10-0-44-181
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:37Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+      manager: kube-scheduler
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:37Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.v1.cni.cncf.io/network-status: {}
+      manager: multus-daemon
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:38Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:status: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:initContainerStatuses: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.130.0.55"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:42:58Z"
+    name: redhat-operators-ftc8s
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: operators.coreos.com/v1alpha1
+      blockOwnerDeletion: false
+      controller: true
+      kind: CatalogSource
+      name: redhat-operators
+      uid: ce62c027-2634-4f52-b813-9a528d4c99cd
+    resourceVersion: "19789"
+    uid: 5a182c06-ffab-4b8f-be4f-588ddcda05c6
+  spec:
+    containers:
+    - args:
+      - serve
+      - /extracted-catalog/catalog
+      - --cache-dir=/extracted-catalog/cache
+      command:
+      - /bin/opm
+      env:
+      - name: GOMEMLIMIT
+        value: 30MiB
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        exec:
+          command:
+          - grpc_health_probe
+          - -addr=:50051
+        failureThreshold: 3
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: registry-server
+      ports:
+      - containerPort: 50051
+        name: grpc
+        protocol: TCP
+      readinessProbe:
+        exec:
+          command:
+          - grpc_health_probe
+          - -addr=:50051
+        failureThreshold: 3
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      resources:
+        requests:
+          cpu: 10m
+          memory: 30Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000180000
+      startupProbe:
+        exec:
+          command:
+          - grpc_health_probe
+          - -addr=:50051
+        failureThreshold: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-kfdpt
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: redhat-operators-dockercfg-r6gd2
+    initContainers:
+    - args:
+      - /bin/copy-content
+      - /utilities/copy-content
+      command:
+      - cp
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6
+      imagePullPolicy: IfNotPresent
+      name: extract-utilities
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000180000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-kfdpt
+        readOnly: true
+    - args:
+      - --catalog.from=/configs
+      - --catalog.to=/extracted-catalog/catalog
+      - --cache.from=/tmp/cache
+      - --cache.to=/extracted-catalog/cache
+      command:
+      - /utilities/copy-content
+      image: registry.redhat.io/redhat/redhat-operator-index:v4.21
+      imagePullPolicy: Always
+      name: extract-content
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000180000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-kfdpt
+        readOnly: true
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    nodeSelector:
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/master: ""
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000180000
+      seLinuxOptions:
+        level: s0:c13,c12
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: redhat-operators
+    serviceAccountName: redhat-operators
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoSchedule
+      key: node-role.kubernetes.io/master
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 120
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 120
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - emptyDir: {}
+      name: utilities
+    - emptyDir: {}
+      name: catalog-content
+    - name: kube-api-access-kfdpt
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:39Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:46Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:58Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:58Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:42:37Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 30Mi
+      containerID: cri-o://8e420e240c6ec13da6c1877945eda2db1e605a5b2f5ce2c79b486bf421661712
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519
+      lastState: {}
+      name: registry-server
+      ready: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 30Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:42:46Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-kfdpt
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.44.181
+    hostIPs:
+    - ip: 10.0.44.181
+    initContainerStatuses:
+    - containerID: cri-o://3f6a45256c0ef6aecbe4034f0877d3b991e12f4ec82f038f9017085726bd3ca1
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6
+      lastState: {}
+      name: extract-utilities
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://3f6a45256c0ef6aecbe4034f0877d3b991e12f4ec82f038f9017085726bd3ca1
+          exitCode: 0
+          finishedAt: "2026-12-17T13:42:38Z"
+          reason: Completed
+          startedAt: "2026-12-17T13:42:38Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-kfdpt
+        readOnly: true
+        recursiveReadOnly: Disabled
+    - containerID: cri-o://4f45bb6b9d00a97d3b45e2bdefaa57cc17f01a6612118f2c195024c0260fbad9
+      image: registry.redhat.io/redhat/redhat-operator-index:v4.21
+      imageID: registry.redhat.io/redhat/redhat-operator-index@sha256:2a928cf913eaac6f951cd1852e8c35fff9f5fa10957da7908dcffc83f6595659
+      lastState: {}
+      name: extract-content
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://4f45bb6b9d00a97d3b45e2bdefaa57cc17f01a6612118f2c195024c0260fbad9
+          exitCode: 0
+          finishedAt: "2026-12-17T13:42:46Z"
+          reason: Completed
+          startedAt: "2026-12-17T13:42:40Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000180000
+          uid: 1000180000
+      volumeMounts:
+      - mountPath: /utilities
+        name: utilities
+      - mountPath: /extracted-catalog
+        name: catalog-content
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-kfdpt
+        readOnly: true
+        recursiveReadOnly: Disabled
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.130.0.55
+    podIPs:
+    - ip: 10.130.0.55
+    qosClass: Burstable
+    startTime: "2026-12-17T13:42:37Z"
+kind: PodList
+metadata:
+  resourceVersion: "42314"

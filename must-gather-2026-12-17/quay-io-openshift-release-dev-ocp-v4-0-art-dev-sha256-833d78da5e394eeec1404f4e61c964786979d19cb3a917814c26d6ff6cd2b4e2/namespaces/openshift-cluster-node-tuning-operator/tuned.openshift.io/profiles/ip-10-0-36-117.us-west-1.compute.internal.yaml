@@ -1,0 +1,78 @@
+---
+apiVersion: tuned.openshift.io/v1
+kind: Profile
+metadata:
+  creationTimestamp: "2026-12-17T13:37:38Z"
+  generation: 2
+  managedFields:
+  - apiVersion: tuned.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"ed56e30a-e435-4d68-94eb-12f3d429b760"}: {}
+      f:spec:
+        .: {}
+        f:config:
+          .: {}
+          f:debug: {}
+          f:providerName: {}
+          f:tunedConfig: {}
+          f:tunedProfile: {}
+          f:verbosity: {}
+        f:profile: {}
+    manager: cluster-node-tuning-operator
+    operation: Update
+    time: "2026-12-17T13:37:38Z"
+  - apiVersion: tuned.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:conditions: {}
+        f:observedGeneration: {}
+        f:tunedProfile: {}
+    manager: cluster-node-tuning-operator
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:38:25Z"
+  name: ip-10-0-36-117.us-west-1.compute.internal
+  namespace: openshift-cluster-node-tuning-operator
+  ownerReferences:
+  - apiVersion: tuned.openshift.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Tuned
+    name: default
+    uid: ed56e30a-e435-4d68-94eb-12f3d429b760
+  resourceVersion: "15412"
+  uid: 244c110e-3089-4714-b757-e5eb1fd00db1
+spec:
+  config:
+    debug: false
+    providerName: aws
+    tunedConfig: {}
+    tunedProfile: openshift-node
+    verbosity: 0
+  profile:
+  - data: |
+      [main]
+      summary=Optimize systems running OpenShift (provider specific parent profile)
+      include=-provider-${f:exec:cat:/var/lib/ocp-tuned/provider},openshift
+    name: openshift
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:38:25Z"
+    message: TuneD profile applied.
+    reason: AsExpected
+    status: "True"
+    type: Applied
+  - lastTransitionTime: "2026-12-17T13:38:25Z"
+    message: 'No error messages observed by applying the TuneD daemon profile, only
+      warning(s). TuneD stderr: '
+    reason: TunedWarning
+    status: "False"
+    type: Degraded
+  observedGeneration: 2
+  tunedProfile: openshift-node

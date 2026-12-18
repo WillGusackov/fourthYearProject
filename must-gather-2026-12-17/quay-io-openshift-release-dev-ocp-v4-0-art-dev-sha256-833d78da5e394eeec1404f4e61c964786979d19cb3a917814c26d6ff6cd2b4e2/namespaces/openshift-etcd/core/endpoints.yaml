@@ -1,0 +1,74 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:53:11Z"
+    creationTimestamp: "2026-12-17T13:28:02Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      k8s-app: etcd
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:53:11Z"
+    name: etcd
+    namespace: openshift-etcd
+    resourceVersion: "29307"
+    uid: c09d17b7-d55d-4b32-b96f-d65959ce7ba0
+  subsets:
+  - addresses:
+    - ip: 10.0.3.90
+      nodeName: ip-10-0-3-90.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: etcd-ip-10-0-3-90.us-west-1.compute.internal
+        namespace: openshift-etcd
+        uid: f3887adb-972c-4703-beca-6ae963722712
+    - ip: 10.0.44.181
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: etcd-ip-10-0-44-181.us-west-1.compute.internal
+        namespace: openshift-etcd
+        uid: 90df2e9b-d6f0-47bb-a467-66b74f5837d7
+    - ip: 10.0.96.3
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: etcd-ip-10-0-96-3.us-west-1.compute.internal
+        namespace: openshift-etcd
+        uid: 7143e476-9ef1-4792-9ccf-7df1f4b9519c
+    ports:
+    - name: readyz-sidecar
+      port: 9980
+      protocol: TCP
+    - name: etcd-peer
+      port: 2380
+      protocol: TCP
+    - name: grpc-proxy
+      port: 9978
+      protocol: TCP
+    - name: etcd
+      port: 2379
+      protocol: TCP
+    - name: etcd-metrics
+      port: 9979
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42231"

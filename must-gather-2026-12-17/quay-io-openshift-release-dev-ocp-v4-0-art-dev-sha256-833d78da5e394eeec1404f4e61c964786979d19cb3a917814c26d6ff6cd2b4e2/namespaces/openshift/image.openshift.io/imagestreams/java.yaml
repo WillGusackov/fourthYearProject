@@ -1,0 +1,407 @@
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  annotations:
+    openshift.io/display-name: Red Hat OpenJDK
+    openshift.io/image.dockerRepositoryCheck: "2026-12-17T13:46:39Z"
+    openshift.io/provider-display-name: Red Hat, Inc.
+    samples.operator.openshift.io/version: 4.21.42
+    version: 1.4.17
+  creationTimestamp: "2026-12-17T13:46:33Z"
+  generation: 2
+  labels:
+    samples.operator.openshift.io/managed: "true"
+    xpaas: 1.4.17
+  managedFields:
+  - apiVersion: image.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/display-name: {}
+          f:openshift.io/provider-display-name: {}
+          f:samples.operator.openshift.io/version: {}
+          f:version: {}
+        f:labels:
+          .: {}
+          f:samples.operator.openshift.io/managed: {}
+          f:xpaas: {}
+      f:spec:
+        f:tags:
+          .: {}
+          k:{"name":"8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:sampleContextDir: {}
+              f:sampleRepo: {}
+              f:supports: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"11"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:sampleContextDir: {}
+              f:sampleRepo: {}
+              f:supports: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"latest"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:sampleContextDir: {}
+              f:sampleRepo: {}
+              f:supports: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"openjdk-8-el7"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:sampleContextDir: {}
+              f:sampleRepo: {}
+              f:supports: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"openjdk-8-ubi8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:sampleContextDir: {}
+              f:sampleRepo: {}
+              f:supports: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"openjdk-11-el7"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:sampleContextDir: {}
+              f:sampleRepo: {}
+              f:supports: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"openjdk-11-ubi8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:sampleContextDir: {}
+              f:sampleRepo: {}
+              f:supports: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"openjdk-17-ubi8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:sampleContextDir: {}
+              f:sampleRepo: {}
+              f:supports: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+    manager: cluster-samples-operator
+    operation: Update
+    time: "2026-12-17T13:46:33Z"
+  name: java
+  namespace: openshift
+  resourceVersion: "23211"
+  uid: 246ef75e-c00e-4782-87ca-b89e8a267bbd
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+  - annotations:
+      description: Build and run Java applications using Maven and OpenJDK 11.
+      iconClass: icon-rh-openjdk
+      openshift.io/display-name: Red Hat OpenJDK 11
+      sampleContextDir: undertow-servlet
+      sampleRepo: https://github.com/jboss-openshift/openshift-quickstarts
+      supports: java:11,java
+      tags: builder,java,openjdk,hidden
+      version: "11"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/openjdk/openjdk-11-rhel7:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: "11"
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run Java applications using Maven and OpenJDK 8.
+      iconClass: icon-rh-openjdk
+      openshift.io/display-name: Red Hat OpenJDK 8
+      sampleContextDir: undertow-servlet
+      sampleRepo: https://github.com/jboss-openshift/openshift-quickstarts
+      supports: java:8,java
+      tags: builder,java,openjdk,hidden
+      version: "8"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/redhat-openjdk-18/openjdk18-openshift:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: "8"
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run Java applications using Maven.
+      iconClass: icon-rh-openjdk
+      openshift.io/display-name: Java (Latest)
+      sampleContextDir: undertow-servlet
+      sampleRepo: https://github.com/jboss-openshift/openshift-quickstarts
+      supports: java
+      tags: builder,java,openjdk
+      version: latest
+    from:
+      kind: ImageStreamTag
+      name: openjdk-17-ubi8
+    generation: 1
+    importPolicy:
+      importMode: Legacy
+    name: latest
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run Java applications using Maven and OpenJDK 11.
+      iconClass: icon-rh-openjdk
+      openshift.io/display-name: Red Hat OpenJDK 11 (RHEL 7)
+      sampleContextDir: undertow-servlet
+      sampleRepo: https://github.com/jboss-openshift/openshift-quickstarts
+      supports: java:11,java
+      tags: builder,java,openjdk
+      version: "11"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/openjdk/openjdk-11-rhel7:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: openjdk-11-el7
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run Java applications using Maven and OpenJDK 11.
+      iconClass: icon-rh-openjdk
+      openshift.io/display-name: Red Hat OpenJDK 11 (UBI 8)
+      sampleContextDir: undertow-servlet
+      sampleRepo: https://github.com/jboss-openshift/openshift-quickstarts
+      supports: java:11,java
+      tags: builder,java,openjdk
+      version: "11"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi8/openjdk-11:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: openjdk-11-ubi8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run Java applications using Maven and OpenJDK 17.
+      iconClass: icon-rh-openjdk
+      openshift.io/display-name: Red Hat OpenJDK 17 (UBI 8)
+      sampleContextDir: undertow-servlet
+      sampleRepo: https://github.com/jboss-openshift/openshift-quickstarts
+      supports: java:17,java
+      tags: builder,java,openjdk
+      version: "17"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi8/openjdk-17:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: openjdk-17-ubi8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run Java applications using Maven and OpenJDK 8.
+      iconClass: icon-rh-openjdk
+      openshift.io/display-name: Red Hat OpenJDK 8 (RHEL 7)
+      sampleContextDir: undertow-servlet
+      sampleRepo: https://github.com/jboss-openshift/openshift-quickstarts
+      supports: java:8,java
+      tags: builder,java,openjdk
+      version: "8"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/redhat-openjdk-18/openjdk18-openshift:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: openjdk-8-el7
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and run Java applications using Maven and OpenJDK 8.
+      iconClass: icon-rh-openjdk
+      openshift.io/display-name: Red Hat OpenJDK 8 (UBI 8)
+      sampleContextDir: undertow-servlet
+      sampleRepo: https://github.com/jboss-openshift/openshift-quickstarts
+      supports: java:8,java
+      tags: builder,java,openjdk
+      version: "8"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi8/openjdk-8:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: openjdk-8-ubi8
+    referencePolicy:
+      type: Local
+status:
+  dockerImageRepository: image-registry.openshift-image-registry.svc:5000/openshift/java
+  tags:
+  - items:
+    - created: "2026-12-17T13:46:39Z"
+      dockerImageReference: registry.redhat.io/openjdk/openjdk-11-rhel7@sha256:e4b1599ba6e88f6df7c4e67d6397371d61b6829d926411184e9855e71e840b8c
+      generation: 2
+      image: sha256:e4b1599ba6e88f6df7c4e67d6397371d61b6829d926411184e9855e71e840b8c
+    tag: "11"
+  - items:
+    - created: "2026-12-17T13:46:39Z"
+      dockerImageReference: registry.redhat.io/redhat-openjdk-18/openjdk18-openshift@sha256:421d1f6a10e263677b7687ccea8e4a59058e2e3c80585505eec9a9c2e6f9f40e
+      generation: 2
+      image: sha256:421d1f6a10e263677b7687ccea8e4a59058e2e3c80585505eec9a9c2e6f9f40e
+    tag: "8"
+  - items:
+    - created: "2026-12-17T13:46:39Z"
+      dockerImageReference: registry.redhat.io/ubi8/openjdk-17@sha256:06479fa93f2d00f313367de70b2bd29a25093c1267289ffb111d0027d085b1a9
+      generation: 2
+      image: sha256:06479fa93f2d00f313367de70b2bd29a25093c1267289ffb111d0027d085b1a9
+    tag: latest
+  - items:
+    - created: "2026-12-17T13:46:39Z"
+      dockerImageReference: registry.redhat.io/openjdk/openjdk-11-rhel7@sha256:e4b1599ba6e88f6df7c4e67d6397371d61b6829d926411184e9855e71e840b8c
+      generation: 2
+      image: sha256:e4b1599ba6e88f6df7c4e67d6397371d61b6829d926411184e9855e71e840b8c
+    tag: openjdk-11-el7
+  - items:
+    - created: "2026-12-17T13:46:39Z"
+      dockerImageReference: registry.redhat.io/ubi8/openjdk-11@sha256:8be99c30a4e5b021129310847bddca64a93fb38b0c8dfeac482b4c28de062e5a
+      generation: 2
+      image: sha256:8be99c30a4e5b021129310847bddca64a93fb38b0c8dfeac482b4c28de062e5a
+    tag: openjdk-11-ubi8
+  - items:
+    - created: "2026-12-17T13:46:39Z"
+      dockerImageReference: registry.redhat.io/ubi8/openjdk-17@sha256:06479fa93f2d00f313367de70b2bd29a25093c1267289ffb111d0027d085b1a9
+      generation: 2
+      image: sha256:06479fa93f2d00f313367de70b2bd29a25093c1267289ffb111d0027d085b1a9
+    tag: openjdk-17-ubi8
+  - items:
+    - created: "2026-12-17T13:46:39Z"
+      dockerImageReference: registry.redhat.io/redhat-openjdk-18/openjdk18-openshift@sha256:421d1f6a10e263677b7687ccea8e4a59058e2e3c80585505eec9a9c2e6f9f40e
+      generation: 2
+      image: sha256:421d1f6a10e263677b7687ccea8e4a59058e2e3c80585505eec9a9c2e6f9f40e
+    tag: openjdk-8-el7
+  - items:
+    - created: "2026-12-17T13:46:39Z"
+      dockerImageReference: registry.redhat.io/ubi8/openjdk-8@sha256:66725c6a418b77774470ab1e11ac687fe62723048418b57e53f732a1ec0af0b9
+      generation: 2
+      image: sha256:66725c6a418b77774470ab1e11ac687fe62723048418b57e53f732a1ec0af0b9
+    tag: openjdk-8-ubi8

@@ -1,0 +1,30 @@
+---
+allowVolumeExpansion: true
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  creationTimestamp: "2026-12-17T13:32:29Z"
+  managedFields:
+  - apiVersion: storage.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:allowVolumeExpansion: {}
+      f:parameters:
+        .: {}
+        f:encrypted: {}
+        f:type: {}
+      f:provisioner: {}
+      f:reclaimPolicy: {}
+      f:volumeBindingMode: {}
+    manager: aws-ebs-csi-driver-operator
+    operation: Update
+    time: "2026-12-17T13:32:29Z"
+  name: gp2-csi
+  resourceVersion: "9044"
+  uid: 4ac90bde-ceed-4442-ae83-616f9f27c769
+parameters:
+  encrypted: "true"
+  type: gp2
+provisioner: ebs.csi.aws.com
+reclaimPolicy: Delete
+volumeBindingMode: WaitForFirstConsumer

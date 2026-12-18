@@ -1,0 +1,132 @@
+---
+apiVersion: policy/v1
+items:
+- apiVersion: policy/v1
+  kind: PodDisruptionBudget
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    generation: 1
+    managedFields:
+    - apiVersion: policy/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:spec:
+          f:maxUnavailable: {}
+          f:selector: {}
+          f:unhealthyPodEvictionPolicy: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    - apiVersion: policy/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            .: {}
+            k:{"type":"DisruptionAllowed"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:observedGeneration: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+          f:currentHealthy: {}
+          f:desiredHealthy: {}
+          f:disruptionsAllowed: {}
+          f:expectedPods: {}
+          f:observedGeneration: {}
+      manager: kube-controller-manager
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:54:43Z"
+    name: console
+    namespace: openshift-console
+    resourceVersion: "29910"
+    uid: 79c88493-bd76-4c28-a5f4-f9978f2a5a76
+  spec:
+    maxUnavailable: 1
+    selector:
+      matchLabels:
+        app: console
+        component: ui
+    unhealthyPodEvictionPolicy: AlwaysAllow
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-17T13:54:43Z"
+      message: ""
+      observedGeneration: 1
+      reason: SufficientPods
+      status: "True"
+      type: DisruptionAllowed
+    currentHealthy: 2
+    desiredHealthy: 1
+    disruptionsAllowed: 1
+    expectedPods: 2
+    observedGeneration: 1
+- apiVersion: policy/v1
+  kind: PodDisruptionBudget
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    generation: 1
+    managedFields:
+    - apiVersion: policy/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:spec:
+          f:maxUnavailable: {}
+          f:selector: {}
+          f:unhealthyPodEvictionPolicy: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    - apiVersion: policy/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            .: {}
+            k:{"type":"DisruptionAllowed"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:observedGeneration: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+          f:currentHealthy: {}
+          f:desiredHealthy: {}
+          f:disruptionsAllowed: {}
+          f:expectedPods: {}
+          f:observedGeneration: {}
+      manager: kube-controller-manager
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:32:42Z"
+    name: downloads
+    namespace: openshift-console
+    resourceVersion: "9668"
+    uid: 662acb81-a5bd-4dad-9be0-13022ed8fb31
+  spec:
+    maxUnavailable: 1
+    selector:
+      matchLabels:
+        app: console
+        component: downloads
+    unhealthyPodEvictionPolicy: AlwaysAllow
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-17T13:32:42Z"
+      message: ""
+      observedGeneration: 1
+      reason: SufficientPods
+      status: "True"
+      type: DisruptionAllowed
+    currentHealthy: 2
+    desiredHealthy: 1
+    disruptionsAllowed: 1
+    expectedPods: 2
+    observedGeneration: 1
+kind: PodDisruptionBudgetList
+metadata:
+  resourceVersion: "42193"

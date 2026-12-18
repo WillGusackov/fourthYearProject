@@ -1,0 +1,251 @@
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  annotations:
+    openshift.io/display-name: MySQL
+    openshift.io/image.dockerRepositoryCheck: "2026-12-17T13:46:34Z"
+    samples.operator.openshift.io/version: 4.21.42
+  creationTimestamp: "2026-12-17T13:46:32Z"
+  generation: 2
+  labels:
+    samples.operator.openshift.io/managed: "true"
+  managedFields:
+  - apiVersion: image.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/display-name: {}
+          f:samples.operator.openshift.io/version: {}
+        f:labels:
+          .: {}
+          f:samples.operator.openshift.io/managed: {}
+      f:spec:
+        f:tags:
+          .: {}
+          k:{"name":"8.0"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"8.0-el7"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"8.0-el8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"8.0-el9"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"latest"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+    manager: cluster-samples-operator
+    operation: Update
+    time: "2026-12-17T13:46:32Z"
+  name: mysql
+  namespace: openshift
+  resourceVersion: "22751"
+  uid: da39cbad-3a1b-4eff-87ed-d98255a0ef56
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+  - annotations:
+      description: Provides a MySQL 8.0 database on RHEL 7. For more information about
+        using this database image, including OpenShift considerations, see https://github.com/sclorg/mysql-container/blob/master/README.md.
+      iconClass: icon-mysql-database
+      openshift.io/display-name: MySQL 8.0
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: mysql,hidden
+      version: "8.0"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/rhscl/mysql-80-rhel7:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: "8.0"
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Provides a MySQL 8.0 database on RHEL 7. For more information about
+        using this database image, including OpenShift considerations, see https://github.com/sclorg/mysql-container/blob/master/README.md.
+      iconClass: icon-mysql-database
+      openshift.io/display-name: MySQL 8.0 (RHEL 7)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: mysql
+      version: "8.0"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/rhscl/mysql-80-rhel7:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 8.0-el7
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Provides a MySQL 8.0 database on RHEL 8. For more information about
+        using this database image, including OpenShift considerations, see https://github.com/sclorg/mysql-container/blob/master/README.md.
+      iconClass: icon-mysql-database
+      openshift.io/display-name: MySQL 8.0 (RHEL 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: mysql
+      version: "8.0"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/rhel8/mysql-80:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 8.0-el8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Provides a MySQL 8.0 database on RHEL 9. For more information about
+        using this database image, including OpenShift considerations, see https://github.com/sclorg/mysql-container/blob/master/README.md.
+      iconClass: icon-mysql-database
+      openshift.io/display-name: MySQL 8.0 (RHEL 9)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: mysql
+      version: "8.0"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/rhel9/mysql-80:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 8.0-el9
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: |-
+        Provides a MySQL database on RHEL. For more information about using this database image, including OpenShift considerations, see https://github.com/sclorg/mysql-container/blob/master/README.md.
+
+        WARNING: By selecting this tag, your application will automatically update to use the latest version of MySQL available on OpenShift, including major version updates.
+      iconClass: icon-mysql-database
+      openshift.io/display-name: MySQL (Latest)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: mysql
+    from:
+      kind: ImageStreamTag
+      name: 8.0-el8
+    generation: 1
+    importPolicy:
+      importMode: Legacy
+    name: latest
+    referencePolicy:
+      type: Local
+status:
+  dockerImageRepository: image-registry.openshift-image-registry.svc:5000/openshift/mysql
+  tags:
+  - items:
+    - created: "2026-12-17T13:46:34Z"
+      dockerImageReference: registry.redhat.io/rhscl/mysql-80-rhel7@sha256:c6edc9920c6038890d77d1daa135b7ae4a5a7fe2213b168dbc12311de0445791
+      generation: 2
+      image: sha256:c6edc9920c6038890d77d1daa135b7ae4a5a7fe2213b168dbc12311de0445791
+    tag: "8.0"
+  - items:
+    - created: "2026-12-17T13:46:34Z"
+      dockerImageReference: registry.redhat.io/rhscl/mysql-80-rhel7@sha256:c6edc9920c6038890d77d1daa135b7ae4a5a7fe2213b168dbc12311de0445791
+      generation: 2
+      image: sha256:c6edc9920c6038890d77d1daa135b7ae4a5a7fe2213b168dbc12311de0445791
+    tag: 8.0-el7
+  - items:
+    - created: "2026-12-17T13:46:34Z"
+      dockerImageReference: registry.redhat.io/rhel8/mysql-80@sha256:99f64debb313b39b0ea5976178870aa73c020fabe8aad08fdfc602a4a29857f9
+      generation: 2
+      image: sha256:99f64debb313b39b0ea5976178870aa73c020fabe8aad08fdfc602a4a29857f9
+    tag: 8.0-el8
+  - items:
+    - created: "2026-12-17T13:46:34Z"
+      dockerImageReference: registry.redhat.io/rhel9/mysql-80@sha256:1336a274abe0bc93bb4d79aafc33b7fd6b464a7e03192e340a35885553ff946f
+      generation: 2
+      image: sha256:1336a274abe0bc93bb4d79aafc33b7fd6b464a7e03192e340a35885553ff946f
+    tag: 8.0-el9
+  - items:
+    - created: "2026-12-17T13:46:34Z"
+      dockerImageReference: registry.redhat.io/rhel8/mysql-80@sha256:99f64debb313b39b0ea5976178870aa73c020fabe8aad08fdfc602a4a29857f9
+      generation: 2
+      image: sha256:99f64debb313b39b0ea5976178870aa73c020fabe8aad08fdfc602a4a29857f9
+    tag: latest

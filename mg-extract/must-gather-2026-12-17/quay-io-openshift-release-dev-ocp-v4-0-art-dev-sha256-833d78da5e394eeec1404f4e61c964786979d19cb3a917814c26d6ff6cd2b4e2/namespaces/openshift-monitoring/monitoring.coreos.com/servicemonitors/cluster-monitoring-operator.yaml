@@ -1,0 +1,52 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  creationTimestamp: "2026-12-17T13:47:32Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/managed-by: cluster-monitoring-operator
+    app.kubernetes.io/name: cluster-monitoring-operator
+    app.kubernetes.io/part-of: openshift-monitoring
+  managedFields:
+  - apiVersion: monitoring.coreos.com/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          .: {}
+          f:app.kubernetes.io/managed-by: {}
+          f:app.kubernetes.io/name: {}
+          f:app.kubernetes.io/part-of: {}
+      f:spec:
+        .: {}
+        f:endpoints: {}
+        f:namespaceSelector: {}
+        f:scrapeClass: {}
+        f:selector: {}
+    manager: operator
+    operation: Update
+    time: "2026-12-17T13:47:32Z"
+  name: cluster-monitoring-operator
+  namespace: openshift-monitoring
+  resourceVersion: "25720"
+  uid: 4f50c4ec-d296-4640-8147-21ca889f0db6
+spec:
+  endpoints:
+  - metricRelabelings:
+    - action: drop
+      regex: (apiserver|go_sched|workqueue)_.+
+      sourceLabels:
+      - __name__
+    port: https
+    scheme: https
+    tlsConfig:
+      ca: {}
+      cert: {}
+      insecureSkipVerify: false
+      serverName: cluster-monitoring-operator.openshift-monitoring.svc
+  namespaceSelector: {}
+  scrapeClass: tls-client-certificate-auth
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cluster-monitoring-operator

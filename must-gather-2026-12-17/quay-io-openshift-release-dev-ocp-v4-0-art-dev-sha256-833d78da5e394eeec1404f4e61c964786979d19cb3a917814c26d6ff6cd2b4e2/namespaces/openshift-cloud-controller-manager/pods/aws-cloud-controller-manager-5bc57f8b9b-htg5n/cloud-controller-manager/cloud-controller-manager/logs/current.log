@@ -1,0 +1,926 @@
+2026-12-17T13:29:55.557707050Z I1217 13:29:55.557613       1 serving.go:386] Generated self-signed cert in-memory
+2026-12-17T13:29:55.557707050Z W1217 13:29:55.557667       1 client_config.go:667] Neither --kubeconfig nor --master was specified.  Using the inClusterConfig.  This might not work.
+2026-12-17T13:29:55.557911595Z I1217 13:29:55.557881       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:29:55.557911595Z I1217 13:29:55.557899       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:29:55.557911595Z I1217 13:29:55.557903       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:29:55.557911595Z I1217 13:29:55.557906       1 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:29:55.557925415Z I1217 13:29:55.557909       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:29:55.561257348Z I1217 13:29:55.561229       1 aws_sdk.go:213] "instance metadata identity" region="us-west-1" availability-zone="us-west-1a" instance-type="m6a.xlarge" architecture="x86_64" instance-id="i-003a6c4606076a346" private-ip="10.0.3.90" account-id="387344700001" image-id="ami-09f72239ee85165c7"
+2026-12-17T13:29:55.561277189Z I1217 13:29:55.561255       1 config.go:150] Loading region from metadata service
+2026-12-17T13:29:55.561885424Z I1217 13:29:55.561855       1 aws.go:574] Building AWS cloudprovider
+2026-12-17T13:29:55.563103744Z I1217 13:29:55.563074       1 aws_sdk.go:213] "instance metadata identity" region="us-west-1" availability-zone="us-west-1a" instance-type="m6a.xlarge" architecture="x86_64" instance-id="i-003a6c4606076a346" private-ip="10.0.3.90" account-id="387344700001" image-id="ami-09f72239ee85165c7"
+2026-12-17T13:29:55.563103744Z I1217 13:29:55.563086       1 config.go:150] Loading region from metadata service
+2026-12-17T13:29:55.664890508Z I1217 13:29:55.664809       1 batcher.go:146] Batch processing duration: 100.262546ms
+2026-12-17T13:29:55.664986960Z I1217 13:29:55.664888       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:29:55.664986960Z I1217 13:29:55.664918       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:29:55.889783572Z I1217 13:29:55.889741       1 tags.go:81] AWS cloud filtering on ClusterID: ci-ln-vvyxwr2-76ef8-hszvl
+2026-12-17T13:29:55.889862304Z I1217 13:29:55.889822       1 aws.go:660] The following IP families will be added to nodes: [ipv4]
+2026-12-17T13:29:55.889879954Z I1217 13:29:55.889856       1 controllermanager.go:160] Version: v0.0.0-master+$Format:%H$
+2026-12-17T13:29:55.890426368Z I1217 13:29:55.890406       1 leaderelection.go:257] attempting to acquire leader lease openshift-cloud-controller-manager/cloud-controller-manager...
+2026-12-17T13:29:55.901217226Z I1217 13:29:55.901172       1 leaderelection.go:271] successfully acquired lease openshift-cloud-controller-manager/cloud-controller-manager
+2026-12-17T13:29:55.901361199Z I1217 13:29:55.901272       1 event.go:389] "Event occurred" object="openshift-cloud-controller-manager/cloud-controller-manager" fieldPath="" kind="Lease" apiVersion="coordination.k8s.io/v1" type="Normal" reason="LeaderElection" message="ip-10-0-3-90_533a2bac-7fd0-4087-a547-2bf39dc1d3d8 became leader"
+2026-12-17T13:29:55.920853892Z I1217 13:29:55.920820       1 aws.go:689] cluster version: v1.34. git version: v1.34.9. git tree state: clean. commit: 9fe8b2601a1b8c540009c2101f96f8f38970526c. platform: linux/amd64
+2026-12-17T13:29:55.920853892Z I1217 13:29:55.920838       1 aws.go:468] Setting up informers for Cloud
+2026-12-17T13:29:55.920885133Z I1217 13:29:55.920872       1 controllermanager.go:310] Starting "service-lb-controller"
+2026-12-17T13:29:55.926074802Z I1217 13:29:55.926042       1 controllermanager.go:329] Started "service-lb-controller"
+2026-12-17T13:29:55.926074802Z I1217 13:29:55.926058       1 controllermanager.go:310] Starting "node-route-controller"
+2026-12-17T13:29:55.926074802Z I1217 13:29:55.926064       1 core.go:104] Will not configure cloud provider routes, --configure-cloud-routes: false
+2026-12-17T13:29:55.926102603Z W1217 13:29:55.926071       1 controllermanager.go:317] Skipping "node-route-controller"
+2026-12-17T13:29:55.926102603Z W1217 13:29:55.926077       1 controllermanager.go:306] "tagging" is disabled
+2026-12-17T13:29:55.926102603Z I1217 13:29:55.926083       1 controllermanager.go:310] Starting "cloud-node-controller"
+2026-12-17T13:29:55.926700157Z I1217 13:29:55.926680       1 controller.go:235] Starting service controller
+2026-12-17T13:29:55.926749869Z I1217 13:29:55.926737       1 shared_informer.go:349] "Waiting for caches to sync" controller="service"
+2026-12-17T13:29:55.928017130Z I1217 13:29:55.927997       1 controllermanager.go:329] Started "cloud-node-controller"
+2026-12-17T13:29:55.928060101Z I1217 13:29:55.928039       1 node_controller.go:176] Sending events to api server.
+2026-12-17T13:29:55.928060101Z I1217 13:29:55.928041       1 controllermanager.go:310] Starting "cloud-node-lifecycle-controller"
+2026-12-17T13:29:55.928119733Z I1217 13:29:55.928092       1 node_controller.go:185] Waiting for informer caches to sync
+2026-12-17T13:29:55.929512127Z I1217 13:29:55.929490       1 controllermanager.go:329] Started "cloud-node-lifecycle-controller"
+2026-12-17T13:29:55.929608109Z I1217 13:29:55.929591       1 node_lifecycle_controller.go:112] Sending events to api server
+2026-12-17T13:29:55.931969468Z I1217 13:29:55.931942       1 reflector.go:436] "Caches populated" type="*v1.Node" reflector="k8s.io/client-go/informers/factory.go:160"
+2026-12-17T13:29:55.932816359Z I1217 13:29:55.932791       1 reflector.go:436] "Caches populated" type="*v1.Service" reflector="k8s.io/client-go/informers/factory.go:160"
+2026-12-17T13:29:56.027820925Z I1217 13:29:56.027783       1 shared_informer.go:356] "Caches are synced" controller="service"
+2026-12-17T13:29:56.027861486Z I1217 13:29:56.027830       1 controller.go:723] Syncing backends for all LB services.
+2026-12-17T13:29:56.027861486Z I1217 13:29:56.027842       1 controller.go:727] Successfully updated 0 out of 0 load balancers to direct traffic to the updated set of nodes
+2026-12-17T13:29:56.027873597Z I1217 13:29:56.027859       1 controller.go:723] Syncing backends for all LB services.
+2026-12-17T13:29:56.027883877Z I1217 13:29:56.027872       1 controller.go:727] Successfully updated 0 out of 0 load balancers to direct traffic to the updated set of nodes
+2026-12-17T13:29:56.027883877Z I1217 13:29:56.027879       1 controller.go:723] Syncing backends for all LB services.
+2026-12-17T13:29:56.027894207Z I1217 13:29:56.027883       1 controller.go:727] Successfully updated 0 out of 0 load balancers to direct traffic to the updated set of nodes
+2026-12-17T13:29:56.028940523Z I1217 13:29:56.028914       1 node_controller.go:429] Initializing node ip-10-0-3-90.us-west-1.compute.internal with cloud provider
+2026-12-17T13:29:56.029051386Z I1217 13:29:56.029020       1 node_controller.go:271] Update 3 nodes status took 62.622µs.
+2026-12-17T13:29:56.129433223Z I1217 13:29:56.129367       1 batcher.go:146] Batch processing duration: 100.362657ms
+2026-12-17T13:29:56.129479794Z I1217 13:29:56.129449       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:29:56.129500335Z I1217 13:29:56.129475       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:29:56.256127074Z I1217 13:29:56.256046       1 topology.go:125] Instance type m6a.xlarge unsupported for getting instance topology
+2026-12-17T13:29:56.256127074Z I1217 13:29:56.256083       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:29:56.256127074Z I1217 13:29:56.256102       1 node_controller.go:512] Adding node label from cloud provider: beta.kubernetes.io/instance-type=m6a.xlarge
+2026-12-17T13:29:56.256127074Z I1217 13:29:56.256112       1 node_controller.go:513] Adding node label from cloud provider: node.kubernetes.io/instance-type=m6a.xlarge
+2026-12-17T13:29:56.256127074Z I1217 13:29:56.256120       1 node_controller.go:524] Adding node label from cloud provider: failure-domain.beta.kubernetes.io/zone=us-west-1a
+2026-12-17T13:29:56.256167455Z I1217 13:29:56.256127       1 node_controller.go:525] Adding node label from cloud provider: topology.kubernetes.io/zone=us-west-1a
+2026-12-17T13:29:56.256167455Z I1217 13:29:56.256132       1 node_controller.go:535] Adding node label from cloud provider: failure-domain.beta.kubernetes.io/region=us-west-1
+2026-12-17T13:29:56.256167455Z I1217 13:29:56.256138       1 node_controller.go:536] Adding node label from cloud provider: topology.kubernetes.io/region=us-west-1
+2026-12-17T13:29:56.256167455Z I1217 13:29:56.256143       1 node_controller.go:547] Adding additional node label(s) from cloud provider: map[topology.k8s.aws/zone-id:usw1-az1]
+2026-12-17T13:29:56.286765855Z I1217 13:29:56.286734       1 node_controller.go:474] Successfully initialized node ip-10-0-3-90.us-west-1.compute.internal with cloud provider
+2026-12-17T13:29:56.286840396Z I1217 13:29:56.286818       1 node_controller.go:429] Initializing node ip-10-0-44-181.us-west-1.compute.internal with cloud provider
+2026-12-17T13:29:56.286999570Z I1217 13:29:56.286976       1 event.go:389] "Event occurred" object="ip-10-0-3-90.us-west-1.compute.internal" fieldPath="" kind="Node" apiVersion="v1" type="Normal" reason="Synced" message="Node synced successfully"
+2026-12-17T13:29:56.387328865Z I1217 13:29:56.387257       1 batcher.go:146] Batch processing duration: 100.344035ms
+2026-12-17T13:29:56.387436528Z I1217 13:29:56.387374       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:29:56.387436528Z I1217 13:29:56.387407       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:29:56.500695728Z I1217 13:29:56.500650       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:29:56.500695728Z I1217 13:29:56.500671       1 node_controller.go:512] Adding node label from cloud provider: beta.kubernetes.io/instance-type=m6a.xlarge
+2026-12-17T13:29:56.500695728Z I1217 13:29:56.500676       1 node_controller.go:513] Adding node label from cloud provider: node.kubernetes.io/instance-type=m6a.xlarge
+2026-12-17T13:29:56.500695728Z I1217 13:29:56.500681       1 node_controller.go:524] Adding node label from cloud provider: failure-domain.beta.kubernetes.io/zone=us-west-1a
+2026-12-17T13:29:56.500695728Z I1217 13:29:56.500685       1 node_controller.go:525] Adding node label from cloud provider: topology.kubernetes.io/zone=us-west-1a
+2026-12-17T13:29:56.500695728Z I1217 13:29:56.500690       1 node_controller.go:535] Adding node label from cloud provider: failure-domain.beta.kubernetes.io/region=us-west-1
+2026-12-17T13:29:56.500744480Z I1217 13:29:56.500695       1 node_controller.go:536] Adding node label from cloud provider: topology.kubernetes.io/region=us-west-1
+2026-12-17T13:29:56.500744480Z I1217 13:29:56.500700       1 node_controller.go:547] Adding additional node label(s) from cloud provider: map[topology.k8s.aws/zone-id:usw1-az1]
+2026-12-17T13:29:56.513014074Z I1217 13:29:56.512994       1 node_controller.go:474] Successfully initialized node ip-10-0-44-181.us-west-1.compute.internal with cloud provider
+2026-12-17T13:29:56.513069245Z I1217 13:29:56.513039       1 node_controller.go:429] Initializing node ip-10-0-96-3.us-west-1.compute.internal with cloud provider
+2026-12-17T13:29:56.513084336Z I1217 13:29:56.513066       1 event.go:389] "Event occurred" object="ip-10-0-44-181.us-west-1.compute.internal" fieldPath="" kind="Node" apiVersion="v1" type="Normal" reason="Synced" message="Node synced successfully"
+2026-12-17T13:29:56.613787243Z I1217 13:29:56.613731       1 batcher.go:146] Batch processing duration: 100.646686ms
+2026-12-17T13:29:56.613820444Z I1217 13:29:56.613794       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:29:56.613833174Z I1217 13:29:56.613813       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:29:56.681174954Z I1217 13:29:56.681126       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:29:56.681174954Z I1217 13:29:56.681154       1 node_controller.go:512] Adding node label from cloud provider: beta.kubernetes.io/instance-type=m6a.xlarge
+2026-12-17T13:29:56.681174954Z I1217 13:29:56.681161       1 node_controller.go:513] Adding node label from cloud provider: node.kubernetes.io/instance-type=m6a.xlarge
+2026-12-17T13:29:56.681174954Z I1217 13:29:56.681166       1 node_controller.go:524] Adding node label from cloud provider: failure-domain.beta.kubernetes.io/zone=us-west-1c
+2026-12-17T13:29:56.681213555Z I1217 13:29:56.681172       1 node_controller.go:525] Adding node label from cloud provider: topology.kubernetes.io/zone=us-west-1c
+2026-12-17T13:29:56.681213555Z I1217 13:29:56.681177       1 node_controller.go:535] Adding node label from cloud provider: failure-domain.beta.kubernetes.io/region=us-west-1
+2026-12-17T13:29:56.681213555Z I1217 13:29:56.681183       1 node_controller.go:536] Adding node label from cloud provider: topology.kubernetes.io/region=us-west-1
+2026-12-17T13:29:56.681213555Z I1217 13:29:56.681189       1 node_controller.go:547] Adding additional node label(s) from cloud provider: map[topology.k8s.aws/zone-id:usw1-az3]
+2026-12-17T13:29:56.693350266Z I1217 13:29:56.693288       1 node_controller.go:474] Successfully initialized node ip-10-0-96-3.us-west-1.compute.internal with cloud provider
+2026-12-17T13:29:56.693467769Z I1217 13:29:56.693423       1 event.go:389] "Event occurred" object="ip-10-0-96-3.us-west-1.compute.internal" fieldPath="" kind="Node" apiVersion="v1" type="Normal" reason="Synced" message="Node synced successfully"
+2026-12-17T13:30:01.030582740Z I1217 13:30:01.030529       1 batcher.go:146] Batch processing duration: 100.247885ms
+2026-12-17T13:30:01.030648202Z I1217 13:30:01.030581       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:01.030648202Z I1217 13:30:01.030600       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:01.224193831Z I1217 13:30:01.224149       1 batcher.go:146] Batch processing duration: 100.230174ms
+2026-12-17T13:30:01.224229782Z I1217 13:30:01.224190       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:01.224229782Z I1217 13:30:01.224205       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:01.384732741Z I1217 13:30:01.384682       1 batcher.go:146] Batch processing duration: 100.100011ms
+2026-12-17T13:30:01.384732741Z I1217 13:30:01.384723       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:01.384768172Z I1217 13:30:01.384740       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:01.548717656Z I1217 13:30:01.548672       1 batcher.go:146] Batch processing duration: 100.290996ms
+2026-12-17T13:30:01.548760187Z I1217 13:30:01.548721       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:01.548760187Z I1217 13:30:01.548737       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:01.707575574Z I1217 13:30:01.707503       1 batcher.go:146] Batch processing duration: 100.242844ms
+2026-12-17T13:30:01.707575574Z I1217 13:30:01.707568       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:01.707622015Z I1217 13:30:01.707582       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:01.883463575Z I1217 13:30:01.883402       1 batcher.go:146] Batch processing duration: 100.232143ms
+2026-12-17T13:30:01.883463575Z I1217 13:30:01.883456       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:01.883498765Z I1217 13:30:01.883475       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:07.046743713Z I1217 13:30:07.046694       1 batcher.go:146] Batch processing duration: 100.237065ms
+2026-12-17T13:30:07.046777104Z I1217 13:30:07.046755       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:07.046789144Z I1217 13:30:07.046776       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:07.266910112Z I1217 13:30:07.266862       1 batcher.go:146] Batch processing duration: 100.216905ms
+2026-12-17T13:30:07.266937142Z I1217 13:30:07.266905       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:07.266937142Z I1217 13:30:07.266918       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:07.444153686Z I1217 13:30:07.444051       1 batcher.go:146] Batch processing duration: 100.107622ms
+2026-12-17T13:30:07.444153686Z I1217 13:30:07.444127       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:07.444219738Z I1217 13:30:07.444150       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:07.652640705Z I1217 13:30:07.652521       1 batcher.go:146] Batch processing duration: 100.276837ms
+2026-12-17T13:30:07.652703477Z I1217 13:30:07.652629       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:07.652703477Z I1217 13:30:07.652662       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:07.814024727Z I1217 13:30:07.813930       1 batcher.go:146] Batch processing duration: 100.256396ms
+2026-12-17T13:30:07.814024727Z I1217 13:30:07.814002       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:07.814133849Z I1217 13:30:07.814078       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:08.010063007Z I1217 13:30:08.010013       1 batcher.go:146] Batch processing duration: 100.814892ms
+2026-12-17T13:30:08.010118819Z I1217 13:30:08.010059       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:08.010118819Z I1217 13:30:08.010075       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:13.233510080Z I1217 13:30:13.233421       1 batcher.go:146] Batch processing duration: 100.276897ms
+2026-12-17T13:30:13.233616562Z I1217 13:30:13.233518       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:13.233616562Z I1217 13:30:13.233552       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:13.454062502Z I1217 13:30:13.454015       1 batcher.go:146] Batch processing duration: 100.918065ms
+2026-12-17T13:30:13.454062502Z I1217 13:30:13.454057       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:13.454117583Z I1217 13:30:13.454071       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:13.625833193Z I1217 13:30:13.625771       1 batcher.go:146] Batch processing duration: 100.275327ms
+2026-12-17T13:30:13.625833193Z I1217 13:30:13.625814       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:13.625881894Z I1217 13:30:13.625831       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:13.838461635Z I1217 13:30:13.838394       1 batcher.go:146] Batch processing duration: 100.255387ms
+2026-12-17T13:30:13.838461635Z I1217 13:30:13.838441       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:13.838501516Z I1217 13:30:13.838458       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:14.008330910Z I1217 13:30:14.008272       1 batcher.go:146] Batch processing duration: 101.06092ms
+2026-12-17T13:30:14.008330910Z I1217 13:30:14.008318       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:14.008390801Z I1217 13:30:14.008356       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:14.223033323Z I1217 13:30:14.222964       1 batcher.go:146] Batch processing duration: 100.26771ms
+2026-12-17T13:30:14.223033323Z I1217 13:30:14.223010       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:14.223086634Z I1217 13:30:14.223028       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:19.380041318Z I1217 13:30:19.379972       1 batcher.go:146] Batch processing duration: 100.297899ms
+2026-12-17T13:30:19.380041318Z I1217 13:30:19.380020       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:19.380116400Z I1217 13:30:19.380037       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:19.540997338Z I1217 13:30:19.540921       1 batcher.go:146] Batch processing duration: 100.268559ms
+2026-12-17T13:30:19.541057680Z I1217 13:30:19.540990       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:19.541083910Z I1217 13:30:19.541055       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:19.699406082Z I1217 13:30:19.699286       1 batcher.go:146] Batch processing duration: 100.272849ms
+2026-12-17T13:30:19.699490345Z I1217 13:30:19.699410       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:19.699490345Z I1217 13:30:19.699441       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:19.867864341Z I1217 13:30:19.867809       1 batcher.go:146] Batch processing duration: 100.239337ms
+2026-12-17T13:30:19.867910292Z I1217 13:30:19.867875       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:19.867910292Z I1217 13:30:19.867889       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:20.030928053Z I1217 13:30:20.030861       1 batcher.go:146] Batch processing duration: 100.233357ms
+2026-12-17T13:30:20.030928053Z I1217 13:30:20.030919       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:20.030965844Z I1217 13:30:20.030931       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:20.192834567Z I1217 13:30:20.192720       1 batcher.go:146] Batch processing duration: 100.29276ms
+2026-12-17T13:30:20.192834567Z I1217 13:30:20.192803       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:20.192910839Z I1217 13:30:20.192839       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:25.348781544Z I1217 13:30:25.348729       1 batcher.go:146] Batch processing duration: 100.34982ms
+2026-12-17T13:30:25.348781544Z I1217 13:30:25.348775       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:25.348812314Z I1217 13:30:25.348790       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:25.522113594Z I1217 13:30:25.522025       1 batcher.go:146] Batch processing duration: 100.030411ms
+2026-12-17T13:30:25.522169265Z I1217 13:30:25.522106       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:25.522226687Z I1217 13:30:25.522179       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:25.679902894Z I1217 13:30:25.679817       1 batcher.go:146] Batch processing duration: 100.263748ms
+2026-12-17T13:30:25.679965906Z I1217 13:30:25.679929       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:25.679985326Z I1217 13:30:25.679953       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:25.829154939Z I1217 13:30:25.829110       1 batcher.go:146] Batch processing duration: 100.359131ms
+2026-12-17T13:30:25.829187430Z I1217 13:30:25.829174       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:25.829219090Z I1217 13:30:25.829190       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:25.991071502Z I1217 13:30:25.991019       1 batcher.go:146] Batch processing duration: 101.025027ms
+2026-12-17T13:30:25.991149644Z I1217 13:30:25.991066       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:25.991149644Z I1217 13:30:25.991083       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:26.213894592Z I1217 13:30:26.213844       1 batcher.go:146] Batch processing duration: 100.232617ms
+2026-12-17T13:30:26.213894592Z I1217 13:30:26.213887       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:26.213940793Z I1217 13:30:26.213903       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:31.378470376Z I1217 13:30:31.378314       1 batcher.go:146] Batch processing duration: 100.289197ms
+2026-12-17T13:30:31.378596569Z I1217 13:30:31.378569       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:31.378765543Z I1217 13:30:31.378657       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:31.544075932Z I1217 13:30:31.544016       1 batcher.go:146] Batch processing duration: 100.236186ms
+2026-12-17T13:30:31.544075932Z I1217 13:30:31.544066       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:31.544104333Z I1217 13:30:31.544083       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:31.704755654Z I1217 13:30:31.704698       1 batcher.go:146] Batch processing duration: 100.220275ms
+2026-12-17T13:30:31.704791005Z I1217 13:30:31.704759       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:31.704791005Z I1217 13:30:31.704777       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:31.863167342Z I1217 13:30:31.863098       1 batcher.go:146] Batch processing duration: 100.244186ms
+2026-12-17T13:30:31.863209703Z I1217 13:30:31.863166       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:31.863209703Z I1217 13:30:31.863189       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:32.017440494Z I1217 13:30:32.017383       1 batcher.go:146] Batch processing duration: 100.878492ms
+2026-12-17T13:30:32.017469454Z I1217 13:30:32.017436       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:32.017469454Z I1217 13:30:32.017452       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:32.179520792Z I1217 13:30:32.179474       1 batcher.go:146] Batch processing duration: 100.290307ms
+2026-12-17T13:30:32.179594214Z I1217 13:30:32.179560       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:32.179609734Z I1217 13:30:32.179586       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:37.338280614Z I1217 13:30:37.338221       1 batcher.go:146] Batch processing duration: 100.236557ms
+2026-12-17T13:30:37.338280614Z I1217 13:30:37.338273       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:37.338329635Z I1217 13:30:37.338296       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:37.517909692Z I1217 13:30:37.517850       1 batcher.go:146] Batch processing duration: 100.79514ms
+2026-12-17T13:30:37.518032295Z I1217 13:30:37.517998       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:37.518072956Z I1217 13:30:37.518035       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:37.679606801Z I1217 13:30:37.679567       1 batcher.go:146] Batch processing duration: 100.236256ms
+2026-12-17T13:30:37.679699993Z I1217 13:30:37.679686       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:37.679768785Z I1217 13:30:37.679746       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:37.837137044Z I1217 13:30:37.837050       1 batcher.go:146] Batch processing duration: 100.233396ms
+2026-12-17T13:30:37.837137044Z I1217 13:30:37.837122       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:37.837194006Z I1217 13:30:37.837152       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:38.008359752Z I1217 13:30:38.008289       1 batcher.go:146] Batch processing duration: 100.758749ms
+2026-12-17T13:30:38.008393933Z I1217 13:30:38.008352       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:38.008403943Z I1217 13:30:38.008387       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:38.187618061Z I1217 13:30:38.187567       1 batcher.go:146] Batch processing duration: 100.253426ms
+2026-12-17T13:30:38.187618061Z I1217 13:30:38.187605       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:38.187645401Z I1217 13:30:38.187627       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:43.347759257Z I1217 13:30:43.347713       1 batcher.go:146] Batch processing duration: 100.181384ms
+2026-12-17T13:30:43.347806848Z I1217 13:30:43.347787       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:43.347839599Z I1217 13:30:43.347816       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:43.501798504Z I1217 13:30:43.501742       1 batcher.go:146] Batch processing duration: 100.77768ms
+2026-12-17T13:30:43.501893236Z I1217 13:30:43.501877       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:43.501971758Z I1217 13:30:43.501947       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:43.665197675Z I1217 13:30:43.665147       1 batcher.go:146] Batch processing duration: 100.240586ms
+2026-12-17T13:30:43.665281087Z I1217 13:30:43.665267       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:43.665356239Z I1217 13:30:43.665323       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:43.824289957Z I1217 13:30:43.824248       1 batcher.go:146] Batch processing duration: 100.239987ms
+2026-12-17T13:30:43.824369710Z I1217 13:30:43.824354       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:43.824424601Z I1217 13:30:43.824406       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:43.986854048Z I1217 13:30:43.986803       1 batcher.go:146] Batch processing duration: 100.905783ms
+2026-12-17T13:30:43.986931710Z I1217 13:30:43.986917       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:43.986994191Z I1217 13:30:43.986973       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:44.155080350Z I1217 13:30:44.155037       1 batcher.go:146] Batch processing duration: 100.252707ms
+2026-12-17T13:30:44.155105851Z I1217 13:30:44.155076       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:44.155115861Z I1217 13:30:44.155098       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:49.312429964Z I1217 13:30:49.312054       1 batcher.go:146] Batch processing duration: 100.255956ms
+2026-12-17T13:30:49.312499966Z I1217 13:30:49.312484       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:49.312558298Z I1217 13:30:49.312536       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:49.472913640Z I1217 13:30:49.472843       1 batcher.go:146] Batch processing duration: 100.996525ms
+2026-12-17T13:30:49.472913640Z I1217 13:30:49.472902       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:49.472946601Z I1217 13:30:49.472923       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:49.627076519Z I1217 13:30:49.626969       1 batcher.go:146] Batch processing duration: 100.239826ms
+2026-12-17T13:30:49.627208022Z I1217 13:30:49.627068       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:49.627208022Z I1217 13:30:49.627100       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:49.780590931Z I1217 13:30:49.780542       1 batcher.go:146] Batch processing duration: 100.447412ms
+2026-12-17T13:30:49.780590931Z I1217 13:30:49.780578       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:49.780646192Z I1217 13:30:49.780617       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:49.943484667Z I1217 13:30:49.943414       1 batcher.go:146] Batch processing duration: 100.758329ms
+2026-12-17T13:30:49.943484667Z I1217 13:30:49.943470       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:49.943515908Z I1217 13:30:49.943491       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:50.105717776Z I1217 13:30:50.105671       1 batcher.go:146] Batch processing duration: 100.275987ms
+2026-12-17T13:30:50.105815409Z I1217 13:30:50.105786       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:50.105917691Z I1217 13:30:50.105874       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:55.269172880Z I1217 13:30:55.269125       1 batcher.go:146] Batch processing duration: 100.226885ms
+2026-12-17T13:30:55.269172880Z I1217 13:30:55.269164       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:55.269204421Z I1217 13:30:55.269187       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:55.429706377Z I1217 13:30:55.429659       1 batcher.go:146] Batch processing duration: 100.482781ms
+2026-12-17T13:30:55.429706377Z I1217 13:30:55.429693       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:55.429733618Z I1217 13:30:55.429712       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:30:55.587384483Z I1217 13:30:55.587322       1 batcher.go:146] Batch processing duration: 100.175074ms
+2026-12-17T13:30:55.587384483Z I1217 13:30:55.587377       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:55.587441164Z I1217 13:30:55.587398       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:55.741144141Z I1217 13:30:55.741090       1 batcher.go:146] Batch processing duration: 100.238526ms
+2026-12-17T13:30:55.741262484Z I1217 13:30:55.741228       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:55.741277795Z I1217 13:30:55.741251       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:30:55.890793998Z I1217 13:30:55.890749       1 batcher.go:146] Batch processing duration: 100.253286ms
+2026-12-17T13:30:55.890874420Z I1217 13:30:55.890860       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:55.890936731Z I1217 13:30:55.890903       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:30:56.052990496Z I1217 13:30:56.052923       1 batcher.go:146] Batch processing duration: 100.246426ms
+2026-12-17T13:30:56.053078698Z I1217 13:30:56.053060       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:30:56.053155540Z I1217 13:30:56.053119       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:31:01.207207265Z I1217 13:31:01.207154       1 batcher.go:146] Batch processing duration: 100.346205ms
+2026-12-17T13:31:01.207240366Z I1217 13:31:01.207203       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:01.207240366Z I1217 13:31:01.207218       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:31:01.385269126Z I1217 13:31:01.385217       1 batcher.go:146] Batch processing duration: 100.258032ms
+2026-12-17T13:31:01.385269126Z I1217 13:31:01.385256       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:01.385326568Z I1217 13:31:01.385277       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:31:01.543942542Z I1217 13:31:01.543896       1 batcher.go:146] Batch processing duration: 100.223431ms
+2026-12-17T13:31:01.543964722Z I1217 13:31:01.543954       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:01.544000703Z I1217 13:31:01.543970       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:31:01.716713970Z I1217 13:31:01.716650       1 batcher.go:146] Batch processing duration: 100.233981ms
+2026-12-17T13:31:01.716713970Z I1217 13:31:01.716706       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:01.716749231Z I1217 13:31:01.716725       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:31:01.873437157Z I1217 13:31:01.873393       1 batcher.go:146] Batch processing duration: 100.19887ms
+2026-12-17T13:31:01.873468718Z I1217 13:31:01.873458       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:01.873507589Z I1217 13:31:01.873480       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:31:02.098721621Z I1217 13:31:02.098674       1 batcher.go:146] Batch processing duration: 100.230902ms
+2026-12-17T13:31:02.098819924Z I1217 13:31:02.098805       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:02.098882605Z I1217 13:31:02.098862       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:31:07.265381539Z I1217 13:31:07.264731       1 batcher.go:146] Batch processing duration: 100.58478ms
+2026-12-17T13:31:07.265381539Z I1217 13:31:07.264777       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:07.265381539Z I1217 13:31:07.264800       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:31:07.426233439Z I1217 13:31:07.426195       1 batcher.go:146] Batch processing duration: 100.773035ms
+2026-12-17T13:31:07.426302851Z I1217 13:31:07.426289       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:07.426417404Z I1217 13:31:07.426378       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:31:07.591141151Z I1217 13:31:07.591098       1 batcher.go:146] Batch processing duration: 100.357265ms
+2026-12-17T13:31:07.591167022Z I1217 13:31:07.591152       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:07.591444538Z I1217 13:31:07.591188       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:31:07.799504331Z I1217 13:31:07.799457       1 batcher.go:146] Batch processing duration: 100.225221ms
+2026-12-17T13:31:07.799531562Z I1217 13:31:07.799519       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:07.799585783Z I1217 13:31:07.799557       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:31:07.964055514Z I1217 13:31:07.964007       1 batcher.go:146] Batch processing duration: 101.047252ms
+2026-12-17T13:31:07.964055514Z I1217 13:31:07.964038       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:07.964085205Z I1217 13:31:07.964057       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:31:08.180001375Z I1217 13:31:08.179953       1 batcher.go:146] Batch processing duration: 100.224781ms
+2026-12-17T13:31:08.180029405Z I1217 13:31:08.179999       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:08.180039446Z I1217 13:31:08.180021       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:31:13.333324127Z I1217 13:31:13.333277       1 batcher.go:146] Batch processing duration: 100.230882ms
+2026-12-17T13:31:13.333365908Z I1217 13:31:13.333322       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:13.333389399Z I1217 13:31:13.333365       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:31:13.495880640Z I1217 13:31:13.495826       1 batcher.go:146] Batch processing duration: 100.605991ms
+2026-12-17T13:31:13.495880640Z I1217 13:31:13.495874       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:13.495927081Z I1217 13:31:13.495896       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:31:13.651557769Z I1217 13:31:13.651487       1 batcher.go:146] Batch processing duration: 100.235581ms
+2026-12-17T13:31:13.651557769Z I1217 13:31:13.651544       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:13.651591150Z I1217 13:31:13.651567       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:31:14.012295577Z I1217 13:31:14.012240       1 batcher.go:146] Batch processing duration: 100.452407ms
+2026-12-17T13:31:14.012295577Z I1217 13:31:14.012282       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:14.012376269Z I1217 13:31:14.012306       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:31:14.169802653Z I1217 13:31:14.169763       1 batcher.go:146] Batch processing duration: 100.261331ms
+2026-12-17T13:31:14.169904666Z I1217 13:31:14.169885       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:14.170006338Z I1217 13:31:14.169944       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:31:14.322541709Z I1217 13:31:14.322483       1 batcher.go:146] Batch processing duration: 100.251511ms
+2026-12-17T13:31:14.322569820Z I1217 13:31:14.322536       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:14.322569820Z I1217 13:31:14.322550       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:31:19.478289694Z I1217 13:31:19.478237       1 batcher.go:146] Batch processing duration: 100.551993ms
+2026-12-17T13:31:19.478289694Z I1217 13:31:19.478283       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:19.478364396Z I1217 13:31:19.478295       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:31:19.640539178Z I1217 13:31:19.640468       1 batcher.go:146] Batch processing duration: 100.267356ms
+2026-12-17T13:31:19.640539178Z I1217 13:31:19.640512       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:19.640589709Z I1217 13:31:19.640558       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:31:19.803646653Z I1217 13:31:19.803577       1 batcher.go:146] Batch processing duration: 100.261356ms
+2026-12-17T13:31:19.803646653Z I1217 13:31:19.803620       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:19.803695734Z I1217 13:31:19.803671       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:31:19.976098172Z I1217 13:31:19.976057       1 batcher.go:146] Batch processing duration: 100.944832ms
+2026-12-17T13:31:19.976157763Z I1217 13:31:19.976094       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:19.976157763Z I1217 13:31:19.976116       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:31:20.127450712Z I1217 13:31:20.127378       1 batcher.go:146] Batch processing duration: 100.241544ms
+2026-12-17T13:31:20.127450712Z I1217 13:31:20.127434       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:20.127496293Z I1217 13:31:20.127453       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:31:20.339678495Z I1217 13:31:20.339629       1 batcher.go:146] Batch processing duration: 100.510892ms
+2026-12-17T13:31:20.339678495Z I1217 13:31:20.339659       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:20.339749617Z I1217 13:31:20.339675       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:31:25.500765099Z I1217 13:31:25.500706       1 batcher.go:146] Batch processing duration: 100.553353ms
+2026-12-17T13:31:25.500765099Z I1217 13:31:25.500751       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:25.500838570Z I1217 13:31:25.500775       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:31:25.759401699Z I1217 13:31:25.759276       1 batcher.go:146] Batch processing duration: 100.266334ms
+2026-12-17T13:31:25.759466491Z I1217 13:31:25.759403       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:25.759466491Z I1217 13:31:25.759444       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:31:25.919550541Z I1217 13:31:25.919502       1 batcher.go:146] Batch processing duration: 100.88166ms
+2026-12-17T13:31:25.919550541Z I1217 13:31:25.919536       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:25.919621483Z I1217 13:31:25.919556       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:31:26.072655596Z I1217 13:31:26.072590       1 batcher.go:146] Batch processing duration: 100.251724ms
+2026-12-17T13:31:26.072655596Z I1217 13:31:26.072639       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:26.072707827Z I1217 13:31:26.072663       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:31:26.236475110Z I1217 13:31:26.236403       1 batcher.go:146] Batch processing duration: 100.311217ms
+2026-12-17T13:31:26.236475110Z I1217 13:31:26.236463       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:26.236586433Z I1217 13:31:26.236500       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:31:26.387516182Z I1217 13:31:26.387459       1 batcher.go:146] Batch processing duration: 100.276245ms
+2026-12-17T13:31:26.387516182Z I1217 13:31:26.387498       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:31:26.387553723Z I1217 13:31:26.387519       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:33:40.886801888Z I1217 13:33:40.886752       1 controller.go:402] Ensuring load balancer for service openshift-ingress/router-default
+2026-12-17T13:33:40.886965832Z I1217 13:33:40.886938       1 controller.go:944] Adding finalizer to service openshift-ingress/router-default
+2026-12-17T13:33:40.887670100Z I1217 13:33:40.887638       1 event.go:389] "Event occurred" object="openshift-ingress/router-default" fieldPath="" kind="Service" apiVersion="v1" type="Normal" reason="EnsuringLoadBalancer" message="Ensuring load balancer"
+2026-12-17T13:33:40.921904676Z I1217 13:33:40.921831       1 aws.go:2320] EnsureLoadBalancer(kubernetes, openshift-ingress, router-default, us-west-1, , [{http TCP <nil> 80 {1 0 http} 31090} {https TCP <nil> 443 {1 0 https} 32672}], map[service.beta.kubernetes.io/aws-load-balancer-healthcheck-healthy-threshold:2 service.beta.kubernetes.io/aws-load-balancer-healthcheck-interval:5 service.beta.kubernetes.io/aws-load-balancer-healthcheck-timeout:4 service.beta.kubernetes.io/aws-load-balancer-healthcheck-unhealthy-threshold:2 service.beta.kubernetes.io/aws-load-balancer-proxy-protocol:* traffic-policy.network.alpha.openshift.io/local-with-fallback:])
+2026-12-17T13:33:41.555577986Z I1217 13:33:41.555529       1 aws.go:1689] Ignoring private subnet for public ELB "subnet-026c58f4b789e87c8"
+2026-12-17T13:33:41.555577986Z I1217 13:33:41.555548       1 aws.go:1689] Ignoring private subnet for public ELB "subnet-044b7267b4723b8fb"
+2026-12-17T13:33:41.555577986Z I1217 13:33:41.555562       1 aws.go:1979] Creating security group "k8s-elb-a223ea2e87e9245129d549c4f9dfdf86" for service "openshift-ingress/router-default"
+2026-12-17T13:33:41.967377157Z I1217 13:33:41.967307       1 aws.go:1344] Existing security group ingress: sg-01c2b23c42ab0c1c1 []
+2026-12-17T13:33:41.967415958Z I1217 13:33:41.967380       1 aws.go:1375] Adding security group ingress: sg-01c2b23c42ab0c1c1 [{0xc00115d488 0xc001161030 [{0xc000adeb50 <nil> {}}] [] [] 0xc00115d48c [] {}} {0xc00115d490 0xc001161040 [{0xc000adeb50 <nil> {}}] [] [] 0xc00115d494 [] {}} {0xc00115ceb0 0xc001160fa0 [{0xc000adeb50 <nil> {}}] [] [] 0xc00115ceb4 [] {}}]
+2026-12-17T13:33:42.160965782Z I1217 13:33:42.160888       1 aws_loadbalancer.go:1194] Creating load balancer for openshift-ingress/router-default with name: a223ea2e87e9245129d549c4f9dfdf86
+2026-12-17T13:33:42.839764970Z I1217 13:33:42.839721       1 aws_loadbalancer.go:1743] Creating proxy protocol policy on load balancer
+2026-12-17T13:33:42.878468790Z I1217 13:33:42.878428       1 aws_loadbalancer.go:1207] Adjusting AWS loadbalancer proxy protocol on node port 31090. Setting to true
+2026-12-17T13:33:42.878468790Z I1217 13:33:42.878449       1 aws_loadbalancer.go:1759] Adding AWS loadbalancer backend policies on node port 824645182112
+2026-12-17T13:33:42.920228179Z I1217 13:33:42.920172       1 aws_loadbalancer.go:1207] Adjusting AWS loadbalancer proxy protocol on node port 32672. Setting to true
+2026-12-17T13:33:42.920263199Z I1217 13:33:42.920223       1 aws_loadbalancer.go:1759] Adding AWS loadbalancer backend policies on node port 824645182128
+2026-12-17T13:33:43.001509127Z I1217 13:33:43.001478       1 aws_loadbalancer.go:1397] Updating load-balancer attributes for "a223ea2e87e9245129d549c4f9dfdf86"
+2026-12-17T13:33:43.447177726Z I1217 13:33:43.447130       1 aws.go:3010] Adding rule for traffic from the load balancer (sg-01c2b23c42ab0c1c1) to instances (sg-095b9243c1f03865f)
+2026-12-17T13:33:43.497942230Z I1217 13:33:43.497893       1 aws.go:1419] Existing security group ingress: sg-095b9243c1f03865f [{0xc001090188 0xc000fe6060 [{0xc000fe6070 0xc000fe6080 {}}] [] [] 0xc0010901b8 [] {}} {0xc0010902e8 0xc000fe6090 [{0xc000fe60a0 0xc000fe60b0 {}}] [] [] 0xc001090318 [] {}}]
+2026-12-17T13:33:43.497942230Z I1217 13:33:43.497922       1 aws.go:1447] Adding security group ingress: sg-095b9243c1f03865f [{<nil> 0xc0010fe210 [] [] [] <nil> [{<nil> 0xc000f35790 <nil> <nil> <nil> <nil> <nil> {}}] {}}]
+2026-12-17T13:33:43.877453814Z I1217 13:33:43.877416       1 aws_loadbalancer.go:1645] Instances added to load-balancer a223ea2e87e9245129d549c4f9dfdf86
+2026-12-17T13:33:43.877453814Z I1217 13:33:43.877442       1 aws.go:2744] Loadbalancer a223ea2e87e9245129d549c4f9dfdf86 (openshift-ingress/router-default) has DNS name a223ea2e87e9245129d549c4f9dfdf86-1968446835.us-west-1.elb.amazonaws.com
+2026-12-17T13:33:43.877533886Z I1217 13:33:43.877500       1 controller.go:985] Patching status for service openshift-ingress/router-default
+2026-12-17T13:33:43.877620178Z I1217 13:33:43.877568       1 event.go:389] "Event occurred" object="openshift-ingress/router-default" fieldPath="" kind="Service" apiVersion="v1" type="Normal" reason="EnsuredLoadBalancer" message="Ensured load balancer"
+2026-12-17T13:34:56.129466321Z I1217 13:34:56.129397       1 batcher.go:146] Batch processing duration: 100.215768ms
+2026-12-17T13:34:56.129515242Z I1217 13:34:56.129477       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:34:56.129515242Z I1217 13:34:56.129494       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:34:56.264314553Z I1217 13:34:56.264272       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:34:56.364637972Z I1217 13:34:56.364594       1 batcher.go:146] Batch processing duration: 100.218507ms
+2026-12-17T13:34:56.364637972Z I1217 13:34:56.364630       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:34:56.364687374Z I1217 13:34:56.364647       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:34:56.475300509Z I1217 13:34:56.475266       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:34:56.575678370Z I1217 13:34:56.575616       1 batcher.go:146] Batch processing duration: 100.286989ms
+2026-12-17T13:34:56.575678370Z I1217 13:34:56.575655       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:34:56.575714731Z I1217 13:34:56.575679       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:34:56.687796390Z I1217 13:34:56.687758       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:34:56.687796390Z I1217 13:34:56.687788       1 node_controller.go:271] Update 3 nodes status took 658.729231ms.
+2026-12-17T13:37:38.625512375Z I1217 13:37:38.625466       1 node_controller.go:429] Initializing node ip-10-0-36-117.us-west-1.compute.internal with cloud provider
+2026-12-17T13:37:38.625705109Z I1217 13:37:38.625605       1 controller.go:723] Syncing backends for all LB services.
+2026-12-17T13:37:38.625823663Z I1217 13:37:38.625789       1 controller.go:832] Updating backends for load balancer openshift-ingress/router-default with 4 nodes: [ip-10-0-3-90.us-west-1.compute.internal ip-10-0-36-117.us-west-1.compute.internal ip-10-0-44-181.us-west-1.compute.internal ip-10-0-96-3.us-west-1.compute.internal]
+2026-12-17T13:37:38.726800715Z I1217 13:37:38.726735       1 batcher.go:146] Batch processing duration: 101.038394ms
+2026-12-17T13:37:38.726800715Z I1217 13:37:38.726790       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:37:38.726837286Z I1217 13:37:38.726806       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:37:38.793289582Z I1217 13:37:38.793251       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:37:38.793289582Z I1217 13:37:38.793269       1 node_controller.go:512] Adding node label from cloud provider: beta.kubernetes.io/instance-type=m6a.xlarge
+2026-12-17T13:37:38.793289582Z I1217 13:37:38.793277       1 node_controller.go:513] Adding node label from cloud provider: node.kubernetes.io/instance-type=m6a.xlarge
+2026-12-17T13:37:38.793289582Z I1217 13:37:38.793283       1 node_controller.go:524] Adding node label from cloud provider: failure-domain.beta.kubernetes.io/zone=us-west-1a
+2026-12-17T13:37:38.793352864Z I1217 13:37:38.793289       1 node_controller.go:525] Adding node label from cloud provider: topology.kubernetes.io/zone=us-west-1a
+2026-12-17T13:37:38.793352864Z I1217 13:37:38.793295       1 node_controller.go:535] Adding node label from cloud provider: failure-domain.beta.kubernetes.io/region=us-west-1
+2026-12-17T13:37:38.793352864Z I1217 13:37:38.793301       1 node_controller.go:536] Adding node label from cloud provider: topology.kubernetes.io/region=us-west-1
+2026-12-17T13:37:38.793352864Z I1217 13:37:38.793307       1 node_controller.go:547] Adding additional node label(s) from cloud provider: map[topology.k8s.aws/zone-id:usw1-az1]
+2026-12-17T13:37:38.811925650Z I1217 13:37:38.811888       1 node_controller.go:474] Successfully initialized node ip-10-0-36-117.us-west-1.compute.internal with cloud provider
+2026-12-17T13:37:38.812270548Z I1217 13:37:38.812244       1 event.go:389] "Event occurred" object="ip-10-0-36-117.us-west-1.compute.internal" fieldPath="" kind="Node" apiVersion="v1" type="Normal" reason="Synced" message="Node synced successfully"
+2026-12-17T13:37:39.277358701Z I1217 13:37:39.277302       1 aws_loadbalancer.go:1645] Instances added to load-balancer a223ea2e87e9245129d549c4f9dfdf86
+2026-12-17T13:37:39.643524554Z I1217 13:37:39.643485       1 controller.go:727] Successfully updated 1 out of 1 load balancers to direct traffic to the updated set of nodes
+2026-12-17T13:37:39.643870513Z I1217 13:37:39.643839       1 event.go:389] "Event occurred" object="openshift-ingress/router-default" fieldPath="" kind="Service" apiVersion="v1" type="Normal" reason="UpdatedLoadBalancer" message="Updated load balancer with new hosts"
+2026-12-17T13:37:41.584906138Z I1217 13:37:41.584847       1 batcher.go:146] Batch processing duration: 100.232373ms
+2026-12-17T13:37:41.584956219Z I1217 13:37:41.584905       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:37:41.584956219Z I1217 13:37:41.584919       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:37:41.781415456Z I1217 13:37:41.781323       1 batcher.go:146] Batch processing duration: 100.137062ms
+2026-12-17T13:37:41.781520059Z I1217 13:37:41.781502       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:37:41.781589781Z I1217 13:37:41.781566       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:37:46.949856188Z I1217 13:37:46.949751       1 batcher.go:146] Batch processing duration: 100.53674ms
+2026-12-17T13:37:46.949938081Z I1217 13:37:46.949850       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:37:46.949938081Z I1217 13:37:46.949882       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:37:47.109008881Z I1217 13:37:47.108965       1 batcher.go:146] Batch processing duration: 100.371306ms
+2026-12-17T13:37:47.109094093Z I1217 13:37:47.109080       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:37:47.109146985Z I1217 13:37:47.109126       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:37:52.258782001Z I1217 13:37:52.258727       1 batcher.go:146] Batch processing duration: 100.233633ms
+2026-12-17T13:37:52.258782001Z I1217 13:37:52.258773       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:37:52.258834262Z I1217 13:37:52.258786       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:37:52.463202262Z I1217 13:37:52.463131       1 batcher.go:146] Batch processing duration: 100.96564ms
+2026-12-17T13:37:52.463202262Z I1217 13:37:52.463178       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:37:52.463261564Z I1217 13:37:52.463194       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:37:57.621497952Z I1217 13:37:57.621442       1 batcher.go:146] Batch processing duration: 100.222033ms
+2026-12-17T13:37:57.621548543Z I1217 13:37:57.621523       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:37:57.621593794Z I1217 13:37:57.621551       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:37:57.832508378Z I1217 13:37:57.832456       1 batcher.go:146] Batch processing duration: 100.194088ms
+2026-12-17T13:37:57.832639421Z I1217 13:37:57.832606       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:37:57.832660441Z I1217 13:37:57.832642       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:38:02.992509116Z I1217 13:38:02.992409       1 batcher.go:146] Batch processing duration: 100.464754ms
+2026-12-17T13:38:02.992509116Z I1217 13:38:02.992488       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:38:02.992637329Z I1217 13:38:02.992520       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:38:03.165230945Z I1217 13:38:03.165185       1 batcher.go:146] Batch processing duration: 100.226789ms
+2026-12-17T13:38:03.165293787Z I1217 13:38:03.165232       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:38:03.165293787Z I1217 13:38:03.165250       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:38:08.336057544Z I1217 13:38:08.335998       1 batcher.go:146] Batch processing duration: 100.211019ms
+2026-12-17T13:38:08.336161886Z I1217 13:38:08.336146       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:38:08.336244438Z I1217 13:38:08.336212       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:38:08.554794365Z I1217 13:38:08.554751       1 batcher.go:146] Batch processing duration: 100.169508ms
+2026-12-17T13:38:08.554841256Z I1217 13:38:08.554793       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:38:08.554841256Z I1217 13:38:08.554804       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:38:13.713284359Z I1217 13:38:13.713236       1 batcher.go:146] Batch processing duration: 100.230428ms
+2026-12-17T13:38:13.713380632Z I1217 13:38:13.713328       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:38:13.713448993Z I1217 13:38:13.713423       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:38:13.923431917Z I1217 13:38:13.923328       1 batcher.go:146] Batch processing duration: 100.220229ms
+2026-12-17T13:38:13.923431917Z I1217 13:38:13.923423       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:38:13.923472669Z I1217 13:38:13.923437       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:38:19.085052184Z I1217 13:38:19.084986       1 batcher.go:146] Batch processing duration: 100.231891ms
+2026-12-17T13:38:19.085052184Z I1217 13:38:19.085043       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:38:19.085108795Z I1217 13:38:19.085060       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:38:19.283055702Z I1217 13:38:19.283005       1 batcher.go:146] Batch processing duration: 100.241961ms
+2026-12-17T13:38:19.283102024Z I1217 13:38:19.283051       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:38:19.283102024Z I1217 13:38:19.283066       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:39:56.789315647Z I1217 13:39:56.789253       1 batcher.go:146] Batch processing duration: 100.238177ms
+2026-12-17T13:39:56.789410990Z I1217 13:39:56.789309       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:39:56.789410990Z I1217 13:39:56.789328       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:39:56.913905511Z I1217 13:39:56.913854       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:39:57.014710613Z I1217 13:39:57.014646       1 batcher.go:146] Batch processing duration: 100.696269ms
+2026-12-17T13:39:57.014710613Z I1217 13:39:57.014698       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:39:57.014862677Z I1217 13:39:57.014714       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:39:57.130042987Z I1217 13:39:57.129998       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:39:57.230426358Z I1217 13:39:57.230360       1 batcher.go:146] Batch processing duration: 100.253097ms
+2026-12-17T13:39:57.230486419Z I1217 13:39:57.230432       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:39:57.230486419Z I1217 13:39:57.230447       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:39:57.340036109Z I1217 13:39:57.339992       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:39:57.440885682Z I1217 13:39:57.440833       1 batcher.go:146] Batch processing duration: 100.761521ms
+2026-12-17T13:39:57.440919113Z I1217 13:39:57.440887       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:39:57.440931843Z I1217 13:39:57.440906       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:39:57.561228180Z I1217 13:39:57.561192       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:39:57.561307802Z I1217 13:39:57.561287       1 node_controller.go:271] Update 4 nodes status took 872.392517ms.
+2026-12-17T13:44:57.662392194Z I1217 13:44:57.662317       1 batcher.go:146] Batch processing duration: 100.230633ms
+2026-12-17T13:44:57.662448315Z I1217 13:44:57.662397       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:44:57.662448315Z I1217 13:44:57.662415       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:44:57.787611134Z I1217 13:44:57.787564       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:44:57.891701003Z I1217 13:44:57.891634       1 batcher.go:146] Batch processing duration: 103.975656ms
+2026-12-17T13:44:57.891798926Z I1217 13:44:57.891782       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:44:57.891858107Z I1217 13:44:57.891830       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:44:58.008024144Z I1217 13:44:58.007983       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:44:58.108745190Z I1217 13:44:58.108702       1 batcher.go:146] Batch processing duration: 100.561332ms
+2026-12-17T13:44:58.108835332Z I1217 13:44:58.108819       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:44:58.108899704Z I1217 13:44:58.108875       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:44:58.225937723Z I1217 13:44:58.225899       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:44:58.326318670Z I1217 13:44:58.326263       1 batcher.go:146] Batch processing duration: 100.10446ms
+2026-12-17T13:44:58.326444893Z I1217 13:44:58.326429       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:44:58.326519225Z I1217 13:44:58.326498       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:44:58.426878142Z I1217 13:44:58.426845       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:44:58.426953054Z I1217 13:44:58.426935       1 node_controller.go:271] Update 4 nodes status took 864.957469ms.
+2026-12-17T13:45:40.110810512Z E1217 13:45:40.110770       1 leaderelection.go:441] Failed to update lock optimistically: Timeout: request did not complete within requested timeout - context deadline exceeded, falling back to slow path
+2026-12-17T13:46:22.523729604Z I1217 13:46:22.523681       1 node_controller.go:429] Initializing node ip-10-0-123-247.us-west-1.compute.internal with cloud provider
+2026-12-17T13:46:22.523729604Z I1217 13:46:22.523697       1 controller.go:723] Syncing backends for all LB services.
+2026-12-17T13:46:22.523797186Z I1217 13:46:22.523760       1 controller.go:832] Updating backends for load balancer openshift-ingress/router-default with 5 nodes: [ip-10-0-123-247.us-west-1.compute.internal ip-10-0-3-90.us-west-1.compute.internal ip-10-0-36-117.us-west-1.compute.internal ip-10-0-44-181.us-west-1.compute.internal ip-10-0-96-3.us-west-1.compute.internal]
+2026-12-17T13:46:22.623882027Z I1217 13:46:22.623833       1 batcher.go:146] Batch processing duration: 100.06601ms
+2026-12-17T13:46:22.623926718Z I1217 13:46:22.623890       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:22.623926718Z I1217 13:46:22.623907       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:22.738237694Z I1217 13:46:22.738165       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:46:22.738237694Z I1217 13:46:22.738187       1 node_controller.go:512] Adding node label from cloud provider: beta.kubernetes.io/instance-type=m6a.xlarge
+2026-12-17T13:46:22.738237694Z I1217 13:46:22.738194       1 node_controller.go:513] Adding node label from cloud provider: node.kubernetes.io/instance-type=m6a.xlarge
+2026-12-17T13:46:22.738237694Z I1217 13:46:22.738198       1 node_controller.go:524] Adding node label from cloud provider: failure-domain.beta.kubernetes.io/zone=us-west-1c
+2026-12-17T13:46:22.738237694Z I1217 13:46:22.738202       1 node_controller.go:525] Adding node label from cloud provider: topology.kubernetes.io/zone=us-west-1c
+2026-12-17T13:46:22.738237694Z I1217 13:46:22.738205       1 node_controller.go:535] Adding node label from cloud provider: failure-domain.beta.kubernetes.io/region=us-west-1
+2026-12-17T13:46:22.738237694Z I1217 13:46:22.738209       1 node_controller.go:536] Adding node label from cloud provider: topology.kubernetes.io/region=us-west-1
+2026-12-17T13:46:22.738237694Z I1217 13:46:22.738213       1 node_controller.go:547] Adding additional node label(s) from cloud provider: map[topology.k8s.aws/zone-id:usw1-az3]
+2026-12-17T13:46:22.740180442Z I1217 13:46:22.740152       1 aws_loadbalancer.go:1645] Instances added to load-balancer a223ea2e87e9245129d549c4f9dfdf86
+2026-12-17T13:46:22.784028908Z I1217 13:46:22.783992       1 node_controller.go:474] Successfully initialized node ip-10-0-123-247.us-west-1.compute.internal with cloud provider
+2026-12-17T13:46:22.784247214Z I1217 13:46:22.784221       1 event.go:389] "Event occurred" object="ip-10-0-123-247.us-west-1.compute.internal" fieldPath="" kind="Node" apiVersion="v1" type="Normal" reason="Synced" message="Node synced successfully"
+2026-12-17T13:46:23.150723630Z I1217 13:46:23.150684       1 controller.go:727] Successfully updated 1 out of 1 load balancers to direct traffic to the updated set of nodes
+2026-12-17T13:46:23.150797292Z I1217 13:46:23.150713       1 event.go:389] "Event occurred" object="openshift-ingress/router-default" fieldPath="" kind="Service" apiVersion="v1" type="Normal" reason="UpdatedLoadBalancer" message="Updated load balancer with new hosts"
+2026-12-17T13:46:24.490545306Z I1217 13:46:24.490471       1 batcher.go:146] Batch processing duration: 100.594273ms
+2026-12-17T13:46:24.490588837Z I1217 13:46:24.490577       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:24.490692659Z I1217 13:46:24.490622       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:24.701457975Z I1217 13:46:24.701379       1 batcher.go:146] Batch processing duration: 100.247375ms
+2026-12-17T13:46:24.701457975Z I1217 13:46:24.701449       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:24.701503866Z I1217 13:46:24.701473       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:24.846885539Z I1217 13:46:24.846850       1 controller.go:723] Syncing backends for all LB services.
+2026-12-17T13:46:24.846984001Z I1217 13:46:24.846850       1 node_controller.go:429] Initializing node ip-10-0-1-34.us-west-1.compute.internal with cloud provider
+2026-12-17T13:46:24.847020472Z I1217 13:46:24.846975       1 controller.go:832] Updating backends for load balancer openshift-ingress/router-default with 6 nodes: [ip-10-0-1-34.us-west-1.compute.internal ip-10-0-123-247.us-west-1.compute.internal ip-10-0-3-90.us-west-1.compute.internal ip-10-0-36-117.us-west-1.compute.internal ip-10-0-44-181.us-west-1.compute.internal ip-10-0-96-3.us-west-1.compute.internal]
+2026-12-17T13:46:24.947819780Z I1217 13:46:24.947775       1 batcher.go:146] Batch processing duration: 100.738937ms
+2026-12-17T13:46:24.947930283Z I1217 13:46:24.947909       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:24.948061727Z I1217 13:46:24.948023       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:46:25.010935188Z I1217 13:46:25.010882       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:46:25.010935188Z I1217 13:46:25.010903       1 node_controller.go:512] Adding node label from cloud provider: beta.kubernetes.io/instance-type=m6a.xlarge
+2026-12-17T13:46:25.010935188Z I1217 13:46:25.010910       1 node_controller.go:513] Adding node label from cloud provider: node.kubernetes.io/instance-type=m6a.xlarge
+2026-12-17T13:46:25.010935188Z I1217 13:46:25.010916       1 node_controller.go:524] Adding node label from cloud provider: failure-domain.beta.kubernetes.io/zone=us-west-1a
+2026-12-17T13:46:25.010935188Z I1217 13:46:25.010921       1 node_controller.go:525] Adding node label from cloud provider: topology.kubernetes.io/zone=us-west-1a
+2026-12-17T13:46:25.010935188Z I1217 13:46:25.010927       1 node_controller.go:535] Adding node label from cloud provider: failure-domain.beta.kubernetes.io/region=us-west-1
+2026-12-17T13:46:25.010972198Z I1217 13:46:25.010933       1 node_controller.go:536] Adding node label from cloud provider: topology.kubernetes.io/region=us-west-1
+2026-12-17T13:46:25.010972198Z I1217 13:46:25.010939       1 node_controller.go:547] Adding additional node label(s) from cloud provider: map[topology.k8s.aws/zone-id:usw1-az1]
+2026-12-17T13:46:25.055555603Z I1217 13:46:25.055510       1 node_controller.go:474] Successfully initialized node ip-10-0-1-34.us-west-1.compute.internal with cloud provider
+2026-12-17T13:46:25.055665395Z I1217 13:46:25.055646       1 event.go:389] "Event occurred" object="ip-10-0-1-34.us-west-1.compute.internal" fieldPath="" kind="Node" apiVersion="v1" type="Normal" reason="Synced" message="Node synced successfully"
+2026-12-17T13:46:25.059252425Z I1217 13:46:25.059227       1 aws_loadbalancer.go:1645] Instances added to load-balancer a223ea2e87e9245129d549c4f9dfdf86
+2026-12-17T13:46:25.595504713Z I1217 13:46:25.595468       1 controller.go:727] Successfully updated 1 out of 1 load balancers to direct traffic to the updated set of nodes
+2026-12-17T13:46:25.595570765Z I1217 13:46:25.595500       1 event.go:389] "Event occurred" object="openshift-ingress/router-default" fieldPath="" kind="Service" apiVersion="v1" type="Normal" reason="UpdatedLoadBalancer" message="Updated load balancer with new hosts"
+2026-12-17T13:46:29.869155780Z I1217 13:46:29.869111       1 batcher.go:146] Batch processing duration: 100.241015ms
+2026-12-17T13:46:29.869226782Z I1217 13:46:29.869212       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:29.869280014Z I1217 13:46:29.869260       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:30.092540732Z I1217 13:46:30.092184       1 batcher.go:146] Batch processing duration: 101.064155ms
+2026-12-17T13:46:30.092788258Z I1217 13:46:30.092772       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:30.092862420Z I1217 13:46:30.092829       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:30.369010469Z I1217 13:46:30.368925       1 batcher.go:146] Batch processing duration: 100.677015ms
+2026-12-17T13:46:30.369010469Z I1217 13:46:30.368985       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:30.369047970Z I1217 13:46:30.369007       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:46:30.591868468Z I1217 13:46:30.591816       1 batcher.go:146] Batch processing duration: 100.241755ms
+2026-12-17T13:46:30.591902838Z I1217 13:46:30.591870       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:30.591915129Z I1217 13:46:30.591891       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:46:35.753402539Z I1217 13:46:35.753289       1 batcher.go:146] Batch processing duration: 100.227564ms
+2026-12-17T13:46:35.753402539Z I1217 13:46:35.753330       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:35.753402539Z I1217 13:46:35.753367       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:35.979108858Z I1217 13:46:35.979009       1 batcher.go:146] Batch processing duration: 100.024319ms
+2026-12-17T13:46:35.979108858Z I1217 13:46:35.979069       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:35.979108858Z I1217 13:46:35.979090       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:36.142220394Z I1217 13:46:36.142155       1 batcher.go:146] Batch processing duration: 100.218124ms
+2026-12-17T13:46:36.142278655Z I1217 13:46:36.142214       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:36.142278655Z I1217 13:46:36.142231       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:46:36.419394649Z I1217 13:46:36.419323       1 batcher.go:146] Batch processing duration: 100.227904ms
+2026-12-17T13:46:36.419447631Z I1217 13:46:36.419388       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:36.419447631Z I1217 13:46:36.419412       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:46:41.585555390Z I1217 13:46:41.585478       1 batcher.go:146] Batch processing duration: 100.201603ms
+2026-12-17T13:46:41.585555390Z I1217 13:46:41.585541       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:41.585598911Z I1217 13:46:41.585566       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:41.797272359Z I1217 13:46:41.797172       1 batcher.go:146] Batch processing duration: 100.274215ms
+2026-12-17T13:46:41.797272359Z I1217 13:46:41.797240       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:41.797323351Z I1217 13:46:41.797278       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:42.010445766Z I1217 13:46:42.010386       1 batcher.go:146] Batch processing duration: 100.750017ms
+2026-12-17T13:46:42.010445766Z I1217 13:46:42.010438       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:42.010492857Z I1217 13:46:42.010460       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:46:42.214443592Z I1217 13:46:42.214381       1 batcher.go:146] Batch processing duration: 100.236514ms
+2026-12-17T13:46:42.214443592Z I1217 13:46:42.214425       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:42.214524504Z I1217 13:46:42.214472       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:46:47.428937538Z I1217 13:46:47.428855       1 batcher.go:146] Batch processing duration: 100.316946ms
+2026-12-17T13:46:47.428937538Z I1217 13:46:47.428892       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:47.428937538Z I1217 13:46:47.428919       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:47.645917560Z I1217 13:46:47.645859       1 batcher.go:146] Batch processing duration: 100.202433ms
+2026-12-17T13:46:47.645917560Z I1217 13:46:47.645910       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:47.645961091Z I1217 13:46:47.645933       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:47.806670021Z I1217 13:46:47.806627       1 batcher.go:146] Batch processing duration: 100.188623ms
+2026-12-17T13:46:47.806670021Z I1217 13:46:47.806664       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:47.806698812Z I1217 13:46:47.806684       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:46:48.030461354Z I1217 13:46:48.030405       1 batcher.go:146] Batch processing duration: 100.222104ms
+2026-12-17T13:46:48.030582717Z I1217 13:46:48.030566       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:48.030680029Z I1217 13:46:48.030657       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:46:53.292080482Z I1217 13:46:53.292019       1 batcher.go:146] Batch processing duration: 100.213973ms
+2026-12-17T13:46:53.292080482Z I1217 13:46:53.292073       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:53.292144704Z I1217 13:46:53.292095       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:53.495521484Z I1217 13:46:53.495467       1 batcher.go:146] Batch processing duration: 100.86267ms
+2026-12-17T13:46:53.495521484Z I1217 13:46:53.495509       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:53.495558676Z I1217 13:46:53.495529       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:53.650123562Z I1217 13:46:53.650078       1 batcher.go:146] Batch processing duration: 100.192883ms
+2026-12-17T13:46:53.650160722Z I1217 13:46:53.650130       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:53.650174393Z I1217 13:46:53.650152       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:46:53.868689473Z I1217 13:46:53.868641       1 batcher.go:146] Batch processing duration: 100.230283ms
+2026-12-17T13:46:53.868689473Z I1217 13:46:53.868680       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:53.868727144Z I1217 13:46:53.868703       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:46:59.021741631Z I1217 13:46:59.021695       1 batcher.go:146] Batch processing duration: 100.749452ms
+2026-12-17T13:46:59.021778702Z I1217 13:46:59.021735       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:59.021778702Z I1217 13:46:59.021760       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:59.220727742Z I1217 13:46:59.220673       1 batcher.go:146] Batch processing duration: 100.227799ms
+2026-12-17T13:46:59.220727742Z I1217 13:46:59.220719       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:59.220775963Z I1217 13:46:59.220741       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:46:59.380459084Z I1217 13:46:59.380407       1 batcher.go:146] Batch processing duration: 100.223859ms
+2026-12-17T13:46:59.380459084Z I1217 13:46:59.380448       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:59.380493475Z I1217 13:46:59.380475       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:46:59.592458809Z I1217 13:46:59.592393       1 batcher.go:146] Batch processing duration: 100.232609ms
+2026-12-17T13:46:59.592458809Z I1217 13:46:59.592439       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:46:59.592528331Z I1217 13:46:59.592460       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:47:04.809034927Z I1217 13:47:04.808984       1 batcher.go:146] Batch processing duration: 100.156327ms
+2026-12-17T13:47:04.809034927Z I1217 13:47:04.809025       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:47:04.809089339Z I1217 13:47:04.809046       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:47:05.072642019Z I1217 13:47:05.072582       1 batcher.go:146] Batch processing duration: 100.243589ms
+2026-12-17T13:47:05.072642019Z I1217 13:47:05.072624       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:47:05.072677439Z I1217 13:47:05.072648       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:47:05.229081629Z I1217 13:47:05.229035       1 batcher.go:146] Batch processing duration: 100.227779ms
+2026-12-17T13:47:05.229081629Z I1217 13:47:05.229072       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:47:05.229115550Z I1217 13:47:05.229093       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:47:05.444855029Z I1217 13:47:05.444796       1 batcher.go:146] Batch processing duration: 100.965177ms
+2026-12-17T13:47:05.444855029Z I1217 13:47:05.444837       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:47:05.444893329Z I1217 13:47:05.444858       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:47:10.602214489Z I1217 13:47:10.602163       1 batcher.go:146] Batch processing duration: 100.966757ms
+2026-12-17T13:47:10.602214489Z I1217 13:47:10.602205       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:47:10.602251900Z I1217 13:47:10.602227       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:47:10.813438294Z I1217 13:47:10.813364       1 batcher.go:146] Batch processing duration: 100.178737ms
+2026-12-17T13:47:10.813438294Z I1217 13:47:10.813406       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:47:10.813475545Z I1217 13:47:10.813428       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:47:10.979497507Z I1217 13:47:10.979446       1 batcher.go:146] Batch processing duration: 101.023371ms
+2026-12-17T13:47:10.979535738Z I1217 13:47:10.979502       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:47:10.979535738Z I1217 13:47:10.979520       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:47:11.190320564Z I1217 13:47:11.190255       1 batcher.go:146] Batch processing duration: 100.23403ms
+2026-12-17T13:47:11.190390106Z I1217 13:47:11.190326       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:47:11.190390106Z I1217 13:47:11.190362       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:47:16.344440096Z I1217 13:47:16.344392       1 batcher.go:146] Batch processing duration: 100.468246ms
+2026-12-17T13:47:16.344476307Z I1217 13:47:16.344444       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:47:16.344488927Z I1217 13:47:16.344467       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:47:16.506263546Z I1217 13:47:16.506217       1 batcher.go:146] Batch processing duration: 100.876096ms
+2026-12-17T13:47:16.506263546Z I1217 13:47:16.506248       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:47:16.506291827Z I1217 13:47:16.506264       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:47:21.666761277Z I1217 13:47:21.666709       1 batcher.go:146] Batch processing duration: 100.212869ms
+2026-12-17T13:47:21.666761277Z I1217 13:47:21.666752       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:47:21.666824078Z I1217 13:47:21.666774       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:47:21.874215360Z I1217 13:47:21.873539       1 batcher.go:146] Batch processing duration: 100.290461ms
+2026-12-17T13:47:21.874215360Z I1217 13:47:21.873574       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:47:21.874215360Z I1217 13:47:21.873594       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:49:58.527366505Z I1217 13:49:58.527298       1 batcher.go:146] Batch processing duration: 100.205008ms
+2026-12-17T13:49:58.527445417Z I1217 13:49:58.527425       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:49:58.527511509Z I1217 13:49:58.527480       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:49:58.653190364Z I1217 13:49:58.653137       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:49:58.753522465Z I1217 13:49:58.753460       1 batcher.go:146] Batch processing duration: 100.233548ms
+2026-12-17T13:49:58.753522465Z I1217 13:49:58.753510       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:49:58.753568406Z I1217 13:49:58.753525       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:49:58.860908928Z I1217 13:49:58.860871       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:49:58.961812004Z I1217 13:49:58.961763       1 batcher.go:146] Batch processing duration: 100.810664ms
+2026-12-17T13:49:58.961867615Z I1217 13:49:58.961809       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:49:58.961867615Z I1217 13:49:58.961823       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:49:59.058207713Z I1217 13:49:59.058155       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:49:59.158565754Z I1217 13:49:59.158483       1 batcher.go:146] Batch processing duration: 100.223119ms
+2026-12-17T13:49:59.158603925Z I1217 13:49:59.158566       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:49:59.158603925Z I1217 13:49:59.158584       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:49:59.263556935Z I1217 13:49:59.263505       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:49:59.363919857Z I1217 13:49:59.363825       1 batcher.go:146] Batch processing duration: 100.240278ms
+2026-12-17T13:49:59.363919857Z I1217 13:49:59.363908       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:49:59.363958628Z I1217 13:49:59.363926       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:49:59.559008264Z I1217 13:49:59.558961       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:49:59.659674493Z I1217 13:49:59.659618       1 batcher.go:146] Batch processing duration: 100.566206ms
+2026-12-17T13:49:59.659750845Z I1217 13:49:59.659666       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:49:59.659750845Z I1217 13:49:59.659682       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:49:59.756870343Z I1217 13:49:59.756824       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:49:59.756870343Z I1217 13:49:59.756857       1 node_controller.go:271] Update 6 nodes status took 1.32986374s.
+2026-12-17T13:54:59.858076913Z I1217 13:54:59.858020       1 batcher.go:146] Batch processing duration: 100.260786ms
+2026-12-17T13:54:59.858136295Z I1217 13:54:59.858078       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:54:59.858136295Z I1217 13:54:59.858095       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T13:54:59.998569079Z I1217 13:54:59.998527       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:55:00.099511882Z I1217 13:55:00.099447       1 batcher.go:146] Batch processing duration: 100.758209ms
+2026-12-17T13:55:00.099511882Z I1217 13:55:00.099500       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:55:00.099555993Z I1217 13:55:00.099515       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T13:55:00.218535542Z I1217 13:55:00.218465       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:55:00.318803775Z I1217 13:55:00.318746       1 batcher.go:146] Batch processing duration: 100.180831ms
+2026-12-17T13:55:00.318847697Z I1217 13:55:00.318803       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:55:00.318847697Z I1217 13:55:00.318820       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T13:55:00.441493217Z I1217 13:55:00.441451       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:55:00.541839102Z I1217 13:55:00.541782       1 batcher.go:146] Batch processing duration: 100.254623ms
+2026-12-17T13:55:00.541881883Z I1217 13:55:00.541832       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:55:00.541895454Z I1217 13:55:00.541860       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T13:55:00.646102735Z I1217 13:55:00.646053       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:55:00.746457240Z I1217 13:55:00.746387       1 batcher.go:146] Batch processing duration: 100.242463ms
+2026-12-17T13:55:00.746521172Z I1217 13:55:00.746459       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:55:00.746521172Z I1217 13:55:00.746490       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T13:55:00.890315488Z I1217 13:55:00.890165       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:55:00.990800827Z I1217 13:55:00.990747       1 batcher.go:146] Batch processing duration: 100.503359ms
+2026-12-17T13:55:00.990844448Z I1217 13:55:00.990800       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:55:00.990844448Z I1217 13:55:00.990814       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:55:01.108044992Z I1217 13:55:01.107970       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T13:55:01.108044992Z I1217 13:55:01.108008       1 node_controller.go:271] Update 6 nodes status took 1.350354988s.
+2026-12-17T14:00:01.209156486Z I1217 14:00:01.209095       1 batcher.go:146] Batch processing duration: 100.304186ms
+2026-12-17T14:00:01.209221287Z I1217 14:00:01.209152       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:00:01.209221287Z I1217 14:00:01.209168       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T14:00:01.328152875Z I1217 14:00:01.328107       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:00:01.428868620Z I1217 14:00:01.428820       1 batcher.go:146] Batch processing duration: 100.627174ms
+2026-12-17T14:00:01.428916002Z I1217 14:00:01.428864       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:00:01.428916002Z I1217 14:00:01.428880       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T14:00:01.560611105Z I1217 14:00:01.560559       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:00:01.660915121Z I1217 14:00:01.660865       1 batcher.go:146] Batch processing duration: 100.227294ms
+2026-12-17T14:00:01.660969732Z I1217 14:00:01.660914       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:00:01.660969732Z I1217 14:00:01.660931       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T14:00:01.778665440Z I1217 14:00:01.778616       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:00:01.878964986Z I1217 14:00:01.878905       1 batcher.go:146] Batch processing duration: 100.211324ms
+2026-12-17T14:00:01.879022527Z I1217 14:00:01.878992       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:00:01.879039887Z I1217 14:00:01.879018       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T14:00:02.016951185Z I1217 14:00:02.016900       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:00:02.117764254Z I1217 14:00:02.117698       1 batcher.go:146] Batch processing duration: 100.704646ms
+2026-12-17T14:00:02.117824405Z I1217 14:00:02.117772       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:00:02.117824405Z I1217 14:00:02.117789       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T14:00:02.229137984Z I1217 14:00:02.229084       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:00:02.329551122Z I1217 14:00:02.329478       1 batcher.go:146] Batch processing duration: 100.223174ms
+2026-12-17T14:00:02.329604424Z I1217 14:00:02.329549       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:00:02.329604424Z I1217 14:00:02.329564       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T14:00:02.457829652Z I1217 14:00:02.457778       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:00:02.457829652Z I1217 14:00:02.457814       1 node_controller.go:271] Update 6 nodes status took 1.349211139s.
+2026-12-17T14:05:02.559028483Z I1217 14:05:02.558970       1 batcher.go:146] Batch processing duration: 100.256942ms
+2026-12-17T14:05:02.559090405Z I1217 14:05:02.559026       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:05:02.559090405Z I1217 14:05:02.559045       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T14:05:02.709261461Z I1217 14:05:02.709212       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:05:02.809586404Z I1217 14:05:02.809530       1 batcher.go:146] Batch processing duration: 100.24271ms
+2026-12-17T14:05:02.809586404Z I1217 14:05:02.809580       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:05:02.809628875Z I1217 14:05:02.809595       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T14:05:02.941633732Z I1217 14:05:02.941586       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:05:03.041920804Z I1217 14:05:03.041855       1 batcher.go:146] Batch processing duration: 100.182059ms
+2026-12-17T14:05:03.041920804Z I1217 14:05:03.041908       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:05:03.041969545Z I1217 14:05:03.041942       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T14:05:03.165687936Z I1217 14:05:03.165643       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:05:03.266044710Z I1217 14:05:03.265976       1 batcher.go:146] Batch processing duration: 100.222831ms
+2026-12-17T14:05:03.266087221Z I1217 14:05:03.266042       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:05:03.266087221Z I1217 14:05:03.266057       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T14:05:03.383045415Z I1217 14:05:03.382999       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:05:03.484113647Z I1217 14:05:03.484063       1 batcher.go:146] Batch processing duration: 100.979909ms
+2026-12-17T14:05:03.484162928Z I1217 14:05:03.484152       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:05:03.484195039Z I1217 14:05:03.484170       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T14:05:03.603841389Z I1217 14:05:03.603798       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:05:03.704295425Z I1217 14:05:03.704192       1 batcher.go:146] Batch processing duration: 100.309972ms
+2026-12-17T14:05:03.704446418Z I1217 14:05:03.704290       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:05:03.704446418Z I1217 14:05:03.704322       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T14:05:03.821904435Z I1217 14:05:03.821860       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:05:03.821904435Z I1217 14:05:03.821890       1 node_controller.go:271] Update 6 nodes status took 1.363282697s.
+2026-12-17T14:10:03.922599935Z I1217 14:10:03.922527       1 batcher.go:146] Batch processing duration: 100.278647ms
+2026-12-17T14:10:03.922599935Z I1217 14:10:03.922591       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:10:03.922683346Z I1217 14:10:03.922609       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T14:10:04.048284117Z I1217 14:10:04.048230       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:10:04.148618866Z I1217 14:10:04.148551       1 batcher.go:146] Batch processing duration: 100.241446ms
+2026-12-17T14:10:04.148618866Z I1217 14:10:04.148610       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:10:04.148662357Z I1217 14:10:04.148626       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T14:10:04.269555022Z I1217 14:10:04.269508       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:10:04.369923412Z I1217 14:10:04.369848       1 batcher.go:146] Batch processing duration: 100.237026ms
+2026-12-17T14:10:04.369976894Z I1217 14:10:04.369921       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:10:04.369976894Z I1217 14:10:04.369935       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T14:10:04.484259966Z I1217 14:10:04.484209       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:10:04.584547164Z I1217 14:10:04.584476       1 batcher.go:146] Batch processing duration: 100.184045ms
+2026-12-17T14:10:04.584547164Z I1217 14:10:04.584533       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:10:04.584610856Z I1217 14:10:04.584568       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T14:10:04.709232523Z I1217 14:10:04.709191       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:10:04.809596522Z I1217 14:10:04.809540       1 batcher.go:146] Batch processing duration: 100.253687ms
+2026-12-17T14:10:04.809596522Z I1217 14:10:04.809590       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:10:04.809666844Z I1217 14:10:04.809604       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T14:10:04.935711706Z I1217 14:10:04.935663       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:10:05.036054045Z I1217 14:10:05.035978       1 batcher.go:146] Batch processing duration: 100.235986ms
+2026-12-17T14:10:05.036121737Z I1217 14:10:05.036058       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:10:05.036121737Z I1217 14:10:05.036075       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T14:10:05.161106422Z I1217 14:10:05.161060       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:10:05.161106422Z I1217 14:10:05.161092       1 node_controller.go:271] Update 6 nodes status took 1.33895762s.
+2026-12-17T14:15:05.262188023Z I1217 14:15:05.262091       1 batcher.go:146] Batch processing duration: 100.283657ms
+2026-12-17T14:15:05.262318156Z I1217 14:15:05.262223       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:15:05.262318156Z I1217 14:15:05.262255       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T14:15:05.402968750Z I1217 14:15:05.402913       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:15:05.503968856Z I1217 14:15:05.503901       1 batcher.go:146] Batch processing duration: 100.906773ms
+2026-12-17T14:15:05.504019437Z I1217 14:15:05.503976       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:15:05.504019437Z I1217 14:15:05.503996       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T14:15:05.623244163Z I1217 14:15:05.623197       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:15:05.723658224Z I1217 14:15:05.723553       1 batcher.go:146] Batch processing duration: 100.273227ms
+2026-12-17T14:15:05.723658224Z I1217 14:15:05.723641       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:15:05.723746676Z I1217 14:15:05.723693       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T14:15:05.888189679Z I1217 14:15:05.888145       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:15:05.989195934Z I1217 14:15:05.989101       1 batcher.go:146] Batch processing duration: 100.78052ms
+2026-12-17T14:15:05.989288286Z I1217 14:15:05.989187       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:15:05.989288286Z I1217 14:15:05.989218       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T14:15:06.212321526Z I1217 14:15:06.212269       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:15:06.312655195Z I1217 14:15:06.312605       1 batcher.go:146] Batch processing duration: 100.222896ms
+2026-12-17T14:15:06.312713927Z I1217 14:15:06.312659       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:15:06.312713927Z I1217 14:15:06.312675       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T14:15:06.448057541Z I1217 14:15:06.448017       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:15:06.548470802Z I1217 14:15:06.548414       1 batcher.go:146] Batch processing duration: 100.231617ms
+2026-12-17T14:15:06.548470802Z I1217 14:15:06.548462       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:15:06.548530793Z I1217 14:15:06.548482       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T14:15:06.656290205Z I1217 14:15:06.656246       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:15:06.656290205Z I1217 14:15:06.656274       1 node_controller.go:271] Update 6 nodes status took 1.494580005s.
+2026-12-17T14:20:06.757127636Z I1217 14:20:06.757065       1 batcher.go:146] Batch processing duration: 100.22929ms
+2026-12-17T14:20:06.757127636Z I1217 14:20:06.757112       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:20:06.757176347Z I1217 14:20:06.757128       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T14:20:06.886609604Z I1217 14:20:06.886555       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:20:06.987615192Z I1217 14:20:06.987549       1 batcher.go:146] Batch processing duration: 100.898096ms
+2026-12-17T14:20:06.987615192Z I1217 14:20:06.987605       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:20:06.987670643Z I1217 14:20:06.987638       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T14:20:07.247423178Z I1217 14:20:07.247382       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:20:07.347733890Z I1217 14:20:07.347690       1 batcher.go:146] Batch processing duration: 100.23111ms
+2026-12-17T14:20:07.347784952Z I1217 14:20:07.347736       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:20:07.347784952Z I1217 14:20:07.347753       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T14:20:07.453149338Z I1217 14:20:07.453110       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:20:07.554164057Z I1217 14:20:07.554098       1 batcher.go:146] Batch processing duration: 100.911307ms
+2026-12-17T14:20:07.554164057Z I1217 14:20:07.554153       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:20:07.554208628Z I1217 14:20:07.554165       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T14:20:07.673879304Z I1217 14:20:07.673832       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:20:07.774221337Z I1217 14:20:07.774166       1 batcher.go:146] Batch processing duration: 100.25317ms
+2026-12-17T14:20:07.774263648Z I1217 14:20:07.774216       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:20:07.774263648Z I1217 14:20:07.774231       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T14:20:07.903783387Z I1217 14:20:07.903731       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:20:08.004805126Z I1217 14:20:08.004748       1 batcher.go:146] Batch processing duration: 100.934808ms
+2026-12-17T14:20:08.004856598Z I1217 14:20:08.004809       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:20:08.004856598Z I1217 14:20:08.004827       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T14:20:08.110194823Z I1217 14:20:08.110137       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:20:08.110194823Z I1217 14:20:08.110168       1 node_controller.go:271] Update 6 nodes status took 1.453456601s.
+2026-12-17T14:25:08.211429613Z I1217 14:25:08.211371       1 batcher.go:146] Batch processing duration: 100.23962ms
+2026-12-17T14:25:08.211484734Z I1217 14:25:08.211425       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:25:08.211484734Z I1217 14:25:08.211439       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T14:25:08.322865281Z I1217 14:25:08.322829       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:25:08.423174923Z I1217 14:25:08.423094       1 batcher.go:146] Batch processing duration: 100.182728ms
+2026-12-17T14:25:08.423434239Z I1217 14:25:08.423329       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:25:08.423495381Z I1217 14:25:08.423466       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T14:25:08.532592741Z I1217 14:25:08.532552       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:25:08.633013955Z I1217 14:25:08.632957       1 batcher.go:146] Batch processing duration: 100.286031ms
+2026-12-17T14:25:08.633078907Z I1217 14:25:08.633009       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:25:08.633078907Z I1217 14:25:08.633025       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T14:25:08.745584811Z I1217 14:25:08.745544       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:25:08.845932134Z I1217 14:25:08.845869       1 batcher.go:146] Batch processing duration: 100.24701ms
+2026-12-17T14:25:08.845932134Z I1217 14:25:08.845918       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:25:08.845986265Z I1217 14:25:08.845933       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T14:25:08.962838717Z I1217 14:25:08.962782       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:25:09.063185080Z I1217 14:25:09.063107       1 batcher.go:146] Batch processing duration: 100.24494ms
+2026-12-17T14:25:09.063185080Z I1217 14:25:09.063175       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:25:09.063223750Z I1217 14:25:09.063188       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T14:25:09.187606410Z I1217 14:25:09.187557       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:25:09.287922132Z I1217 14:25:09.287874       1 batcher.go:146] Batch processing duration: 100.2386ms
+2026-12-17T14:25:09.287956743Z I1217 14:25:09.287927       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:25:09.287993574Z I1217 14:25:09.287951       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T14:25:09.404423126Z I1217 14:25:09.404382       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:25:09.404423126Z I1217 14:25:09.404411       1 node_controller.go:271] Update 6 nodes status took 1.293377996s.
+2026-12-17T14:30:09.505476922Z I1217 14:30:09.505415       1 batcher.go:146] Batch processing duration: 100.366617ms
+2026-12-17T14:30:09.505476922Z I1217 14:30:09.505467       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:30:09.505550773Z I1217 14:30:09.505484       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T14:30:09.632504951Z I1217 14:30:09.632458       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:30:09.732928391Z I1217 14:30:09.732869       1 batcher.go:146] Batch processing duration: 100.248855ms
+2026-12-17T14:30:09.732971232Z I1217 14:30:09.732927       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:30:09.732971232Z I1217 14:30:09.732946       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T14:30:09.840876340Z I1217 14:30:09.840802       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:30:09.941421623Z I1217 14:30:09.941326       1 batcher.go:146] Batch processing duration: 100.402619ms
+2026-12-17T14:30:09.941455844Z I1217 14:30:09.941424       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:30:09.941467844Z I1217 14:30:09.941444       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T14:30:10.055668291Z I1217 14:30:10.055613       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:30:10.155892815Z I1217 14:30:10.155839       1 batcher.go:146] Batch processing duration: 100.141853ms
+2026-12-17T14:30:10.155946267Z I1217 14:30:10.155891       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:30:10.155946267Z I1217 14:30:10.155907       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T14:30:10.259035353Z I1217 14:30:10.258979       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:30:10.359919015Z I1217 14:30:10.359822       1 batcher.go:146] Batch processing duration: 100.750398ms
+2026-12-17T14:30:10.360000397Z I1217 14:30:10.359919       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:30:10.360000397Z I1217 14:30:10.359952       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T14:30:10.466320305Z I1217 14:30:10.466283       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:30:10.566710253Z I1217 14:30:10.566628       1 batcher.go:146] Batch processing duration: 100.239955ms
+2026-12-17T14:30:10.566710253Z I1217 14:30:10.566699       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:30:10.566768265Z I1217 14:30:10.566714       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T14:30:10.693183819Z I1217 14:30:10.693139       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:30:10.693183819Z I1217 14:30:10.693167       1 node_controller.go:271] Update 6 nodes status took 1.288227168s.
+2026-12-17T14:35:10.794645556Z I1217 14:35:10.794580       1 batcher.go:146] Batch processing duration: 100.256591ms
+2026-12-17T14:35:10.794715508Z I1217 14:35:10.794641       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:35:10.794715508Z I1217 14:35:10.794658       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T14:35:10.927319354Z I1217 14:35:10.927272       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:35:11.028188541Z I1217 14:35:11.028137       1 batcher.go:146] Batch processing duration: 100.793685ms
+2026-12-17T14:35:11.028188541Z I1217 14:35:11.028180       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:35:11.028234472Z I1217 14:35:11.028194       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T14:35:11.152688405Z I1217 14:35:11.152647       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:35:11.253029372Z I1217 14:35:11.252952       1 batcher.go:146] Batch processing duration: 100.230105ms
+2026-12-17T14:35:11.253092604Z I1217 14:35:11.253033       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:35:11.253092604Z I1217 14:35:11.253051       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T14:35:11.365200276Z I1217 14:35:11.365152       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:35:11.466092708Z I1217 14:35:11.466031       1 batcher.go:146] Batch processing duration: 100.790999ms
+2026-12-17T14:35:11.466160469Z I1217 14:35:11.466093       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:35:11.466160469Z I1217 14:35:11.466109       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T14:35:11.567786309Z I1217 14:35:11.567748       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:35:11.668114586Z I1217 14:35:11.668055       1 batcher.go:146] Batch processing duration: 100.229825ms
+2026-12-17T14:35:11.668174628Z I1217 14:35:11.668110       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:35:11.668174628Z I1217 14:35:11.668125       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T14:35:11.775838709Z I1217 14:35:11.775789       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:35:11.876132396Z I1217 14:35:11.876072       1 batcher.go:146] Batch processing duration: 100.204665ms
+2026-12-17T14:35:11.876177637Z I1217 14:35:11.876128       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:35:11.876177637Z I1217 14:35:11.876144       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T14:35:11.999231644Z I1217 14:35:11.999173       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:35:11.999231644Z I1217 14:35:11.999214       1 node_controller.go:271] Update 6 nodes status took 1.304994053s.
+2026-12-17T14:40:12.100468528Z I1217 14:40:12.100387       1 batcher.go:146] Batch processing duration: 100.239411ms
+2026-12-17T14:40:12.100539860Z I1217 14:40:12.100465       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:40:12.100539860Z I1217 14:40:12.100484       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-06556fd94b8b8e9b2] <nil> <nil> {}}
+2026-12-17T14:40:12.224013062Z I1217 14:40:12.223967       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:40:12.324630863Z I1217 14:40:12.324559       1 batcher.go:146] Batch processing duration: 100.506339ms
+2026-12-17T14:40:12.324630863Z I1217 14:40:12.324621       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:40:12.324683564Z I1217 14:40:12.324636       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-0c01ceb88f5413e5a] <nil> <nil> {}}
+2026-12-17T14:40:12.439163002Z I1217 14:40:12.439119       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:40:12.539612349Z I1217 14:40:12.539498       1 batcher.go:146] Batch processing duration: 100.292693ms
+2026-12-17T14:40:12.539612349Z I1217 14:40:12.539580       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:40:12.539694401Z I1217 14:40:12.539612       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-003a6c4606076a346] <nil> <nil> {}}
+2026-12-17T14:40:12.648640540Z I1217 14:40:12.648597       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:40:12.748970454Z I1217 14:40:12.748916       1 batcher.go:146] Batch processing duration: 100.231552ms
+2026-12-17T14:40:12.749014745Z I1217 14:40:12.749003       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:40:12.749051046Z I1217 14:40:12.749020       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-03ec0ce975466df3f] <nil> <nil> {}}
+2026-12-17T14:40:12.849960135Z I1217 14:40:12.849909       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:40:12.950912414Z I1217 14:40:12.950845       1 batcher.go:146] Batch processing duration: 100.836117ms
+2026-12-17T14:40:12.950912414Z I1217 14:40:12.950901       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:40:12.950957035Z I1217 14:40:12.950917       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T14:40:13.059198907Z I1217 14:40:13.059158       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:40:13.159529861Z I1217 14:40:13.159454       1 batcher.go:146] Batch processing duration: 100.222432ms
+2026-12-17T14:40:13.159580692Z I1217 14:40:13.159532       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T14:40:13.159580692Z I1217 14:40:13.159559       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-00323035932b9f376] <nil> <nil> {}}
+2026-12-17T14:40:13.268067090Z I1217 14:40:13.268017       1 instances_v2.go:106] No instance topolopy for instance type m6a.xlarge available.
+2026-12-17T14:40:13.268067090Z I1217 14:40:13.268050       1 node_controller.go:271] Update 6 nodes status took 1.268010019s.

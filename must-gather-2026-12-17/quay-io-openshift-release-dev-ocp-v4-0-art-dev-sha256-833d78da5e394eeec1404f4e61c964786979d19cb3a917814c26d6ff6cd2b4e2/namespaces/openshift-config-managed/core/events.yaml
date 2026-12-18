@@ -1,0 +1,92 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:33:41Z"
+  involvedObject:
+    apiVersion: v1
+    kind: ConfigMap
+    name: default-ingress-cert
+    namespace: openshift-config-managed
+    resourceVersion: "10975"
+    uid: 846e5e91-a292-44b8-a1cb-6fe28dfb3d93
+  kind: Event
+  lastTimestamp: "2026-12-17T13:33:41Z"
+  message: Published "default-ingress-cert" in "openshift-config-managed"
+  metadata:
+    creationTimestamp: "2026-12-17T13:33:41Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: ingress-operator
+      operation: Update
+      time: "2026-12-17T13:33:41Z"
+    name: default-ingress-cert.18f20dd7d130e4de
+    namespace: openshift-config-managed
+    resourceVersion: "10977"
+    uid: d4f0c0b0-f632-4446-8b5e-924e9ed5136b
+  reason: PublishedRouterCA
+  reportingComponent: certificate_publisher_controller
+  reportingInstance: ""
+  source:
+    component: certificate_publisher_controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:33:41Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Secret
+    name: router-certs
+    namespace: openshift-config-managed
+    resourceVersion: "10973"
+    uid: 9a2277a5-6766-4816-a9b4-3dfd808cd986
+  kind: Event
+  lastTimestamp: "2026-12-17T13:33:41Z"
+  message: Published router certificates
+  metadata:
+    creationTimestamp: "2026-12-17T13:33:41Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: ingress-operator
+      operation: Update
+      time: "2026-12-17T13:33:41Z"
+    name: router-certs.18f20dd7d0ac6828
+    namespace: openshift-config-managed
+    resourceVersion: "10974"
+    uid: 38897a1b-d361-4da1-a21a-d04a72257e3d
+  reason: PublishedRouterCertificates
+  reportingComponent: certificate_publisher_controller
+  reportingInstance: ""
+  source:
+    component: certificate_publisher_controller
+  type: Normal
+kind: EventList
+metadata:
+  resourceVersion: "42033"

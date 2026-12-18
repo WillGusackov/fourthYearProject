@@ -1,0 +1,31 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  annotations:
+    imageregistry.operator.openshift.io/checksum: sha256:74248883530fac21ef97d7c550c5f486050f236de11e2021e1f5961957eb75bc
+  creationTimestamp: "2026-12-17T13:46:27Z"
+  managedFields:
+  - apiVersion: rbac.authorization.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:imageregistry.operator.openshift.io/checksum: {}
+      f:roleRef: {}
+      f:subjects: {}
+    manager: cluster-image-registry-operator
+    operation: Update
+    time: "2026-12-17T13:46:26Z"
+  name: registry-registry-role
+  resourceVersion: "21840"
+  uid: 5939be49-8574-42d0-a282-14b82516bea1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:registry
+subjects:
+- kind: ServiceAccount
+  name: registry
+  namespace: openshift-image-registry

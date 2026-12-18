@@ -1,0 +1,24 @@
+2026-12-17T13:33:40.384192876Z I1217 13:33:40.384012       1 feature_gate.go:385] feature gates: {map[]}
+2026-12-17T13:33:40.384192876Z I1217 13:33:40.384164       1 main.go:131] "Version" version="2883f7248a6d0f80ef05a8632277abe62e24d967"
+2026-12-17T13:33:40.384491003Z I1217 13:33:40.384463       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:33:40.384528203Z I1217 13:33:40.384515       1 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:33:40.384558104Z I1217 13:33:40.384546       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:33:40.384591115Z I1217 13:33:40.384565       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:33:40.384591115Z I1217 13:33:40.384577       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:33:40.385960306Z I1217 13:33:40.385939       1 common.go:143] "Probing CSI driver for readiness"
+2026-12-17T13:33:40.387158833Z I1217 13:33:40.387139       1 main.go:192] "CSI driver name" driver="ebs.csi.aws.com"
+2026-12-17T13:33:40.388169896Z I1217 13:33:40.388150       1 common.go:143] "Probing CSI driver for readiness"
+2026-12-17T13:33:40.388511164Z I1217 13:33:40.388490       1 main.go:222] "ServeMux listening" driver="ebs.csi.aws.com" address="localhost:8203" metricsPath="/metrics"
+2026-12-17T13:33:40.389651799Z I1217 13:33:40.389623       1 main.go:276] "CSI driver supports ControllerPublishUnpublish, using real CSI handler" driver="ebs.csi.aws.com"
+2026-12-17T13:33:40.390273414Z I1217 13:33:40.390239       1 leaderelection.go:257] attempting to acquire leader lease openshift-cluster-csi-drivers/external-attacher-leader-ebs-csi-aws-com...
+2026-12-17T13:33:40.496535060Z I1217 13:33:40.496143       1 leaderelection.go:271] successfully acquired lease openshift-cluster-csi-drivers/external-attacher-leader-ebs-csi-aws-com
+2026-12-17T13:33:40.496719295Z I1217 13:33:40.496701       1 leader_election.go:194] "became leader, starting"
+2026-12-17T13:33:40.496796346Z I1217 13:33:40.496782       1 controller.go:132] "Starting CSI attacher"
+2026-12-17T13:33:40.514412785Z I1217 13:33:40.514371       1 reflector.go:436] "Caches populated" type="*v1.VolumeAttachment" reflector="k8s.io/client-go/informers/factory.go:160"
+2026-12-17T13:33:40.515312485Z I1217 13:33:40.515277       1 reflector.go:436] "Caches populated" type="*v1.CSINode" reflector="k8s.io/client-go/informers/factory.go:160"
+2026-12-17T13:33:40.517869423Z I1217 13:33:40.517840       1 reflector.go:436] "Caches populated" type="*v1.PersistentVolume" reflector="k8s.io/client-go/informers/factory.go:160"
+2026-12-17T13:45:30.665475830Z E1217 13:45:30.665358       1 leaderelection.go:441] Failed to update lock optimistically: Timeout: request did not complete within requested timeout - context deadline exceeded, falling back to slow path
+2026-12-17T13:52:44.789120484Z I1217 13:52:44.787314       1 csi_handler.go:264] "Attaching" VolumeAttachment="csi-880e865556e6258bcf0dd2fc47d3a2bb078a26daf3dc94351dcd478a97be1f3a"
+2026-12-17T13:52:44.866826051Z I1217 13:52:44.866782       1 csi_handler.go:264] "Attaching" VolumeAttachment="csi-b0bacb7b642e1ce396e126f44514f2fad5fbce778aea1f97d24cbb7a93d82b2e"
+2026-12-17T13:52:46.504033848Z I1217 13:52:46.503987       1 csi_handler.go:276] "Attached" VolumeAttachment="csi-b0bacb7b642e1ce396e126f44514f2fad5fbce778aea1f97d24cbb7a93d82b2e"
+2026-12-17T13:52:46.504103939Z I1217 13:52:46.503992       1 csi_handler.go:276] "Attached" VolumeAttachment="csi-880e865556e6258bcf0dd2fc47d3a2bb078a26daf3dc94351dcd478a97be1f3a"

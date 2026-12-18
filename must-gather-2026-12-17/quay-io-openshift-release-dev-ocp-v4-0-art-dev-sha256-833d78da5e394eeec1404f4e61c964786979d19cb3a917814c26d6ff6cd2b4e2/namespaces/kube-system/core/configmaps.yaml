@@ -1,0 +1,565 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    status: complete
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2026-12-17T13:44:07Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:data:
+          .: {}
+          f:status: {}
+      manager: kubectl-create
+      operation: Update
+      time: "2026-12-17T13:44:07Z"
+    name: bootstrap
+    namespace: kube-system
+    resourceVersion: "20241"
+    uid: 9bb7598a-6d5a-435c-9437-4dac990cb7a7
+- apiVersion: v1
+  data:
+    install-config: |
+      additionalTrustBundlePolicy: Proxyonly
+      apiVersion: v1
+      baseDomain: aws-4.ci.openshift.org
+      compute:
+      - architecture: amd64
+        hyperthreading: Enabled
+        name: worker
+        platform:
+          aws:
+            metadataService: {}
+            rootVolume:
+              iops: 0
+              size: 120
+              type: gp3
+            type: m6a.xlarge
+            zones:
+            - us-west-1a
+            - us-west-1c
+        replicas: 3
+      controlPlane:
+        architecture: amd64
+        hyperthreading: Enabled
+        name: master
+        platform:
+          aws:
+            metadataService: {}
+            rootVolume:
+              iops: 0
+              size: 120
+              type: gp3
+            type: m6a.xlarge
+            zones:
+            - us-west-1a
+            - us-west-1c
+        replicas: 3
+      metadata:
+        name: ci-ln-vvyxwr2-76ef8
+      networking:
+        clusterNetwork:
+        - cidr: 10.128.0.0/14
+          hostPrefix: 23
+        machineNetwork:
+        - cidr: 10.0.0.0/16
+        networkType: OVNKubernetes
+        serviceNetwork:
+        - 172.30.0.0/16
+      platform:
+        aws:
+          region: us-west-1
+          userTags:
+            ci-nat-replace: "true"
+            clusterName: ci-ln-vvyxwr2-76ef8
+            expirationDate: 2026-12-17T21:11+00:00
+          vpc: {}
+      publish: External
+      pullSecret: ""
+      sshKey: |
+        ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCqddP2vmCtD4W61KSFEVB9MiOXV97leP/WTLfWP8v6gqgsef5pO9kSZACtsNY9Fn4TY3O8y4Gc1l31mSdalTRAlTy2GlUt0GlTwQp5D951fCb/bFcudqxX1i64XRl2Z0Mbwq1cZhHT35PR8ZGJ07y7oDp5D1a+7bc/ojsHd/Na761xbKXfY3IstCq6Ib4qpDpzU8tvqyR5s/t9F9Grh5qEVhKNwSMko1I6k3AUWy7qanZ33uRFZ7JenOeQvB6alWI5vhYtH/G9y7HBvTkpLKhL7geOqXNYFfT51riPhDa8m8cVD2/ukWZZmB+nqk2k1tmaP+yhFYFk6mQrsBgs81SASJMz8Y64MPs+uClVUWHD8IkCyQWcJKjoGZzZYn1oKSxVX/IoWDwADOFK+POn3xoSahup3ChXEhyUfD/epu0KY6hJpRHBnniytR292Hz6qktSJtrAWX+EmcWgMgwGSV/jTP27xrBhDXJKYjlDjlb9YSqGCNVBCe3+9A6Uo4y2oN3EZqUqsN+lhB9j5Od4R9r9ISDDS8aeWSbQeIsBuQ3cJyoXWBcBjuSMlEU0pbuW5WNFelw+ABIADW7deNPRssGQRoxYDMhWJQw2UyLy6Lk6ZIW9kS6mzfV3FOpZ1pdkOaaJENJ70qslbdv8G9dtSex/h3pFDyC6/v1ebCY8Ncfgxw==
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: The install-config content used to create the cluster.  The
+        cluster configuration may have evolved since installation, so check cluster
+        configuration resources directly if you are interested in the current cluster
+        state.
+    creationTimestamp: "2026-12-17T13:27:41Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:data:
+          .: {}
+          f:install-config: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:kubernetes.io/description: {}
+      manager: cluster-bootstrap
+      operation: Update
+      time: "2026-12-17T13:27:41Z"
+    name: cluster-config-v1
+    namespace: kube-system
+    resourceVersion: "543"
+    uid: e0cf3920-ff88-449a-8a53-0af95632ec7a
+- apiVersion: v1
+  data:
+    client-ca-file: |
+      -----BEGIN CERTIFICATE-----
+      MIIDMDCCAhigAwIBAgIIP1pX4msRkXYwDQYJKoZIhvcNAQELBQAwNjESMBAGA1UE
+      CxMJb3BlbnNoaWZ0MSAwHgYDVQQDExdhZG1pbi1rdWJlY29uZmlnLXNpZ25lcjAe
+      Fw0yNjEyMTcxMzE3MDFaFw0zNjEyMTQxMzE3MDFaMDYxEjAQBgNVBAsTCW9wZW5z
+      aGlmdDEgMB4GA1UEAxMXYWRtaW4ta3ViZWNvbmZpZy1zaWduZXIwggEiMA0GCSqG
+      SIb3DQEBAQUAA4IBDwAwggEKAoIBAQDsp5uADYmHY7J+wpWq3EMjONe/7P2r9sE6
+      zf2OBxSSmBsYt6wr5SukxqyHvS225MPBZchHvZVBWfg1vhp8rcxY9FSq3JQDguQs
+      5R6eQ3zuH/+eUJobnlpA8Rb+Qxu52pOhEdyjZ5XeqHF8lgjjuM+2eydX3SS805EV
+      mbHVywpWUGZy9IyZ/nuWaHgzB2VWUahwV0CbM3smxioTIZjt/02gdUIgXzVmCDJt
+      FwEimtXzZ2TnpeRZ0kfmrVPGpt+YSExLebLGSE4/R72doWOUTyk9u5WXKZBv0vTR
+      7ho0UYiWGohoGXfAM1u0usfGpTN/SepxbhFMc86KBVpibiaA/UqnAgMBAAGjQjBA
+      MA4GA1UdDwEB/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBSX3VCW
+      ah6ecTKAvk7V9nkkTHzqJTANBgkqhkiG9w0BAQsFAAOCAQEA22DMmxz5/LGpBB8p
+      Mm4ZfZl0jWXhcg3q2d+iE2c2DOPPpSgHzJ/8F6ilwiYASxwK5tc3sQdBrjoCNIOZ
+      ZDnUiBv9+AaYdlJ+vP76o4X6t0fe6JlOiMs3dN7PWgYdBvwSsC2NXEL+id3k7pJX
+      bQ3Hee0kU7GBqQKofddRRw4Wsfe9a6wptsMJpqYZ2JxBTcU6TJazT/ZoMPfqe9TF
+      Qe7hCbnrcE8Gof3JH5xQETKz0I+IvD7hLd1BICRA1DCA72BMuOQOhQd8jo8p7/cy
+      NW9NKdvQksZ28VxuoJbuvxUulP0ZudrzRNtCrTMp27z6QDRR1jVVfTFp5xoq9upJ
+      qfbJhQ==
+      -----END CERTIFICATE-----
+      -----BEGIN CERTIFICATE-----
+      MIIDHjCCAgagAwIBAgIIY4c0AsFJLN8wDQYJKoZIhvcNAQELBQAwLTESMBAGA1UE
+      CxMJb3BlbnNoaWZ0MRcwFQYDVQQDEw5rdWJlbGV0LXNpZ25lcjAeFw0yNjEyMTcx
+      MzE3MDRaFw0yNjEyMTgxMzE3MDRaMC0xEjAQBgNVBAsTCW9wZW5zaGlmdDEXMBUG
+      A1UEAxMOa3ViZWxldC1zaWduZXIwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+      AoIBAQDV3HUPIqc2RJ7+EIYHeUJhXPbaniqSJoa4OLuXX7J5NGnuRKjzBXtT9F8Y
+      1g64LeN94xoKYaonUExokzBPUmEUnCxAuag8cdlhbcxz283sUchLjV6+CctX8YGx
+      MdiGAo8KON8eaU24S/lfI5YdnBEjMwHeVyw+rirpaqS/DrPdwZF1DYOZAtMxG5mS
+      42t4yEMN2dDG1cBd/q/Utyg5M6XOV/VkxAuFq5DVyGFSCeoTHOQfULjB6l0eUYMY
+      v+bJJ2C+L82g0v7XeZLAQfSvnXeAt6dlnrd5q3tVYj7Xcna2tt2PK4J/9H3N6Izx
+      uobCKBmBX781ZJC69OdhyEW8tnPrAgMBAAGjQjBAMA4GA1UdDwEB/wQEAwICpDAP
+      BgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBT+/TAfSkelzfJZKci0SICcKbY6RDAN
+      BgkqhkiG9w0BAQsFAAOCAQEAqz0LcP3JRsIg3Za1PVdzN0iBQ2XE9cQYQP9pm4jt
+      bUKc5mJvAlTt+OjaBxZGc35p8+yZYJChXM6G7ML0XtH7B2hQldWvjOA1FsgIsI6A
+      HTdQLMrcZwfEfOUcRqCAMT2Xs3ERPgMxSnIqMfgEEBvI/elUFIuGT+nnR98kmgQy
+      p23tF0kBuPZIEmvPbRPZgxmdlNuvoDJ5EiR/adburq8YOM3GaG4LK+4umXVjpc4a
+      gjSm7NejlYCIXG0HuE+M451BfFJXPlQfQWW3Vjas5MOuvjaDJ1TQQRJ8yBy16ucs
+      1tWP42lhKy9pb+x45mUnNHuACAKH1rt5zo69VPEv7Ju/jQ==
+      -----END CERTIFICATE-----
+      -----BEGIN CERTIFICATE-----
+      MIIDNDCCAhygAwIBAgIIQeVcbs4f3TowDQYJKoZIhvcNAQELBQAwODESMBAGA1UE
+      CxMJb3BlbnNoaWZ0MSIwIAYDVQQDExlrdWJlLWNvbnRyb2wtcGxhbmUtc2lnbmVy
+      MB4XDTI2MTIxNzEzMTcwNVoXDTI3MTIxNzEzMTcwNVowODESMBAGA1UECxMJb3Bl
+      bnNoaWZ0MSIwIAYDVQQDExlrdWJlLWNvbnRyb2wtcGxhbmUtc2lnbmVyMIIBIjAN
+      BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo4q85N0mqw1EV3ubUZ4aE0SoDxCc
+      bpoJ2Ac36MGhWrwxXSDOx6yhDpYA9HQbERJMextVJHUrUItWxSJB0R20/7jfmwQW
+      YHQVe6dEDmO/ChrWwQIumVw44NYscthnz9zQnxjfLMmBKMHbO2CjZOBXpfihip7z
+      BfnccifVHwMupgicWhNPrgskxUHw00JMZT0ATizTdYfMMlL10/sIopBaIWz5EaXd
+      zozV7epohAKLBnWK9Lb0Rs5NHOxH1SrQv9zlelCbhGkcjogeKXuOVHSEPVuBIL8o
+      msUGr55hPpQ8mdBQQa27rDl3Asdh5nINNJEUQOvqnK19M+TfRQ85Qr8Q0wIDAQAB
+      o0IwQDAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQU
+      Sn31YxKX592rCquiBN7fsRNwj1IwDQYJKoZIhvcNAQELBQADggEBAAcs3GkGgFgD
+      8gH9LYAuKTUE3n5wKeDRpgI6qeG8zG4ryjC/XOXv0ooK+CdG3y+vuBvBU8XMKoec
+      Kcz0nfDiOx5zFdfvblXEZRF3+kAxrLV/xYWMv2tCSBznfbYwFAKjdJ0Um0wvkP62
+      9gM0uK4UJQJkU/G1ramDBQfpWiAr+lAeprKzL5Ii7kYU50zdbT3LScnzUUrqtFhA
+      KOD4S+hYy/cbaMcZLa3L8ZzNbWIBlNISFhu+XTk565in1WE6kckI4AEyhioty6VE
+      KC4sbDp+CZtYN1TFrF393Hwn+ttCMNaWfjhfYhXtt0L3a/2Bnc7sLg6ayFJqWSi2
+      1HXuS7vPMww=
+      -----END CERTIFICATE-----
+      -----BEGIN CERTIFICATE-----
+      MIIDQjCCAiqgAwIBAgIIPbc3Zn7lvPIwDQYJKoZIhvcNAQELBQAwPzESMBAGA1UE
+      CxMJb3BlbnNoaWZ0MSkwJwYDVQQDEyBrdWJlLWFwaXNlcnZlci10by1rdWJlbGV0
+      LXNpZ25lcjAeFw0yNjEyMTcxMzE3MDVaFw0yNzEyMTcxMzE3MDVaMD8xEjAQBgNV
+      BAsTCW9wZW5zaGlmdDEpMCcGA1UEAxMga3ViZS1hcGlzZXJ2ZXItdG8ta3ViZWxl
+      dC1zaWduZXIwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC+Xc68F+56
+      +yzGzmlTsAY2U49ah/9j5V409WEySWlsHJv9LAskUuXXxSPbJ0ZN5PdJndohxXAA
+      R30MV4P/eUphgP9oZeHETzB0Ccej+/xAC3toZwwVWwtLb3ED7bJbUHlUhl/wdoF0
+      R+g0fqVnxsjCnb9+jwDqBoRqxu/dcMPO6esSM1J7QCRGNumsU3UAemnDYfTi+CiU
+      7fF2NqL4rXxx9DQ2+cvTMSPLx8zgZQ7hhf3EDT2a8/xsPtk1RMvXPzOl6+BKQXiM
+      PmbP3U/DhCQ1v2pLEgm9soBt4JRPk/BejXNoCVZDI6e68BIYuT0PHdw+PLFP8V/6
+      TQjxhPSuhoR9AgMBAAGjQjBAMA4GA1UdDwEB/wQEAwICpDAPBgNVHRMBAf8EBTAD
+      AQH/MB0GA1UdDgQWBBRg6R0KSVGVw+5G2ovbb3kHK9exRzANBgkqhkiG9w0BAQsF
+      AAOCAQEAmU0eXc7GwJ5SPrx7ekAFq3zUlCXNiXWuTRXIfKThVdHnSy0EypqSqABu
+      YlE8ztag6XX6feG1uYlGCrXHGOwkTN0G8a2Hyyf4KvvfDiyfKJfN0kQL3GLim9wx
+      B5b5Pu45mxvH4Gktvop9lLU1GhlOUwnE8mIxnQYlhd16vsBqk2sS1jBKGyZ83ihY
+      fgeldtPC0EJRzkrV9hiuU3ZvLnV8xDrRKeoxIqKef+YdXBTS58nANzHuUXjfe32D
+      zVKaxkjf3rDWmayqU5FLKXmLlIsLa4aZInQ8D+I11418H+soC1fMSbQPB2Se/ZV0
+      cnAmKJR8QG6m4YwiaWRN/oV7fpELCg==
+      -----END CERTIFICATE-----
+      -----BEGIN CERTIFICATE-----
+      MIIDSDCCAjCgAwIBAgIIFieaGF8B1zAwDQYJKoZIhvcNAQELBQAwQjESMBAGA1UE
+      CxMJb3BlbnNoaWZ0MSwwKgYDVQQDEyNrdWJlbGV0LWJvb3RzdHJhcC1rdWJlY29u
+      ZmlnLXNpZ25lcjAeFw0yNjEyMTcxMzE3MDJaFw0zNjEyMTQxMzE3MDJaMEIxEjAQ
+      BgNVBAsTCW9wZW5zaGlmdDEsMCoGA1UEAxMja3ViZWxldC1ib290c3RyYXAta3Vi
+      ZWNvbmZpZy1zaWduZXIwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDV
+      tYJDTud3OcDXR8Z5edZ8L7//nGdT7WPuQjp8WiRb4UbUtcXHLNFHw5tiXAqD5nPR
+      IEKKHUdUMlrS+cTSuEZVeHSzcJxDYGLIOfxHNJ80PvJoeMxhXJKB3CduI58BpH9s
+      zprjWz0/u74HJrn4uDueaGAErTkQ0L6qMZbzzPQ8ybxE3xO5y3NBQb54dIhdnZ9x
+      pG9V8YyBwYQlyzo4UGaZDs7YmboTFrC0P+q6OgkrCmDPjZFp2o/5vvuo7KccPHNn
+      yU3jGVTvkI5bqyJ46v9yMfERHtVORW3I3kDK8Ik11VLxYNs7Di/x5H/oTIS5Gw0o
+      I+XJBv9Y+c8H/35XVtABAgMBAAGjQjBAMA4GA1UdDwEB/wQEAwICpDAPBgNVHRMB
+      Af8EBTADAQH/MB0GA1UdDgQWBBSf59M6eX638PSYJonW9Zn7o0Te4zANBgkqhkiG
+      9w0BAQsFAAOCAQEArB/jdnPperG9bp+hRtmmpqkjaG3BsdLOHZJOROZCeFBcO6IN
+      leMn57ibIDP2Aur2fZ9wW0s4MJCIz5cEWxLOh8Bg8p5ff9wYuAXxTwdrIHMUTtWm
+      y7ReIrUuHFRPAefNSmXQz6LoICE8PdgFiKD+buE28muP5pSN/6R9N0eKzaV04Hwp
+      87AEHo4Us4FK692SoXVHtu+nZnyrrdm/bUO1rqLivtlKUtqZ0ZdUgeL32GdHVVsz
+      SEQ8ac9V5FeJRHL7TJ+45zy8TZeByoS8QYCrEfK+iAFWv1M2i6DDTTqiRaPgEQhN
+      D0tnnwlS+co1SVMyC6P2qwitw4zT2YQvrKvupg==
+      -----END CERTIFICATE-----
+      -----BEGIN CERTIFICATE-----
+      MIIDODCCAiCgAwIBAgIIPQ8fj878OtQwDQYJKoZIhvcNAQELBQAwLTESMBAGA1UE
+      CxMJb3BlbnNoaWZ0MRcwFQYDVQQDEw5rdWJlbGV0LXNpZ25lcjAeFw0yNjEyMTcx
+      MzMxNTBaFw0yNjEyMTgxMzE3MDRaMCYxJDAiBgNVBAMMG2t1YmUtY3NyLXNpZ25l
+      cl9AMTc5NzUxNDMxMDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKTd
+      RbkODjpz6rJ7CeeaIZttlsOjWgi3GMY1umeDLiY7QPTrQd3L3UDxtz3TW8XUVshc
+      6L2mZFGZq4vR5fE0a8vb6R/rs6JP/uiOL8Na02oPQzeDf0/NSzGU0WElLnAqa1wz
+      I2FEPPquDYZ5Wl7AHKPk1/i0PP9152+TuvVzDhFPJ5mBgQ0k2tLi1zv2FVw2novT
+      hpb0Ny/JaLs/NOanWrev9Vrf4SSkxqbiELc6CvKpKLXVm8eCF8f85kK9J+wvNUgD
+      xsNv09CvADlZvlbE2X/BRXBenSwwA3LZ952v4/Apr3RewM4P1Q37vztrKDPvKo2G
+      XRPE7Nbf94FDGWNoSgUCAwEAAaNjMGEwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB
+      /wQFMAMBAf8wHQYDVR0OBBYEFOwTQVhbmpt/zpOcl8xWIoXNop6wMB8GA1UdIwQY
+      MBaAFP79MB9KR6XN8lkpyLRIgJwptjpEMA0GCSqGSIb3DQEBCwUAA4IBAQA+74Jy
+      TLAPYHpLL3KTPblOOB2LOCXRPJ3bkgb678ghjGa0COa4G8AxlBonCDfyNy4RuLXf
+      wg9HRyuL7XHFFhm2GGm3Q0pymIQ1Y8aG5kzK0traG6REZRYy2wVv+b3pQJtipn4G
+      ER+vHNZUmnGc1saz/FvqhkQFqyEJZR93yhKLkT3/6yxBZnXIU3XGAyOno97lm0lY
+      v66Wfnbs8Vg4nQ/TMe6OTt0nNvlceqIrfSarvB4LIWFcg7XwdvfgTyALR6L3fSg9
+      YgxkF/IQh0XGuj7a0j6SG3o/YNyXq9yTxpuIBfCQuxhiISC1uUPTMBCgQUFAZJS/
+      T/XbkIDS605NMXne
+      -----END CERTIFICATE-----
+      -----BEGIN CERTIFICATE-----
+      MIIDhTCCAm2gAwIBAgIIa5OFhx6wgJ0wDQYJKoZIhvcNAQELBQAwUDFOMEwGA1UE
+      AwxFb3BlbnNoaWZ0LWt1YmUtYXBpc2VydmVyLW9wZXJhdG9yX25vZGUtc3lzdGVt
+      LWFkbWluLXNpZ25lckAxNzk3NTE0MzA3MB4XDTI2MTIxNzEzMzE0N1oXDTI5MTIx
+      NjEzMzE0OFowUDFOMEwGA1UEAwxFb3BlbnNoaWZ0LWt1YmUtYXBpc2VydmVyLW9w
+      ZXJhdG9yX25vZGUtc3lzdGVtLWFkbWluLXNpZ25lckAxNzk3NTE0MzA3MIIBIjAN
+      BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzfoCRPJhResapHeiaV3yv2bJm8sc
+      of1cc8Lxi5vmy9wZZN27mZIVOL2nnWdRDO4zeK6dt3VrW4SbcCrFGmB4aDsauIj7
+      FQA5XJVq7OPR+pcqBNhH9qkrcCLJgxyJCFumfr/lidlIwZpMsAM21jSIyIP53w88
+      Jpmb+8mKqVatxqxer1P2712PDzOC81IRL6uJsxvOgzh/qnM0zoHqnb/9AtjWAhvz
+      0ju8xhTY4PR4lrNxpZzM3iOPYTptorLA0hTcVdaNOe/9DJTt7rgF4UEfX1v/jspe
+      5rJq/qZeg3jSc/EGc//CoAphHTw4jxti3AEORmLzUAJtCgShVf5WqW6DSwIDAQAB
+      o2MwYTAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQU
+      PBBnKW1My4H43UjpccFj13kbkrswHwYDVR0jBBgwFoAUPBBnKW1My4H43UjpccFj
+      13kbkrswDQYJKoZIhvcNAQELBQADggEBAFrtdLqkS7wMsaCe+ZN/lwaQBsDseWxf
+      g4aeamuEA6XljxVvjRVQ4K0pxuapPh3XaMNSqNWGUih+IXQcgHdV95ZaDiXuEeAx
+      3XjpRVQEhnFOEpFM+st+0qPtyeiWzTr2SzWRjfSvrZGwPyC+yTBTNOpZJfCkLAL8
+      O0RUaUHi5aTFG4pFyM1PBTDl74ljRgGLeutE/JZj4IPWR2+j9HFST9lqiifE4lYM
+      wgtKl6dQUs7jqZmGIwOGZ35Et4pNQASO1wG86uFaqRm7w17oF4d5lA2zp9NeJ8cb
+      X573sHDn9COjBNRDfqx9z4nfQ/7I/cDjOaQsKhSAwlwjQ87OiRRRsa0=
+      -----END CERTIFICATE-----
+    requestheader-allowed-names: '["kube-apiserver-proxy","system:kube-apiserver-proxy","system:openshift-aggregator"]'
+    requestheader-client-ca-file: |
+      -----BEGIN CERTIFICATE-----
+      MIIDJDCCAgygAwIBAgIIF2B3H+w/wFMwDQYJKoZIhvcNAQELBQAwMDESMBAGA1UE
+      CxMJb3BlbnNoaWZ0MRowGAYDVQQDExFhZ2dyZWdhdG9yLXNpZ25lcjAeFw0yNjEy
+      MTcxMzE3MDNaFw0yNjEyMTgxMzE3MDNaMDAxEjAQBgNVBAsTCW9wZW5zaGlmdDEa
+      MBgGA1UEAxMRYWdncmVnYXRvci1zaWduZXIwggEiMA0GCSqGSIb3DQEBAQUAA4IB
+      DwAwggEKAoIBAQCwF1Nq0Do8+HAtIagVPw6X0i9SMglgqBWGHfHtofndTzXpCu+z
+      cc06rXBAm2b53AMVH4O7PoHXgXc7kCDSyLbf+qgBhQKVEs2awNGlvPnbEH2CHnvF
+      xFEt5RzImS3hvW6Bwiqw6XHikMIxa2ZglKjKyWNPRWRKCUJK+XMIINvwVVsOoNqW
+      dPRJiokcuuxkbVNOtHI3PpUyIlkxnniVPpzW/wxWqzOXzXKqh1g3MQiFN1jIhqnw
+      ALAab7MxD5qJDLogiiGeE8NgQc7L/iwPCS7lY0teozctcvyEeqMXtj4RMF40Y79A
+      eW1Kt+o4vs4O87EqVUAirFxX3cbpL0e8LjAHAgMBAAGjQjBAMA4GA1UdDwEB/wQE
+      AwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBSMTEZUNa5KsL8OoBA8hwei
+      qjdFbTANBgkqhkiG9w0BAQsFAAOCAQEAgdIBiNNfnBtupwsTYkSg6cXmOrjmzqoP
+      +d4YZ6jJ0d6mqpWapNfLSWgOyOmxhXk/OoFuDaLWTOh8z7d7qhAQQtSsEDBQEzF4
+      Q3SvHIBnx89krZJV5kVaLlwebEfyVKLWGpW7dZBXDlLrSr4ejviEIv3QzUZBcgrp
+      15k6sCQsRquRs2WeDB3/aJozM/OuftgAnfMwdM4ZUvdCWrI5EatoTWnuOfd0VeIu
+      0v+ydO1B/2V7pNre9wNcflO/tsKoICnwgGWr7ohZAqbRZ7ujmo6G60ElVeJ7Uqsq
+      +MzehGTW/9YiMptZUSis3qebw0NWZzhN1rELUxzZH/6ou41l1gSYmA==
+      -----END CERTIFICATE-----
+    requestheader-extra-headers-prefix: '["X-Remote-Extra-"]'
+    requestheader-group-headers: '["X-Remote-Group"]'
+    requestheader-username-headers: '["X-Remote-User"]'
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2026-12-17T13:26:48Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:data:
+          .: {}
+          f:client-ca-file: {}
+          f:requestheader-allowed-names: {}
+          f:requestheader-client-ca-file: {}
+          f:requestheader-extra-headers-prefix: {}
+          f:requestheader-group-headers: {}
+          f:requestheader-username-headers: {}
+      manager: kube-apiserver
+      operation: Update
+      time: "2026-12-17T13:37:21Z"
+    name: extension-apiserver-authentication
+    namespace: kube-system
+    resourceVersion: "14166"
+    uid: 1a4fb405-ce90-42b2-82df-d692798a98f7
+- apiVersion: v1
+  data:
+    since: "2026-12-17"
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2026-12-17T13:26:48Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:data:
+          .: {}
+          f:since: {}
+      manager: kube-apiserver
+      operation: Update
+      time: "2026-12-17T13:26:48Z"
+    name: kube-apiserver-legacy-service-account-token-tracking
+    namespace: kube-system
+    resourceVersion: "17"
+    uid: 4eb106a3-7ff5-4fdf-913f-9e2eed6b9b1e
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIDMjCCAhqgAwIBAgIIKoZovcUsJSYwDQYJKoZIhvcNAQELBQAwNzESMBAGA1UE
+      CxMJb3BlbnNoaWZ0MSEwHwYDVQQDExhrdWJlLWFwaXNlcnZlci1sYi1zaWduZXIw
+      HhcNMjYxMjE3MTMxNzAyWhcNMzYxMjE0MTMxNzAyWjA3MRIwEAYDVQQLEwlvcGVu
+      c2hpZnQxITAfBgNVBAMTGGt1YmUtYXBpc2VydmVyLWxiLXNpZ25lcjCCASIwDQYJ
+      KoZIhvcNAQEBBQADggEPADCCAQoCggEBALWbYSUmV9F1y+uTRt0C1YLvLAidFTCk
+      ioq/BjgnlnQUSP/JV3DYwslP9eZrtuOHH6lObttBrb/xTKFW9Wt3sb++w0bBP6il
+      w5YtHCB6UOz7dJo2+UQJ+hRpV18o9BGueMc7AdlTmgPvUseypaf0KKdZpnogBvvJ
+      ldH0bYy44rMH+JuaSDr7boISGqj6TiBaNgt1Vqw+dsmxUFbU1oGWE3YY14VDXMUJ
+      FDHzq9gD06FGVccxwSgbcNjwFhyFc2RPedD5FvR4X/DG6HU3A+puGiYgm4HJr7XS
+      bXuj++wJoUIP715DGzLUcOl6MZShLqvERAmI/NaosKJF3fVIOPae0T0CAwEAAaNC
+      MEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0OBBYEFOIW
+      02LfuHf7uIfvK36JCszODwivMA0GCSqGSIb3DQEBCwUAA4IBAQBmAGggyxQLZt/c
+      Vo55xciZjQHIcGeLhxkbcHncfNDJrdAtlzXTxLoS+N+Ya6JiJSUuDp7nkro2mN3X
+      liJnbYHoT6yha0wTpNsiIEtsFSaUl7ti9gsxhnnSfecNSALJiSX8tVi1pAgCy7pe
+      VY2IGraUFhm65fMF5oQcSeujEHRC5wxxTzWGPSuSoGBB8nTEmrADTbF2rrh2BwCd
+      8WOyEPcn/UDBOw6LcOXF+3aiS6yPaLQ1KOJM5ju2Sjb/UFi8Dz7l6adK6nyU6l3R
+      8jZm/v7lYEFLmFN5emNpgZwR+oKg2QMPPN6IGZzSNGtLCjnCxQYfTyU3f05sZOkr
+      xZAKrE8o
+      -----END CERTIFICATE-----
+      -----BEGIN CERTIFICATE-----
+      MIIDQDCCAiigAwIBAgIIcVhRLwyRq/MwDQYJKoZIhvcNAQELBQAwPjESMBAGA1UE
+      CxMJb3BlbnNoaWZ0MSgwJgYDVQQDEx9rdWJlLWFwaXNlcnZlci1sb2NhbGhvc3Qt
+      c2lnbmVyMB4XDTI2MTIxNzEzMTcwMloXDTM2MTIxNDEzMTcwMlowPjESMBAGA1UE
+      CxMJb3BlbnNoaWZ0MSgwJgYDVQQDEx9rdWJlLWFwaXNlcnZlci1sb2NhbGhvc3Qt
+      c2lnbmVyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtUjE6BDnsIIB
+      WwcZ+ktlsVpdMGllYy2HTmqjRLbVaSDq43tgMibWJx8T0Q43aomWXMZSJtvpaI/m
+      RbmSPYuqbnYaqSP3sWlT3WvQfWeBi7GXxyFvAZ63Jk5PGc4wc6G/Pb3ZywtcZmgr
+      0Mh0COta69uVHF0rheGX+/DFkgT+Jtyi1O4KtVitkNKPD4Xdj4KhCXCcGtG0ZwmC
+      8kzfI4ZqrfwCvXQL59/nlZNGfYobwhsYDFDD7ikgXIaX47soYE27JUv+3io5mRSx
+      jvk1h8E0Kl2nhsks5m1H2EyR+uTlpCqrq+CsnEH0PJfwHPaGc0GVEw/MMv7nvpnK
+      6jLP6KX+JQIDAQABo0IwQDAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB
+      /zAdBgNVHQ4EFgQUq4QejiZxgC5v12nxWFDGGb3WMnowDQYJKoZIhvcNAQELBQAD
+      ggEBAB2EdZMIfAXTG6ij52UUfJJYY+qTajYRS2MLLhAwjKidf1jBYZ1w8CkTaiSZ
+      CXp75GiYeOSqVGUg/QmujxaKiMEu4PCg17yASZGOAZiMu2iZ2y061PGzSzDt4GBO
+      vuGoXsNJU1UTyh4nrQ2lh9D9+prsiJsW5gw0TDyE1tJvq62Dhggzpl6P6T1s5+aW
+      kE0nWivPWq67/z7m/SKH32VrpFXbAm+uIcu2LJ4cq4iBvoz/3FV5fZBLPcAzwDPR
+      bHvNLdgJXDef5Cbad+V0syZtZ+N4PrDVlTOTElDCmp/3qzDe8b2h7PpWoYu3BjHA
+      2sR0IDA+7k56n5w3QQUUx+5HFDc=
+      -----END CERTIFICATE-----
+      -----BEGIN CERTIFICATE-----
+      MIIDTDCCAjSgAwIBAgIIQ0tqed8bTTowDQYJKoZIhvcNAQELBQAwRDESMBAGA1UE
+      CxMJb3BlbnNoaWZ0MS4wLAYDVQQDEyVrdWJlLWFwaXNlcnZlci1zZXJ2aWNlLW5l
+      dHdvcmstc2lnbmVyMB4XDTI2MTIxNzEzMTcwMloXDTM2MTIxNDEzMTcwMlowRDES
+      MBAGA1UECxMJb3BlbnNoaWZ0MS4wLAYDVQQDEyVrdWJlLWFwaXNlcnZlci1zZXJ2
+      aWNlLW5ldHdvcmstc2lnbmVyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC
+      AQEAmtwkUjAJ7f/hRVuwhD5UE/NIWKaGAHWefxcQfIOlME/q/te4SHSKz+mlIcSx
+      SmLBWKLb+M4E8k/5/212lk14sGhjTksqV1wcbTQViQZAXgyYw2Su4k8pegDXLCBa
+      mkOZFMA4iUGXJKbUmhLt9wtIUMHnD4ToUceNhSBRO/X6Jxa8KJWc/Y8QRbbpIij0
+      vcsgDNtpRTx39mxHlq4Jj8odquZuQMoWhJdbVLxswy2zR9TzSDoWWg9s3laxX1im
+      y83P9hf87wQvnTndIN2rj5HVw2E6JLIecSAatnQ/90sxS3qxOFqWJh6Y20CilXYx
+      gtiNe94W0h5i4XP75r9AWTl+SQIDAQABo0IwQDAOBgNVHQ8BAf8EBAMCAqQwDwYD
+      VR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQULEnoO4pneMZCbsp2oKc9WjWb3AMwDQYJ
+      KoZIhvcNAQELBQADggEBAJhhWjAKUd5aIqFLgGK4iItvmU438ThWtea+yIKYKJq/
+      TpA6k7AU77yD2oOommPRjUCptYecAPGa6Sir6AuoZzyGtavY+GVZuQG25/yQIfa8
+      fZg0MU9GqugZV/1hGyRzylo1qtMX/vlNVOWlEXE5nElg7lsdyI1YWwOjofPqN74n
+      nESOCT7xIuyvp6MmkNm21nCLm+DBznitXwa/9wgBNMrzQ6oocFCvjPzdQ+211exN
+      z/9lF3imSMWnV8wNFi+a2pPiXVNIfg04Gk76i0KyFSIyNShpXUXZjJZGiLKPl2E8
+      1/LwidoJDJeUDgYJyxNFGlhpaDu2P8/8GgJ3euaRlrc=
+      -----END CERTIFICATE-----
+      -----BEGIN CERTIFICATE-----
+      MIIDlzCCAn+gAwIBAgIIPo6leZLuR/IwDQYJKoZIhvcNAQELBQAwWTFXMFUGA1UE
+      AwxOb3BlbnNoaWZ0LWt1YmUtYXBpc2VydmVyLW9wZXJhdG9yX2xvY2FsaG9zdC1y
+      ZWNvdmVyeS1zZXJ2aW5nLXNpZ25lckAxNzk3NTE0MzA3MB4XDTI2MTIxNzEzMzE0
+      N1oXDTM2MTIxNDEzMzE0OFowWTFXMFUGA1UEAwxOb3BlbnNoaWZ0LWt1YmUtYXBp
+      c2VydmVyLW9wZXJhdG9yX2xvY2FsaG9zdC1yZWNvdmVyeS1zZXJ2aW5nLXNpZ25l
+      ckAxNzk3NTE0MzA3MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApCB6
+      bN1kJO2yfQduraU9PQr1aeu6bmpkT96LDovQ+NVzS0QqyLyZqGZ/NfTfTTPM0JkJ
+      3KVM6cuyeoAQQAD/IhJntOWacaq4Idf1QBHiE9Vf/ttbMCbTyWt3/Acm3OMEirNw
+      8eZcxUnenwLonLPkcv5kPnkg2AN+IexeSjJUEnnRdx29QkJyWKuv1cNMBQrmc0Nr
+      uzX4faYTIZY3FWF5V8g/WWvXg83/NfEH1HaE2Lt/E6rBETGT4tRINoVHtdg9Z8m5
+      lr+Xrx+8kZZL1V29frQM4lzj+Wso5VXVj4yDTnqzXb7/k1rgAGiijUtGZXmkUZNh
+      osWEJbeU2L5ebqvTCwIDAQABo2MwYTAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/
+      BAUwAwEB/zAdBgNVHQ4EFgQUginArEO7M0dy3+9IwLox6K+KmGYwHwYDVR0jBBgw
+      FoAUginArEO7M0dy3+9IwLox6K+KmGYwDQYJKoZIhvcNAQELBQADggEBAEVWioO4
+      l7mlRzpIqbDaEItNDGfddGPaUk7xdoa+wVG3TdLNuuf93QV+COjnQ1UsaKJG+E8C
+      C3PwBFQAAW1mrNWXNuC/0rHQjhrRslcHTiavwxS5MBNiri9AfypSHWNw0BRo6QE/
+      auqrku3TZvOXMIVj6W1vMkt2jmnXnxef20++nrdQMx227OAaptmmtoI2K436w0Ar
+      T0Q+SpUd0BWBk58efxsE+KK8g6lnmYTRolS5TJuhapoRGNe5qfw2HK8MhJQ7jRhS
+      sR8qFcNNd8sj32LlYiYsK5vNrSiexxXBGOIM95N9j3+gMASoSy/GH5c+c1x7XuzI
+      8ow8rmLHXfCzlYo=
+      -----END CERTIFICATE-----
+      -----BEGIN CERTIFICATE-----
+      MIIDmTCCAoGgAwIBAgIIJCWA3vT2/S0wDQYJKoZIhvcNAQELBQAwJjEkMCIGA1UE
+      AwwbaW5ncmVzcy1vcGVyYXRvckAxNzk3NTE0NDE5MB4XDTI2MTIxNzEzMzM0MFoX
+      DTI4MTIxNjEzMzM0MVowPDE6MDgGA1UEAwwxKi5hcHBzLmNpLWxuLXZ2eXh3cjIt
+      NzZlZjguYXdzLTQuY2kub3BlbnNoaWZ0Lm9yZzCCASIwDQYJKoZIhvcNAQEBBQAD
+      ggEPADCCAQoCggEBAMZ/aqs8uQYkDjyMKOX84m7VnLAYBWOUcA/MiYbY6QEqIb0L
+      FuuzHUCBEKsXkVyRW+V1YCEKy1s3ewJ//Hu5RWpQ4bJMoJ0ZscNcHB9K6V0ErMBM
+      Ty4CvIA1ByzsRDwRjYOcl/GWj+UZnWlDhVs9qtE4ZXzUL97nwwJASDcPgBEFef4r
+      AcRJAtVIamXGPvt8rm4IWkuGoBZXyHbAqodSDfc2LJjyFZ/XbO6+ZZCbrTCsozvD
+      Gi5ICDZ3aCRUIcPoLmp319y+aRTDMuKI6sTwyiVtw4wPRCmaLIf1+ABGopTJHTnd
+      zE23fXxRptGHzXsTULjXZIULSseth1kjSvi3UkkCAwEAAaOBtDCBsTAOBgNVHQ8B
+      Af8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNV
+      HQ4EFgQUjXmeOgHFvaBfTlllpz5KJ0uSQJcwHwYDVR0jBBgwFoAUzkr2eGdaHMB2
+      EsOMVeZof/UGfYkwPAYDVR0RBDUwM4IxKi5hcHBzLmNpLWxuLXZ2eXh3cjItNzZl
+      ZjguYXdzLTQuY2kub3BlbnNoaWZ0Lm9yZzANBgkqhkiG9w0BAQsFAAOCAQEAcmlc
+      CEXj82ixHpNA9ciI60yr1uNPvHi6szKZVlIaUhvudlZC1YCqPvyItqJdH443Jkaw
+      KoNrV/dfjZi1vZHrmfAOnrKHONA6BuaKRTYQj2AqSSICspaCkiDnmzCtApiJqwup
+      l+/1IgE9MDnl0JyDkhnBkc9n6qlDODOAGs7AA4PZoKwplHgabi/42NwIjOv7tQBs
+      p8RbzueGCHa17fttEPiGXYqAkKJwh7v8xSJLBcrGFLwiep+iuEUyXdfuR8aa6boR
+      ZJGT3WB7FHWkaURZ8Aw78PcE/qleWlqzgGljEQ/fggnBJKd5yrIBYDSQTg5Tu4CZ
+      pVLmHqCIFEu2pLAWDA==
+      -----END CERTIFICATE-----
+      -----BEGIN CERTIFICATE-----
+      MIIDDDCCAfSgAwIBAgIBATANBgkqhkiG9w0BAQsFADAmMSQwIgYDVQQDDBtpbmdy
+      ZXNzLW9wZXJhdG9yQDE3OTc1MTQ0MTkwHhcNMjYxMjE3MTMzMzM4WhcNMjgxMjE2
+      MTMzMzM5WjAmMSQwIgYDVQQDDBtpbmdyZXNzLW9wZXJhdG9yQDE3OTc1MTQ0MTkw
+      ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDHqrEt5vhERue6r+8mPdQ4
+      jTRAAMrkaw4OPa0VHW2VwSsTXdUmcqYVPK90RRKwBkYykk9oqqejB2Gp73dVCd1Z
+      yxI1jztbDD5MwnvOGqLPPjfrsgmUHS/CpdEvEN/K9gHaaEfmpaESEMfv1wLGSSoR
+      whgCKr2/VgZZLUVAs32N1F5izejc7Pa3EZNT+5GOCzlWCbpdF9L5manUWtC45YUf
+      BMja2WEQ9LRGap0HnhD93d5dL3LMxfOjgkDNo0DlNB0AFY4olNy1bY2f71xQrhas
+      M70Dz+NknfC/J29RelwA/5T9FEPng6anCHBdjbo3UgZI3lidCNV1SyEcOmKoEFMb
+      AgMBAAGjRTBDMA4GA1UdDwEB/wQEAwICpDASBgNVHRMBAf8ECDAGAQH/AgEAMB0G
+      A1UdDgQWBBTOSvZ4Z1ocwHYSw4xV5mh/9QZ9iTANBgkqhkiG9w0BAQsFAAOCAQEA
+      M22YEPJ7kc5Zqq6L80kES2wfYjtRKbPF3wO7b7348JQO10KYmoUGmmPeLVqbn2my
+      FJ8Z5OHJuDNRjk0MEGM5R3QAG7Pi7KcgXkKKcGD1S2GEhpSnEU021cuCMyfh8VFA
+      lTxMo1JX/TDIzoYuBXW6PlQKO4WB3YQTgVMdUa9CtPIQuE1rsH0neQ67ShjSVXvC
+      5AmtWtSdrXq5fb9kR/5UzuSHGlVkNU02mShph7uHTnBi9ziP/44CnR9JIiNuJR1+
+      2jWfnLEIu6HUKfL5rtNo9j60b6JxTTEeSSYU4ZLZqQecA1yRwgEPIw2hgoPuW5cW
+      /jo9CXkLUreYfBVlafnEaQ==
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2026-12-17T13:27:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:data:
+          .: {}
+          f:ca.crt: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:kubernetes.io/description: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:44:24Z"
+    name: kube-root-ca.crt
+    namespace: kube-system
+    resourceVersion: "20466"
+    uid: 99254219-d7c8-4544-a4e7-16c62d7b0986
+- apiVersion: v1
+  data:
+    service-ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIDUTCCAjmgAwIBAgIIO9MVnmbEyOwwDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UE
+      Awwrb3BlbnNoaWZ0LXNlcnZpY2Utc2VydmluZy1zaWduZXJAMTc5NzUxNDMwODAe
+      Fw0yNjEyMTcxMzMxNDdaFw0yOTAyMTQxMzMxNDhaMDYxNDAyBgNVBAMMK29wZW5z
+      aGlmdC1zZXJ2aWNlLXNlcnZpbmctc2lnbmVyQDE3OTc1MTQzMDgwggEiMA0GCSqG
+      SIb3DQEBAQUAA4IBDwAwggEKAoIBAQDOdIc0PuWo1HRaHYukZd67Ozghi/LiAdvM
+      iXehSQyR0L9xCWhKtj5l/saek3Ij8HG2j7VZ/WaMqCjEri8e1BlL+Emua/RLH5Zz
+      H9COg85YYog9hMvMRsPkwL+wq/E9ztC9Mi+ab7TbU9pRZmDEpnkJgdsKMlTTB96d
+      CowwTUF5p7xC2qYuuMxYE2GpdDYehqxOX2eanfihbc3dthxmogpIluL52Avt400M
+      FoBrH9B2wPfpTr18Rn1wSRfPsYJwPqgtbeOhz4XEWW+WUQ7G9T2hbka1M+2AsGZr
+      WevpaIugUf+/3m7js6xxTWvavirfS98FJSAQ6SD+/5fQ2b95hNvrAgMBAAGjYzBh
+      MA4GA1UdDwEB/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBQUsz1z
+      bST/KMu3ppHnVxKeZk5hdjAfBgNVHSMEGDAWgBQUsz1zbST/KMu3ppHnVxKeZk5h
+      djANBgkqhkiG9w0BAQsFAAOCAQEApNy8kAvzb9UsWRUQVavjT1PZti0Y9AI1rYRs
+      2HsZw0d8bRmXku9C5eUnyvU5bubyvCoEvx3hmbrb/nzv/Mnd1IbKEw7YWWwpUpvN
+      TmE9fmofbGtjLpaNUgKm1kF8cZNt0lsL3DAZap17317+W/Y5YHi+w9f06gg1ti3f
+      4AHqCC3p9O8RPlPxZHogzKVTDdw/JJx1z5Yrz3u1fZkxHjP6PFpjWD9gFfpIonnM
+      1ghjOlNebe5ZPfD6REHHHKypY2khUDLAz8dcS/FcjYmyIVjH7APBbFtCIWDyRv5w
+      Fvo9cZrkH5mlG3l1GGwje7CaODy6CoE2Rw80iHdM8PegcNmE4w==
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      service.beta.openshift.io/inject-cabundle: "true"
+    creationTimestamp: "2026-12-17T13:27:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:data: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:service.beta.openshift.io/inject-cabundle: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:27:23Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:data:
+          f:service-ca.crt: {}
+      manager: service-ca-operator
+      operation: Update
+      time: "2026-12-17T13:31:54Z"
+    name: openshift-service-ca.crt
+    namespace: kube-system
+    resourceVersion: "6084"
+    uid: d3102939-4f09-47a8-bf23-1a6674f36ea1
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIDEDCCAfigAwIBAgIIIbidwcrY2lMwDQYJKoZIhvcNAQELBQAwJjESMBAGA1UE
+      CxMJb3BlbnNoaWZ0MRAwDgYDVQQDEwdyb290LWNhMB4XDTI2MTIxNzEzMTY1NFoX
+      DTM2MTIxNDEzMTY1NFowJjESMBAGA1UECxMJb3BlbnNoaWZ0MRAwDgYDVQQDEwdy
+      b290LWNhMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzUxGaExFFxUn
+      O2nv38JokOigq7BKYmLgyA0NE6oYg+BAZrA0UjCmQZAnWWlXbiOn53TY+IYTg9nC
+      se1BvwjiagrTQ4LkkAUO13wl/M2fzRKauN1lT4rk7pcyTh83ctXXyIxt2EvO8j9O
+      oFyKqAQVvHB7I2VjBTBy0c5OvMCjx9mojWgwyJAvnPgJbyxn1iyGKn28HHNn049G
+      yBdmTbTwaWZm3nPGMJLYSPkTXyJAxaO25FflCiassJH3xjXfWNsnKuBbdjBE61Ne
+      93JROg5az6ITv5otc0bTDYl7eix0vf/mvWMgUqwZhOp3ar4Jd09yJMiShULYd5aU
+      Jlk6DjnDswIDAQABo0IwQDAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB
+      /zAdBgNVHQ4EFgQUqDu+6ge0zgviZo6x81H23lP7PoswDQYJKoZIhvcNAQELBQAD
+      ggEBAK/0WOLCuZ/M+ZKZulX03IQhTqd5AlJLONsnyta7eUtgPP79A7uCWmWWNTZH
+      QVploLk3yWT8/4ZFL+YGgmRRWLWHb+mWuDzcepqTRiPEtoLvOFMqvtKBHE+FSAWH
+      qhAUb98pCmDPwc9MoUbTT2cYyuxpc1SG7z2+EEK9zVhweyL/5tFWNU8vI2C9lktG
+      lE8nk0aeo2rsFrn2p9K3JiNOrD3UILpoTt1jmSfWvENv8XXUeoi1+mVn8vy0QJ+B
+      4xUV7MEOJs/DYuUpIaSUnwS2KouSeryaj7FftHQu2qIPs03Pej5zDEUhrhsAeqhT
+      icticNH9KnxS3VdbLt43MLu/t8Y=
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2026-12-17T13:27:53Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:data:
+          .: {}
+          f:ca.crt: {}
+      manager: cluster-bootstrap
+      operation: Update
+      time: "2026-12-17T13:27:53Z"
+    name: root-ca
+    namespace: kube-system
+    resourceVersion: "620"
+    uid: a4f02138-c0a2-43ba-9d11-753c9da4c498
+kind: ConfigMapList
+metadata:
+  resourceVersion: "42286"

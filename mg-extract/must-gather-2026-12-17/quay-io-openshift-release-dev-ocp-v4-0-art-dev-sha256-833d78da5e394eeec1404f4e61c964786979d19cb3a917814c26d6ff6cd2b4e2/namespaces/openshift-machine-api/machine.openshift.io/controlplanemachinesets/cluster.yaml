@@ -1,0 +1,273 @@
+---
+apiVersion: machine.openshift.io/v1
+kind: ControlPlaneMachineSet
+metadata:
+  creationTimestamp: "2026-12-17T13:29:15Z"
+  finalizers:
+  - controlplanemachineset.machine.openshift.io
+  generation: 1
+  labels:
+    machine.openshift.io/cluster-api-cluster: ci-ln-vvyxwr2-76ef8-hszvl
+  managedFields:
+  - apiVersion: machine.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          .: {}
+          f:machine.openshift.io/cluster-api-cluster: {}
+      f:spec:
+        .: {}
+        f:replicas: {}
+        f:selector: {}
+        f:state: {}
+        f:strategy:
+          .: {}
+          f:type: {}
+        f:template:
+          .: {}
+          f:machineType: {}
+          f:machines_v1beta1_machine_openshift_io:
+            .: {}
+            f:failureDomains:
+              .: {}
+              f:aws: {}
+              f:platform: {}
+            f:metadata:
+              .: {}
+              f:labels:
+                .: {}
+                f:machine.openshift.io/cluster-api-cluster: {}
+                f:machine.openshift.io/cluster-api-machine-role: {}
+                f:machine.openshift.io/cluster-api-machine-type: {}
+            f:spec:
+              .: {}
+              f:lifecycleHooks: {}
+              f:metadata: {}
+              f:providerSpec:
+                .: {}
+                f:value:
+                  .: {}
+                  f:ami:
+                    .: {}
+                    f:id: {}
+                  f:apiVersion: {}
+                  f:blockDevices: {}
+                  f:capacityReservationId: {}
+                  f:credentialsSecret:
+                    .: {}
+                    f:name: {}
+                  f:deviceIndex: {}
+                  f:iamInstanceProfile:
+                    .: {}
+                    f:id: {}
+                  f:instanceType: {}
+                  f:kind: {}
+                  f:loadBalancers: {}
+                  f:metadata: {}
+                  f:metadataServiceOptions: {}
+                  f:placement:
+                    .: {}
+                    f:region: {}
+                  f:securityGroups: {}
+                  f:subnet: {}
+                  f:tags: {}
+                  f:userDataSecret:
+                    .: {}
+                    f:name: {}
+    manager: cluster-bootstrap
+    operation: Update
+    time: "2026-12-17T13:29:15Z"
+  - apiVersion: machine.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status: {}
+    manager: cluster-bootstrap
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:29:15Z"
+  - apiVersion: machine.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:finalizers:
+          .: {}
+          v:"controlplanemachineset.machine.openshift.io": {}
+    manager: manager
+    operation: Update
+    time: "2026-12-17T13:33:37Z"
+  - apiVersion: machine.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          .: {}
+          k:{"type":"Available"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:observedGeneration: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:observedGeneration: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Error"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:observedGeneration: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Progressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:observedGeneration: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+        f:observedGeneration: {}
+        f:readyReplicas: {}
+        f:replicas: {}
+        f:updatedReplicas: {}
+    manager: manager
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:37:13Z"
+  name: cluster
+  namespace: openshift-machine-api
+  resourceVersion: "14052"
+  uid: e6274680-cc7e-4155-9b06-ed62dd7e3641
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      machine.openshift.io/cluster-api-cluster: ci-ln-vvyxwr2-76ef8-hszvl
+      machine.openshift.io/cluster-api-machine-role: master
+      machine.openshift.io/cluster-api-machine-type: master
+  state: Active
+  strategy:
+    type: RollingUpdate
+  template:
+    machineType: machines_v1beta1_machine_openshift_io
+    machines_v1beta1_machine_openshift_io:
+      failureDomains:
+        aws:
+        - placement:
+            availabilityZone: us-west-1a
+          subnet:
+            filters:
+            - name: tag:Name
+              values:
+              - ci-ln-vvyxwr2-76ef8-hszvl-subnet-private-us-west-1a
+            type: Filters
+        - placement:
+            availabilityZone: us-west-1c
+          subnet:
+            filters:
+            - name: tag:Name
+              values:
+              - ci-ln-vvyxwr2-76ef8-hszvl-subnet-private-us-west-1c
+            type: Filters
+        platform: AWS
+      metadata:
+        labels:
+          machine.openshift.io/cluster-api-cluster: ci-ln-vvyxwr2-76ef8-hszvl
+          machine.openshift.io/cluster-api-machine-role: master
+          machine.openshift.io/cluster-api-machine-type: master
+      spec:
+        lifecycleHooks: {}
+        metadata: {}
+        providerSpec:
+          value:
+            ami:
+              id: ami-09f72239ee85165c7
+            apiVersion: machine.openshift.io/v1beta1
+            blockDevices:
+            - ebs:
+                encrypted: true
+                iops: 0
+                kmsKey:
+                  arn: ""
+                volumeSize: 120
+                volumeType: gp3
+            capacityReservationId: ""
+            credentialsSecret:
+              name: aws-cloud-credentials
+            deviceIndex: 0
+            iamInstanceProfile:
+              id: ci-ln-vvyxwr2-76ef8-hszvl-master-profile
+            instanceType: m6a.xlarge
+            kind: AWSMachineProviderConfig
+            loadBalancers:
+            - name: ci-ln-vvyxwr2-76ef8-hszvl-int
+              type: network
+            - name: ci-ln-vvyxwr2-76ef8-hszvl-ext
+              type: network
+            metadata: {}
+            metadataServiceOptions: {}
+            placement:
+              region: us-west-1
+            securityGroups:
+            - filters:
+              - name: tag:Name
+                values:
+                - ci-ln-vvyxwr2-76ef8-hszvl-node
+            - filters:
+              - name: tag:Name
+                values:
+                - ci-ln-vvyxwr2-76ef8-hszvl-lb
+            - filters:
+              - name: tag:Name
+                values:
+                - ci-ln-vvyxwr2-76ef8-hszvl-controlplane
+            subnet: {}
+            tags:
+            - name: kubernetes.io/cluster/ci-ln-vvyxwr2-76ef8-hszvl
+              value: owned
+            - name: ci-nat-replace
+              value: "true"
+            - name: clusterName
+              value: ci-ln-vvyxwr2-76ef8
+            - name: expirationDate
+              value: 2026-12-17T21:11+00:00
+            userDataSecret:
+              name: master-user-data
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:33:37Z"
+    message: ""
+    observedGeneration: 1
+    reason: AsExpected
+    status: "False"
+    type: Error
+  - lastTransitionTime: "2026-12-17T13:37:13Z"
+    message: ""
+    observedGeneration: 1
+    reason: AllReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-12-17T13:35:42Z"
+    message: ""
+    observedGeneration: 1
+    reason: AsExpected
+    status: "False"
+    type: Degraded
+  - lastTransitionTime: "2026-12-17T13:37:13Z"
+    message: ""
+    observedGeneration: 1
+    reason: AllReplicasUpdated
+    status: "False"
+    type: Progressing
+  observedGeneration: 1
+  readyReplicas: 3
+  replicas: 3
+  updatedReplicas: 3

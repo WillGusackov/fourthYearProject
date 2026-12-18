@@ -1,0 +1,335 @@
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  annotations:
+    openshift.io/display-name: MariaDB
+    openshift.io/image.dockerRepositoryCheck: "2026-12-17T13:46:35Z"
+    samples.operator.openshift.io/version: 4.21.42
+  creationTimestamp: "2026-12-17T13:46:32Z"
+  generation: 2
+  labels:
+    samples.operator.openshift.io/managed: "true"
+  managedFields:
+  - apiVersion: image.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/display-name: {}
+          f:samples.operator.openshift.io/version: {}
+        f:labels:
+          .: {}
+          f:samples.operator.openshift.io/managed: {}
+      f:spec:
+        f:tags:
+          .: {}
+          k:{"name":"10.3"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"10.3-el7"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"10.3-el8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"10.5-el7"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"10.5-el8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"10.5-el9"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"latest"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:tags: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+    manager: cluster-samples-operator
+    operation: Update
+    time: "2026-12-17T13:46:32Z"
+  name: mariadb
+  namespace: openshift
+  resourceVersion: "22894"
+  uid: a53ce6fb-7080-4432-9284-be5ac1932926
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+  - annotations:
+      description: Provides a MariaDB 10.3 database on RHEL 7. For more information
+        about using this database image, including OpenShift considerations, see https://github.com/sclorg/mariadb-container/tree/master/10.3/README.md.
+      iconClass: icon-mariadb
+      openshift.io/display-name: MariaDB 10.3
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: database,mariadb,hidden
+      version: "10.3"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/rhscl/mariadb-103-rhel7:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: "10.3"
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Provides a MariaDB 10.3 database on RHEL 7. For more information
+        about using this database image, including OpenShift considerations, see https://github.com/sclorg/mariadb-container/tree/master/10.3/README.md.
+      iconClass: icon-mariadb
+      openshift.io/display-name: MariaDB 10.3 (RHEL 7)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: database,mariadb
+      version: "10.3"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/rhscl/mariadb-103-rhel7:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 10.3-el7
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Provides a MariaDB 10.3 database on RHEL 8. For more information
+        about using this database image, including OpenShift considerations, see https://github.com/sclorg/mariadb-container/tree/master/10.3/README.md.
+      iconClass: icon-mariadb
+      openshift.io/display-name: MariaDB 10.3 (RHEL 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: database,mariadb
+      version: "10.3"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/rhel8/mariadb-103:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 10.3-el8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Provides a MariaDB 10.5 database on RHEL 7. For more information
+        about using this database image, including OpenShift considerations, see https://github.com/sclorg/mariadb-container/tree/master/10.5/README.md.
+      iconClass: icon-mariadb
+      openshift.io/display-name: MariaDB 10.5 (RHEL 7)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: database,mariadb
+      version: "10.5"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/rhscl/mariadb-105-rhel7:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 10.5-el7
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Provides a MariaDB 10.5 database on RHEL 8. For more information
+        about using this database image, including OpenShift considerations, see https://github.com/sclorg/mariadb-container/tree/master/10.5/README.md.
+      iconClass: icon-mariadb
+      openshift.io/display-name: MariaDB 10.5 (RHEL 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: database,mariadb
+      version: "10.5"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/rhel8/mariadb-105:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 10.5-el8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Provides a MariaDB 10.5 database on RHEL 9. For more information
+        about using this database image, including OpenShift considerations, see https://github.com/sclorg/mariadb-container/tree/master/10.5/README.md.
+      iconClass: icon-mariadb
+      openshift.io/display-name: MariaDB 10.5 (RHEL 9)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: database,mariadb
+      version: "10.5"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/rhel9/mariadb-105:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 10.5-el9
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: |-
+        Provides a MariaDB database on RHEL. For more information about using this database image, including OpenShift considerations, see https://github.com/sclorg/mariadb-container/tree/master/10.5/README.md.
+
+        WARNING: By selecting this tag, your application will automatically update to use the latest version of MariaDB available on OpenShift, including major version updates.
+      iconClass: icon-mariadb
+      openshift.io/display-name: MariaDB (Latest)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      tags: database,mariadb
+    from:
+      kind: ImageStreamTag
+      name: 10.5-el8
+    generation: 1
+    importPolicy:
+      importMode: Legacy
+    name: latest
+    referencePolicy:
+      type: Local
+status:
+  dockerImageRepository: image-registry.openshift-image-registry.svc:5000/openshift/mariadb
+  tags:
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/rhscl/mariadb-103-rhel7@sha256:eaaf8ab6d318d72cc4e465609b213f4d9d9171f222f59ae012fa5b96fb3e4ea9
+      generation: 2
+      image: sha256:eaaf8ab6d318d72cc4e465609b213f4d9d9171f222f59ae012fa5b96fb3e4ea9
+    tag: "10.3"
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/rhscl/mariadb-103-rhel7@sha256:eaaf8ab6d318d72cc4e465609b213f4d9d9171f222f59ae012fa5b96fb3e4ea9
+      generation: 2
+      image: sha256:eaaf8ab6d318d72cc4e465609b213f4d9d9171f222f59ae012fa5b96fb3e4ea9
+    tag: 10.3-el7
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/rhel8/mariadb-103@sha256:b2ffe47eb9621452c4f52adfcccee796cf8f2c5433538a8dd56e9cbe503376d3
+      generation: 2
+      image: sha256:b2ffe47eb9621452c4f52adfcccee796cf8f2c5433538a8dd56e9cbe503376d3
+    tag: 10.3-el8
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/rhscl/mariadb-105-rhel7@sha256:146789aaa36b11c2194c3a1cd1bbc9d56016a67cf2791401b59c339983dd2a5e
+      generation: 2
+      image: sha256:146789aaa36b11c2194c3a1cd1bbc9d56016a67cf2791401b59c339983dd2a5e
+    tag: 10.5-el7
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/rhel8/mariadb-105@sha256:3793c2f7478a2bddff245e083af54f293a1a58be57c50b77c06e183fb5386107
+      generation: 2
+      image: sha256:3793c2f7478a2bddff245e083af54f293a1a58be57c50b77c06e183fb5386107
+    tag: 10.5-el8
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/rhel9/mariadb-105@sha256:0ac6c13ab6c5730455e7bc0429d49a44337a0f9abf64c4bf27c33d8e01a0da51
+      generation: 2
+      image: sha256:0ac6c13ab6c5730455e7bc0429d49a44337a0f9abf64c4bf27c33d8e01a0da51
+    tag: 10.5-el9
+  - items:
+    - created: "2026-12-17T13:46:35Z"
+      dockerImageReference: registry.redhat.io/rhel8/mariadb-105@sha256:3793c2f7478a2bddff245e083af54f293a1a58be57c50b77c06e183fb5386107
+      generation: 2
+      image: sha256:3793c2f7478a2bddff245e083af54f293a1a58be57c50b77c06e183fb5386107
+    tag: latest

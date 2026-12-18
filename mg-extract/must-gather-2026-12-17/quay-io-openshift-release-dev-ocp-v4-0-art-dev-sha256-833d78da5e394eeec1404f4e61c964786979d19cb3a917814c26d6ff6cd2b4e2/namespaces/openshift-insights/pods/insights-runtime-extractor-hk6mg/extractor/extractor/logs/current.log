@@ -1,0 +1,52 @@
+2026-12-17T13:38:30.129222361Z [2026-12-17T13:38:30Z INFO  extractor_server] Gather runtime information from containers on OpenShift
+2026-12-17T13:38:30.129337554Z [2026-12-17T13:38:30Z INFO  insights_runtime_extractor::insights_runtime_extractor::perms] 🔏  Checking permissions required to scan the containers and their processes
+2026-12-17T13:38:30.129434666Z [2026-12-17T13:38:30Z INFO  extractor_server] Configuration:
+2026-12-17T13:38:30.129434666Z     ----
+2026-12-17T13:38:30.129434666Z     # Configuration file for the insights-runtime-extractor
+2026-12-17T13:38:30.129434666Z     
+2026-12-17T13:38:30.129434666Z     [[fingerprints.version-executables]]
+2026-12-17T13:38:30.129434666Z     process-names = ["node", "MainThread"]
+2026-12-17T13:38:30.129434666Z     runtime-kind-name = "Node.js"
+2026-12-17T13:38:30.129434666Z     
+2026-12-17T13:38:30.129434666Z     [[fingerprints.version-executables]]
+2026-12-17T13:38:30.129434666Z     process-names = ["python", "python3"]
+2026-12-17T13:38:30.129434666Z     runtime-kind-name = "Python"
+2026-12-17T13:38:30.129434666Z     
+2026-12-17T13:38:30.129434666Z     [[fingerprints.java]]
+2026-12-17T13:38:30.129434666Z     runtime-name = "Quarkus"
+2026-12-17T13:38:30.129434666Z     main-class = "io.quarkus.bootstrap.runner.QuarkusEntryPoint"
+2026-12-17T13:38:30.129434666Z     main-jar = "io.quarkus.quarkus-core"
+2026-12-17T13:38:30.129434666Z     read-manifest-of-executable-jar = false
+2026-12-17T13:38:30.129434666Z     jar-version-manifest-entry = "Implementation-Version"
+2026-12-17T13:38:30.129434666Z     
+2026-12-17T13:38:30.129434666Z     [[fingerprints.java]]
+2026-12-17T13:38:30.129434666Z     runtime-name = "Spring Boot"
+2026-12-17T13:38:30.129434666Z     main-class = "org.springframework.boot.loader.JarLauncher"
+2026-12-17T13:38:30.129434666Z     read-manifest-of-executable-jar = true
+2026-12-17T13:38:30.129434666Z     jar-version-manifest-entry = "Spring-Boot-Version"
+2026-12-17T13:38:30.129434666Z     
+2026-12-17T13:38:30.129434666Z     [[fingerprints.java]]
+2026-12-17T13:38:30.129434666Z     runtime-name = "Spring Boot"
+2026-12-17T13:38:30.129434666Z     main-class = "org.springframework.boot.loader.launch.JarLauncher"
+2026-12-17T13:38:30.129434666Z     read-manifest-of-executable-jar = true
+2026-12-17T13:38:30.129434666Z     jar-version-manifest-entry = "Spring-Boot-Version"
+2026-12-17T13:38:30.129434666Z     
+2026-12-17T13:38:30.129434666Z     [[fingerprints.java]]
+2026-12-17T13:38:30.129434666Z     runtime-name = "Spring Boot"
+2026-12-17T13:38:30.129434666Z     main-class = "org.springframework.boot.loader.launch.WarLauncher"
+2026-12-17T13:38:30.129434666Z     read-manifest-of-executable-jar = true
+2026-12-17T13:38:30.129434666Z     jar-version-manifest-entry = "Spring-Boot-Version"
+2026-12-17T13:38:30.129434666Z     
+2026-12-17T13:38:30.129434666Z     [[fingerprints.java]]
+2026-12-17T13:38:30.129434666Z     runtime-name = "Apache Tomcat"
+2026-12-17T13:38:30.129434666Z     main-class = "org.apache.catalina.startup.Bootstrap"
+2026-12-17T13:38:30.129434666Z     main-jar = "bootstrap.jar"
+2026-12-17T13:38:30.129434666Z     read-manifest-of-executable-jar = true
+2026-12-17T13:38:30.129434666Z     jar-version-manifest-entry = "Implementation-Version"
+2026-12-17T13:38:30.129434666Z     
+2026-12-17T13:38:30.129434666Z     ----
+2026-12-17T13:38:30.129754025Z [2026-12-17T13:38:30Z INFO  extractor_server] Listening on 127.0.0.1:3000
+2026-12-17T13:50:30.282612667Z [2026-12-17T13:50:30Z INFO  extractor_server] Triggering new runtime info extraction
+2026-12-17T13:50:33.429324776Z [2026-12-17T13:50:33Z INFO  extractor_server] Info extracted in 3s, stored at data/out-283694505
+2026-12-17T13:50:33.429324776Z     
+2026-12-17T13:50:33.429324776Z     

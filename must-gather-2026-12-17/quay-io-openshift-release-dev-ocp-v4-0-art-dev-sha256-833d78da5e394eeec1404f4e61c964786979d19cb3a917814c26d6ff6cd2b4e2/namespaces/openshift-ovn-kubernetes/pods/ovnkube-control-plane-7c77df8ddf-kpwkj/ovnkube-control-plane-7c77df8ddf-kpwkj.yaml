@@ -1,0 +1,606 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    networkoperator.openshift.io/cluster-network-cidr: 10.128.0.0/14
+    networkoperator.openshift.io/hybrid-overlay-status: disabled
+    networkoperator.openshift.io/ip-family-mode: single-stack
+  creationTimestamp: "2026-12-17T13:30:39Z"
+  generateName: ovnkube-control-plane-7c77df8ddf-
+  generation: 1
+  labels:
+    app: ovnkube-control-plane
+    component: network
+    kubernetes.io/os: linux
+    openshift.io/component: network
+    pod-template-hash: 7c77df8ddf
+    type: infra
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:networkoperator.openshift.io/cluster-network-cidr: {}
+          f:networkoperator.openshift.io/hybrid-overlay-status: {}
+          f:networkoperator.openshift.io/ip-family-mode: {}
+          f:target.workload.openshift.io/management: {}
+        f:generateName: {}
+        f:labels:
+          .: {}
+          f:app: {}
+          f:component: {}
+          f:kubernetes.io/os: {}
+          f:openshift.io/component: {}
+          f:pod-template-hash: {}
+          f:type: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"c5489978-2ba5-492e-8be4-9c686474e02c"}: {}
+      f:spec:
+        f:containers:
+          k:{"name":"kube-rbac-proxy"}:
+            .: {}
+            f:command: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:ports:
+              .: {}
+              k:{"containerPort":9108,"protocol":"TCP"}:
+                .: {}
+                f:containerPort: {}
+                f:hostPort: {}
+                f:name: {}
+                f:protocol: {}
+            f:resources:
+              .: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/etc/pki/tls/metrics-cert"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+                f:readOnly: {}
+          k:{"name":"ovnkube-cluster-manager"}:
+            .: {}
+            f:command: {}
+            f:env:
+              .: {}
+              k:{"name":"K8S_NODE"}:
+                .: {}
+                f:name: {}
+                f:valueFrom:
+                  .: {}
+                  f:fieldRef: {}
+              k:{"name":"OVN_KUBE_LOG_LEVEL"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"POD_NAME"}:
+                .: {}
+                f:name: {}
+                f:valueFrom:
+                  .: {}
+                  f:fieldRef: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:ports:
+              .: {}
+              k:{"containerPort":29108,"protocol":"TCP"}:
+                .: {}
+                f:containerPort: {}
+                f:hostPort: {}
+                f:name: {}
+                f:protocol: {}
+            f:resources:
+              .: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/env"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/run/ovnkube-config/"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+        f:dnsPolicy: {}
+        f:enableServiceLinks: {}
+        f:hostNetwork: {}
+        f:nodeSelector: {}
+        f:priorityClassName: {}
+        f:restartPolicy: {}
+        f:schedulerName: {}
+        f:securityContext: {}
+        f:serviceAccount: {}
+        f:serviceAccountName: {}
+        f:terminationGracePeriodSeconds: {}
+        f:tolerations: {}
+        f:volumes:
+          .: {}
+          k:{"name":"env-overrides"}:
+            .: {}
+            f:configMap:
+              .: {}
+              f:defaultMode: {}
+              f:name: {}
+              f:optional: {}
+            f:name: {}
+          k:{"name":"ovn-control-plane-metrics-cert"}:
+            .: {}
+            f:name: {}
+            f:secret:
+              .: {}
+              f:defaultMode: {}
+              f:optional: {}
+              f:secretName: {}
+          k:{"name":"ovnkube-config"}:
+            .: {}
+            f:configMap:
+              .: {}
+              f:defaultMode: {}
+              f:name: {}
+            f:name: {}
+    manager: kube-controller-manager
+    operation: Update
+    time: "2026-12-17T13:30:39Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ContainersReady"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Initialized"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodReadyToStartContainers"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodScheduled"}:
+            f:observedGeneration: {}
+          k:{"type":"Ready"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+        f:containerStatuses: {}
+        f:hostIP: {}
+        f:hostIPs: {}
+        f:observedGeneration: {}
+        f:phase: {}
+        f:podIP: {}
+        f:podIPs:
+          .: {}
+          k:{"ip":"10.0.96.3"}:
+            .: {}
+            f:ip: {}
+        f:startTime: {}
+    manager: kubelet
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:31:00Z"
+  name: ovnkube-control-plane-7c77df8ddf-kpwkj
+  namespace: openshift-ovn-kubernetes
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ReplicaSet
+    name: ovnkube-control-plane-7c77df8ddf
+    uid: c5489978-2ba5-492e-8be4-9c686474e02c
+  resourceVersion: "4157"
+  uid: 13ef17ac-412c-4867-b341-9717542a64f3
+spec:
+  containers:
+  - command:
+    - /bin/bash
+    - -c
+    - |
+      #!/bin/bash
+      set -euo pipefail
+      TLS_PK=/etc/pki/tls/metrics-cert/tls.key
+      TLS_CERT=/etc/pki/tls/metrics-cert/tls.crt
+      # As the secret mount is optional we must wait for the files to be present.
+      # The service is created in monitor.yaml and this is created in sdn.yaml.
+      TS=$(date +%s)
+      WARN_TS=$(( ${TS} + $(( 20 * 60)) ))
+      HAS_LOGGED_INFO=0
+
+      log_missing_certs(){
+          CUR_TS=$(date +%s)
+          if [[ "${CUR_TS}" -gt "WARN_TS"  ]]; then
+            echo $(date -Iseconds) WARN: ovn-control-plane-metrics-cert not mounted after 20 minutes.
+          elif [[ "${HAS_LOGGED_INFO}" -eq 0 ]] ; then
+            echo $(date -Iseconds) INFO: ovn-control-plane-metrics-cert not mounted. Waiting 20 minutes.
+            HAS_LOGGED_INFO=1
+          fi
+      }
+      while [[ ! -f "${TLS_PK}" ||  ! -f "${TLS_CERT}" ]] ; do
+        log_missing_certs
+        sleep 5
+      done
+
+      echo $(date -Iseconds) INFO: ovn-control-plane-metrics-certs mounted, starting kube-rbac-proxy
+      exec /usr/bin/kube-rbac-proxy \
+        --logtostderr \
+        --secure-listen-address=:9108 \
+        --tls-cipher-suites=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 \
+        --upstream=http://127.0.0.1:29108/ \
+        --tls-private-key-file=${TLS_PK} \
+        --tls-cert-file=${TLS_CERT}
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869
+    imagePullPolicy: IfNotPresent
+    name: kube-rbac-proxy
+    ports:
+    - containerPort: 9108
+      hostPort: 9108
+      name: https
+      protocol: TCP
+    resources:
+      requests:
+        cpu: 10m
+        memory: 20Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /etc/pki/tls/metrics-cert
+      name: ovn-control-plane-metrics-cert
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-znj6j
+      readOnly: true
+  - command:
+    - /bin/bash
+    - -c
+    - |
+      set -xe
+      if [[ -f "/env/_master" ]]; then
+        set -o allexport
+        source "/env/_master"
+        set +o allexport
+      fi
+
+      ovn_eip_reachability_timeout_opt=
+
+      ovn_v4_join_subnet_opt=
+      if [[ "" != "" ]]; then
+        ovn_v4_join_subnet_opt="--gateway-v4-join-subnet "
+      fi
+      ovn_v6_join_subnet_opt=
+      if [[ "" != "" ]]; then
+        ovn_v6_join_subnet_opt="--gateway-v6-join-subnet "
+      fi
+
+      ovn_v4_transit_switch_subnet_opt=
+      if [[ "" != "" ]]; then
+        ovn_v4_transit_switch_subnet_opt="--cluster-manager-v4-transit-subnet "
+      fi
+      ovn_v6_transit_switch_subnet_opt=
+      if [[ "" != "" ]]; then
+        ovn_v6_transit_switch_subnet_opt="--cluster-manager-v6-transit-subnet "
+      fi
+
+      dns_name_resolver_enabled_flag=
+      if [[ "false" == "true" ]]; then
+        dns_name_resolver_enabled_flag="--enable-dns-name-resolver"
+      fi
+
+      persistent_ips_enabled_flag="--enable-persistent-ips"
+
+      # This is needed so that converting clusters from GA to TP
+      # will rollout control plane pods as well
+      network_segmentation_enabled_flag=
+      multi_network_enabled_flag=
+      if [[ "true" == "true" ]]; then
+        multi_network_enabled_flag="--enable-multi-network"
+      fi
+      if [[ "true" == "true" ]]; then
+        if [[ "true" != "true" ]]; then
+          multi_network_enabled_flag="--enable-multi-network"
+        fi
+        network_segmentation_enabled_flag="--enable-network-segmentation"
+      fi
+
+      route_advertisements_enable_flag=
+      if [[ "false" == "true" ]]; then
+        route_advertisements_enable_flag="--enable-route-advertisements"
+      fi
+
+      preconfigured_udn_addresses_enable_flag=
+      if [[ "true" == "true" ]]; then
+        preconfigured_udn_addresses_enable_flag="--enable-preconfigured-udn-addresses"
+      fi
+
+      # Enable multi-network policy if configured (control-plane always full mode)
+      multi_network_policy_enabled_flag=
+      if [[ "false" == "true" ]]; then
+        multi_network_policy_enabled_flag="--enable-multi-networkpolicy"
+      fi
+
+      # Enable admin network policy if configured (control-plane always full mode)
+      admin_network_policy_enabled_flag=
+      if [[ "true" == "true" ]]; then
+        admin_network_policy_enabled_flag="--enable-admin-network-policy"
+      fi
+
+      if [ "shared" == "shared" ]; then
+        gateway_mode_flags="--gateway-mode shared"
+      elif [ "shared" == "local" ]; then
+        gateway_mode_flags="--gateway-mode local"
+      else
+        echo "Invalid OVN_GATEWAY_MODE: \"shared\". Must be \"local\" or \"shared\"."
+        exit 1
+      fi
+
+      # DROP: remove when older OVN-K images that require --enable-interconnect are no longer supported
+      enable_interconnect_flag=
+      if /usr/bin/ovnkube --help 2>&1 | grep -q -- '--enable-interconnect'; then
+        enable_interconnect_flag="--enable-interconnect"
+      fi
+
+      echo "I$(date "+%m%d %H:%M:%S.%N") - ovnkube-control-plane - start ovnkube --init-cluster-manager ${K8S_NODE}"
+      exec /usr/bin/ovnkube \
+        ${enable_interconnect_flag} \
+        --init-cluster-manager "${K8S_NODE}" \
+        --config-file=/run/ovnkube-config/ovnkube.conf \
+        --loglevel "${OVN_KUBE_LOG_LEVEL}" \
+        --metrics-bind-address "127.0.0.1:29108" \
+        --metrics-enable-pprof \
+        --metrics-enable-config-duration \
+        ${ovn_v4_join_subnet_opt} \
+        ${ovn_v6_join_subnet_opt} \
+        ${ovn_v4_transit_switch_subnet_opt} \
+        ${ovn_v6_transit_switch_subnet_opt} \
+        ${dns_name_resolver_enabled_flag} \
+        ${persistent_ips_enabled_flag} \
+        ${multi_network_enabled_flag} \
+        ${network_segmentation_enabled_flag} \
+        ${gateway_mode_flags} \
+        ${route_advertisements_enable_flag} \
+        ${preconfigured_udn_addresses_enable_flag} \
+        --enable-egress-ip=true \
+        --enable-egress-firewall=true \
+        --enable-egress-qos=true \
+        --enable-egress-service=true \
+        --enable-multicast \
+        --enable-multi-external-gateway=true \
+        ${multi_network_policy_enabled_flag} \
+        ${admin_network_policy_enabled_flag} \
+        ${ovn_eip_reachability_timeout_opt}
+    env:
+    - name: OVN_KUBE_LOG_LEVEL
+      value: "4"
+    - name: K8S_NODE
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: spec.nodeName
+    - name: POD_NAME
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: metadata.name
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551
+    imagePullPolicy: IfNotPresent
+    name: ovnkube-cluster-manager
+    ports:
+    - containerPort: 29108
+      hostPort: 29108
+      name: metrics-port
+      protocol: TCP
+    resources:
+      requests:
+        cpu: 10m
+        memory: 300Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /run/ovnkube-config/
+      name: ovnkube-config
+    - mountPath: /env
+      name: env-overrides
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-znj6j
+      readOnly: true
+  dnsPolicy: Default
+  enableServiceLinks: true
+  hostNetwork: true
+  nodeName: ip-10-0-96-3.us-west-1.compute.internal
+  nodeSelector:
+    kubernetes.io/os: linux
+    node-role.kubernetes.io/master: ""
+  preemptionPolicy: PreemptLowerPriority
+  priority: 2000000000
+  priorityClassName: system-cluster-critical
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: ovn-kubernetes-control-plane
+  serviceAccountName: ovn-kubernetes-control-plane
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - key: node-role.kubernetes.io/master
+    operator: Exists
+  - key: node.kubernetes.io/not-ready
+    operator: Exists
+  - key: node.kubernetes.io/unreachable
+    operator: Exists
+  - key: node.kubernetes.io/network-unavailable
+    operator: Exists
+  - effect: NoSchedule
+    key: node.kubernetes.io/memory-pressure
+    operator: Exists
+  volumes:
+  - configMap:
+      defaultMode: 420
+      name: ovnkube-config
+    name: ovnkube-config
+  - configMap:
+      defaultMode: 420
+      name: env-overrides
+      optional: true
+    name: env-overrides
+  - name: ovn-control-plane-metrics-cert
+    secret:
+      defaultMode: 420
+      optional: true
+      secretName: ovn-control-plane-metrics-cert
+  - name: kube-api-access-znj6j
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+      - configMap:
+          items:
+          - key: service-ca.crt
+            path: service-ca.crt
+          name: openshift-service-ca.crt
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:31:00Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:30:39Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:31:00Z"
+    observedGeneration: 1
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:31:00Z"
+    observedGeneration: 1
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:30:39Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 10m
+      memory: 20Mi
+    containerID: cri-o://60040a4a020dfd153af60c6328010b60dce201f07cde5e4d1769d422283652f9
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869
+    lastState: {}
+    name: kube-rbac-proxy
+    ready: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 20Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-17T13:30:40Z"
+    user:
+      linux:
+        gid: 65534
+        supplementalGroups:
+        - 65534
+        uid: 65534
+    volumeMounts:
+    - mountPath: /etc/pki/tls/metrics-cert
+      name: ovn-control-plane-metrics-cert
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-znj6j
+      readOnly: true
+      recursiveReadOnly: Disabled
+  - allocatedResources:
+      cpu: 10m
+      memory: 300Mi
+    containerID: cri-o://7c6d20ab7291acaf27191b9887f9591b93be56827e09775e8432295e98ad8d79
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551
+    lastState: {}
+    name: ovnkube-cluster-manager
+    ready: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 300Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-17T13:31:00Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /run/ovnkube-config/
+      name: ovnkube-config
+    - mountPath: /env
+      name: env-overrides
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-znj6j
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 10.0.96.3
+  hostIPs:
+  - ip: 10.0.96.3
+  observedGeneration: 1
+  phase: Running
+  podIP: 10.0.96.3
+  podIPs:
+  - ip: 10.0.96.3
+  qosClass: Burstable
+  startTime: "2026-12-17T13:30:39Z"

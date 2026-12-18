@@ -1,0 +1,74 @@
+---
+apiVersion: monitoring.coreos.com/v1
+items:
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:29Z"
+    generation: 1
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:jobLabel: {}
+          f:selector: {}
+      manager: aws-ebs-csi-driver-operator
+      operation: Update
+      time: "2026-12-17T13:32:29Z"
+    name: aws-ebs-csi-driver-controller-monitor
+    namespace: openshift-cluster-csi-drivers
+    resourceVersion: "9188"
+    uid: fa0b38b2-9174-47ad-8308-a071e1a2be4d
+  spec:
+    endpoints:
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      interval: 30s
+      path: /metrics
+      port: provisioner-m
+      scheme: https
+      tlsConfig:
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        serverName: aws-ebs-csi-driver-controller-metrics.openshift-cluster-csi-drivers.svc
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      interval: 30s
+      path: /metrics
+      port: attacher-m
+      scheme: https
+      tlsConfig:
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        serverName: aws-ebs-csi-driver-controller-metrics.openshift-cluster-csi-drivers.svc
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      interval: 30s
+      path: /metrics
+      port: resizer-m
+      scheme: https
+      tlsConfig:
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        serverName: aws-ebs-csi-driver-controller-metrics.openshift-cluster-csi-drivers.svc
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      interval: 30s
+      path: /metrics
+      port: snapshotter-m
+      scheme: https
+      tlsConfig:
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        serverName: aws-ebs-csi-driver-controller-metrics.openshift-cluster-csi-drivers.svc
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      interval: 30s
+      path: /metrics
+      port: driver-m
+      scheme: https
+      tlsConfig:
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        serverName: aws-ebs-csi-driver-controller-metrics.openshift-cluster-csi-drivers.svc
+    jobLabel: component
+    selector:
+      matchLabels:
+        app: aws-ebs-csi-driver-controller-metrics
+kind: ServiceMonitorList
+metadata:
+  continue: ""
+  resourceVersion: "42380"

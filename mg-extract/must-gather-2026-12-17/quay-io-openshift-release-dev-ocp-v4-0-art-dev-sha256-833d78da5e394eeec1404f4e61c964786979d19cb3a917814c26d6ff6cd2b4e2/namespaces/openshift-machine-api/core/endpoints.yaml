@@ -1,0 +1,350 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:41Z"
+    creationTimestamp: "2026-12-17T13:29:43Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      k8s-app: cluster-autoscaler-operator
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:41Z"
+    name: cluster-autoscaler-operator
+    namespace: openshift-machine-api
+    resourceVersion: "10941"
+    uid: 9f5e2bda-223f-407c-86c5-1ec3f90d91da
+  subsets:
+  - addresses:
+    - ip: 10.128.0.22
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: cluster-autoscaler-operator-7f9dfb4d5b-dkcgs
+        namespace: openshift-machine-api
+        uid: f98009b1-c221-49a1-be32-e2881870fb20
+    ports:
+    - name: metrics
+      port: 9192
+      protocol: TCP
+    - name: https
+      port: 8443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:43Z"
+    creationTimestamp: "2026-12-17T13:29:10Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      k8s-app: cluster-baremetal-operator
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:43Z"
+    name: cluster-baremetal-operator-service
+    namespace: openshift-machine-api
+    resourceVersion: "11058"
+    uid: 703a8302-884e-419b-b2a6-65f1dd2983b9
+  subsets:
+  - addresses:
+    - ip: 10.128.0.6
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: cluster-baremetal-operator-76df6cf4db-rvfzz
+        namespace: openshift-machine-api
+        uid: 316e7014-80c7-4484-a45b-6775d715f34f
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:43Z"
+    creationTimestamp: "2026-12-17T13:29:10Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      k8s-app: cluster-baremetal-operator
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:43Z"
+    name: cluster-baremetal-webhook-service
+    namespace: openshift-machine-api
+    resourceVersion: "11061"
+    uid: 9fc556ac-f5b7-4c9b-bbc6-7afc28b61477
+  subsets:
+  - addresses:
+    - ip: 10.128.0.6
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: cluster-baremetal-operator-76df6cf4db-rvfzz
+        namespace: openshift-machine-api
+        uid: 316e7014-80c7-4484-a45b-6775d715f34f
+    ports:
+    - port: 9443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:39Z"
+    creationTimestamp: "2026-12-17T13:29:36Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      k8s-app: control-plane-machine-set-operator
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:39Z"
+    name: control-plane-machine-set-operator
+    namespace: openshift-machine-api
+    resourceVersion: "10513"
+    uid: 3ddcae10-9a64-43dd-9f75-7bad56390857
+  subsets:
+  - addresses:
+    - ip: 10.128.0.29
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: control-plane-machine-set-operator-79f97ccd6-nbgcf
+        namespace: openshift-machine-api
+        uid: a170c937-8e34-42a3-baff-f0f93284ca27
+    ports:
+    - name: https
+      port: 9443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:34:41Z"
+    creationTimestamp: "2026-12-17T13:29:19Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      k8s-app: controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:34:41Z"
+    name: machine-api-controllers
+    namespace: openshift-machine-api
+    resourceVersion: "12283"
+    uid: c9c5abab-bc51-4350-827a-825f9064f459
+  subsets:
+  - addresses:
+    - ip: 10.130.0.25
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: machine-api-controllers-6f5c9cc849-42n2b
+        namespace: openshift-machine-api
+        uid: 4862e51d-3cf7-4336-9e44-f2d7858ad071
+    ports:
+    - name: machineset-mtrc
+      port: 8442
+      protocol: TCP
+    - name: machine-mtrc
+      port: 8441
+      protocol: TCP
+    - name: mhc-mtrc
+      port: 8444
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:42Z"
+    creationTimestamp: "2026-12-17T13:29:19Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      k8s-app: machine-api-operator
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:42Z"
+    name: machine-api-operator
+    namespace: openshift-machine-api
+    resourceVersion: "10993"
+    uid: ead0818a-f361-44f4-b479-d7cd4b096e91
+  subsets:
+  - addresses:
+    - ip: 10.128.0.8
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: machine-api-operator-5c95457854-vcp9q
+        namespace: openshift-machine-api
+        uid: 0be71d22-d78a-42ed-bc9e-d48a241860a3
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:34:41Z"
+    creationTimestamp: "2026-12-17T13:29:12Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      k8s-app: machine-api-operator-machine-webhook
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:34:41Z"
+    name: machine-api-operator-machine-webhook
+    namespace: openshift-machine-api
+    resourceVersion: "12284"
+    uid: c30e913f-cb8b-4ac8-8b7f-4c79b1bf4c53
+  subsets:
+  - addresses:
+    - ip: 10.130.0.25
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: machine-api-controllers-6f5c9cc849-42n2b
+        namespace: openshift-machine-api
+        uid: 4862e51d-3cf7-4336-9e44-f2d7858ad071
+    ports:
+    - name: https
+      port: 8440
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:34:41Z"
+    creationTimestamp: "2026-12-17T13:29:12Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      k8s-app: machine-api-operator-webhook
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:34:41Z"
+    name: machine-api-operator-webhook
+    namespace: openshift-machine-api
+    resourceVersion: "12285"
+    uid: e963ff30-7647-4195-99ea-1dc9d6028dea
+  subsets:
+  - addresses:
+    - ip: 10.130.0.25
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: machine-api-controllers-6f5c9cc849-42n2b
+        namespace: openshift-machine-api
+        uid: 4862e51d-3cf7-4336-9e44-f2d7858ad071
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42140"

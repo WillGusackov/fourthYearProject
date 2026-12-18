@@ -1,0 +1,89 @@
+---
+apiVersion: ingress.operator.openshift.io/v1
+kind: DNSRecord
+metadata:
+  annotations:
+    ingress.operator.openshift.io/target-hosted-zone-id: Z368ELLRRE2KJ0
+  creationTimestamp: "2026-12-17T13:33:43Z"
+  finalizers:
+  - operator.openshift.io/ingress-dns
+  generation: 1
+  labels:
+    ingresscontroller.operator.openshift.io/owning-ingresscontroller: default
+  managedFields:
+  - apiVersion: ingress.operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:ingress.operator.openshift.io/target-hosted-zone-id: {}
+        f:finalizers:
+          .: {}
+          v:"operator.openshift.io/ingress-dns": {}
+        f:labels:
+          .: {}
+          f:ingresscontroller.operator.openshift.io/owning-ingresscontroller: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"c6637a94-19d8-412e-b38e-f5b4dc859753"}: {}
+      f:spec:
+        .: {}
+        f:dnsManagementPolicy: {}
+        f:dnsName: {}
+        f:recordTTL: {}
+        f:recordType: {}
+        f:targets: {}
+    manager: ingress-operator
+    operation: Update
+    time: "2026-12-17T13:33:45Z"
+  - apiVersion: ingress.operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:observedGeneration: {}
+        f:zones: {}
+    manager: ingress-operator
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:33:45Z"
+  name: default-wildcard
+  namespace: openshift-ingress-operator
+  ownerReferences:
+  - apiVersion: operator.openshift.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: IngressController
+    name: default
+    uid: c6637a94-19d8-412e-b38e-f5b4dc859753
+  resourceVersion: "11193"
+  uid: c111e551-7497-4b87-9f32-5711372a6bf2
+spec:
+  dnsManagementPolicy: Managed
+  dnsName: '*.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org.'
+  recordTTL: 30
+  recordType: CNAME
+  targets:
+  - a223ea2e87e9245129d549c4f9dfdf86-1968446835.us-west-1.elb.amazonaws.com
+status:
+  observedGeneration: 1
+  zones:
+  - conditions:
+    - lastTransitionTime: "2026-12-17T13:33:44Z"
+      message: The DNS provider succeeded in ensuring the record
+      reason: ProviderSuccess
+      status: "True"
+      type: Published
+    dnsZone:
+      tags:
+        Name: ci-ln-vvyxwr2-76ef8-hszvl-int
+        kubernetes.io/cluster/ci-ln-vvyxwr2-76ef8-hszvl: owned
+  - conditions:
+    - lastTransitionTime: "2026-12-17T13:33:45Z"
+      message: The DNS provider succeeded in ensuring the record
+      reason: ProviderSuccess
+      status: "True"
+      type: Published
+    dnsZone:
+      id: Z0764857NINJVO7A6ST2

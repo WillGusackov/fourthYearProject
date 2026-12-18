@@ -1,0 +1,56 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:29Z"
+    creationTimestamp: "2026-12-17T13:32:06Z"
+    labels:
+      app.kubernetes.io/name: catalogd
+      app.kubernetes.io/part-of: olm
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:29Z"
+    name: catalogd-service
+    namespace: openshift-catalogd
+    resourceVersion: "9099"
+    uid: 61fd6f43-f6dd-4e3f-b1c6-57ab59da43b2
+  subsets:
+  - addresses:
+    - ip: 10.130.0.12
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: catalogd-controller-manager-577cfb7f77-lwxpb
+        namespace: openshift-catalogd
+        uid: 50518d49-0467-4a15-9d96-8821647497c9
+    ports:
+    - name: metrics
+      port: 7443
+      protocol: TCP
+    - name: webhook
+      port: 9443
+      protocol: TCP
+    - name: https
+      port: 8443
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42266"

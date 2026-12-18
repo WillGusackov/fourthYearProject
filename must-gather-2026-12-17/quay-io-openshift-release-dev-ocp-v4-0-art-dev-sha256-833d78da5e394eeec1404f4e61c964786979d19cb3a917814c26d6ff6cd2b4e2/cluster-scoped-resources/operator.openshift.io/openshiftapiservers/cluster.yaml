@@ -1,0 +1,554 @@
+---
+apiVersion: operator.openshift.io/v1
+kind: OpenShiftAPIServer
+metadata:
+  annotations:
+    include.release.openshift.io/hypershift: "true"
+    include.release.openshift.io/ibm-cloud-managed: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+    include.release.openshift.io/single-node-developer: "true"
+    release.openshift.io/create-only: "true"
+  creationTimestamp: "2026-12-17T13:28:49Z"
+  generation: 6
+  managedFields:
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"UnsupportedConfigOverridesUpgradeable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-apiserver-UnsupportedConfigOverrides
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:47Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"Encrypted"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-apiserver-EncryptionCondition
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"EncryptionKeyControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-apiserver-EncryptionKey
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"EncryptionMigrationControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"EncryptionMigrationControllerProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-apiserver-EncryptionMigration
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"EncryptionPruneControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-apiserver-EncryptionPrune
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"EncryptionStateControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-apiserver-EncryptionState
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ConfigObservationDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-apiserver-ConfigObserver
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:50Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ResourceSyncControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-apiserver-ResourceSync
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:50Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"AuditPolicyDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-apiserver-AuditPolicy
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:51Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"RevisionControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: RevisionController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:55Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:latestAvailableRevision: {}
+    manager: openshift-apiserver-RevisionController
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:55Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"APIServerStaticResourcesDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: APIServerStaticResources-StaticResources
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:56Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"APIServicesAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"APIServicesDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-apiserver-APIService
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:44:11Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"APIServerDeploymentAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"APIServerDeploymentDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"APIServerDeploymentProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"APIServerWorkloadDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+        f:generations:
+          k:{"group":"apps","name":"apiserver","namespace":"openshift-apiserver","resource":"deployments"}:
+            .: {}
+            f:group: {}
+            f:lastGeneration: {}
+            f:name: {}
+            f:namespace: {}
+            f:resource: {}
+    manager: OpenShiftAPIServer-Workload
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:52:39Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:include.release.openshift.io/hypershift: {}
+          f:include.release.openshift.io/ibm-cloud-managed: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:include.release.openshift.io/single-node-developer: {}
+          f:release.openshift.io/create-only: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec:
+        .: {}
+        f:logLevel: {}
+        f:managementState: {}
+        f:operatorLogLevel: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:28:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        f:observedConfig:
+          .: {}
+          f:apiServerArguments:
+            .: {}
+            f:feature-gates: {}
+          f:imagePolicyConfig:
+            .: {}
+            f:imageStreamImportMode: {}
+            f:internalRegistryHostname: {}
+          f:projectConfig:
+            .: {}
+            f:projectRequestMessage: {}
+          f:routingConfig:
+            .: {}
+            f:subdomain: {}
+          f:servingInfo:
+            .: {}
+            f:cipherSuites: {}
+            f:minTLSVersion: {}
+          f:storageConfig:
+            .: {}
+            f:urls: {}
+        f:unsupportedConfigOverrides: {}
+    manager: cluster-openshift-apiserver-operator
+    operation: Update
+    time: "2026-12-17T13:46:47Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OperatorConfigProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+        f:generations:
+          .: {}
+          k:{"group":"apps","name":"apiserver","namespace":"openshift-apiserver","resource":"deployments"}:
+            .: {}
+            f:group: {}
+            f:hash: {}
+            f:lastGeneration: {}
+            f:name: {}
+            f:namespace: {}
+            f:resource: {}
+        f:observedGeneration: {}
+        f:readyReplicas: {}
+    manager: cluster-openshift-apiserver-operator
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:47:22Z"
+  name: cluster
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "28894"
+  uid: fbc79b26-64bc-475e-9ba0-aa914042b9b1
+spec:
+  logLevel: Normal
+  managementState: Managed
+  observedConfig:
+    apiServerArguments:
+      feature-gates:
+      - AdditionalRoutingCapabilities=true
+      - AdminNetworkPolicy=true
+      - AlibabaPlatform=true
+      - AzureWorkloadIdentity=true
+      - BuildCSIVolumes=true
+      - CPMSMachineNamePrefix=true
+      - ConsolePluginContentSecurityPolicy=true
+      - EventTTL=true
+      - ExternalOIDC=true
+      - ExternalOIDCWithUIDAndExtraClaimMappings=true
+      - GCPClusterHostedDNSInstall=true
+      - GatewayAPI=true
+      - GatewayAPIController=true
+      - GatewayAPIWithoutOLM=true
+      - HighlyAvailableArbiter=true
+      - ImageStreamImportMode=true
+      - ImageVolume=true
+      - KMSv1=true
+      - MachineConfigNodes=true
+      - ManagedBootImages=true
+      - ManagedBootImagesAWS=true
+      - ManagedBootImagesAzure=true
+      - ManagedBootImagesvSphere=true
+      - MetricsCollectionProfiles=true
+      - NetworkDiagnosticsConfig=true
+      - NetworkLiveMigration=true
+      - NetworkSegmentation=true
+      - NewOLM=true
+      - NewOLMWebhookProviderOpenshiftServiceCA=true
+      - PinnedImages=true
+      - PreconfiguredUDNAddresses=true
+      - ProcMountType=true
+      - RouteAdvertisements=true
+      - RouteExternalCertificate=true
+      - ServiceAccountTokenNodeBinding=true
+      - SigstoreImageVerification=true
+      - SigstoreImageVerificationPKI=true
+      - StoragePerformantSecurityPolicy=true
+      - UpgradeStatus=true
+      - UserNamespacesPodSecurityStandards=true
+      - UserNamespacesSupport=true
+      - VSphereMultiDisk=true
+      - VSphereMultiNetworks=true
+      - VolumeAttributesClass=true
+      - AWSClusterHostedDNS=false
+      - AWSClusterHostedDNSInstall=false
+      - AWSDedicatedHosts=false
+      - AWSDualStackInstall=false
+      - AWSServiceLBNetworkSecurityGroup=false
+      - AutomatedEtcdBackup=false
+      - AzureClusterHostedDNSInstall=false
+      - AzureDedicatedHosts=false
+      - AzureDualStackInstall=false
+      - AzureMultiDisk=false
+      - BootImageSkewEnforcement=false
+      - BootcNodeManagement=false
+      - CBORServingAndStorage=false
+      - CRDCompatibilityRequirementOperator=false
+      - ClientsAllowCBOR=false
+      - ClientsPreferCBOR=false
+      - ClusterAPIInstall=false
+      - ClusterAPIInstallIBMCloud=false
+      - ClusterAPIMachineManagement=false
+      - ClusterAPIMachineManagementVSphere=false
+      - ClusterMonitoringConfig=false
+      - ClusterVersionOperatorConfiguration=false
+      - DNSNameResolver=false
+      - DualReplica=false
+      - DyanmicServiceEndpointIBMCloud=false
+      - EtcdBackendQuota=false
+      - EventedPLEG=false
+      - Example=false
+      - Example2=false
+      - ExternalSnapshotMetadata=false
+      - GCPClusterHostedDNS=false
+      - GCPCustomAPIEndpoints=false
+      - GCPCustomAPIEndpointsInstall=false
+      - GCPDualStackInstall=false
+      - HyperShiftOnlyDynamicResourceAllocation=false
+      - ImageModeStatusReporting=false
+      - IngressControllerDynamicConfigurationManager=false
+      - InsightsConfig=false
+      - InsightsOnDemandDataGather=false
+      - IrreconcilableMachineConfig=false
+      - KMSEncryption=false
+      - KMSEncryptionProvider=false
+      - MachineAPIMigration=false
+      - MachineAPIOperatorDisableMachineHealthCheckController=false
+      - ManagedBootImagesCPMS=false
+      - MaxUnavailableStatefulSet=false
+      - MinimumKubeletVersion=false
+      - MixedCPUsAllocation=false
+      - MultiArchInstallAzure=false
+      - MultiDiskSetup=false
+      - MutableCSINodeAllocatableCount=false
+      - MutatingAdmissionPolicy=false
+      - NewOLMBoxCutterRuntime=false
+      - NewOLMCatalogdAPIV1Metas=false
+      - NewOLMOwnSingleNamespace=false
+      - NewOLMPreflightPermissionChecks=false
+      - NoRegistryClusterInstall=false
+      - NutanixMultiSubnets=false
+      - OSStreams=false
+      - OVNObservability=false
+      - OnPremDNSRecords=false
+      - OpenShiftPodSecurityAdmission=false
+      - ProvisioningRequestAvailable=false
+      - SELinuxMount=false
+      - ShortCertRotation=false
+      - SignatureStores=false
+      - TranslateStreamCloseWebsocketRequests=false
+      - VSphereConfigurableMaxAllowedBlockVolumesPerNode=false
+      - VSphereHostVMGroupZonal=false
+      - VSphereMixedNodeEnv=false
+      - VSphereMultiVCenterDay2=false
+      - VolumeGroupSnapshot=false
+    imagePolicyConfig:
+      imageStreamImportMode: Legacy
+      internalRegistryHostname: image-registry.openshift-image-registry.svc:5000
+    projectConfig:
+      projectRequestMessage: ""
+    routingConfig:
+      subdomain: apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    servingInfo:
+      cipherSuites:
+      - TLS_AES_128_GCM_SHA256
+      - TLS_AES_256_GCM_SHA384
+      - TLS_CHACHA20_POLY1305_SHA256
+      - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+      - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+      - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+      - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+      - TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+      - TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+      minTLSVersion: VersionTLS12
+    storageConfig:
+      urls:
+      - https://10.0.3.90:2379
+      - https://10.0.44.181:2379
+      - https://10.0.96.3:2379
+  operatorLogLevel: Normal
+  unsupportedConfigOverrides: null
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:31:47Z"
+    reason: NoUnsupportedConfigOverrides
+    status: "True"
+    type: UnsupportedConfigOverridesUpgradeable
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionKeyControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionMigrationControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionMigrationControllerProgressing
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionPruneControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:55Z"
+    reason: AsExpected
+    status: "False"
+    type: RevisionControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: Encrypted
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionStateControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:44:11Z"
+    status: "True"
+    type: APIServicesAvailable
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: APIServicesDegraded
+  - lastTransitionTime: "2026-12-17T13:32:16Z"
+    reason: AsExpected
+    status: "True"
+    type: APIServerDeploymentAvailable
+  - lastTransitionTime: "2026-12-17T13:31:58Z"
+    reason: AsExpected
+    status: "False"
+    type: APIServerDeploymentDegraded
+  - lastTransitionTime: "2026-12-17T13:52:39Z"
+    reason: AsExpected
+    status: "False"
+    type: APIServerDeploymentProgressing
+  - lastTransitionTime: "2026-12-17T13:31:58Z"
+    status: "False"
+    type: APIServerWorkloadDegraded
+  - lastTransitionTime: "2026-12-17T13:31:50Z"
+    status: "False"
+    type: ConfigObservationDegraded
+  - lastTransitionTime: "2026-12-17T13:31:50Z"
+    status: "False"
+    type: ResourceSyncControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:51Z"
+    status: "False"
+    type: AuditPolicyDegraded
+  - lastTransitionTime: "2026-12-17T13:31:56Z"
+    reason: AsExpected
+    status: "False"
+    type: APIServerStaticResourcesDegraded
+  - lastTransitionTime: "2026-12-17T13:46:53Z"
+    reason: AsExpected
+    status: "False"
+    type: OperatorConfigProgressing
+  generations:
+  - group: apps
+    hash: ""
+    lastGeneration: 7
+    name: apiserver
+    namespace: openshift-apiserver
+    resource: deployments
+  latestAvailableRevision: 1
+  observedGeneration: 6
+  readyReplicas: 0

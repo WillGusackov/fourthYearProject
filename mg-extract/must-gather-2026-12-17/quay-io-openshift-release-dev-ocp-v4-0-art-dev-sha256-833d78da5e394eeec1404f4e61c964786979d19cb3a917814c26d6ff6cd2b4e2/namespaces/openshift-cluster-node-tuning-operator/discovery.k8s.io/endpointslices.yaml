@@ -1,0 +1,138 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.0.32
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: cluster-node-tuning-operator-6d94ffc958-qxgq5
+      namespace: openshift-cluster-node-tuning-operator
+      uid: 8c21ad35-c64f-4753-b719-bb197a5b016d
+    zone: us-west-1c
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:14Z"
+    creationTimestamp: "2026-12-17T13:28:52Z"
+    generateName: node-tuning-operator-
+    generation: 2
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: node-tuning-operator
+      name: node-tuning-operator
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+            f:name: {}
+            f:service.kubernetes.io/headless: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"9359e535-7f29-411c-bfc6-5ae20f42fb10"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: node-tuning-operator-s59mv
+    namespace: openshift-cluster-node-tuning-operator
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: node-tuning-operator
+      uid: 9359e535-7f29-411c-bfc6-5ae20f42fb10
+    resourceVersion: "7777"
+    uid: 90950439-5954-48b9-9f84-1eb8c5c715cc
+  ports:
+  - name: ""
+    port: 60000
+    protocol: TCP
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.0.32
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: cluster-node-tuning-operator-6d94ffc958-qxgq5
+      namespace: openshift-cluster-node-tuning-operator
+      uid: 8c21ad35-c64f-4753-b719-bb197a5b016d
+    zone: us-west-1c
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:14Z"
+    creationTimestamp: "2026-12-17T13:29:08Z"
+    generateName: performance-addon-operator-service-
+    generation: 2
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: performance-addon-operator-service
+      name: performance-addon-operator-service
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+            f:name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"8ba56e53-8aad-4431-aaf3-8d2c96df4731"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: performance-addon-operator-service-b4b6m
+    namespace: openshift-cluster-node-tuning-operator
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: performance-addon-operator-service
+      uid: 8ba56e53-8aad-4431-aaf3-8d2c96df4731
+    resourceVersion: "7775"
+    uid: 55563512-fdca-4024-9702-c0ce7b94ad57
+  ports:
+  - name: "443"
+    port: 4343
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42249"

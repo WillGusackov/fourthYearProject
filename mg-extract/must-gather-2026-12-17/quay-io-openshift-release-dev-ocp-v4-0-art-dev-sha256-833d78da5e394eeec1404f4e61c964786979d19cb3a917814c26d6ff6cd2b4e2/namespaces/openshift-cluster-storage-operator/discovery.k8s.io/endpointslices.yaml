@@ -1,0 +1,136 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.0.34
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: cluster-storage-operator-6857d766fc-cs774
+      namespace: openshift-cluster-storage-operator
+      uid: 13eafc34-a90c-4b62-9295-4f212f287c81
+    zone: us-west-1c
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:14Z"
+    creationTimestamp: "2026-12-17T13:29:11Z"
+    generateName: cluster-storage-operator-metrics-
+    generation: 2
+    labels:
+      app: cluster-storage-operator-metrics
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: cluster-storage-operator-metrics
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"4380b77d-3339-4b93-a60c-c468343be7cd"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: cluster-storage-operator-metrics-rrblt
+    namespace: openshift-cluster-storage-operator
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: cluster-storage-operator-metrics
+      uid: 4380b77d-3339-4b93-a60c-c468343be7cd
+    resourceVersion: "7763"
+    uid: 0e16361e-d360-4326-bf29-de0dfbaeee18
+  ports:
+  - name: https
+    port: 8443
+    protocol: TCP
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.0.16
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: csi-snapshot-controller-operator-7ccffd9c66-vwql8
+      namespace: openshift-cluster-storage-operator
+      uid: 6f9fdb21-6cd8-4c21-b8eb-d0da57e7cb60
+    zone: us-west-1c
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:14Z"
+    creationTimestamp: "2026-12-17T13:28:52Z"
+    generateName: csi-snapshot-controller-operator-metrics-
+    generation: 2
+    labels:
+      app: csi-snapshot-controller-operator
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: csi-snapshot-controller-operator-metrics
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"e5d7c410-f1ff-4384-aae9-e503463bfee4"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: csi-snapshot-controller-operator-metrics-dh7bf
+    namespace: openshift-cluster-storage-operator
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: csi-snapshot-controller-operator-metrics
+      uid: e5d7c410-f1ff-4384-aae9-e503463bfee4
+    resourceVersion: "7758"
+    uid: fa6cf015-2555-47f8-9dea-99d9403cf520
+  ports:
+  - name: https
+    port: 8443
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42195"

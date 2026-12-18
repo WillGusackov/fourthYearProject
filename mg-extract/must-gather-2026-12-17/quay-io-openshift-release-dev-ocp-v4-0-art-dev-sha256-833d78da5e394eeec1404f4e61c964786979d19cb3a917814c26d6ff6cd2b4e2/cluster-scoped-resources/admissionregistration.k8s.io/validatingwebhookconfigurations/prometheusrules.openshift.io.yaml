@@ -1,0 +1,92 @@
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  annotations:
+    service.beta.openshift.io/inject-cabundle: "true"
+  creationTimestamp: "2026-12-17T13:47:22Z"
+  generation: 2
+  labels:
+    app.kubernetes.io/component: controller
+    app.kubernetes.io/managed-by: cluster-monitoring-operator
+    app.kubernetes.io/name: prometheus-operator
+    app.kubernetes.io/part-of: openshift-monitoring
+  managedFields:
+  - apiVersion: admissionregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:service.beta.openshift.io/inject-cabundle: {}
+        f:labels:
+          .: {}
+          f:app.kubernetes.io/component: {}
+          f:app.kubernetes.io/managed-by: {}
+          f:app.kubernetes.io/name: {}
+          f:app.kubernetes.io/part-of: {}
+      f:webhooks:
+        .: {}
+        k:{"name":"prometheusrules.openshift.io"}:
+          .: {}
+          f:admissionReviewVersions: {}
+          f:clientConfig:
+            .: {}
+            f:service:
+              .: {}
+              f:name: {}
+              f:namespace: {}
+              f:path: {}
+              f:port: {}
+          f:failurePolicy: {}
+          f:matchPolicy: {}
+          f:name: {}
+          f:namespaceSelector: {}
+          f:objectSelector: {}
+          f:rules: {}
+          f:sideEffects: {}
+          f:timeoutSeconds: {}
+    manager: operator
+    operation: Update
+    time: "2026-12-17T13:47:22Z"
+  - apiVersion: admissionregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:webhooks:
+        k:{"name":"prometheusrules.openshift.io"}:
+          f:clientConfig:
+            f:caBundle: {}
+    manager: service-ca-operator
+    operation: Update
+    time: "2026-12-17T13:47:22Z"
+  name: prometheusrules.openshift.io
+  resourceVersion: "24926"
+  uid: d68f2626-776a-4307-835f-1af660c0f054
+webhooks:
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURVVENDQWptZ0F3SUJBZ0lJTzlNVm5tYkV5T3d3RFFZSktvWklodmNOQVFFTEJRQXdOakUwTURJR0ExVUUKQXd3cmIzQmxibk5vYVdaMExYTmxjblpwWTJVdGMyVnlkbWx1WnkxemFXZHVaWEpBTVRjNU56VXhORE13T0RBZQpGdzB5TmpFeU1UY3hNek14TkRkYUZ3MHlPVEF5TVRReE16TXhORGhhTURZeE5EQXlCZ05WQkFNTUsyOXdaVzV6CmFHbG1kQzF6WlhKMmFXTmxMWE5sY25acGJtY3RjMmxuYm1WeVFERTNPVGMxTVRRek1EZ3dnZ0VpTUEwR0NTcUcKU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLQW9JQkFRRE9kSWMwUHVXbzFIUmFIWXVrWmQ2N096Z2hpL0xpQWR2TQppWGVoU1F5UjBMOXhDV2hLdGo1bC9zYWVrM0lqOEhHMmo3VlovV2FNcUNqRXJpOGUxQmxMK0VtdWEvUkxINVp6Ckg5Q09nODVZWW9nOWhNdk1Sc1Brd0wrd3EvRTl6dEM5TWkrYWI3VGJVOXBSWm1ERXBua0pnZHNLTWxUVEI5NmQKQ293d1RVRjVwN3hDMnFZdXVNeFlFMkdwZERZZWhxeE9YMmVhbmZpaGJjM2R0aHhtb2dwSWx1TDUyQXZ0NDAwTQpGb0JySDlCMndQZnBUcjE4Um4xd1NSZlBzWUp3UHFndGJlT2h6NFhFV1crV1VRN0c5VDJoYmthMU0rMkFzR1pyCldldnBhSXVnVWYrLzNtN2pzNnh4VFd2YXZpcmZTOThGSlNBUTZTRCsvNWZRMmI5NWhOdnJBZ01CQUFHall6QmgKTUE0R0ExVWREd0VCL3dRRUF3SUNwREFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQjBHQTFVZERnUVdCQlFVc3oxegpiU1QvS011M3BwSG5WeEtlWms1aGRqQWZCZ05WSFNNRUdEQVdnQlFVc3oxemJTVC9LTXUzcHBIblZ4S2VaazVoCmRqQU5CZ2txaGtpRzl3MEJBUXNGQUFPQ0FRRUFwTnk4a0F2emI5VXNXUlVRVmF2alQxUFp0aTBZOUFJMXJZUnMKMkhzWncwZDhiUm1Ya3U5QzVlVW55dlU1YnVieXZDb0V2eDNobWJyYi9uenYvTW5kMUliS0V3N1lXV3dwVXB2TgpUbUU5Zm1vZmJHdGpMcGFOVWdLbTFrRjhjWk50MGxzTDNEQVphcDE3MzE3K1cvWTVZSGkrdzlmMDZnZzF0aTNmCjRBSHFDQzNwOU84UlBsUHhaSG9nektWVERkdy9KSngxejVZcnozdTFmWmt4SGpQNlBGcGpXRDlnRmZwSW9ubk0KMWdoak9sTmViZTVaUGZENlJFSEhIS3lwWTJraFVETEF6OGRjUy9GY2pZbXlJVmpIN0FQQmJGdENJV0R5UnY1dwpGdm85Y1pya0g1bWxHM2wxR0d3amU3Q2FPRHk2Q29FMlJ3ODBpSGRNOFBlZ2NObUU0dz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+    service:
+      name: prometheus-operator-admission-webhook
+      namespace: openshift-monitoring
+      path: /admission-prometheusrules/validate
+      port: 8443
+  failurePolicy: Ignore
+  matchPolicy: Equivalent
+  name: prometheusrules.openshift.io
+  namespaceSelector: {}
+  objectSelector: {}
+  rules:
+  - apiGroups:
+    - monitoring.coreos.com
+    apiVersions:
+    - v1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - prometheusrules
+    scope: Namespaced
+  sideEffects: None
+  timeoutSeconds: 5

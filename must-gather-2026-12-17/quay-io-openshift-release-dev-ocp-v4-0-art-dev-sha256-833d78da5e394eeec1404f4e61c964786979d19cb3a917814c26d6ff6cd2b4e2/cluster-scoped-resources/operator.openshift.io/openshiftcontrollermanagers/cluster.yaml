@@ -1,0 +1,275 @@
+---
+apiVersion: operator.openshift.io/v1
+kind: OpenShiftControllerManager
+metadata:
+  annotations:
+    include.release.openshift.io/hypershift: "true"
+    include.release.openshift.io/ibm-cloud-managed: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+    include.release.openshift.io/single-node-developer: "true"
+    release.openshift.io/create-only: "true"
+  creationTimestamp: "2026-12-17T13:28:49Z"
+  generation: 3
+  managedFields:
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ConfigObservationDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-controller-manager-ConfigObserver
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:48Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ResourceSyncControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-controller-manager-ResourceSync
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:48Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"OpenshiftControllerManagerStaticResourcesDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: OpenshiftControllerManagerStaticResources-StaticResources
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:47:32Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:include.release.openshift.io/hypershift: {}
+          f:include.release.openshift.io/ibm-cloud-managed: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:include.release.openshift.io/single-node-developer: {}
+          f:release.openshift.io/create-only: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec:
+        .: {}
+        f:logLevel: {}
+        f:managementState: {}
+        f:operatorLogLevel: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:28:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        f:observedConfig:
+          .: {}
+          f:build:
+            .: {}
+            f:buildDefaults:
+              .: {}
+              f:resources: {}
+            f:imageTemplateFormat:
+              .: {}
+              f:format: {}
+          f:controllers: {}
+          f:deployer:
+            .: {}
+            f:imageTemplateFormat:
+              .: {}
+              f:format: {}
+          f:dockerPullSecret:
+            .: {}
+            f:internalRegistryHostname: {}
+          f:featureGates: {}
+          f:ingress:
+            .: {}
+            f:ingressIPNetworkCIDR: {}
+        f:unsupportedConfigOverrides: {}
+    manager: cluster-openshift-controller-manager-operator
+    operation: Update
+    time: "2026-12-17T13:47:12Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"Available"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Progressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"RouteControllerManagerAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"RouteControllerManagerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"RouteControllerManagerProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Upgradeable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"WorkloadDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+        f:generations:
+          .: {}
+          k:{"group":"apps","name":"controller-manager","namespace":"openshift-controller-manager","resource":"deployments"}:
+            .: {}
+            f:group: {}
+            f:hash: {}
+            f:lastGeneration: {}
+            f:name: {}
+            f:namespace: {}
+            f:resource: {}
+          k:{"group":"apps","name":"route-controller-manager","namespace":"openshift-route-controller-manager","resource":"deployments"}:
+            .: {}
+            f:group: {}
+            f:hash: {}
+            f:lastGeneration: {}
+            f:name: {}
+            f:namespace: {}
+            f:resource: {}
+        f:observedGeneration: {}
+        f:readyReplicas: {}
+        f:version: {}
+    manager: cluster-openshift-controller-manager-operator
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:47:32Z"
+  name: cluster
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "25759"
+  uid: a159ae0f-9260-4c0a-ae80-da3bd132f30d
+spec:
+  logLevel: Normal
+  managementState: Managed
+  observedConfig:
+    build:
+      buildDefaults:
+        resources: {}
+      imageTemplateFormat:
+        format: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff
+    controllers:
+    - openshift.io/build
+    - openshift.io/build-config-change
+    - openshift.io/builder-rolebindings
+    - openshift.io/builder-serviceaccount
+    - -openshift.io/default-rolebindings
+    - openshift.io/deployer
+    - openshift.io/deployer-rolebindings
+    - openshift.io/deployer-serviceaccount
+    - openshift.io/deploymentconfig
+    - openshift.io/image-import
+    - openshift.io/image-puller-rolebindings
+    - openshift.io/image-signature-import
+    - openshift.io/image-trigger
+    - openshift.io/ingress-ip
+    - openshift.io/ingress-to-route
+    - openshift.io/origin-namespace
+    - openshift.io/serviceaccount
+    - openshift.io/serviceaccount-pull-secrets
+    - openshift.io/templateinstance
+    - openshift.io/templateinstancefinalizer
+    - openshift.io/unidling
+    deployer:
+      imageTemplateFormat:
+        format: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:1d479d46d864cdf2737fb17ba27043ca3398da0ffe6225327658abc4cdc5b046
+    dockerPullSecret:
+      internalRegistryHostname: image-registry.openshift-image-registry.svc:5000
+    featureGates:
+    - BuildCSIVolumes=true
+    ingress:
+      ingressIPNetworkCIDR: ""
+  operatorLogLevel: Normal
+  unsupportedConfigOverrides: null
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:31:48Z"
+    status: "False"
+    type: ResourceSyncControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:48Z"
+    status: "False"
+    type: ConfigObservationDegraded
+  - lastTransitionTime: "2026-12-17T13:46:12Z"
+    message: ""
+    reason: AsExpected
+    status: "False"
+    type: OpenshiftControllerManagerStaticResourcesDegraded
+  - lastTransitionTime: "2026-12-17T13:42:29Z"
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-12-17T13:47:32Z"
+    status: "False"
+    type: Progressing
+  - lastTransitionTime: "2026-12-17T13:42:29Z"
+    status: "True"
+    type: RouteControllerManagerAvailable
+  - lastTransitionTime: "2026-12-17T13:47:32Z"
+    status: "False"
+    type: RouteControllerManagerProgressing
+  - lastTransitionTime: "2026-12-17T13:31:54Z"
+    status: "True"
+    type: Upgradeable
+  - lastTransitionTime: "2026-12-17T13:31:54Z"
+    status: "False"
+    type: WorkloadDegraded
+  - lastTransitionTime: "2026-12-17T13:31:54Z"
+    status: "False"
+    type: RouteControllerManagerDegraded
+  generations:
+  - group: apps
+    hash: ""
+    lastGeneration: 7
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resource: deployments
+  - group: apps
+    hash: ""
+    lastGeneration: 5
+    name: route-controller-manager
+    namespace: openshift-route-controller-manager
+    resource: deployments
+  observedGeneration: 3
+  readyReplicas: 0
+  version: 4.21.42

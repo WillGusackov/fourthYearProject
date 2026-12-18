@@ -1,0 +1,58 @@
+---
+apiVersion: storage.k8s.io/v1
+kind: VolumeAttachment
+metadata:
+  annotations:
+    csi.alpha.kubernetes.io/node-id: i-06556fd94b8b8e9b2
+  creationTimestamp: "2026-12-17T13:52:44Z"
+  finalizers:
+  - external-attacher/ebs-csi-aws-com
+  managedFields:
+  - apiVersion: storage.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:csi.alpha.kubernetes.io/node-id: {}
+        f:finalizers:
+          .: {}
+          v:"external-attacher/ebs-csi-aws-com": {}
+    manager: csi-attacher
+    operation: Update
+    time: "2026-12-17T13:52:44Z"
+  - apiVersion: storage.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        f:attacher: {}
+        f:nodeName: {}
+        f:source:
+          f:persistentVolumeName: {}
+    manager: kube-controller-manager
+    operation: Update
+    time: "2026-12-17T13:52:44Z"
+  - apiVersion: storage.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:attached: {}
+        f:attachmentMetadata:
+          .: {}
+          f:devicePath: {}
+    manager: csi-attacher
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:52:46Z"
+  name: csi-880e865556e6258bcf0dd2fc47d3a2bb078a26daf3dc94351dcd478a97be1f3a
+  resourceVersion: "29016"
+  uid: 72dd23ee-6cfa-4b4c-8191-b883c45de3c7
+spec:
+  attacher: ebs.csi.aws.com
+  nodeName: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    persistentVolumeName: pvc-5f775387-9977-4c65-86f1-c68408099cba
+status:
+  attached: true
+  attachmentMetadata:
+    devicePath: /dev/xvdaa

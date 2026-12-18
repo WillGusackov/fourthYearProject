@@ -1,0 +1,151 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.2.7
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-123-247.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: image-registry-5ddb65876f-755qv
+      namespace: openshift-image-registry
+      uid: fbca71e0-83ab-4063-9452-4cfa4cd6a73f
+    zone: us-west-1c
+  - addresses:
+    - 10.129.2.8
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-1-34.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: image-registry-5ddb65876f-4dlqb
+      namespace: openshift-image-registry
+      uid: d55da134-ce16-452a-80da-cd247d74733d
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:48:07Z"
+    creationTimestamp: "2026-12-17T13:46:27Z"
+    generateName: image-registry-
+    generation: 11
+    labels:
+      docker-registry: default
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: image-registry
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:docker-registry: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"29bceb9c-336e-4eee-9f5b-64f2e12da881"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:48:07Z"
+    name: image-registry-jkvn7
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: image-registry
+      uid: 29bceb9c-336e-4eee-9f5b-64f2e12da881
+    resourceVersion: "26696"
+    uid: 1a921af4-0ac4-45fd-b94a-6207fb3204d0
+  ports:
+  - name: 5000-tcp
+    port: 5000
+    protocol: TCP
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.0.30
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: cluster-image-registry-operator-7bb479b4f9-s9vs5
+      namespace: openshift-image-registry
+      uid: 9af4a426-2d25-4322-96f5-0e83a73883c7
+    zone: us-west-1c
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:39Z"
+    creationTimestamp: "2026-12-17T13:29:12Z"
+    generateName: image-registry-operator-
+    generation: 2
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: image-registry-operator
+      name: image-registry-operator
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+            f:name: {}
+            f:service.kubernetes.io/headless: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"800ce309-55df-4ea0-aaa5-00cdadcee505"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:39Z"
+    name: image-registry-operator-gcsfk
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: image-registry-operator
+      uid: 800ce309-55df-4ea0-aaa5-00cdadcee505
+    resourceVersion: "10562"
+    uid: 9614db27-e934-4239-8cee-ca9dc3a5be7c
+  ports:
+  - name: ""
+    port: 60000
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42236"

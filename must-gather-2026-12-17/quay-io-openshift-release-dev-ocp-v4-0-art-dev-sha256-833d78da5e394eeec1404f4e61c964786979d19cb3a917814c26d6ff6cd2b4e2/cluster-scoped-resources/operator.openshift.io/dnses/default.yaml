@@ -1,0 +1,89 @@
+---
+apiVersion: operator.openshift.io/v1
+kind: DNS
+metadata:
+  creationTimestamp: "2026-12-17T13:32:13Z"
+  finalizers:
+  - dns.operator.openshift.io/dns-controller
+  generation: 1
+  managedFields:
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:finalizers:
+          .: {}
+          v:"dns.operator.openshift.io/dns-controller": {}
+      f:spec:
+        .: {}
+        f:cache:
+          .: {}
+          f:negativeTTL: {}
+          f:positiveTTL: {}
+        f:logLevel: {}
+        f:nodePlacement: {}
+        f:operatorLogLevel: {}
+        f:upstreamResolvers:
+          .: {}
+          f:policy: {}
+          f:protocolStrategy: {}
+          f:transportConfig: {}
+          f:upstreams: {}
+    manager: dns-operator
+    operation: Update
+    time: "2026-12-17T13:32:14Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:clusterDomain: {}
+        f:clusterIP: {}
+        f:conditions: {}
+    manager: dns-operator
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:47:52Z"
+  name: default
+  resourceVersion: "26562"
+  uid: f3123cd2-c835-4012-a3b4-3392214bd4b0
+spec:
+  cache:
+    negativeTTL: 0s
+    positiveTTL: 0s
+  logLevel: Normal
+  nodePlacement: {}
+  operatorLogLevel: Normal
+  upstreamResolvers:
+    policy: Sequential
+    protocolStrategy: ""
+    transportConfig: {}
+    upstreams:
+    - port: 53
+      type: SystemResolvConf
+status:
+  clusterDomain: cluster.local
+  clusterIP: 172.30.0.10
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:47:43Z"
+    message: Enough DNS pods are available, and the DNS service has a cluster IP address.
+    reason: AsExpected
+    status: "False"
+    type: Degraded
+  - lastTransitionTime: "2026-12-17T13:47:52Z"
+    message: All DNS and node-resolver pods are available, and the DNS service has
+      a cluster IP address.
+    reason: AsExpected
+    status: "False"
+    type: Progressing
+  - lastTransitionTime: "2026-12-17T13:32:40Z"
+    message: The DNS daemonset has available pods, and the DNS service has a cluster
+      IP address.
+    reason: AsExpected
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-12-17T13:32:14Z"
+    message: DNS Operator can be upgraded
+    reason: AsExpected
+    status: "True"
+    type: Upgradeable

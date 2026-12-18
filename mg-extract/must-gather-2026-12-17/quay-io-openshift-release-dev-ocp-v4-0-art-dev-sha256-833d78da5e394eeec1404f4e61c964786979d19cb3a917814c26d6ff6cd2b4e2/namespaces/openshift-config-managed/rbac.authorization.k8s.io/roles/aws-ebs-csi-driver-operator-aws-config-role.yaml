@@ -1,0 +1,26 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  creationTimestamp: "2026-12-17T13:32:18Z"
+  managedFields:
+  - apiVersion: rbac.authorization.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:rules: {}
+    manager: cluster-storage-operator
+    operation: Update
+    time: "2026-12-17T13:32:18Z"
+  name: aws-ebs-csi-driver-operator-aws-config-role
+  namespace: openshift-config-managed
+  resourceVersion: "8380"
+  uid: 1cec32ec-afa1-4d87-99f4-8608f8b1dd70
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch

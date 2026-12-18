@@ -1,0 +1,77 @@
+---
+apiVersion: samples.operator.openshift.io/v1
+kind: Config
+metadata:
+  creationTimestamp: "2026-12-17T13:46:13Z"
+  finalizers:
+  - samples.operator.openshift.io/finalizer
+  generation: 1
+  managedFields:
+  - apiVersion: samples.operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:finalizers:
+          .: {}
+          v:"samples.operator.openshift.io/finalizer": {}
+      f:spec:
+        .: {}
+        f:architectures: {}
+        f:managementState: {}
+    manager: cluster-samples-operator
+    operation: Update
+    time: "2026-12-17T13:46:13Z"
+  - apiVersion: samples.operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:architectures: {}
+        f:conditions: {}
+        f:managementState: {}
+        f:version: {}
+    manager: cluster-samples-operator
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:46:39Z"
+  name: cluster
+  resourceVersion: "23217"
+  uid: f977d2c8-5d5c-4557-8e99-16a7a5c3d8ab
+spec:
+  architectures:
+  - x86_64
+  managementState: Managed
+status:
+  architectures:
+  - x86_64
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:46:36Z"
+    lastUpdateTime: "2026-12-17T13:46:36Z"
+    status: "True"
+    type: SamplesExist
+  - lastTransitionTime: "2026-12-17T13:46:36Z"
+    lastUpdateTime: "2026-12-17T13:46:36Z"
+    status: "False"
+    type: ImageChangesInProgress
+  - lastTransitionTime: "2026-12-17T13:46:36Z"
+    lastUpdateTime: "2026-12-17T13:46:36Z"
+    status: "True"
+    type: ImportCredentialsExist
+  - lastTransitionTime: "2026-12-17T13:46:36Z"
+    lastUpdateTime: "2026-12-17T13:46:36Z"
+    status: "True"
+    type: ConfigurationValid
+  - lastTransitionTime: "2026-12-17T13:46:36Z"
+    lastUpdateTime: "2026-12-17T13:46:36Z"
+    status: "False"
+    type: RemovePending
+  - lastTransitionTime: "2026-12-17T13:46:36Z"
+    lastUpdateTime: "2026-12-17T13:46:36Z"
+    status: "False"
+    type: MigrationInProgress
+  - lastTransitionTime: "2026-12-17T13:46:36Z"
+    lastUpdateTime: "2026-12-17T13:46:36Z"
+    status: "False"
+    type: ImportImageErrorsExist
+  managementState: Managed
+  version: 4.21.42

@@ -1,0 +1,52 @@
+2026-12-17T13:32:14.398867754Z W1217 13:32:14.398755       1 client_config.go:667] Neither --kubeconfig nor --master was specified.  Using the inClusterConfig.  This might not work.
+2026-12-17T13:32:14.399403808Z W1217 13:32:14.399386       1 client_config.go:667] Neither --kubeconfig nor --master was specified.  Using the inClusterConfig.  This might not work.
+2026-12-17T13:32:14.399562293Z I1217 13:32:14.399531       1 main.go:157] setting up manager
+2026-12-17T13:32:14.399880281Z I1217 13:32:14.399858       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:32:14.399918892Z I1217 13:32:14.399906       1 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:32:14.400026915Z I1217 13:32:14.400013       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:32:14.400062706Z I1217 13:32:14.400052       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:32:14.400087146Z I1217 13:32:14.400078       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:32:14.464554862Z I1217 13:32:14.464509       1 main.go:182] registering components
+2026-12-17T13:32:14.464631674Z I1217 13:32:14.464621       1 main.go:184] setting up scheme
+2026-12-17T13:32:14.465309792Z I1217 13:32:14.465293       1 main.go:222] setting up controllers
+2026-12-17T13:32:14.465385444Z I1217 13:32:14.465366       1 config.go:33] using default as failed to load config /var/run/configmaps/config/config.yaml: open /var/run/configmaps/config/config.yaml: no such file or directory
+2026-12-17T13:32:14.465429225Z I1217 13:32:14.465402       1 config.go:23] machine approver config: {NodeClientCert:{Disabled:false}}
+2026-12-17T13:32:14.465607470Z I1217 13:32:14.465594       1 main.go:248] starting the cmd
+2026-12-17T13:32:14.465822656Z I1217 13:32:14.465806       1 server.go:208] "Starting metrics server" logger="controller-runtime.metrics"
+2026-12-17T13:32:14.466381070Z I1217 13:32:14.466363       1 server.go:247] "Serving metrics server" logger="controller-runtime.metrics" bindAddress="127.0.0.1:9191" secure=false
+2026-12-17T13:32:14.480354276Z I1217 13:32:14.480317       1 reflector.go:436] "Caches populated" logger="controller-runtime.cache" type="*v1.CertificateSigningRequest" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:32:14.568220714Z I1217 13:32:14.568187       1 leaderelection.go:257] attempting to acquire leader lease openshift-cluster-machine-approver/cluster-machine-approver-leader...
+2026-12-17T13:32:14.597358176Z I1217 13:32:14.597316       1 leaderelection.go:271] successfully acquired lease openshift-cluster-machine-approver/cluster-machine-approver-leader
+2026-12-17T13:32:14.597839858Z I1217 13:32:14.597820       1 recorder.go:104] "ip-10-0-96-3_37f457c2-572a-43b5-b8ab-6b022dfd3805 became leader" logger="events" type="Normal" object={"kind":"Lease","namespace":"openshift-cluster-machine-approver","name":"cluster-machine-approver-leader","uid":"60c7cd0c-af80-4aa3-ad37-be7424f51c5b","apiVersion":"coordination.k8s.io/v1","resourceVersion":"7835"} reason="LeaderElection"
+2026-12-17T13:32:14.598050174Z I1217 13:32:14.598034       1 controller.go:353] "Starting EventSource" controller="certificatesigningrequest" controllerGroup="certificates.k8s.io" controllerKind="CertificateSigningRequest" source="kind source: *v1.ConfigMap"
+2026-12-17T13:32:14.598731172Z I1217 13:32:14.598697       1 status.go:100] Starting cluster operator status controller
+2026-12-17T13:32:14.598842934Z I1217 13:32:14.598827       1 controller.go:353] "Starting EventSource" controller="certificatesigningrequest" controllerGroup="certificates.k8s.io" controllerKind="CertificateSigningRequest" source="kind source: *v1.CertificateSigningRequest"
+2026-12-17T13:32:14.610880319Z I1217 13:32:14.610821       1 reflector.go:436] "Caches populated" type="*v1.ClusterOperator" reflector="github.com/openshift/cluster-machine-approver/status.go:102"
+2026-12-17T13:32:14.867203402Z I1217 13:32:14.866808       1 reflector.go:436] "Caches populated" logger="controller-runtime.cache" type="*v1.ConfigMap" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:32:14.906025868Z I1217 13:32:14.905974       1 controller.go:286] "Starting Controller" controller="certificatesigningrequest" controllerGroup="certificates.k8s.io" controllerKind="CertificateSigningRequest"
+2026-12-17T13:32:14.906098810Z I1217 13:32:14.906085       1 controller.go:289] "Starting workers" controller="certificatesigningrequest" controllerGroup="certificates.k8s.io" controllerKind="CertificateSigningRequest" worker count=10
+2026-12-17T13:37:38.420107557Z I1217 13:37:38.420047       1 controller.go:165] Reconciling CSR: csr-2jkvg
+2026-12-17T13:37:38.460790276Z I1217 13:37:38.460582       1 controller.go:293] CSR csr-2jkvg approved
+2026-12-17T13:37:40.452717573Z I1217 13:37:40.452646       1 controller.go:165] Reconciling CSR: csr-4cqxm
+2026-12-17T13:37:40.473083243Z I1217 13:37:40.473036       1 csr_check.go:173] csr-4cqxm: CSR does not appear to be client csr
+2026-12-17T13:37:40.475234815Z I1217 13:37:40.475192       1 csr_check.go:563] retrieving serving cert from ip-10-0-36-117.us-west-1.compute.internal (10.0.36.117:10250)
+2026-12-17T13:37:40.479084937Z I1217 13:37:40.479054       1 csr_check.go:198] Failed to retrieve current serving cert: remote error: tls: internal error
+2026-12-17T13:37:40.479084937Z I1217 13:37:40.479074       1 csr_check.go:218] Falling back to machine-api authorization for ip-10-0-36-117.us-west-1.compute.internal
+2026-12-17T13:37:40.494769841Z I1217 13:37:40.494721       1 controller.go:293] CSR csr-4cqxm approved
+2026-12-17T13:45:22.809839628Z E1217 13:45:22.809784       1 leaderelection.go:441] Failed to update lock optimistically: Timeout: request did not complete within requested timeout - context deadline exceeded, falling back to slow path
+2026-12-17T13:46:21.497254099Z I1217 13:46:21.497201       1 controller.go:165] Reconciling CSR: csr-hs27g
+2026-12-17T13:46:22.005893098Z I1217 13:46:21.989077       1 controller.go:293] CSR csr-hs27g approved
+2026-12-17T13:46:23.537057699Z I1217 13:46:23.537019       1 controller.go:165] Reconciling CSR: csr-znngj
+2026-12-17T13:46:23.824757390Z I1217 13:46:23.824574       1 controller.go:293] CSR csr-znngj approved
+2026-12-17T13:46:24.633507126Z I1217 13:46:24.633454       1 controller.go:165] Reconciling CSR: csr-l4j97
+2026-12-17T13:46:25.165046104Z I1217 13:46:25.150460       1 controller.go:165] Reconciling CSR: csr-kfv7c
+2026-12-17T13:46:25.249274555Z I1217 13:46:25.249231       1 csr_check.go:173] csr-l4j97: CSR does not appear to be client csr
+2026-12-17T13:46:25.257427813Z I1217 13:46:25.257379       1 csr_check.go:563] retrieving serving cert from ip-10-0-123-247.us-west-1.compute.internal (10.0.123.247:10250)
+2026-12-17T13:46:25.297239694Z I1217 13:46:25.297184       1 csr_check.go:198] Failed to retrieve current serving cert: remote error: tls: internal error
+2026-12-17T13:46:25.297316316Z I1217 13:46:25.297302       1 csr_check.go:218] Falling back to machine-api authorization for ip-10-0-123-247.us-west-1.compute.internal
+2026-12-17T13:46:25.378403300Z I1217 13:46:25.378367       1 controller.go:293] CSR csr-l4j97 approved
+2026-12-17T13:46:25.579455742Z I1217 13:46:25.579408       1 csr_check.go:173] csr-kfv7c: CSR does not appear to be client csr
+2026-12-17T13:46:25.610315444Z I1217 13:46:25.608887       1 csr_check.go:563] retrieving serving cert from ip-10-0-1-34.us-west-1.compute.internal (10.0.1.34:10250)
+2026-12-17T13:46:25.639228311Z I1217 13:46:25.639184       1 csr_check.go:198] Failed to retrieve current serving cert: remote error: tls: internal error
+2026-12-17T13:46:25.639306953Z I1217 13:46:25.639292       1 csr_check.go:218] Falling back to machine-api authorization for ip-10-0-1-34.us-west-1.compute.internal
+2026-12-17T13:46:25.652149112Z I1217 13:46:25.652116       1 controller.go:293] CSR csr-kfv7c approved

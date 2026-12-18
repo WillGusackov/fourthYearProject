@@ -1,0 +1,65 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  annotations:
+    openshift.io/node-selector: ""
+    openshift.io/sa.scc.mcs: s0:c25,c20
+    openshift.io/sa.scc.supplemental-groups: 1000640000/10000
+    openshift.io/sa.scc.uid-range: 1000640000/10000
+    workload.openshift.io/allowed: management
+  creationTimestamp: "2026-12-17T13:31:51Z"
+  labels:
+    kubernetes.io/metadata.name: openshift-apiserver
+    olm.operatorgroup.uid/33ef0956-e1db-45ab-be85-a67c6b8b934b: ""
+    openshift.io/cluster-monitoring: "true"
+    pod-security.kubernetes.io/audit: privileged
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/warn: privileged
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:openshift.io/sa.scc.mcs: {}
+          f:openshift.io/sa.scc.supplemental-groups: {}
+          f:openshift.io/sa.scc.uid-range: {}
+    manager: cluster-policy-controller
+    operation: Apply
+    time: "2026-12-17T13:31:51Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/node-selector: {}
+          f:workload.openshift.io/allowed: {}
+        f:labels:
+          .: {}
+          f:kubernetes.io/metadata.name: {}
+          f:openshift.io/cluster-monitoring: {}
+          f:pod-security.kubernetes.io/audit: {}
+          f:pod-security.kubernetes.io/enforce: {}
+          f:pod-security.kubernetes.io/warn: {}
+    manager: cluster-openshift-apiserver-operator
+    operation: Update
+    time: "2026-12-17T13:31:51Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          f:olm.operatorgroup.uid/33ef0956-e1db-45ab-be85-a67c6b8b934b: {}
+    manager: olm
+    operation: Update
+    time: "2026-12-17T13:33:39Z"
+  name: openshift-apiserver
+  resourceVersion: "10542"
+  uid: 94381aaf-9097-4ae4-a5d8-3c62e4c01ea5
+spec:
+  finalizers:
+  - kubernetes
+status:
+  phase: Active

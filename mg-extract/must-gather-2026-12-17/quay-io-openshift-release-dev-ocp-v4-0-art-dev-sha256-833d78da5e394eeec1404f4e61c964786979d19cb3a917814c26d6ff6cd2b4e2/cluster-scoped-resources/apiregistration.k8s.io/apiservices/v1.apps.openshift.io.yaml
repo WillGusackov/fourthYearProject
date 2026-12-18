@@ -1,0 +1,73 @@
+---
+apiVersion: apiregistration.k8s.io/v1
+kind: APIService
+metadata:
+  annotations:
+    service.alpha.openshift.io/inject-cabundle: "true"
+  creationTimestamp: "2026-12-17T13:44:07Z"
+  managedFields:
+  - apiVersion: apiregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:service.alpha.openshift.io/inject-cabundle: {}
+      f:spec:
+        f:group: {}
+        f:groupPriorityMinimum: {}
+        f:service:
+          .: {}
+          f:name: {}
+          f:namespace: {}
+          f:port: {}
+        f:version: {}
+        f:versionPriority: {}
+    manager: cluster-openshift-apiserver-operator
+    operation: Update
+    time: "2026-12-17T13:44:07Z"
+  - apiVersion: apiregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        f:caBundle: {}
+    manager: service-ca-operator
+    operation: Update
+    time: "2026-12-17T13:44:07Z"
+  - apiVersion: apiregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          .: {}
+          k:{"type":"Available"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: kube-apiserver
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:44:42Z"
+  name: v1.apps.openshift.io
+  resourceVersion: "20736"
+  uid: 41b9a49a-1838-443f-8241-76ad26946d41
+spec:
+  caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURVVENDQWptZ0F3SUJBZ0lJTzlNVm5tYkV5T3d3RFFZSktvWklodmNOQVFFTEJRQXdOakUwTURJR0ExVUUKQXd3cmIzQmxibk5vYVdaMExYTmxjblpwWTJVdGMyVnlkbWx1WnkxemFXZHVaWEpBTVRjNU56VXhORE13T0RBZQpGdzB5TmpFeU1UY3hNek14TkRkYUZ3MHlPVEF5TVRReE16TXhORGhhTURZeE5EQXlCZ05WQkFNTUsyOXdaVzV6CmFHbG1kQzF6WlhKMmFXTmxMWE5sY25acGJtY3RjMmxuYm1WeVFERTNPVGMxTVRRek1EZ3dnZ0VpTUEwR0NTcUcKU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLQW9JQkFRRE9kSWMwUHVXbzFIUmFIWXVrWmQ2N096Z2hpL0xpQWR2TQppWGVoU1F5UjBMOXhDV2hLdGo1bC9zYWVrM0lqOEhHMmo3VlovV2FNcUNqRXJpOGUxQmxMK0VtdWEvUkxINVp6Ckg5Q09nODVZWW9nOWhNdk1Sc1Brd0wrd3EvRTl6dEM5TWkrYWI3VGJVOXBSWm1ERXBua0pnZHNLTWxUVEI5NmQKQ293d1RVRjVwN3hDMnFZdXVNeFlFMkdwZERZZWhxeE9YMmVhbmZpaGJjM2R0aHhtb2dwSWx1TDUyQXZ0NDAwTQpGb0JySDlCMndQZnBUcjE4Um4xd1NSZlBzWUp3UHFndGJlT2h6NFhFV1crV1VRN0c5VDJoYmthMU0rMkFzR1pyCldldnBhSXVnVWYrLzNtN2pzNnh4VFd2YXZpcmZTOThGSlNBUTZTRCsvNWZRMmI5NWhOdnJBZ01CQUFHall6QmgKTUE0R0ExVWREd0VCL3dRRUF3SUNwREFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQjBHQTFVZERnUVdCQlFVc3oxegpiU1QvS011M3BwSG5WeEtlWms1aGRqQWZCZ05WSFNNRUdEQVdnQlFVc3oxemJTVC9LTXUzcHBIblZ4S2VaazVoCmRqQU5CZ2txaGtpRzl3MEJBUXNGQUFPQ0FRRUFwTnk4a0F2emI5VXNXUlVRVmF2alQxUFp0aTBZOUFJMXJZUnMKMkhzWncwZDhiUm1Ya3U5QzVlVW55dlU1YnVieXZDb0V2eDNobWJyYi9uenYvTW5kMUliS0V3N1lXV3dwVXB2TgpUbUU5Zm1vZmJHdGpMcGFOVWdLbTFrRjhjWk50MGxzTDNEQVphcDE3MzE3K1cvWTVZSGkrdzlmMDZnZzF0aTNmCjRBSHFDQzNwOU84UlBsUHhaSG9nektWVERkdy9KSngxejVZcnozdTFmWmt4SGpQNlBGcGpXRDlnRmZwSW9ubk0KMWdoak9sTmViZTVaUGZENlJFSEhIS3lwWTJraFVETEF6OGRjUy9GY2pZbXlJVmpIN0FQQmJGdENJV0R5UnY1dwpGdm85Y1pya0g1bWxHM2wxR0d3amU3Q2FPRHk2Q29FMlJ3ODBpSGRNOFBlZ2NObUU0dz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+  group: apps.openshift.io
+  groupPriorityMinimum: 9900
+  service:
+    name: api
+    namespace: openshift-apiserver
+    port: 443
+  version: v1
+  versionPriority: 15
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:44:42Z"
+    message: all checks passed
+    reason: Passed
+    status: "True"
+    type: Available

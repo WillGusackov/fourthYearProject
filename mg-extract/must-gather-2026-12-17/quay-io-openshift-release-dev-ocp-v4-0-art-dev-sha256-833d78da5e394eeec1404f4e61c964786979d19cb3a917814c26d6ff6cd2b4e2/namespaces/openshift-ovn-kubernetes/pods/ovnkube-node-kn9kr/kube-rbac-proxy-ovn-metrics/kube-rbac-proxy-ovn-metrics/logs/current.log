@@ -1,0 +1,50 @@
+2026-12-17T13:46:49.054773006Z ++ [[ -f /env/_global ]]
+2026-12-17T13:46:49.054975079Z ++ K8S_NODE=
+2026-12-17T13:46:49.055024640Z ++ [[ -n '' ]]
+2026-12-17T13:46:49.055058441Z ++ northd_pidfile=/var/run/ovn/ovn-northd.pid
+2026-12-17T13:46:49.055091441Z ++ controller_pidfile=/var/run/ovn/ovn-controller.pid
+2026-12-17T13:46:49.055123172Z ++ controller_logfile=/var/log/ovn/acl-audit-log.log
+2026-12-17T13:46:49.055153993Z ++ vswitch_dbsock=/var/run/openvswitch/db.sock
+2026-12-17T13:46:49.055184983Z ++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid
+2026-12-17T13:46:49.055215204Z ++ nbdb_sock=/var/run/ovn/ovnnb_db.sock
+2026-12-17T13:46:49.055245034Z ++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl
+2026-12-17T13:46:49.055275175Z ++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid
+2026-12-17T13:46:49.055304565Z ++ sbdb_sock=/var/run/ovn/ovnsb_db.sock
+2026-12-17T13:46:49.055334796Z ++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl
+2026-12-17T13:46:49.057174519Z + start-rbac-proxy-node ovn-metrics 9105 29105 /etc/pki/tls/metrics-cert/tls.key /etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:46:49.057174519Z + local detail=ovn-metrics
+2026-12-17T13:46:49.057195520Z + local listen_port=9105
+2026-12-17T13:46:49.057195520Z + local upstream_port=29105
+2026-12-17T13:46:49.057195520Z + local privkey=/etc/pki/tls/metrics-cert/tls.key
+2026-12-17T13:46:49.057195520Z + local clientcert=/etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:46:49.057207040Z + [[ 5 -ne 5 ]]
+2026-12-17T13:46:49.057575517Z ++ date -Iseconds
+2026-12-17T13:46:49.059742566Z 2026-12-17T13:46:49+00:00 INFO: waiting for ovn-metrics certs to be mounted
+2026-12-17T13:46:49.059759376Z + echo '2026-12-17T13:46:49+00:00 INFO: waiting for ovn-metrics certs to be mounted'
+2026-12-17T13:46:49.059759376Z + wait-for-certs ovn-metrics /etc/pki/tls/metrics-cert/tls.key /etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:46:49.059759376Z + local detail=ovn-metrics
+2026-12-17T13:46:49.059759376Z + local privkey=/etc/pki/tls/metrics-cert/tls.key
+2026-12-17T13:46:49.059759376Z + local clientcert=/etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:46:49.059759376Z + [[ 3 -ne 3 ]]
+2026-12-17T13:46:49.059759376Z + retries=0
+2026-12-17T13:46:49.060005701Z ++ date +%s
+2026-12-17T13:46:49.061842574Z + TS=1797515209
+2026-12-17T13:46:49.061901105Z + WARN_TS=1797516409
+2026-12-17T13:46:49.061933166Z + HAS_LOGGED_INFO=0
+2026-12-17T13:46:49.061968096Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:46:49.062008857Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.crt ]]
+2026-12-17T13:46:49.062389714Z ++ date -Iseconds
+2026-12-17T13:46:49.064165666Z + echo '2026-12-17T13:46:49+00:00 INFO: ovn-metrics certs mounted, starting kube-rbac-proxy'
+2026-12-17T13:46:49.064211937Z 2026-12-17T13:46:49+00:00 INFO: ovn-metrics certs mounted, starting kube-rbac-proxy
+2026-12-17T13:46:49.064234847Z + exec /usr/bin/kube-rbac-proxy --logtostderr --secure-listen-address=:9105 --tls-cipher-suites=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 --upstream=http://127.0.0.1:29105/ --tls-private-key-file=/etc/pki/tls/metrics-cert/tls.key --tls-cert-file=/etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:46:49.100782921Z W1217 13:46:49.100600    2990 deprecated.go:66] 
+2026-12-17T13:46:49.100782921Z ==== Removed Flag Warning ======================
+2026-12-17T13:46:49.100782921Z 
+2026-12-17T13:46:49.100782921Z logtostderr is removed in the k8s upstream and has no effect any more.
+2026-12-17T13:46:49.100782921Z 
+2026-12-17T13:46:49.100782921Z ===============================================
+2026-12-17T13:46:49.100782921Z 		
+2026-12-17T13:46:49.101499364Z I1217 13:46:49.101474    2990 kube-rbac-proxy.go:235] Valid token audiences: 
+2026-12-17T13:46:49.102723137Z I1217 13:46:49.102689    2990 kube-rbac-proxy.go:349] Reading certificate files
+2026-12-17T13:46:49.103131244Z I1217 13:46:49.103101    2990 kube-rbac-proxy.go:397] Starting TCP socket on :9105
+2026-12-17T13:46:49.103718724Z I1217 13:46:49.103701    2990 kube-rbac-proxy.go:404] Listening securely on :9105

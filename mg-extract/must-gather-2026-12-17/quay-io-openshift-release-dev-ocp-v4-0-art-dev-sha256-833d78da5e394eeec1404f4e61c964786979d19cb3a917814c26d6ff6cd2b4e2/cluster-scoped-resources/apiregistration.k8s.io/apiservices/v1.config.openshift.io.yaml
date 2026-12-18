@@ -1,0 +1,38 @@
+---
+apiVersion: apiregistration.k8s.io/v1
+kind: APIService
+metadata:
+  creationTimestamp: "2026-12-17T13:26:48Z"
+  labels:
+    kube-aggregator.kubernetes.io/automanaged: "true"
+  managedFields:
+  - apiVersion: apiregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          .: {}
+          f:kube-aggregator.kubernetes.io/automanaged: {}
+      f:spec:
+        f:group: {}
+        f:groupPriorityMinimum: {}
+        f:version: {}
+        f:versionPriority: {}
+    manager: kube-apiserver
+    operation: Update
+    time: "2026-12-17T13:26:48Z"
+  name: v1.config.openshift.io
+  resourceVersion: "66"
+  uid: 4106b420-6945-4c9a-96ab-6af385567e4d
+spec:
+  group: config.openshift.io
+  groupPriorityMinimum: 1100
+  version: v1
+  versionPriority: 100
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:26:48Z"
+    message: Local APIServices are always available
+    reason: Local
+    status: "True"
+    type: Available

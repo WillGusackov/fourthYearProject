@@ -1,0 +1,77 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    olm.operatorframework.io/feature-set: experimental
+    operator.openshift.io/spec-hash: bfc48ce29cc029838bd00e9d4fa137b273fda3009f381126a72cd099ca6621a1
+    service.alpha.openshift.io/serving-cert-signed-by: openshift-service-serving-signer@1797514308
+    service.beta.openshift.io/serving-cert-secret-name: operator-controller-cert
+    service.beta.openshift.io/serving-cert-signed-by: openshift-service-serving-signer@1797514308
+  creationTimestamp: "2026-12-17T13:32:11Z"
+  labels:
+    app.kubernetes.io/name: operator-controller
+    app.kubernetes.io/part-of: olm
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:olm.operatorframework.io/feature-set: {}
+          f:operator.openshift.io/spec-hash: {}
+          f:service.beta.openshift.io/serving-cert-secret-name: {}
+        f:labels:
+          .: {}
+          f:app.kubernetes.io/name: {}
+          f:app.kubernetes.io/part-of: {}
+      f:spec:
+        f:internalTrafficPolicy: {}
+        f:ports:
+          .: {}
+          k:{"port":8443,"protocol":"TCP"}:
+            .: {}
+            f:name: {}
+            f:port: {}
+            f:protocol: {}
+            f:targetPort: {}
+        f:selector: {}
+        f:sessionAffinity: {}
+        f:type: {}
+    manager: cluster-olm-operator
+    operation: Update
+    time: "2026-12-17T13:32:11Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:service.alpha.openshift.io/serving-cert-signed-by: {}
+          f:service.beta.openshift.io/serving-cert-signed-by: {}
+    manager: service-ca-operator
+    operation: Update
+    time: "2026-12-17T13:32:14Z"
+  name: operator-controller-service
+  namespace: openshift-operator-controller
+  resourceVersion: "7786"
+  uid: d2cbd5b1-c3f1-4d10-adda-193dac62745b
+spec:
+  clusterIP: 172.30.226.15
+  clusterIPs:
+  - 172.30.226.15
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: metrics
+    port: 8443
+    protocol: TCP
+    targetPort: 8443
+  selector:
+    app.kubernetes.io/name: operator-controller
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

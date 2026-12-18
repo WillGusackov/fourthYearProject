@@ -1,0 +1,28 @@
+---
+apiVersion: v1
+imagePullSecrets:
+- name: pod-identity-webhook-dockercfg-gz8b2
+kind: ServiceAccount
+metadata:
+  annotations:
+    openshift.io/internal-registry-pull-secret-ref: pod-identity-webhook-dockercfg-gz8b2
+  creationTimestamp: "2026-12-17T13:45:59Z"
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:imagePullSecrets: {}
+      f:metadata:
+        f:annotations:
+          f:openshift.io/internal-registry-pull-secret-ref: {}
+      f:secrets:
+        k:{"name":"pod-identity-webhook-dockercfg-gz8b2"}: {}
+    manager: openshift.io/image-registry-pull-secrets_service-account-controller
+    operation: Apply
+    time: "2026-12-17T13:45:59Z"
+  name: pod-identity-webhook
+  namespace: openshift-cloud-credential-operator
+  resourceVersion: "21223"
+  uid: 48383050-3b85-41e3-98c6-627d630ca8b7
+secrets:
+- name: pod-identity-webhook-dockercfg-gz8b2

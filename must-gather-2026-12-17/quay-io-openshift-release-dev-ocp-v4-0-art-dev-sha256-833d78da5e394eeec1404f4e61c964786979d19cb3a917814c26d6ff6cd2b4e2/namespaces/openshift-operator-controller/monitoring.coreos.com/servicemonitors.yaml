@@ -1,0 +1,63 @@
+---
+apiVersion: monitoring.coreos.com/v1
+items:
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    annotations:
+      olm.operatorframework.io/feature-set: experimental
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: operator-controller
+      app.kubernetes.io/part-of: olm
+      openshift.io/cluster-monitoring: "true"
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:olm.operatorframework.io/feature-set: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:openshift.io/cluster-monitoring: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:namespaceSelector:
+            .: {}
+            f:matchNames: {}
+          f:selector: {}
+      manager: cluster-olm-operator
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: operator-controller-metrics-monitor
+    namespace: openshift-operator-controller
+    resourceVersion: "7734"
+    uid: 80b75b1a-8d91-4369-8142-141de276d711
+  spec:
+    endpoints:
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      interval: 30s
+      path: /metrics
+      port: metrics
+      scheme: https
+      tlsConfig:
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        certFile: /etc/prometheus/secrets/metrics-client-certs/tls.crt
+        keyFile: /etc/prometheus/secrets/metrics-client-certs/tls.key
+        serverName: operator-controller-service.openshift-operator-controller.svc
+    namespaceSelector:
+      matchNames:
+      - openshift-operator-controller
+    selector:
+      matchLabels:
+        app.kubernetes.io/name: operator-controller
+kind: ServiceMonitorList
+metadata:
+  continue: ""
+  resourceVersion: "42349"

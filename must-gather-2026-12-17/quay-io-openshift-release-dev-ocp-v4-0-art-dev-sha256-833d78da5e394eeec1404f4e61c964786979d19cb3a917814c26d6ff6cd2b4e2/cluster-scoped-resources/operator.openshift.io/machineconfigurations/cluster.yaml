@@ -1,0 +1,184 @@
+---
+apiVersion: operator.openshift.io/v1
+kind: MachineConfiguration
+metadata:
+  annotations:
+    machineconfiguration.openshift.io/boot-image-updates-opted-in-at: "2026-12-17T13:32:29Z"
+  creationTimestamp: "2026-12-17T13:31:55Z"
+  generation: 1
+  managedFields:
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        f:managementState: {}
+    manager: machine-config-operator
+    operation: Apply
+    time: "2026-12-17T13:31:55Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:machineconfiguration.openshift.io/boot-image-updates-opted-in-at: {}
+    manager: machine-config-operator
+    operation: Update
+    time: "2026-12-17T13:32:29Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:managedBootImagesStatus:
+          .: {}
+          f:machineManagers:
+            .: {}
+            k:{"apiGroup":"machine.openshift.io","resource":"machinesets"}:
+              .: {}
+              f:apiGroup: {}
+              f:resource: {}
+              f:selection:
+                .: {}
+                f:mode: {}
+        f:nodeDisruptionPolicyStatus:
+          .: {}
+          f:clusterPolicies:
+            .: {}
+            f:files:
+              .: {}
+              k:{"path":"/etc/containers/policy.json"}:
+                .: {}
+                f:actions: {}
+                f:path: {}
+              k:{"path":"/etc/containers/registries.conf"}:
+                .: {}
+                f:actions: {}
+                f:path: {}
+              k:{"path":"/etc/containers/registries.d"}:
+                .: {}
+                f:actions: {}
+                f:path: {}
+              k:{"path":"/etc/crio/policies"}:
+                .: {}
+                f:actions: {}
+                f:path: {}
+              k:{"path":"/etc/machine-config-daemon/no-reboot/containers-gpg.pub"}:
+                .: {}
+                f:actions: {}
+                f:path: {}
+              k:{"path":"/etc/nmstate/openshift"}:
+                .: {}
+                f:actions: {}
+                f:path: {}
+              k:{"path":"/etc/pki/ca-trust/source/anchors/openshift-config-user-ca-bundle.crt"}:
+                .: {}
+                f:actions: {}
+                f:path: {}
+              k:{"path":"/var/lib/kubelet/config.json"}:
+                .: {}
+                f:actions: {}
+                f:path: {}
+            f:sshkey:
+              .: {}
+              f:actions: {}
+        f:observedGeneration: {}
+    manager: machine-config-operator
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:32:29Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          .: {}
+          k:{"type":"BootImageUpdateDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"BootImageUpdateProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: machine-config-controller
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:58:38Z"
+  name: cluster
+  resourceVersion: "30963"
+  uid: 1358d3bb-b0a0-4e5e-9270-3a4260a20b4f
+spec:
+  logLevel: Normal
+  managementState: Managed
+  operatorLogLevel: Normal
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:58:38Z"
+    message: Reconciled 2 of 2 MAPI MachineSets | Reconciled 0 of 0 ControlPlaneMachineSets
+      | Reconciled 0 of 0 CAPI MachineSets | Reconciled 0 of 0 CAPI MachineDeployments
+    reason: ClusterVersionStable
+    status: "False"
+    type: BootImageUpdateProgressing
+  - lastTransitionTime: "2026-12-17T13:58:38Z"
+    message: 0 Degraded MAPI MachineSets | 0 Degraded ControlPlaneMachineSets | 0
+      Degraded CAPI MachineSets | 0 CAPI MachineDeployments
+    reason: ClusterVersionStable
+    status: "False"
+    type: BootImageUpdateDegraded
+  managedBootImagesStatus:
+    machineManagers:
+    - apiGroup: machine.openshift.io
+      resource: machinesets
+      selection:
+        mode: All
+  nodeDisruptionPolicyStatus:
+    clusterPolicies:
+      files:
+      - actions:
+        - type: None
+        path: /var/lib/kubelet/config.json
+      - actions:
+        - reload:
+            serviceName: crio.service
+          type: Reload
+        path: /etc/machine-config-daemon/no-reboot/containers-gpg.pub
+      - actions:
+        - reload:
+            serviceName: crio.service
+          type: Reload
+        path: /etc/containers/policy.json
+      - actions:
+        - type: Special
+        path: /etc/containers/registries.conf
+      - actions:
+        - reload:
+            serviceName: crio.service
+          type: Reload
+        path: /etc/containers/registries.d
+      - actions:
+        - reload:
+            serviceName: crio.service
+          type: Reload
+        path: /etc/crio/policies
+      - actions:
+        - type: None
+        path: /etc/nmstate/openshift
+      - actions:
+        - restart:
+            serviceName: coreos-update-ca-trust.service
+          type: Restart
+        - restart:
+            serviceName: crio.service
+          type: Restart
+        path: /etc/pki/ca-trust/source/anchors/openshift-config-user-ca-bundle.crt
+      sshkey:
+        actions:
+        - type: None
+  observedGeneration: 1

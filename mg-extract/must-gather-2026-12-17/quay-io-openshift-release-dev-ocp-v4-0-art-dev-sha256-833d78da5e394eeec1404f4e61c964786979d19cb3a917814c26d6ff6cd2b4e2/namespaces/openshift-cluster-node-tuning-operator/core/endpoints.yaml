@@ -1,0 +1,91 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:14Z"
+    creationTimestamp: "2026-12-17T13:28:52Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      name: node-tuning-operator
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:name: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: node-tuning-operator
+    namespace: openshift-cluster-node-tuning-operator
+    resourceVersion: "7774"
+    uid: 70041d7b-0df7-4811-8882-d1d94303ab62
+  subsets:
+  - addresses:
+    - ip: 10.128.0.32
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: cluster-node-tuning-operator-6d94ffc958-qxgq5
+        namespace: openshift-cluster-node-tuning-operator
+        uid: 8c21ad35-c64f-4753-b719-bb197a5b016d
+    ports:
+    - port: 60000
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:14Z"
+    creationTimestamp: "2026-12-17T13:29:08Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      name: performance-addon-operator-service
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:name: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: performance-addon-operator-service
+    namespace: openshift-cluster-node-tuning-operator
+    resourceVersion: "7776"
+    uid: af6fa803-14f4-4556-b592-9543f78d0ba5
+  subsets:
+  - addresses:
+    - ip: 10.128.0.32
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: cluster-node-tuning-operator-6d94ffc958-qxgq5
+        namespace: openshift-cluster-node-tuning-operator
+        uid: 8c21ad35-c64f-4753-b719-bb197a5b016d
+    ports:
+    - name: "443"
+      port: 4343
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42249"

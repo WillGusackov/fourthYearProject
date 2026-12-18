@@ -1,0 +1,160 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.130.0.14
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    hints:
+      forZones:
+      - name: us-west-1a
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: dns-default-5svvk
+      namespace: openshift-dns
+      uid: 0073c137-f6d6-475d-bcba-701006bdf13b
+    zone: us-west-1a
+  - addresses:
+    - 10.129.0.15
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    hints:
+      forZones:
+      - name: us-west-1a
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: dns-default-8fwq8
+      namespace: openshift-dns
+      uid: 9e914f6b-0e28-4056-8a5a-21b96bf80c2a
+    zone: us-west-1a
+  - addresses:
+    - 10.128.0.43
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    hints:
+      forZones:
+      - name: us-west-1c
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: dns-default-sfvmb
+      namespace: openshift-dns
+      uid: 0b2cd73d-1129-4f50-9f84-2409ce3d6817
+    zone: us-west-1c
+  - addresses:
+    - 10.131.0.6
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    hints:
+      forZones:
+      - name: us-west-1a
+    nodeName: ip-10-0-36-117.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: dns-default-llq57
+      namespace: openshift-dns
+      uid: 3e79d3ff-b0be-4486-95c6-6f96312333db
+    zone: us-west-1a
+  - addresses:
+    - 10.128.2.6
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    hints:
+      forZones:
+      - name: us-west-1c
+    nodeName: ip-10-0-123-247.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: dns-default-7j4vg
+      namespace: openshift-dns
+      uid: ecf27983-1b83-47c0-8fc9-d2319165eea4
+    zone: us-west-1c
+  - addresses:
+    - 10.129.2.6
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    hints:
+      forZones:
+      - name: us-west-1a
+    nodeName: ip-10-0-1-34.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: dns-default-t7pw9
+      namespace: openshift-dns
+      uid: d4f3f248-6458-45aa-ae75-0cd79d453047
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:36Z"
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    generateName: dns-default-
+    generation: 15
+    labels:
+      dns.operator.openshift.io/owning-dns: default
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: dns-default
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:dns.operator.openshift.io/owning-dns: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"350fa13d-bb93-4a3f-b188-5052b7d5a73d"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:36Z"
+    name: dns-default-gwvwt
+    namespace: openshift-dns
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: dns-default
+      uid: 350fa13d-bb93-4a3f-b188-5052b7d5a73d
+    resourceVersion: "25991"
+    uid: 68834b9c-095f-4da5-aabf-e09106555cab
+  ports:
+  - name: dns-tcp
+    port: 5353
+    protocol: TCP
+  - name: metrics
+    port: 9154
+    protocol: TCP
+  - name: dns
+    port: 5353
+    protocol: UDP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42202"

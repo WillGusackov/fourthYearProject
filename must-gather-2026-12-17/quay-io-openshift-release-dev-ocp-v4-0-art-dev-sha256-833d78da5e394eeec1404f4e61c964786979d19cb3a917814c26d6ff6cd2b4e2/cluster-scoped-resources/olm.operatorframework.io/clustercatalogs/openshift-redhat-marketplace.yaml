@@ -1,0 +1,103 @@
+---
+apiVersion: olm.operatorframework.io/v1
+kind: ClusterCatalog
+metadata:
+  creationTimestamp: "2026-12-17T13:46:23Z"
+  finalizers:
+  - olm.operatorframework.io/delete-server-cache
+  generation: 1
+  labels:
+    olm.operatorframework.io/metadata.name: openshift-redhat-marketplace
+  managedFields:
+  - apiVersion: olm.operatorframework.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        f:priority: {}
+        f:source:
+          f:image:
+            f:pollIntervalMinutes: {}
+            f:ref: {}
+          f:type: {}
+    manager: CatalogdClusterCatalogOpenshiftRedhatMarketplace
+    operation: Apply
+    time: "2026-12-17T13:46:23Z"
+  - apiVersion: olm.operatorframework.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:finalizers:
+          .: {}
+          v:"olm.operatorframework.io/delete-server-cache": {}
+    manager: catalogd
+    operation: Update
+    time: "2026-12-17T13:46:23Z"
+  - apiVersion: olm.operatorframework.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:conditions:
+          .: {}
+          k:{"type":"Progressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:observedGeneration: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Serving"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:observedGeneration: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+        f:lastUnpacked: {}
+        f:resolvedSource:
+          .: {}
+          f:image:
+            .: {}
+            f:ref: {}
+          f:type: {}
+        f:urls:
+          .: {}
+          f:base: {}
+    manager: catalogd
+    operation: Update
+    subresource: status
+    time: "2026-12-17T14:37:41Z"
+  name: openshift-redhat-marketplace
+  resourceVersion: "40817"
+  uid: a2dc37aa-b988-40aa-93e7-0b87dc0d1c8b
+spec:
+  availabilityMode: Available
+  priority: -300
+  source:
+    image:
+      pollIntervalMinutes: 10
+      ref: registry.redhat.io/redhat/redhat-marketplace-index:v4.21
+    type: Image
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:47:06Z"
+    message: Successfully unpacked and stored content from resolved source
+    observedGeneration: 1
+    reason: Succeeded
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-12-17T13:47:06Z"
+    message: Serving desired content from resolved source
+    observedGeneration: 1
+    reason: Available
+    status: "True"
+    type: Serving
+  lastUnpacked: "2026-12-17T14:37:40Z"
+  resolvedSource:
+    image:
+      ref: registry.redhat.io/redhat/redhat-marketplace-index@sha256:4e2ee18c77850b0740049e6af8bfa64ee476d1f447d6fbf39ddcbe7cf6f3cd24
+    type: Image
+  urls:
+    base: https://catalogd-service.openshift-catalogd.svc/catalogs/openshift-redhat-marketplace

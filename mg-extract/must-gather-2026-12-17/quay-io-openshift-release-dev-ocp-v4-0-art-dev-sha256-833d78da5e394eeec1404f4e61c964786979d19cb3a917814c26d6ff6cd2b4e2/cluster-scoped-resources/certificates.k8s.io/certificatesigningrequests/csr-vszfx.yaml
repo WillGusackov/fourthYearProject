@@ -1,0 +1,68 @@
+---
+apiVersion: certificates.k8s.io/v1
+kind: CertificateSigningRequest
+metadata:
+  creationTimestamp: "2026-12-17T13:31:18Z"
+  generateName: csr-
+  managedFields:
+  - apiVersion: certificates.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:certificate: {}
+    manager: kube-controller-manager
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:31:18Z"
+  - apiVersion: certificates.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:generateName: {}
+    manager: multus-daemon
+    operation: Update
+    time: "2026-12-17T13:31:18Z"
+  - apiVersion: certificates.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          .: {}
+          k:{"type":"Approved"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:lastUpdateTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: ovnkube-identity
+    operation: Update
+    subresource: approval
+    time: "2026-12-17T13:31:18Z"
+  name: csr-vszfx
+  resourceVersion: "4615"
+  uid: 1d8676f6-d737-4ada-8b1c-a1706a28a21c
+spec:
+  expirationSeconds: 86400
+  extra:
+    authentication.kubernetes.io/credential-id:
+    - X509SHA256=d3f32a10487cd6b51abdb9c4e1922aaa6dbdaae4e5f048eac71fe4f6fbfd0643
+  groups:
+  - system:nodes
+  - system:authenticated
+  request: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURSBSRVFVRVNULS0tLS0KTUlJQkVqQ0J1Z0lCQURCWU1SWXdGQVlEVlFRS0V3MXplWE4wWlcwNmJYVnNkSFZ6TVQ0d1BBWURWUVFERXpWegplWE4wWlcwNmJYVnNkSFZ6T21sd0xURXdMVEF0TXkwNU1DNTFjeTEzWlhOMExURXVZMjl0Y0hWMFpTNXBiblJsCmNtNWhiREJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCQ0lkWWNkQ1JxbUc0Tzl5bE9tNkEzWWoKL3hqL0liblRrNWpZcWgvTlhJNGozMG9yREFYdlZucVB0VUZRSzVYUGNwZkVUbnBzcVpmYUVhVGk0ZVNKRmZlZwpBREFLQmdncWhrak9QUVFEQWdOSEFEQkVBaUFKRFNYSWFtYVFxTGxESU9ocU9qY0xmdXgzUjZOcVZCSFcwVk1hCktpUy9rQUlnV2JJSStzdFdIdVAyc2ZsaVMrelF1aHk4NUx5UVhpZHVvTml2YkZZUVR5OD0KLS0tLS1FTkQgQ0VSVElGSUNBVEUgUkVRVUVTVC0tLS0tCg==
+  signerName: kubernetes.io/kube-apiserver-client
+  usages:
+  - digital signature
+  - client auth
+  username: system:node:ip-10-0-3-90.us-west-1.compute.internal
+status:
+  certificate: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNtakNDQVlLZ0F3SUJBZ0lRUlVmT3laMzZweHAvY0xHNWVCWmZLVEFOQmdrcWhraUc5dzBCQVFzRkFEQXQKTVJJd0VBWURWUVFMRXdsdmNHVnVjMmhwWm5ReEZ6QVZCZ05WQkFNVERtdDFZbVZzWlhRdGMybG5ibVZ5TUI0WApEVEkyTVRJeE56RXpNall4T0ZvWERUSTJNVEl4T0RFek1UY3dORm93V0RFV01CUUdBMVVFQ2hNTmMzbHpkR1Z0Ck9tMTFiSFIxY3pFK01Ed0dBMVVFQXhNMWMzbHpkR1Z0T20xMWJIUjFjenBwY0MweE1DMHdMVE10T1RBdWRYTXQKZDJWemRDMHhMbU52YlhCMWRHVXVhVzUwWlhKdVlXd3dXVEFUQmdjcWhrak9QUUlCQmdncWhrak9QUU1CQndOQwpBQVFpSFdISFFrYXBodUR2Y3BUcHVnTjJJLzhZL3lHNTA1T1kyS29melZ5T0k5OUtLd3dGNzFaNmo3VkJVQ3VWCnozS1h4RTU2YkttWDJoR2s0dUhraVJYM28xWXdWREFPQmdOVkhROEJBZjhFQkFNQ0I0QXdFd1lEVlIwbEJBd3cKQ2dZSUt3WUJCUVVIQXdJd0RBWURWUjBUQVFIL0JBSXdBREFmQmdOVkhTTUVHREFXZ0JUKy9UQWZTa2VsemZKWgpLY2kwU0lDY0tiWTZSREFOQmdrcWhraUc5dzBCQVFzRkFBT0NBUUVBbnh2UmZpMDJ6ZHRaZ1g5VWxrT3V2akJoCnNmWkRzOUgwcjdUQ2pqYVVjcmlIY052TWUrM3dkTzFCYTZrakVwdVNxa1p4bXhaRXkxcW1pTmdveXVVLzJGR0kKUk92VG5aRC9lQ3FJYy93ZEd6dERyOUVHRVFkV1R3NUtqUUtRUldMblJQNVdzQnhlZVNQY2JWTytZVzZ5SWZLUgp6MXFjWFQrWjA1M1pDQ29WbmcrV1lOMm05cW9CK0k5bzMrZlZYQWhRRHdrcWpMcXg4VFhjTGF4RHFkVmU2TUpaCkNoWGR1UWRnczJrOEl0bFErRnpmUUhraSszUU1DRU1qMWtZV1FBYVBUeFp0WjRYVTRaNVV0enNxSExVR3V5NVgKVjdTd0JsSkhFRjV6cnlaZG93clJ5L2poZFl5YXJvUlFXVk0wSkMxMzdoV3l4ZFFSV3ZlZ3EzM1o1TWU5RUE9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:31:18Z"
+    lastUpdateTime: "2026-12-17T13:31:18Z"
+    message: Auto-approved CSR "csr-vszfx"
+    reason: AutoApproved
+    status: "True"
+    type: Approved

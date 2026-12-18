@@ -1,0 +1,1988 @@
+---
+apiVersion: apps/v1
+items:
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      capability.openshift.io/name: ImageRegistry
+      config.openshift.io/inject-proxy: cluster-image-registry-operator
+      deployment.kubernetes.io/desired-replicas: "1"
+      deployment.kubernetes.io/max-replicas: "1"
+      deployment.kubernetes.io/revision: "1"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-12-17T13:29:13Z"
+    generation: 1
+    labels:
+      name: cluster-image-registry-operator
+      pod-template-hash: 7bb479b4f9
+    managedFields:
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:capability.openshift.io/name: {}
+            f:config.openshift.io/inject-proxy: {}
+            f:deployment.kubernetes.io/desired-replicas: {}
+            f:deployment.kubernetes.io/max-replicas: {}
+            f:deployment.kubernetes.io/revision: {}
+            f:include.release.openshift.io/self-managed-high-availability: {}
+            f:include.release.openshift.io/single-node-developer: {}
+          f:labels:
+            .: {}
+            f:name: {}
+            f:pod-template-hash: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"192c782d-f15e-46b3-817f-5cdb95dee8a2"}: {}
+        f:spec:
+          f:replicas: {}
+          f:selector: {}
+          f:template:
+            f:metadata:
+              f:annotations:
+                .: {}
+                f:openshift.io/required-scc: {}
+                f:target.workload.openshift.io/management: {}
+              f:labels:
+                .: {}
+                f:name: {}
+                f:pod-template-hash: {}
+            f:spec:
+              f:containers:
+                k:{"name":"cluster-image-registry-operator"}:
+                  .: {}
+                  f:args: {}
+                  f:env:
+                    .: {}
+                    k:{"name":"AZURE_ENVIRONMENT_FILEPATH"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"IMAGE"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"IMAGE_PRUNER"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"OPERATOR_IMAGE"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"OPERATOR_IMAGE_VERSION"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"OPERATOR_NAME"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"POD_NAME"}:
+                      .: {}
+                      f:name: {}
+                      f:valueFrom:
+                        .: {}
+                        f:fieldRef: {}
+                    k:{"name":"RELEASE_VERSION"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"WATCH_NAMESPACE"}:
+                      .: {}
+                      f:name: {}
+                      f:valueFrom:
+                        .: {}
+                        f:fieldRef: {}
+                  f:image: {}
+                  f:imagePullPolicy: {}
+                  f:name: {}
+                  f:ports:
+                    .: {}
+                    k:{"containerPort":60000,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:name: {}
+                      f:protocol: {}
+                  f:resources:
+                    .: {}
+                    f:requests:
+                      .: {}
+                      f:cpu: {}
+                      f:memory: {}
+                  f:securityContext:
+                    .: {}
+                    f:readOnlyRootFilesystem: {}
+                  f:terminationMessagePath: {}
+                  f:terminationMessagePolicy: {}
+                  f:volumeMounts:
+                    .: {}
+                    k:{"mountPath":"/etc/pki/ca-trust/extracted/pem"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/etc/secrets"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/tmp"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/var/run/configmaps/trusted-ca/"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/var/run/secrets/openshift/serviceaccount"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                      f:readOnly: {}
+              f:dnsPolicy: {}
+              f:nodeSelector: {}
+              f:priorityClassName: {}
+              f:restartPolicy: {}
+              f:schedulerName: {}
+              f:securityContext: {}
+              f:serviceAccount: {}
+              f:serviceAccountName: {}
+              f:shareProcessNamespace: {}
+              f:terminationGracePeriodSeconds: {}
+              f:tolerations: {}
+              f:volumes:
+                .: {}
+                k:{"name":"bound-sa-token"}:
+                  .: {}
+                  f:name: {}
+                  f:projected:
+                    .: {}
+                    f:defaultMode: {}
+                    f:sources: {}
+                k:{"name":"ca-trust-extracted-pem"}:
+                  .: {}
+                  f:emptyDir: {}
+                  f:name: {}
+                k:{"name":"image-registry-operator-tls"}:
+                  .: {}
+                  f:name: {}
+                  f:secret:
+                    .: {}
+                    f:defaultMode: {}
+                    f:secretName: {}
+                k:{"name":"tmp"}:
+                  .: {}
+                  f:emptyDir: {}
+                  f:name: {}
+                k:{"name":"trusted-ca"}:
+                  .: {}
+                  f:configMap:
+                    .: {}
+                    f:defaultMode: {}
+                    f:items: {}
+                    f:name: {}
+                    f:optional: {}
+                  f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:29:13Z"
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:availableReplicas: {}
+          f:fullyLabeledReplicas: {}
+          f:observedGeneration: {}
+          f:readyReplicas: {}
+          f:replicas: {}
+      manager: kube-controller-manager
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:33:39Z"
+    name: cluster-image-registry-operator-7bb479b4f9
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: cluster-image-registry-operator
+      uid: 192c782d-f15e-46b3-817f-5cdb95dee8a2
+    resourceVersion: "10561"
+    uid: 10f51a60-15b0-4b5e-b9f0-bc4ad66ec4df
+  spec:
+    replicas: 1
+    selector:
+      matchLabels:
+        name: cluster-image-registry-operator
+        pod-template-hash: 7bb479b4f9
+    template:
+      metadata:
+        annotations:
+          openshift.io/required-scc: restricted-v2
+          target.workload.openshift.io/management: '{"effect": "PreferredDuringScheduling"}'
+        labels:
+          name: cluster-image-registry-operator
+          pod-template-hash: 7bb479b4f9
+      spec:
+        containers:
+        - args:
+          - --files=/var/run/configmaps/trusted-ca/tls-ca-bundle.pem
+          - --files=/etc/secrets/tls.crt
+          - --files=/etc/secrets/tls.key
+          env:
+          - name: RELEASE_VERSION
+            value: 4.21.42
+          - name: WATCH_NAMESPACE
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+          - name: POD_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.name
+          - name: OPERATOR_NAME
+            value: cluster-image-registry-operator
+          - name: OPERATOR_IMAGE
+            value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:95551f0bc1a0ceed1aa511b8545a4ae13affff9187af94baabde20fe4581532a
+          - name: IMAGE
+            value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+          - name: IMAGE_PRUNER
+            value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2
+          - name: AZURE_ENVIRONMENT_FILEPATH
+            value: /tmp/azurestackcloud.json
+          - name: OPERATOR_IMAGE_VERSION
+            value: 4.21.42
+          image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:95551f0bc1a0ceed1aa511b8545a4ae13affff9187af94baabde20fe4581532a
+          imagePullPolicy: IfNotPresent
+          name: cluster-image-registry-operator
+          ports:
+          - containerPort: 60000
+            name: metrics
+            protocol: TCP
+          resources:
+            requests:
+              cpu: 10m
+              memory: 50Mi
+          securityContext:
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: FallbackToLogsOnError
+          volumeMounts:
+          - mountPath: /var/run/configmaps/trusted-ca/
+            name: trusted-ca
+          - mountPath: /etc/secrets
+            name: image-registry-operator-tls
+          - mountPath: /var/run/secrets/openshift/serviceaccount
+            name: bound-sa-token
+            readOnly: true
+          - mountPath: /tmp
+            name: tmp
+          - mountPath: /etc/pki/ca-trust/extracted/pem
+            name: ca-trust-extracted-pem
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          node-role.kubernetes.io/master: ""
+        priorityClassName: system-cluster-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: cluster-image-registry-operator
+        serviceAccountName: cluster-image-registry-operator
+        shareProcessNamespace: false
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/master
+          operator: Exists
+        - effect: NoExecute
+          key: node.kubernetes.io/unreachable
+          operator: Exists
+          tolerationSeconds: 120
+        - effect: NoExecute
+          key: node.kubernetes.io/not-ready
+          operator: Exists
+          tolerationSeconds: 120
+        volumes:
+        - emptyDir: {}
+          name: tmp
+        - name: image-registry-operator-tls
+          secret:
+            defaultMode: 420
+            secretName: image-registry-operator-tls
+        - configMap:
+            defaultMode: 420
+            items:
+            - key: ca-bundle.crt
+              path: tls-ca-bundle.pem
+            name: trusted-ca
+            optional: true
+          name: trusted-ca
+        - name: bound-sa-token
+          projected:
+            defaultMode: 420
+            sources:
+            - serviceAccountToken:
+                audience: openshift
+                expirationSeconds: 3600
+                path: token
+        - emptyDir: {}
+          name: ca-trust-extracted-pem
+  status:
+    availableReplicas: 1
+    fullyLabeledReplicas: 1
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "2"
+      deployment.kubernetes.io/max-replicas: "3"
+      deployment.kubernetes.io/revision: "3"
+      imageregistry.operator.openshift.io/checksum: sha256:22351e3f32e883cfbb8343955faeae07756e78115c70b8ea322ff9c07bf7c199
+      operator.openshift.io/spec-hash: 5fe88e771141a2b495ca6b0c7fc5348a9bb280c18db8d12f07af16d11a056dcc
+      release.openshift.io/version: 4.21.42
+    creationTimestamp: "2026-12-17T13:46:32Z"
+    generation: 2
+    labels:
+      docker-registry: default
+      pod-template-hash: 5ddb65876f
+    managedFields:
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:deployment.kubernetes.io/desired-replicas: {}
+            f:deployment.kubernetes.io/max-replicas: {}
+            f:deployment.kubernetes.io/revision: {}
+            f:imageregistry.operator.openshift.io/checksum: {}
+            f:operator.openshift.io/spec-hash: {}
+            f:release.openshift.io/version: {}
+          f:labels:
+            .: {}
+            f:docker-registry: {}
+            f:pod-template-hash: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"d8365d95-d810-4948-aeaf-40e4679421b4"}: {}
+        f:spec:
+          f:replicas: {}
+          f:selector: {}
+          f:template:
+            f:metadata:
+              f:annotations:
+                .: {}
+                f:imageregistry.operator.openshift.io/dependencies-checksum: {}
+                f:openshift.io/required-scc: {}
+                f:target.workload.openshift.io/management: {}
+              f:labels:
+                .: {}
+                f:docker-registry: {}
+                f:pod-template-hash: {}
+            f:spec:
+              f:affinity:
+                .: {}
+                f:podAntiAffinity:
+                  .: {}
+                  f:requiredDuringSchedulingIgnoredDuringExecution: {}
+              f:containers:
+                k:{"name":"registry"}:
+                  .: {}
+                  f:command: {}
+                  f:env:
+                    .: {}
+                    k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_ENABLED"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_INTERVAL"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_THRESHOLD"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_ADDR"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_NET"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_SECRET"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_TLS_CERTIFICATE"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_TLS_KEY"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_LOG_LEVEL"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_OPENSHIFT_METRICS_ENABLED"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_OPENSHIFT_QUOTA_ENABLED"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_OPENSHIFT_SERVER_ADDR"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_CACHE_BLOBDESCRIPTOR"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_DELETE_ENABLED"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_BUCKET"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_CREDENTIALSCONFIGPATH"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_ENCRYPT"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_FORCEPATHSTYLE"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_REGION"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_USEDUALSTACK"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                  f:image: {}
+                  f:imagePullPolicy: {}
+                  f:lifecycle:
+                    .: {}
+                    f:preStop:
+                      .: {}
+                      f:exec:
+                        .: {}
+                        f:command: {}
+                  f:livenessProbe:
+                    .: {}
+                    f:failureThreshold: {}
+                    f:httpGet:
+                      .: {}
+                      f:path: {}
+                      f:port: {}
+                      f:scheme: {}
+                    f:initialDelaySeconds: {}
+                    f:periodSeconds: {}
+                    f:successThreshold: {}
+                    f:timeoutSeconds: {}
+                  f:name: {}
+                  f:ports:
+                    .: {}
+                    k:{"containerPort":5000,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:protocol: {}
+                  f:readinessProbe:
+                    .: {}
+                    f:failureThreshold: {}
+                    f:httpGet:
+                      .: {}
+                      f:path: {}
+                      f:port: {}
+                      f:scheme: {}
+                    f:initialDelaySeconds: {}
+                    f:periodSeconds: {}
+                    f:successThreshold: {}
+                    f:timeoutSeconds: {}
+                  f:resources:
+                    .: {}
+                    f:requests:
+                      .: {}
+                      f:cpu: {}
+                      f:memory: {}
+                  f:securityContext:
+                    .: {}
+                    f:readOnlyRootFilesystem: {}
+                  f:terminationMessagePath: {}
+                  f:terminationMessagePolicy: {}
+                  f:volumeMounts:
+                    .: {}
+                    k:{"mountPath":"/etc/pki/ca-trust/extracted"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/etc/pki/ca-trust/source/anchors"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/etc/secrets"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/usr/share/pki/ca-trust-source"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/var/lib/kubelet/"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/var/run/secrets/cloud"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                      f:readOnly: {}
+                    k:{"mountPath":"/var/run/secrets/openshift/serviceaccount"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                      f:readOnly: {}
+              f:dnsPolicy: {}
+              f:nodeSelector: {}
+              f:priorityClassName: {}
+              f:restartPolicy: {}
+              f:schedulerName: {}
+              f:securityContext:
+                .: {}
+                f:fsGroup: {}
+                f:fsGroupChangePolicy: {}
+              f:serviceAccount: {}
+              f:serviceAccountName: {}
+              f:terminationGracePeriodSeconds: {}
+              f:topologySpreadConstraints:
+                .: {}
+                k:{"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"DoNotSchedule"}:
+                  .: {}
+                  f:labelSelector: {}
+                  f:maxSkew: {}
+                  f:topologyKey: {}
+                  f:whenUnsatisfiable: {}
+                k:{"topologyKey":"node-role.kubernetes.io/worker","whenUnsatisfiable":"DoNotSchedule"}:
+                  .: {}
+                  f:labelSelector: {}
+                  f:maxSkew: {}
+                  f:topologyKey: {}
+                  f:whenUnsatisfiable: {}
+                k:{"topologyKey":"topology.kubernetes.io/zone","whenUnsatisfiable":"DoNotSchedule"}:
+                  .: {}
+                  f:labelSelector: {}
+                  f:maxSkew: {}
+                  f:topologyKey: {}
+                  f:whenUnsatisfiable: {}
+              f:volumes:
+                .: {}
+                k:{"name":"bound-sa-token"}:
+                  .: {}
+                  f:name: {}
+                  f:projected:
+                    .: {}
+                    f:defaultMode: {}
+                    f:sources: {}
+                k:{"name":"ca-trust-extracted"}:
+                  .: {}
+                  f:emptyDir: {}
+                  f:name: {}
+                k:{"name":"image-registry-private-configuration"}:
+                  .: {}
+                  f:name: {}
+                  f:secret:
+                    .: {}
+                    f:defaultMode: {}
+                    f:optional: {}
+                    f:secretName: {}
+                k:{"name":"installation-pull-secrets"}:
+                  .: {}
+                  f:name: {}
+                  f:secret:
+                    .: {}
+                    f:defaultMode: {}
+                    f:items: {}
+                    f:optional: {}
+                    f:secretName: {}
+                k:{"name":"registry-certificates"}:
+                  .: {}
+                  f:configMap:
+                    .: {}
+                    f:defaultMode: {}
+                    f:name: {}
+                  f:name: {}
+                k:{"name":"registry-tls"}:
+                  .: {}
+                  f:name: {}
+                  f:projected:
+                    .: {}
+                    f:defaultMode: {}
+                    f:sources: {}
+                k:{"name":"trusted-ca"}:
+                  .: {}
+                  f:configMap:
+                    .: {}
+                    f:defaultMode: {}
+                    f:items: {}
+                    f:name: {}
+                    f:optional: {}
+                  f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:33Z"
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:availableReplicas: {}
+          f:fullyLabeledReplicas: {}
+          f:observedGeneration: {}
+          f:readyReplicas: {}
+          f:replicas: {}
+      manager: kube-controller-manager
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:47:46Z"
+    name: image-registry-5ddb65876f
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: image-registry
+      uid: d8365d95-d810-4948-aeaf-40e4679421b4
+    resourceVersion: "26417"
+    uid: 51a557c1-7e64-461c-a0a5-f49cf0ff3a9f
+  spec:
+    replicas: 2
+    selector:
+      matchLabels:
+        docker-registry: default
+        pod-template-hash: 5ddb65876f
+    template:
+      metadata:
+        annotations:
+          imageregistry.operator.openshift.io/dependencies-checksum: sha256:533b068ef126e8947a3b6faf506755b2abdf6eb7f8676c006910e71569db6b7a
+          openshift.io/required-scc: restricted-v2
+          target.workload.openshift.io/management: '{"effect": "PreferredDuringScheduling"}'
+        labels:
+          docker-registry: default
+          pod-template-hash: 5ddb65876f
+      spec:
+        affinity:
+          podAntiAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  docker-registry: default
+              namespaces:
+              - openshift-image-registry
+              topologyKey: kubernetes.io/hostname
+        containers:
+        - command:
+          - /bin/sh
+          - -c
+          - mkdir -p /etc/pki/ca-trust/extracted/edk2 /etc/pki/ca-trust/extracted/java
+            /etc/pki/ca-trust/extracted/openssl /etc/pki/ca-trust/extracted/pem &&
+            update-ca-trust extract --output /etc/pki/ca-trust/extracted/ && exec
+            /usr/bin/dockerregistry
+          env:
+          - name: REGISTRY_STORAGE
+            value: s3
+          - name: REGISTRY_STORAGE_S3_BUCKET
+            value: ci-ln-vvyxwr2-76ef8-hszvl-image-registry-us-west-1-bltfegwuehn
+          - name: REGISTRY_STORAGE_S3_REGION
+            value: us-west-1
+          - name: REGISTRY_STORAGE_S3_ENCRYPT
+            value: "true"
+          - name: REGISTRY_STORAGE_S3_FORCEPATHSTYLE
+            value: "true"
+          - name: REGISTRY_STORAGE_S3_CREDENTIALSCONFIGPATH
+            value: /var/run/secrets/cloud/credentials
+          - name: REGISTRY_STORAGE_S3_USEDUALSTACK
+            value: "true"
+          - name: REGISTRY_HTTP_ADDR
+            value: :5000
+          - name: REGISTRY_HTTP_NET
+            value: tcp
+          - name: REGISTRY_HTTP_SECRET
+            value: e1e3f2078eef55e78aeae87850712b66fbfadb6de603a3014bda39a8f299b29cb45704a82529c2754e84d3db1232f076985f11cb5cfb16dfbbe4c036db301044
+          - name: REGISTRY_LOG_LEVEL
+            value: info
+          - name: REGISTRY_OPENSHIFT_QUOTA_ENABLED
+            value: "true"
+          - name: REGISTRY_STORAGE_CACHE_BLOBDESCRIPTOR
+            value: inmemory
+          - name: REGISTRY_STORAGE_DELETE_ENABLED
+            value: "true"
+          - name: REGISTRY_HEALTH_STORAGEDRIVER_ENABLED
+            value: "true"
+          - name: REGISTRY_HEALTH_STORAGEDRIVER_INTERVAL
+            value: 10s
+          - name: REGISTRY_HEALTH_STORAGEDRIVER_THRESHOLD
+            value: "1"
+          - name: REGISTRY_OPENSHIFT_METRICS_ENABLED
+            value: "true"
+          - name: REGISTRY_OPENSHIFT_SERVER_ADDR
+            value: image-registry.openshift-image-registry.svc:5000
+          - name: REGISTRY_HTTP_TLS_CERTIFICATE
+            value: /etc/secrets/tls.crt
+          - name: REGISTRY_HTTP_TLS_KEY
+            value: /etc/secrets/tls.key
+          image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+          imagePullPolicy: IfNotPresent
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                - sleep
+                - "25"
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: 5000
+              scheme: HTTPS
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          name: registry
+          ports:
+          - containerPort: 5000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: 5000
+              scheme: HTTPS
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          securityContext:
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: FallbackToLogsOnError
+          volumeMounts:
+          - mountPath: /var/run/secrets/cloud
+            name: image-registry-private-configuration
+            readOnly: true
+          - mountPath: /etc/secrets
+            name: registry-tls
+          - mountPath: /etc/pki/ca-trust/extracted
+            name: ca-trust-extracted
+          - mountPath: /etc/pki/ca-trust/source/anchors
+            name: registry-certificates
+          - mountPath: /usr/share/pki/ca-trust-source
+            name: trusted-ca
+          - mountPath: /var/lib/kubelet/
+            name: installation-pull-secrets
+          - mountPath: /var/run/secrets/openshift/serviceaccount
+            name: bound-sa-token
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/os: linux
+        priorityClassName: system-cluster-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 1000320000
+          fsGroupChangePolicy: OnRootMismatch
+        serviceAccount: registry
+        serviceAccountName: registry
+        terminationGracePeriodSeconds: 55
+        topologySpreadConstraints:
+        - labelSelector:
+            matchLabels:
+              docker-registry: default
+          maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+        - labelSelector:
+            matchLabels:
+              docker-registry: default
+          maxSkew: 1
+          topologyKey: node-role.kubernetes.io/worker
+          whenUnsatisfiable: DoNotSchedule
+        - labelSelector:
+            matchLabels:
+              docker-registry: default
+          maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+        volumes:
+        - name: image-registry-private-configuration
+          secret:
+            defaultMode: 420
+            optional: false
+            secretName: image-registry-private-configuration
+        - name: registry-tls
+          projected:
+            defaultMode: 420
+            sources:
+            - secret:
+                name: image-registry-tls
+        - emptyDir: {}
+          name: ca-trust-extracted
+        - configMap:
+            defaultMode: 420
+            name: image-registry-certificates
+          name: registry-certificates
+        - configMap:
+            defaultMode: 420
+            items:
+            - key: ca-bundle.crt
+              path: anchors/ca-bundle.crt
+            name: trusted-ca
+            optional: true
+          name: trusted-ca
+        - name: installation-pull-secrets
+          secret:
+            defaultMode: 420
+            items:
+            - key: .dockerconfigjson
+              path: config.json
+            optional: true
+            secretName: installation-pull-secrets
+        - name: bound-sa-token
+          projected:
+            defaultMode: 420
+            sources:
+            - serviceAccountToken:
+                audience: openshift
+                expirationSeconds: 3600
+                path: token
+  status:
+    availableReplicas: 2
+    fullyLabeledReplicas: 2
+    observedGeneration: 2
+    readyReplicas: 2
+    replicas: 2
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "2"
+      deployment.kubernetes.io/max-replicas: "3"
+      deployment.kubernetes.io/revision: "1"
+      imageregistry.operator.openshift.io/checksum: sha256:ef3c46bff7362bdb8a21b9c22adfbe6114528e9618e0a18c1aba4ad97cc648a8
+      operator.openshift.io/spec-hash: 48baf7a2f022ec15efe816b1d02d7c4bc967ddeecd11140b24757243b3ea679f
+      release.openshift.io/version: 4.21.42
+    creationTimestamp: "2026-12-17T13:46:28Z"
+    generation: 3
+    labels:
+      docker-registry: default
+      pod-template-hash: 5f796f97c5
+    managedFields:
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:deployment.kubernetes.io/desired-replicas: {}
+            f:deployment.kubernetes.io/max-replicas: {}
+            f:deployment.kubernetes.io/revision: {}
+            f:imageregistry.operator.openshift.io/checksum: {}
+            f:operator.openshift.io/spec-hash: {}
+            f:release.openshift.io/version: {}
+          f:labels:
+            .: {}
+            f:docker-registry: {}
+            f:pod-template-hash: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"d8365d95-d810-4948-aeaf-40e4679421b4"}: {}
+        f:spec:
+          f:replicas: {}
+          f:selector: {}
+          f:template:
+            f:metadata:
+              f:annotations:
+                .: {}
+                f:imageregistry.operator.openshift.io/dependencies-checksum: {}
+                f:openshift.io/required-scc: {}
+                f:target.workload.openshift.io/management: {}
+              f:labels:
+                .: {}
+                f:docker-registry: {}
+                f:pod-template-hash: {}
+            f:spec:
+              f:affinity:
+                .: {}
+                f:podAntiAffinity:
+                  .: {}
+                  f:requiredDuringSchedulingIgnoredDuringExecution: {}
+              f:containers:
+                k:{"name":"registry"}:
+                  .: {}
+                  f:command: {}
+                  f:env:
+                    .: {}
+                    k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_ENABLED"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_INTERVAL"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_THRESHOLD"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_ADDR"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_NET"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_SECRET"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_TLS_CERTIFICATE"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_TLS_KEY"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_LOG_LEVEL"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_OPENSHIFT_METRICS_ENABLED"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_OPENSHIFT_QUOTA_ENABLED"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_OPENSHIFT_SERVER_ADDR"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_CACHE_BLOBDESCRIPTOR"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_DELETE_ENABLED"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_BUCKET"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_CREDENTIALSCONFIGPATH"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_ENCRYPT"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_FORCEPATHSTYLE"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_REGION"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_USEDUALSTACK"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                  f:image: {}
+                  f:imagePullPolicy: {}
+                  f:lifecycle:
+                    .: {}
+                    f:preStop:
+                      .: {}
+                      f:exec:
+                        .: {}
+                        f:command: {}
+                  f:livenessProbe:
+                    .: {}
+                    f:failureThreshold: {}
+                    f:httpGet:
+                      .: {}
+                      f:path: {}
+                      f:port: {}
+                      f:scheme: {}
+                    f:initialDelaySeconds: {}
+                    f:periodSeconds: {}
+                    f:successThreshold: {}
+                    f:timeoutSeconds: {}
+                  f:name: {}
+                  f:ports:
+                    .: {}
+                    k:{"containerPort":5000,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:protocol: {}
+                  f:readinessProbe:
+                    .: {}
+                    f:failureThreshold: {}
+                    f:httpGet:
+                      .: {}
+                      f:path: {}
+                      f:port: {}
+                      f:scheme: {}
+                    f:initialDelaySeconds: {}
+                    f:periodSeconds: {}
+                    f:successThreshold: {}
+                    f:timeoutSeconds: {}
+                  f:resources:
+                    .: {}
+                    f:requests:
+                      .: {}
+                      f:cpu: {}
+                      f:memory: {}
+                  f:securityContext:
+                    .: {}
+                    f:readOnlyRootFilesystem: {}
+                  f:terminationMessagePath: {}
+                  f:terminationMessagePolicy: {}
+                  f:volumeMounts:
+                    .: {}
+                    k:{"mountPath":"/etc/pki/ca-trust/extracted"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/etc/pki/ca-trust/source/anchors"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/etc/secrets"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/usr/share/pki/ca-trust-source"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/var/lib/kubelet/"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/var/run/secrets/cloud"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                      f:readOnly: {}
+                    k:{"mountPath":"/var/run/secrets/openshift/serviceaccount"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                      f:readOnly: {}
+              f:dnsPolicy: {}
+              f:nodeSelector: {}
+              f:priorityClassName: {}
+              f:restartPolicy: {}
+              f:schedulerName: {}
+              f:securityContext:
+                .: {}
+                f:fsGroup: {}
+                f:fsGroupChangePolicy: {}
+              f:serviceAccount: {}
+              f:serviceAccountName: {}
+              f:terminationGracePeriodSeconds: {}
+              f:topologySpreadConstraints:
+                .: {}
+                k:{"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"DoNotSchedule"}:
+                  .: {}
+                  f:labelSelector: {}
+                  f:maxSkew: {}
+                  f:topologyKey: {}
+                  f:whenUnsatisfiable: {}
+                k:{"topologyKey":"node-role.kubernetes.io/worker","whenUnsatisfiable":"DoNotSchedule"}:
+                  .: {}
+                  f:labelSelector: {}
+                  f:maxSkew: {}
+                  f:topologyKey: {}
+                  f:whenUnsatisfiable: {}
+                k:{"topologyKey":"topology.kubernetes.io/zone","whenUnsatisfiable":"DoNotSchedule"}:
+                  .: {}
+                  f:labelSelector: {}
+                  f:maxSkew: {}
+                  f:topologyKey: {}
+                  f:whenUnsatisfiable: {}
+              f:volumes:
+                .: {}
+                k:{"name":"bound-sa-token"}:
+                  .: {}
+                  f:name: {}
+                  f:projected:
+                    .: {}
+                    f:defaultMode: {}
+                    f:sources: {}
+                k:{"name":"ca-trust-extracted"}:
+                  .: {}
+                  f:emptyDir: {}
+                  f:name: {}
+                k:{"name":"image-registry-private-configuration"}:
+                  .: {}
+                  f:name: {}
+                  f:secret:
+                    .: {}
+                    f:defaultMode: {}
+                    f:optional: {}
+                    f:secretName: {}
+                k:{"name":"installation-pull-secrets"}:
+                  .: {}
+                  f:name: {}
+                  f:secret:
+                    .: {}
+                    f:defaultMode: {}
+                    f:items: {}
+                    f:optional: {}
+                    f:secretName: {}
+                k:{"name":"registry-certificates"}:
+                  .: {}
+                  f:configMap:
+                    .: {}
+                    f:defaultMode: {}
+                    f:name: {}
+                  f:name: {}
+                k:{"name":"registry-tls"}:
+                  .: {}
+                  f:name: {}
+                  f:projected:
+                    .: {}
+                    f:defaultMode: {}
+                    f:sources: {}
+                k:{"name":"trusted-ca"}:
+                  .: {}
+                  f:configMap:
+                    .: {}
+                    f:defaultMode: {}
+                    f:items: {}
+                    f:name: {}
+                    f:optional: {}
+                  f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:33Z"
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:observedGeneration: {}
+          f:replicas: {}
+      manager: kube-controller-manager
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:46:33Z"
+    name: image-registry-5f796f97c5
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: image-registry
+      uid: d8365d95-d810-4948-aeaf-40e4679421b4
+    resourceVersion: "22485"
+    uid: bfb0b615-b724-4e96-ae7d-f7af18efc565
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        docker-registry: default
+        pod-template-hash: 5f796f97c5
+    template:
+      metadata:
+        annotations:
+          imageregistry.operator.openshift.io/dependencies-checksum: sha256:2c6e587d7bdc2c9b34e036adbc6d38defe5ecc218a5cf4391d810c89b0da2d44
+          openshift.io/required-scc: restricted-v2
+          target.workload.openshift.io/management: '{"effect": "PreferredDuringScheduling"}'
+        labels:
+          docker-registry: default
+          pod-template-hash: 5f796f97c5
+      spec:
+        affinity:
+          podAntiAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  docker-registry: default
+              namespaces:
+              - openshift-image-registry
+              topologyKey: kubernetes.io/hostname
+        containers:
+        - command:
+          - /bin/sh
+          - -c
+          - mkdir -p /etc/pki/ca-trust/extracted/edk2 /etc/pki/ca-trust/extracted/java
+            /etc/pki/ca-trust/extracted/openssl /etc/pki/ca-trust/extracted/pem &&
+            update-ca-trust extract --output /etc/pki/ca-trust/extracted/ && exec
+            /usr/bin/dockerregistry
+          env:
+          - name: REGISTRY_STORAGE
+            value: s3
+          - name: REGISTRY_STORAGE_S3_BUCKET
+            value: ci-ln-vvyxwr2-76ef8-hszvl-image-registry-us-west-1-bltfegwuehn
+          - name: REGISTRY_STORAGE_S3_REGION
+            value: us-west-1
+          - name: REGISTRY_STORAGE_S3_ENCRYPT
+            value: "true"
+          - name: REGISTRY_STORAGE_S3_FORCEPATHSTYLE
+            value: "true"
+          - name: REGISTRY_STORAGE_S3_CREDENTIALSCONFIGPATH
+            value: /var/run/secrets/cloud/credentials
+          - name: REGISTRY_STORAGE_S3_USEDUALSTACK
+            value: "true"
+          - name: REGISTRY_HTTP_ADDR
+            value: :5000
+          - name: REGISTRY_HTTP_NET
+            value: tcp
+          - name: REGISTRY_HTTP_SECRET
+            value: e1e3f2078eef55e78aeae87850712b66fbfadb6de603a3014bda39a8f299b29cb45704a82529c2754e84d3db1232f076985f11cb5cfb16dfbbe4c036db301044
+          - name: REGISTRY_LOG_LEVEL
+            value: info
+          - name: REGISTRY_OPENSHIFT_QUOTA_ENABLED
+            value: "true"
+          - name: REGISTRY_STORAGE_CACHE_BLOBDESCRIPTOR
+            value: inmemory
+          - name: REGISTRY_STORAGE_DELETE_ENABLED
+            value: "true"
+          - name: REGISTRY_HEALTH_STORAGEDRIVER_ENABLED
+            value: "true"
+          - name: REGISTRY_HEALTH_STORAGEDRIVER_INTERVAL
+            value: 10s
+          - name: REGISTRY_HEALTH_STORAGEDRIVER_THRESHOLD
+            value: "1"
+          - name: REGISTRY_OPENSHIFT_METRICS_ENABLED
+            value: "true"
+          - name: REGISTRY_OPENSHIFT_SERVER_ADDR
+            value: image-registry.openshift-image-registry.svc:5000
+          - name: REGISTRY_HTTP_TLS_CERTIFICATE
+            value: /etc/secrets/tls.crt
+          - name: REGISTRY_HTTP_TLS_KEY
+            value: /etc/secrets/tls.key
+          image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+          imagePullPolicy: IfNotPresent
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                - sleep
+                - "25"
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: 5000
+              scheme: HTTPS
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          name: registry
+          ports:
+          - containerPort: 5000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: 5000
+              scheme: HTTPS
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          securityContext:
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: FallbackToLogsOnError
+          volumeMounts:
+          - mountPath: /var/run/secrets/cloud
+            name: image-registry-private-configuration
+            readOnly: true
+          - mountPath: /etc/secrets
+            name: registry-tls
+          - mountPath: /etc/pki/ca-trust/extracted
+            name: ca-trust-extracted
+          - mountPath: /etc/pki/ca-trust/source/anchors
+            name: registry-certificates
+          - mountPath: /usr/share/pki/ca-trust-source
+            name: trusted-ca
+          - mountPath: /var/lib/kubelet/
+            name: installation-pull-secrets
+          - mountPath: /var/run/secrets/openshift/serviceaccount
+            name: bound-sa-token
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/os: linux
+        priorityClassName: system-cluster-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 1000320000
+          fsGroupChangePolicy: OnRootMismatch
+        serviceAccount: registry
+        serviceAccountName: registry
+        terminationGracePeriodSeconds: 55
+        topologySpreadConstraints:
+        - labelSelector:
+            matchLabels:
+              docker-registry: default
+          maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+        - labelSelector:
+            matchLabels:
+              docker-registry: default
+          maxSkew: 1
+          topologyKey: node-role.kubernetes.io/worker
+          whenUnsatisfiable: DoNotSchedule
+        - labelSelector:
+            matchLabels:
+              docker-registry: default
+          maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+        volumes:
+        - name: image-registry-private-configuration
+          secret:
+            defaultMode: 420
+            optional: false
+            secretName: image-registry-private-configuration
+        - name: registry-tls
+          projected:
+            defaultMode: 420
+            sources:
+            - secret:
+                name: image-registry-tls
+        - emptyDir: {}
+          name: ca-trust-extracted
+        - configMap:
+            defaultMode: 420
+            name: image-registry-certificates
+          name: registry-certificates
+        - configMap:
+            defaultMode: 420
+            items:
+            - key: ca-bundle.crt
+              path: anchors/ca-bundle.crt
+            name: trusted-ca
+            optional: true
+          name: trusted-ca
+        - name: installation-pull-secrets
+          secret:
+            defaultMode: 420
+            items:
+            - key: .dockerconfigjson
+              path: config.json
+            optional: true
+            secretName: installation-pull-secrets
+        - name: bound-sa-token
+          projected:
+            defaultMode: 420
+            sources:
+            - serviceAccountToken:
+                audience: openshift
+                expirationSeconds: 3600
+                path: token
+  status:
+    observedGeneration: 3
+    replicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "2"
+      deployment.kubernetes.io/max-replicas: "3"
+      deployment.kubernetes.io/revision: "2"
+      imageregistry.operator.openshift.io/checksum: sha256:7496adac172cdf31af9df3fc8099f00daca0dde06c46357fb35e59f535b0de8f
+      operator.openshift.io/spec-hash: cd9d9c675c4ad09e3532c0fea115a5e61572b5b07286f0a582a36944d6ca5df9
+      release.openshift.io/version: 4.21.42
+    creationTimestamp: "2026-12-17T13:46:30Z"
+    generation: 4
+    labels:
+      docker-registry: default
+      pod-template-hash: 67b478b97f
+    managedFields:
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:deployment.kubernetes.io/desired-replicas: {}
+            f:deployment.kubernetes.io/max-replicas: {}
+            f:deployment.kubernetes.io/revision: {}
+            f:imageregistry.operator.openshift.io/checksum: {}
+            f:operator.openshift.io/spec-hash: {}
+            f:release.openshift.io/version: {}
+          f:labels:
+            .: {}
+            f:docker-registry: {}
+            f:pod-template-hash: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"d8365d95-d810-4948-aeaf-40e4679421b4"}: {}
+        f:spec:
+          f:replicas: {}
+          f:selector: {}
+          f:template:
+            f:metadata:
+              f:annotations:
+                .: {}
+                f:imageregistry.operator.openshift.io/dependencies-checksum: {}
+                f:openshift.io/required-scc: {}
+                f:target.workload.openshift.io/management: {}
+              f:labels:
+                .: {}
+                f:docker-registry: {}
+                f:pod-template-hash: {}
+            f:spec:
+              f:affinity:
+                .: {}
+                f:podAntiAffinity:
+                  .: {}
+                  f:requiredDuringSchedulingIgnoredDuringExecution: {}
+              f:containers:
+                k:{"name":"registry"}:
+                  .: {}
+                  f:command: {}
+                  f:env:
+                    .: {}
+                    k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_ENABLED"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_INTERVAL"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_THRESHOLD"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_ADDR"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_NET"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_SECRET"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_TLS_CERTIFICATE"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_HTTP_TLS_KEY"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_LOG_LEVEL"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_OPENSHIFT_METRICS_ENABLED"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_OPENSHIFT_QUOTA_ENABLED"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_OPENSHIFT_SERVER_ADDR"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_CACHE_BLOBDESCRIPTOR"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_DELETE_ENABLED"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_BUCKET"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_CREDENTIALSCONFIGPATH"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_ENCRYPT"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_FORCEPATHSTYLE"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_REGION"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                    k:{"name":"REGISTRY_STORAGE_S3_USEDUALSTACK"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                  f:image: {}
+                  f:imagePullPolicy: {}
+                  f:lifecycle:
+                    .: {}
+                    f:preStop:
+                      .: {}
+                      f:exec:
+                        .: {}
+                        f:command: {}
+                  f:livenessProbe:
+                    .: {}
+                    f:failureThreshold: {}
+                    f:httpGet:
+                      .: {}
+                      f:path: {}
+                      f:port: {}
+                      f:scheme: {}
+                    f:initialDelaySeconds: {}
+                    f:periodSeconds: {}
+                    f:successThreshold: {}
+                    f:timeoutSeconds: {}
+                  f:name: {}
+                  f:ports:
+                    .: {}
+                    k:{"containerPort":5000,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:protocol: {}
+                  f:readinessProbe:
+                    .: {}
+                    f:failureThreshold: {}
+                    f:httpGet:
+                      .: {}
+                      f:path: {}
+                      f:port: {}
+                      f:scheme: {}
+                    f:initialDelaySeconds: {}
+                    f:periodSeconds: {}
+                    f:successThreshold: {}
+                    f:timeoutSeconds: {}
+                  f:resources:
+                    .: {}
+                    f:requests:
+                      .: {}
+                      f:cpu: {}
+                      f:memory: {}
+                  f:securityContext:
+                    .: {}
+                    f:readOnlyRootFilesystem: {}
+                  f:terminationMessagePath: {}
+                  f:terminationMessagePolicy: {}
+                  f:volumeMounts:
+                    .: {}
+                    k:{"mountPath":"/etc/pki/ca-trust/extracted"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/etc/pki/ca-trust/source/anchors"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/etc/secrets"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/usr/share/pki/ca-trust-source"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/var/lib/kubelet/"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                    k:{"mountPath":"/var/run/secrets/cloud"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                      f:readOnly: {}
+                    k:{"mountPath":"/var/run/secrets/openshift/serviceaccount"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                      f:readOnly: {}
+              f:dnsPolicy: {}
+              f:nodeSelector: {}
+              f:priorityClassName: {}
+              f:restartPolicy: {}
+              f:schedulerName: {}
+              f:securityContext:
+                .: {}
+                f:fsGroup: {}
+                f:fsGroupChangePolicy: {}
+              f:serviceAccount: {}
+              f:serviceAccountName: {}
+              f:terminationGracePeriodSeconds: {}
+              f:topologySpreadConstraints:
+                .: {}
+                k:{"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"DoNotSchedule"}:
+                  .: {}
+                  f:labelSelector: {}
+                  f:maxSkew: {}
+                  f:topologyKey: {}
+                  f:whenUnsatisfiable: {}
+                k:{"topologyKey":"node-role.kubernetes.io/worker","whenUnsatisfiable":"DoNotSchedule"}:
+                  .: {}
+                  f:labelSelector: {}
+                  f:maxSkew: {}
+                  f:topologyKey: {}
+                  f:whenUnsatisfiable: {}
+                k:{"topologyKey":"topology.kubernetes.io/zone","whenUnsatisfiable":"DoNotSchedule"}:
+                  .: {}
+                  f:labelSelector: {}
+                  f:maxSkew: {}
+                  f:topologyKey: {}
+                  f:whenUnsatisfiable: {}
+              f:volumes:
+                .: {}
+                k:{"name":"bound-sa-token"}:
+                  .: {}
+                  f:name: {}
+                  f:projected:
+                    .: {}
+                    f:defaultMode: {}
+                    f:sources: {}
+                k:{"name":"ca-trust-extracted"}:
+                  .: {}
+                  f:emptyDir: {}
+                  f:name: {}
+                k:{"name":"image-registry-private-configuration"}:
+                  .: {}
+                  f:name: {}
+                  f:secret:
+                    .: {}
+                    f:defaultMode: {}
+                    f:optional: {}
+                    f:secretName: {}
+                k:{"name":"installation-pull-secrets"}:
+                  .: {}
+                  f:name: {}
+                  f:secret:
+                    .: {}
+                    f:defaultMode: {}
+                    f:items: {}
+                    f:optional: {}
+                    f:secretName: {}
+                k:{"name":"registry-certificates"}:
+                  .: {}
+                  f:configMap:
+                    .: {}
+                    f:defaultMode: {}
+                    f:name: {}
+                  f:name: {}
+                k:{"name":"registry-tls"}:
+                  .: {}
+                  f:name: {}
+                  f:projected:
+                    .: {}
+                    f:defaultMode: {}
+                    f:sources: {}
+                k:{"name":"trusted-ca"}:
+                  .: {}
+                  f:configMap:
+                    .: {}
+                    f:defaultMode: {}
+                    f:items: {}
+                    f:name: {}
+                    f:optional: {}
+                  f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:41Z"
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:observedGeneration: {}
+          f:replicas: {}
+      manager: kube-controller-manager
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:47:42Z"
+    name: image-registry-67b478b97f
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: image-registry
+      uid: d8365d95-d810-4948-aeaf-40e4679421b4
+    resourceVersion: "26256"
+    uid: 7ee53ba9-f522-4e4b-9528-0b66c687b5f0
+  spec:
+    replicas: 0
+    selector:
+      matchLabels:
+        docker-registry: default
+        pod-template-hash: 67b478b97f
+    template:
+      metadata:
+        annotations:
+          imageregistry.operator.openshift.io/dependencies-checksum: sha256:e0f284380962b9705d7f51f501a1edcce0e0416d95128d88d9c875d712807c67
+          openshift.io/required-scc: restricted-v2
+          target.workload.openshift.io/management: '{"effect": "PreferredDuringScheduling"}'
+        labels:
+          docker-registry: default
+          pod-template-hash: 67b478b97f
+      spec:
+        affinity:
+          podAntiAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  docker-registry: default
+              namespaces:
+              - openshift-image-registry
+              topologyKey: kubernetes.io/hostname
+        containers:
+        - command:
+          - /bin/sh
+          - -c
+          - mkdir -p /etc/pki/ca-trust/extracted/edk2 /etc/pki/ca-trust/extracted/java
+            /etc/pki/ca-trust/extracted/openssl /etc/pki/ca-trust/extracted/pem &&
+            update-ca-trust extract --output /etc/pki/ca-trust/extracted/ && exec
+            /usr/bin/dockerregistry
+          env:
+          - name: REGISTRY_STORAGE
+            value: s3
+          - name: REGISTRY_STORAGE_S3_BUCKET
+            value: ci-ln-vvyxwr2-76ef8-hszvl-image-registry-us-west-1-bltfegwuehn
+          - name: REGISTRY_STORAGE_S3_REGION
+            value: us-west-1
+          - name: REGISTRY_STORAGE_S3_ENCRYPT
+            value: "true"
+          - name: REGISTRY_STORAGE_S3_FORCEPATHSTYLE
+            value: "true"
+          - name: REGISTRY_STORAGE_S3_CREDENTIALSCONFIGPATH
+            value: /var/run/secrets/cloud/credentials
+          - name: REGISTRY_STORAGE_S3_USEDUALSTACK
+            value: "true"
+          - name: REGISTRY_HTTP_ADDR
+            value: :5000
+          - name: REGISTRY_HTTP_NET
+            value: tcp
+          - name: REGISTRY_HTTP_SECRET
+            value: e1e3f2078eef55e78aeae87850712b66fbfadb6de603a3014bda39a8f299b29cb45704a82529c2754e84d3db1232f076985f11cb5cfb16dfbbe4c036db301044
+          - name: REGISTRY_LOG_LEVEL
+            value: info
+          - name: REGISTRY_OPENSHIFT_QUOTA_ENABLED
+            value: "true"
+          - name: REGISTRY_STORAGE_CACHE_BLOBDESCRIPTOR
+            value: inmemory
+          - name: REGISTRY_STORAGE_DELETE_ENABLED
+            value: "true"
+          - name: REGISTRY_HEALTH_STORAGEDRIVER_ENABLED
+            value: "true"
+          - name: REGISTRY_HEALTH_STORAGEDRIVER_INTERVAL
+            value: 10s
+          - name: REGISTRY_HEALTH_STORAGEDRIVER_THRESHOLD
+            value: "1"
+          - name: REGISTRY_OPENSHIFT_METRICS_ENABLED
+            value: "true"
+          - name: REGISTRY_OPENSHIFT_SERVER_ADDR
+            value: image-registry.openshift-image-registry.svc:5000
+          - name: REGISTRY_HTTP_TLS_CERTIFICATE
+            value: /etc/secrets/tls.crt
+          - name: REGISTRY_HTTP_TLS_KEY
+            value: /etc/secrets/tls.key
+          image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+          imagePullPolicy: IfNotPresent
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                - sleep
+                - "25"
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: 5000
+              scheme: HTTPS
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          name: registry
+          ports:
+          - containerPort: 5000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: 5000
+              scheme: HTTPS
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          securityContext:
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: FallbackToLogsOnError
+          volumeMounts:
+          - mountPath: /var/run/secrets/cloud
+            name: image-registry-private-configuration
+            readOnly: true
+          - mountPath: /etc/secrets
+            name: registry-tls
+          - mountPath: /etc/pki/ca-trust/extracted
+            name: ca-trust-extracted
+          - mountPath: /etc/pki/ca-trust/source/anchors
+            name: registry-certificates
+          - mountPath: /usr/share/pki/ca-trust-source
+            name: trusted-ca
+          - mountPath: /var/lib/kubelet/
+            name: installation-pull-secrets
+          - mountPath: /var/run/secrets/openshift/serviceaccount
+            name: bound-sa-token
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        nodeSelector:
+          kubernetes.io/os: linux
+        priorityClassName: system-cluster-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 1000320000
+          fsGroupChangePolicy: OnRootMismatch
+        serviceAccount: registry
+        serviceAccountName: registry
+        terminationGracePeriodSeconds: 55
+        topologySpreadConstraints:
+        - labelSelector:
+            matchLabels:
+              docker-registry: default
+          maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+        - labelSelector:
+            matchLabels:
+              docker-registry: default
+          maxSkew: 1
+          topologyKey: node-role.kubernetes.io/worker
+          whenUnsatisfiable: DoNotSchedule
+        - labelSelector:
+            matchLabels:
+              docker-registry: default
+          maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+        volumes:
+        - name: image-registry-private-configuration
+          secret:
+            defaultMode: 420
+            optional: false
+            secretName: image-registry-private-configuration
+        - name: registry-tls
+          projected:
+            defaultMode: 420
+            sources:
+            - secret:
+                name: image-registry-tls
+        - emptyDir: {}
+          name: ca-trust-extracted
+        - configMap:
+            defaultMode: 420
+            name: image-registry-certificates
+          name: registry-certificates
+        - configMap:
+            defaultMode: 420
+            items:
+            - key: ca-bundle.crt
+              path: anchors/ca-bundle.crt
+            name: trusted-ca
+            optional: true
+          name: trusted-ca
+        - name: installation-pull-secrets
+          secret:
+            defaultMode: 420
+            items:
+            - key: .dockerconfigjson
+              path: config.json
+            optional: true
+            secretName: installation-pull-secrets
+        - name: bound-sa-token
+          projected:
+            defaultMode: 420
+            sources:
+            - serviceAccountToken:
+                audience: openshift
+                expirationSeconds: 3600
+                path: token
+  status:
+    observedGeneration: 4
+    replicas: 0
+kind: ReplicaSetList
+metadata:
+  resourceVersion: "42236"

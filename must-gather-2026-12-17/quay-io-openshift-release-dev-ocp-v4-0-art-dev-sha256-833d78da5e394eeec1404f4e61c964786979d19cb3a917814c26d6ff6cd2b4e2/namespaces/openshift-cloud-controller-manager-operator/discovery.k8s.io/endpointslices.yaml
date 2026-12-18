@@ -1,0 +1,73 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.0.44.181
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: cluster-cloud-controller-manager-operator-58c9b477c6-68x9j
+      namespace: openshift-cloud-controller-manager-operator
+      uid: 6657448d-a9cb-4f2d-8039-8d649ce0684b
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:29Z"
+    creationTimestamp: "2026-12-17T13:29:47Z"
+    generateName: cloud-controller-manager-operator-
+    generation: 8
+    labels:
+      app: cloud-manager-operator
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: cloud-controller-manager-operator
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+            f:service.kubernetes.io/headless: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"61b698e0-3134-407f-b838-0b97992c936e"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:29Z"
+    name: cloud-controller-manager-operator-tghhr
+    namespace: openshift-cloud-controller-manager-operator
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: cloud-controller-manager-operator
+      uid: 61b698e0-3134-407f-b838-0b97992c936e
+    resourceVersion: "10196"
+    uid: 9359d349-c607-43dc-9c53-f9af26835180
+  ports:
+  - name: https
+    port: 9258
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42148"

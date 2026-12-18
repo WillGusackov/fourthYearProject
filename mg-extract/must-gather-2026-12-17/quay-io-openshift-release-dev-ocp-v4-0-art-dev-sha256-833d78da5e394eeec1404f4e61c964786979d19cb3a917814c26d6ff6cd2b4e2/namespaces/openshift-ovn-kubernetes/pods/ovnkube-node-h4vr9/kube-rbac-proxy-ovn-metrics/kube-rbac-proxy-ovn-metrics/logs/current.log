@@ -1,0 +1,156 @@
+2026-12-17T13:31:13.846398320Z ++ [[ -f /env/_global ]]
+2026-12-17T13:31:13.846398320Z ++ K8S_NODE=
+2026-12-17T13:31:13.846480723Z ++ [[ -n '' ]]
+2026-12-17T13:31:13.846480723Z ++ northd_pidfile=/var/run/ovn/ovn-northd.pid
+2026-12-17T13:31:13.846480723Z ++ controller_pidfile=/var/run/ovn/ovn-controller.pid
+2026-12-17T13:31:13.846480723Z ++ controller_logfile=/var/log/ovn/acl-audit-log.log
+2026-12-17T13:31:13.846480723Z ++ vswitch_dbsock=/var/run/openvswitch/db.sock
+2026-12-17T13:31:13.846480723Z ++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid
+2026-12-17T13:31:13.846480723Z ++ nbdb_sock=/var/run/ovn/ovnnb_db.sock
+2026-12-17T13:31:13.846480723Z ++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl
+2026-12-17T13:31:13.846480723Z ++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid
+2026-12-17T13:31:13.846480723Z ++ sbdb_sock=/var/run/ovn/ovnsb_db.sock
+2026-12-17T13:31:13.846480723Z ++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl
+2026-12-17T13:31:13.847574641Z + start-rbac-proxy-node ovn-metrics 9105 29105 /etc/pki/tls/metrics-cert/tls.key /etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:31:13.847574641Z + local detail=ovn-metrics
+2026-12-17T13:31:13.847596432Z + local listen_port=9105
+2026-12-17T13:31:13.847596432Z + local upstream_port=29105
+2026-12-17T13:31:13.847596432Z + local privkey=/etc/pki/tls/metrics-cert/tls.key
+2026-12-17T13:31:13.847607592Z + local clientcert=/etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:31:13.847607592Z + [[ 5 -ne 5 ]]
+2026-12-17T13:31:13.847908450Z ++ date -Iseconds
+2026-12-17T13:31:13.849773298Z + echo '2026-12-17T13:31:13+00:00 INFO: waiting for ovn-metrics certs to be mounted'
+2026-12-17T13:31:13.849797649Z 2026-12-17T13:31:13+00:00 INFO: waiting for ovn-metrics certs to be mounted
+2026-12-17T13:31:13.849831220Z + wait-for-certs ovn-metrics /etc/pki/tls/metrics-cert/tls.key /etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:31:13.849844670Z + local detail=ovn-metrics
+2026-12-17T13:31:13.849854361Z + local privkey=/etc/pki/tls/metrics-cert/tls.key
+2026-12-17T13:31:13.849864081Z + local clientcert=/etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:31:13.849864081Z + [[ 3 -ne 3 ]]
+2026-12-17T13:31:13.849873681Z + retries=0
+2026-12-17T13:31:13.850184109Z ++ date +%s
+2026-12-17T13:31:13.851702909Z + TS=1797514273
+2026-12-17T13:31:13.851725489Z + WARN_TS=1797515473
+2026-12-17T13:31:13.851733760Z + HAS_LOGGED_INFO=0
+2026-12-17T13:31:13.851740760Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:31:13.852130860Z ++ date +%s
+2026-12-17T13:31:13.853597689Z + CUR_TS=1797514273
+2026-12-17T13:31:13.853616979Z + [[ 1797514273 -gt WARN_TS ]]
+2026-12-17T13:31:13.853625889Z + [[ 0 -eq 0 ]]
+2026-12-17T13:31:13.853957878Z ++ date -Iseconds
+2026-12-17T13:31:13.855261012Z 2026-12-17T13:31:13+00:00 INFO: ovn-metrics certs not mounted. Waiting one hour.
+2026-12-17T13:31:13.855273882Z + echo '2026-12-17T13:31:13+00:00 INFO: ovn-metrics certs not mounted. Waiting one hour.'
+2026-12-17T13:31:13.855273882Z + HAS_LOGGED_INFO=1
+2026-12-17T13:31:13.855273882Z + sleep 5
+2026-12-17T13:31:18.857034843Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:31:18.857359061Z ++ date +%s
+2026-12-17T13:31:18.858922882Z + CUR_TS=1797514278
+2026-12-17T13:31:18.858922882Z + [[ 1797514278 -gt WARN_TS ]]
+2026-12-17T13:31:18.858982504Z + [[ 1 -eq 0 ]]
+2026-12-17T13:31:18.858982504Z + sleep 5
+2026-12-17T13:31:23.860721716Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:31:23.861108776Z ++ date +%s
+2026-12-17T13:31:23.862624115Z + CUR_TS=1797514283
+2026-12-17T13:31:23.862624115Z + [[ 1797514283 -gt WARN_TS ]]
+2026-12-17T13:31:23.862645806Z + [[ 1 -eq 0 ]]
+2026-12-17T13:31:23.862658636Z + sleep 5
+2026-12-17T13:31:28.864537898Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:31:28.864903968Z ++ date +%s
+2026-12-17T13:31:28.866508490Z + CUR_TS=1797514288
+2026-12-17T13:31:28.866531830Z + [[ 1797514288 -gt WARN_TS ]]
+2026-12-17T13:31:28.866547920Z + [[ 1 -eq 0 ]]
+2026-12-17T13:31:28.866560381Z + sleep 5
+2026-12-17T13:31:33.868244510Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:31:33.868637130Z ++ date +%s
+2026-12-17T13:31:33.870825698Z + CUR_TS=1797514293
+2026-12-17T13:31:33.870847058Z + [[ 1797514293 -gt WARN_TS ]]
+2026-12-17T13:31:33.870857608Z + [[ 1 -eq 0 ]]
+2026-12-17T13:31:33.870857608Z + sleep 5
+2026-12-17T13:31:38.872895198Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:31:38.873291528Z ++ date +%s
+2026-12-17T13:31:38.874774667Z + CUR_TS=1797514298
+2026-12-17T13:31:38.874774667Z + [[ 1797514298 -gt WARN_TS ]]
+2026-12-17T13:31:38.874792287Z + [[ 1 -eq 0 ]]
+2026-12-17T13:31:38.874792287Z + sleep 5
+2026-12-17T13:31:43.877451242Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:31:43.880968504Z ++ date +%s
+2026-12-17T13:31:43.883024828Z + CUR_TS=1797514303
+2026-12-17T13:31:43.883024828Z + [[ 1797514303 -gt WARN_TS ]]
+2026-12-17T13:31:43.883024828Z + [[ 1 -eq 0 ]]
+2026-12-17T13:31:43.883024828Z + sleep 5
+2026-12-17T13:31:48.885099956Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:31:48.885421494Z ++ date +%s
+2026-12-17T13:31:48.887659803Z + CUR_TS=1797514308
+2026-12-17T13:31:48.887708094Z + [[ 1797514308 -gt WARN_TS ]]
+2026-12-17T13:31:48.887742255Z + [[ 1 -eq 0 ]]
+2026-12-17T13:31:48.887769635Z + sleep 5
+2026-12-17T13:31:53.889885580Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:31:53.890621289Z ++ date +%s
+2026-12-17T13:31:53.893627678Z + CUR_TS=1797514313
+2026-12-17T13:31:53.893627678Z + [[ 1797514313 -gt WARN_TS ]]
+2026-12-17T13:31:53.893649998Z + [[ 1 -eq 0 ]]
+2026-12-17T13:31:53.893649998Z + sleep 5
+2026-12-17T13:31:58.896421959Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:31:58.896836460Z ++ date +%s
+2026-12-17T13:31:58.898647937Z + CUR_TS=1797514318
+2026-12-17T13:31:58.898667528Z + [[ 1797514318 -gt WARN_TS ]]
+2026-12-17T13:31:58.898678388Z + [[ 1 -eq 0 ]]
+2026-12-17T13:31:58.898688678Z + sleep 5
+2026-12-17T13:32:03.900356621Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:32:03.900874645Z ++ date +%s
+2026-12-17T13:32:03.903625517Z + CUR_TS=1797514323
+2026-12-17T13:32:03.903647977Z + [[ 1797514323 -gt WARN_TS ]]
+2026-12-17T13:32:03.903647977Z + [[ 1 -eq 0 ]]
+2026-12-17T13:32:03.903659198Z + sleep 5
+2026-12-17T13:32:08.908070042Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:32:08.908441121Z ++ date +%s
+2026-12-17T13:32:08.910355741Z + CUR_TS=1797514328
+2026-12-17T13:32:08.910423523Z + [[ 1797514328 -gt WARN_TS ]]
+2026-12-17T13:32:08.910481475Z + [[ 1 -eq 0 ]]
+2026-12-17T13:32:08.910688940Z + sleep 5
+2026-12-17T13:32:13.918108992Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:32:13.918476171Z ++ date +%s
+2026-12-17T13:32:13.936118563Z + CUR_TS=1797514333
+2026-12-17T13:32:13.936118563Z + [[ 1797514333 -gt WARN_TS ]]
+2026-12-17T13:32:13.936118563Z + [[ 1 -eq 0 ]]
+2026-12-17T13:32:13.936118563Z + sleep 5
+2026-12-17T13:32:18.943568757Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:32:18.943568757Z ++ date +%s
+2026-12-17T13:32:18.943568757Z + CUR_TS=1797514338
+2026-12-17T13:32:18.943568757Z + [[ 1797514338 -gt WARN_TS ]]
+2026-12-17T13:32:18.943568757Z + [[ 1 -eq 0 ]]
+2026-12-17T13:32:18.943568757Z + sleep 5
+2026-12-17T13:32:23.957424198Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:32:23.958014954Z ++ date +%s
+2026-12-17T13:32:23.960074388Z + CUR_TS=1797514343
+2026-12-17T13:32:23.960128299Z + [[ 1797514343 -gt WARN_TS ]]
+2026-12-17T13:32:23.960164800Z + [[ 1 -eq 0 ]]
+2026-12-17T13:32:23.960192251Z + sleep 5
+2026-12-17T13:32:28.970637202Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:32:28.971103815Z ++ date +%s
+2026-12-17T13:32:28.973246681Z + CUR_TS=1797514348
+2026-12-17T13:32:28.973322862Z + [[ 1797514348 -gt WARN_TS ]]
+2026-12-17T13:32:28.973322862Z + [[ 1 -eq 0 ]]
+2026-12-17T13:32:28.973322862Z + sleep 5
+2026-12-17T13:32:33.975485178Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:32:33.975898459Z ++ date +%s
+2026-12-17T13:32:33.977893411Z + CUR_TS=1797514353
+2026-12-17T13:32:33.977958083Z + [[ 1797514353 -gt WARN_TS ]]
+2026-12-17T13:32:33.978017024Z + [[ 1 -eq 0 ]]
+2026-12-17T13:32:33.978017024Z + sleep 5
+2026-12-17T13:32:38.990129060Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:32:38.990205892Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.crt ]]
+2026-12-17T13:32:38.991190248Z ++ date -Iseconds
+2026-12-17T13:32:38.993717524Z + echo '2026-12-17T13:32:38+00:00 INFO: ovn-metrics certs mounted, starting kube-rbac-proxy'
+2026-12-17T13:32:38.993763335Z 2026-12-17T13:32:38+00:00 INFO: ovn-metrics certs mounted, starting kube-rbac-proxy
+2026-12-17T13:32:38.993821497Z + exec /usr/bin/kube-rbac-proxy --logtostderr --secure-listen-address=:9105 --tls-cipher-suites=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 --upstream=http://127.0.0.1:29105/ --tls-private-key-file=/etc/pki/tls/metrics-cert/tls.key --tls-cert-file=/etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:32:39.041986187Z W1217 13:32:39.041859    3804 deprecated.go:66] 
+2026-12-17T13:32:39.041986187Z ==== Removed Flag Warning ======================
+2026-12-17T13:32:39.041986187Z 
+2026-12-17T13:32:39.041986187Z logtostderr is removed in the k8s upstream and has no effect any more.
+2026-12-17T13:32:39.041986187Z 
+2026-12-17T13:32:39.041986187Z ===============================================
+2026-12-17T13:32:39.041986187Z 		
+2026-12-17T13:32:39.042415228Z I1217 13:32:39.042398    3804 kube-rbac-proxy.go:235] Valid token audiences: 
+2026-12-17T13:32:39.043477535Z I1217 13:32:39.043459    3804 kube-rbac-proxy.go:349] Reading certificate files
+2026-12-17T13:32:39.044019800Z I1217 13:32:39.043999    3804 kube-rbac-proxy.go:397] Starting TCP socket on :9105
+2026-12-17T13:32:39.044342028Z I1217 13:32:39.044326    3804 kube-rbac-proxy.go:404] Listening securely on :9105

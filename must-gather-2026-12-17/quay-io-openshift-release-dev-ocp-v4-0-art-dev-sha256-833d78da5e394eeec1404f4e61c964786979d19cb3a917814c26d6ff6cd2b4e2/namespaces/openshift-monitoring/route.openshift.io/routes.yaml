@@ -1,0 +1,286 @@
+---
+apiVersion: route.openshift.io/v1
+items:
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    annotations:
+      openshift.io/description: Expose the `/api` endpoints of the `alertmanager-main`
+        service via a router.
+      openshift.io/host.generated: "true"
+    creationTimestamp: "2026-12-17T13:47:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/part-of: openshift-monitoring
+    managedFields:
+    - apiVersion: route.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:openshift.io/description: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/part-of: {}
+        f:spec:
+          f:path: {}
+          f:port:
+            .: {}
+            f:targetPort: {}
+          f:tls:
+            .: {}
+            f:insecureEdgeTerminationPolicy: {}
+            f:termination: {}
+          f:to:
+            f:kind: {}
+            f:name: {}
+            f:weight: {}
+          f:wildcardPolicy: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:29Z"
+    name: alertmanager-main
+    namespace: openshift-monitoring
+    resourceVersion: "28747"
+    uid: 53dd1032-2030-4568-8b5a-cfaa867faecf
+  spec:
+    host: alertmanager-main-openshift-monitoring.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    path: /api
+    port:
+      targetPort: web
+    tls:
+      insecureEdgeTerminationPolicy: Redirect
+      termination: reencrypt
+    to:
+      kind: Service
+      name: alertmanager-main
+      weight: 100
+    wildcardPolicy: None
+  status:
+    ingress:
+    - conditions:
+      - lastTransitionTime: "2026-12-17T13:47:29Z"
+        status: "True"
+        type: Admitted
+      host: alertmanager-main-openshift-monitoring.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      routerCanonicalHostname: router-default.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      routerName: default
+      wildcardPolicy: None
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    annotations:
+      openshift.io/description: Expose the `/api` endpoints of the `prometheus-k8s`
+        service via a router.
+      openshift.io/host.generated: "true"
+    creationTimestamp: "2026-12-17T13:47:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/part-of: openshift-monitoring
+    managedFields:
+    - apiVersion: route.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:openshift.io/description: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/part-of: {}
+        f:spec:
+          f:path: {}
+          f:port:
+            .: {}
+            f:targetPort: {}
+          f:tls:
+            .: {}
+            f:insecureEdgeTerminationPolicy: {}
+            f:termination: {}
+          f:to:
+            f:kind: {}
+            f:name: {}
+            f:weight: {}
+          f:wildcardPolicy: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:29Z"
+    name: prometheus-k8s
+    namespace: openshift-monitoring
+    resourceVersion: "28749"
+    uid: 319eed2c-cb22-4164-8844-ffe9f1c5f405
+  spec:
+    host: prometheus-k8s-openshift-monitoring.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    path: /api
+    port:
+      targetPort: web
+    tls:
+      insecureEdgeTerminationPolicy: Redirect
+      termination: reencrypt
+    to:
+      kind: Service
+      name: prometheus-k8s
+      weight: 100
+    wildcardPolicy: None
+  status:
+    ingress:
+    - conditions:
+      - lastTransitionTime: "2026-12-17T13:47:29Z"
+        status: "True"
+        type: Admitted
+      host: prometheus-k8s-openshift-monitoring.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      routerCanonicalHostname: router-default.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      routerName: default
+      wildcardPolicy: None
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    annotations:
+      openshift.io/description: Expose the `/federate` endpoint of the `prometheus-k8s`
+        service via a router.
+      openshift.io/host.generated: "true"
+    creationTimestamp: "2026-12-17T13:47:30Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/part-of: openshift-monitoring
+    managedFields:
+    - apiVersion: route.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:openshift.io/description: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/part-of: {}
+        f:spec:
+          f:path: {}
+          f:port:
+            .: {}
+            f:targetPort: {}
+          f:tls:
+            .: {}
+            f:insecureEdgeTerminationPolicy: {}
+            f:termination: {}
+          f:to:
+            f:kind: {}
+            f:name: {}
+            f:weight: {}
+          f:wildcardPolicy: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:30Z"
+    name: prometheus-k8s-federate
+    namespace: openshift-monitoring
+    resourceVersion: "28757"
+    uid: 00738687-28be-44ee-a378-2db9735d7cb8
+  spec:
+    host: prometheus-k8s-federate-openshift-monitoring.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    path: /federate
+    port:
+      targetPort: web
+    tls:
+      insecureEdgeTerminationPolicy: Redirect
+      termination: reencrypt
+    to:
+      kind: Service
+      name: prometheus-k8s
+      weight: 100
+    wildcardPolicy: None
+  status:
+    ingress:
+    - conditions:
+      - lastTransitionTime: "2026-12-17T13:47:30Z"
+        status: "True"
+        type: Admitted
+      host: prometheus-k8s-federate-openshift-monitoring.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      routerCanonicalHostname: router-default.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      routerName: default
+      wildcardPolicy: None
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    annotations:
+      openshift.io/description: Expose the `/api` endpoints of the `thanos-querier`
+        service via a router.
+      openshift.io/host.generated: "true"
+    creationTimestamp: "2026-12-17T13:47:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: query-layer
+      app.kubernetes.io/instance: thanos-querier
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: thanos-query
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 0.39.2
+    managedFields:
+    - apiVersion: route.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:openshift.io/description: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/instance: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+        f:spec:
+          f:path: {}
+          f:port:
+            .: {}
+            f:targetPort: {}
+          f:tls:
+            .: {}
+            f:insecureEdgeTerminationPolicy: {}
+            f:termination: {}
+          f:to:
+            f:kind: {}
+            f:name: {}
+            f:weight: {}
+          f:wildcardPolicy: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:29Z"
+    name: thanos-querier
+    namespace: openshift-monitoring
+    resourceVersion: "28748"
+    uid: 6d324f8a-d0fd-4b9e-8a6c-f215565a8443
+  spec:
+    host: thanos-querier-openshift-monitoring.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    path: /api
+    port:
+      targetPort: web
+    tls:
+      insecureEdgeTerminationPolicy: Redirect
+      termination: reencrypt
+    to:
+      kind: Service
+      name: thanos-querier
+      weight: 100
+    wildcardPolicy: None
+  status:
+    ingress:
+    - conditions:
+      - lastTransitionTime: "2026-12-17T13:47:29Z"
+        status: "True"
+        type: Admitted
+      host: thanos-querier-openshift-monitoring.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      routerCanonicalHostname: router-default.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      routerName: default
+      wildcardPolicy: None
+kind: RouteList
+metadata:
+  resourceVersion: "42189"

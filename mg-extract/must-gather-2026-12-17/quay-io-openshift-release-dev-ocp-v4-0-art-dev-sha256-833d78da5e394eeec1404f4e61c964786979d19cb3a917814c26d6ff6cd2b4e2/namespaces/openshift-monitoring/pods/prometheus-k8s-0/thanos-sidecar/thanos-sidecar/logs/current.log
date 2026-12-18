@@ -1,0 +1,14 @@
+2026-12-17T13:52:54.470845365Z ts=2026-12-17T13:52:54.470752033Z caller=sidecar.go:140 level=info msg="no supported bucket was configured, uploads will be disabled"
+2026-12-17T13:52:54.471119780Z ts=2026-12-17T13:52:54.47109035Z caller=options.go:33 level=info protocol=gRPC msg="enabling server side TLS"
+2026-12-17T13:52:54.471490337Z ts=2026-12-17T13:52:54.471463957Z caller=options.go:74 level=info protocol=gRPC msg="server TLS client verification enabled"
+2026-12-17T13:52:54.472054668Z ts=2026-12-17T13:52:54.471999097Z caller=sidecar.go:442 level=info msg="starting sidecar"
+2026-12-17T13:52:54.472199291Z ts=2026-12-17T13:52:54.47217763Z caller=intrumentation.go:75 level=info msg="changing probe status" status=healthy
+2026-12-17T13:52:54.473155089Z ts=2026-12-17T13:52:54.473128418Z caller=http.go:72 level=info service=http/server component=sidecar msg="listening for requests and metrics" address=127.0.0.1:10902
+2026-12-17T13:52:54.473456404Z ts=2026-12-17T13:52:54.472823732Z caller=reloader.go:274 level=info component=reloader msg="nothing to be watched"
+2026-12-17T13:52:54.473577257Z ts=2026-12-17T13:52:54.473535016Z caller=handler.go:87 level=info service=http/server component=sidecar caller=tls_config.go:347 time=2026-12-17T13:52:54.473525106Z msg="Listening on" address=127.0.0.1:10902
+2026-12-17T13:52:54.473625188Z ts=2026-12-17T13:52:54.473605167Z caller=handler.go:87 level=info service=http/server component=sidecar caller=tls_config.go:350 time=2026-12-17T13:52:54.473598117Z msg="TLS is disabled." http2=false address=127.0.0.1:10902
+2026-12-17T13:52:54.474256620Z ts=2026-12-17T13:52:54.474227899Z caller=sidecar.go:216 level=warn msg="failed to fetch prometheus version. Is Prometheus running? Retrying" err="expected 2xx response, got 503. Body: Service Unavailable"
+2026-12-17T13:53:24.473722322Z ts=2026-12-17T13:53:24.473669101Z caller=sidecar.go:223 level=info msg="successfully loaded prometheus version"
+2026-12-17T13:53:24.526677715Z ts=2026-12-17T13:53:24.526614524Z caller=sidecar.go:254 level=info msg="successfully loaded prometheus external labels" external_labels="{prometheus=\"openshift-monitoring/k8s\", prometheus_replica=\"prometheus-k8s-0\"}"
+2026-12-17T13:53:24.526677715Z ts=2026-12-17T13:53:24.526654375Z caller=intrumentation.go:56 level=info msg="changing probe status" status=ready
+2026-12-17T13:53:24.526893199Z ts=2026-12-17T13:53:24.526847699Z caller=grpc.go:167 level=info service=gRPC/server component=sidecar msg="listening for serving gRPC" address=0.0.0.0:10901

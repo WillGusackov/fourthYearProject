@@ -1,0 +1,98 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:46Z"
+    creationTimestamp: "2026-12-17T13:46:27Z"
+    labels:
+      docker-registry: default
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:docker-registry: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:46Z"
+    name: image-registry
+    namespace: openshift-image-registry
+    resourceVersion: "26415"
+    uid: 7f4b5504-3211-4420-a5a5-5ce60b9a7b72
+  subsets:
+  - addresses:
+    - ip: 10.128.2.7
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: image-registry-5ddb65876f-755qv
+        namespace: openshift-image-registry
+        uid: fbca71e0-83ab-4063-9452-4cfa4cd6a73f
+    - ip: 10.129.2.8
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: image-registry-5ddb65876f-4dlqb
+        namespace: openshift-image-registry
+        uid: d55da134-ce16-452a-80da-cd247d74733d
+    ports:
+    - name: 5000-tcp
+      port: 5000
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:39Z"
+    creationTimestamp: "2026-12-17T13:29:12Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      name: image-registry-operator
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:name: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:39Z"
+    name: image-registry-operator
+    namespace: openshift-image-registry
+    resourceVersion: "10560"
+    uid: 515a7865-c757-4a33-a744-548bdc0cf3a6
+  subsets:
+  - addresses:
+    - ip: 10.128.0.30
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: cluster-image-registry-operator-7bb479b4f9-s9vs5
+        namespace: openshift-image-registry
+        uid: 9af4a426-2d25-4322-96f5-0e83a73883c7
+    ports:
+    - port: 60000
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42236"

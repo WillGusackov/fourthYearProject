@@ -1,0 +1,4086 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.128.0.30/23"],"mac_address":"0a:58:0a:80:00:1e","gateway_ips":["10.128.0.1"],"routes":[{"dest":"10.128.0.0/14","nextHop":"10.128.0.1"},{"dest":"172.30.0.0/16","nextHop":"10.128.0.1"},{"dest":"169.254.0.5/32","nextHop":"10.128.0.1"},{"dest":"100.64.0.0/16","nextHop":"10.128.0.1"}],"ip_address":"10.128.0.30/23","gateway_ip":"10.128.0.1","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "10.128.0.30"
+            ],
+            "mac": "0a:58:0a:80:00:1e",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/required-scc: restricted-v2
+      openshift.io/scc: restricted-v2
+      seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      security.openshift.io/validated-scc-subject-type: user
+    creationTimestamp: "2026-12-17T13:29:13Z"
+    generateName: cluster-image-registry-operator-7bb479b4f9-
+    generation: 1
+    labels:
+      name: cluster-image-registry-operator
+      pod-template-hash: 7bb479b4f9
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:openshift.io/required-scc: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:name: {}
+            f:pod-template-hash: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"10f51a60-15b0-4b5e-b9f0-bc4ad66ec4df"}: {}
+        f:spec:
+          f:containers:
+            k:{"name":"cluster-image-registry-operator"}:
+              .: {}
+              f:args: {}
+              f:env:
+                .: {}
+                k:{"name":"AZURE_ENVIRONMENT_FILEPATH"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"IMAGE"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"IMAGE_PRUNER"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"OPERATOR_IMAGE"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"OPERATOR_IMAGE_VERSION"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"OPERATOR_NAME"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"POD_NAME"}:
+                  .: {}
+                  f:name: {}
+                  f:valueFrom:
+                    .: {}
+                    f:fieldRef: {}
+                k:{"name":"RELEASE_VERSION"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"WATCH_NAMESPACE"}:
+                  .: {}
+                  f:name: {}
+                  f:valueFrom:
+                    .: {}
+                    f:fieldRef: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:ports:
+                .: {}
+                k:{"containerPort":60000,"protocol":"TCP"}:
+                  .: {}
+                  f:containerPort: {}
+                  f:name: {}
+                  f:protocol: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:readOnlyRootFilesystem: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/pki/ca-trust/extracted/pem"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/etc/secrets"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/tmp"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/var/run/configmaps/trusted-ca/"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/var/run/secrets/openshift/serviceaccount"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:shareProcessNamespace: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"bound-sa-token"}:
+              .: {}
+              f:name: {}
+              f:projected:
+                .: {}
+                f:defaultMode: {}
+                f:sources: {}
+            k:{"name":"ca-trust-extracted-pem"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+            k:{"name":"image-registry-operator-tls"}:
+              .: {}
+              f:name: {}
+              f:secret:
+                .: {}
+                f:defaultMode: {}
+                f:secretName: {}
+            k:{"name":"tmp"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+            k:{"name":"trusted-ca"}:
+              .: {}
+              f:configMap:
+                .: {}
+                f:defaultMode: {}
+                f:items: {}
+                f:name: {}
+                f:optional: {}
+              f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:29:13Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            .: {}
+            k:{"type":"PodScheduled"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:29:13Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.ovn.org/pod-networks: {}
+      manager: ip-10-0-96-3
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:31:27Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.v1.cni.cncf.io/network-status: {}
+      manager: multus-daemon
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:32:37Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.128.0.30"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:33:39Z"
+    name: cluster-image-registry-operator-7bb479b4f9-s9vs5
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: cluster-image-registry-operator-7bb479b4f9
+      uid: 10f51a60-15b0-4b5e-b9f0-bc4ad66ec4df
+    resourceVersion: "10557"
+    uid: 9af4a426-2d25-4322-96f5-0e83a73883c7
+  spec:
+    containers:
+    - args:
+      - --files=/var/run/configmaps/trusted-ca/tls-ca-bundle.pem
+      - --files=/etc/secrets/tls.crt
+      - --files=/etc/secrets/tls.key
+      env:
+      - name: RELEASE_VERSION
+        value: 4.21.42
+      - name: WATCH_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: OPERATOR_NAME
+        value: cluster-image-registry-operator
+      - name: OPERATOR_IMAGE
+        value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:95551f0bc1a0ceed1aa511b8545a4ae13affff9187af94baabde20fe4581532a
+      - name: IMAGE
+        value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      - name: IMAGE_PRUNER
+        value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2
+      - name: AZURE_ENVIRONMENT_FILEPATH
+        value: /tmp/azurestackcloud.json
+      - name: OPERATOR_IMAGE_VERSION
+        value: 4.21.42
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:95551f0bc1a0ceed1aa511b8545a4ae13affff9187af94baabde20fe4581532a
+      imagePullPolicy: IfNotPresent
+      name: cluster-image-registry-operator
+      ports:
+      - containerPort: 60000
+        name: metrics
+        protocol: TCP
+      resources:
+        requests:
+          cpu: 10m
+          memory: 50Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000320000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /var/run/configmaps/trusted-ca/
+        name: trusted-ca
+      - mountPath: /etc/secrets
+        name: image-registry-operator-tls
+      - mountPath: /var/run/secrets/openshift/serviceaccount
+        name: bound-sa-token
+        readOnly: true
+      - mountPath: /tmp
+        name: tmp
+      - mountPath: /etc/pki/ca-trust/extracted/pem
+        name: ca-trust-extracted-pem
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-bbc6r
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    nodeSelector:
+      node-role.kubernetes.io/master: ""
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000320000
+      seLinuxOptions:
+        level: s0:c18,c7
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: cluster-image-registry-operator
+    serviceAccountName: cluster-image-registry-operator
+    shareProcessNamespace: false
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoSchedule
+      key: node-role.kubernetes.io/master
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 120
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 120
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - emptyDir: {}
+      name: tmp
+    - name: image-registry-operator-tls
+      secret:
+        defaultMode: 420
+        secretName: image-registry-operator-tls
+    - configMap:
+        defaultMode: 420
+        items:
+        - key: ca-bundle.crt
+          path: tls-ca-bundle.pem
+        name: trusted-ca
+        optional: true
+      name: trusted-ca
+    - name: bound-sa-token
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            audience: openshift
+            expirationSeconds: 3600
+            path: token
+    - emptyDir: {}
+      name: ca-trust-extracted-pem
+    - name: kube-api-access-bbc6r
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:33:39Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:31:27Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:33:39Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:33:39Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:31:27Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 50Mi
+      containerID: cri-o://501f603e38738475e5ede9d072c36dcd1ba190222a67a1556b217f73af639932
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:95551f0bc1a0ceed1aa511b8545a4ae13affff9187af94baabde20fe4581532a
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:95551f0bc1a0ceed1aa511b8545a4ae13affff9187af94baabde20fe4581532a
+      lastState: {}
+      name: cluster-image-registry-operator
+      ready: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 50Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:33:37Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000320000
+          uid: 1000320000
+      volumeMounts:
+      - mountPath: /var/run/configmaps/trusted-ca/
+        name: trusted-ca
+      - mountPath: /etc/secrets
+        name: image-registry-operator-tls
+      - mountPath: /var/run/secrets/openshift/serviceaccount
+        name: bound-sa-token
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /tmp
+        name: tmp
+      - mountPath: /etc/pki/ca-trust/extracted/pem
+        name: ca-trust-extracted-pem
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-bbc6r
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.96.3
+    hostIPs:
+    - ip: 10.0.96.3
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.128.0.30
+    podIPs:
+    - ip: 10.128.0.30
+    qosClass: Burstable
+    startTime: "2026-12-17T13:31:27Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      imageregistry.operator.openshift.io/dependencies-checksum: sha256:533b068ef126e8947a3b6faf506755b2abdf6eb7f8676c006910e71569db6b7a
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.129.2.8/23"],"mac_address":"0a:58:0a:81:02:08","gateway_ips":["10.129.2.1"],"routes":[{"dest":"10.128.0.0/14","nextHop":"10.129.2.1"},{"dest":"172.30.0.0/16","nextHop":"10.129.2.1"},{"dest":"169.254.0.5/32","nextHop":"10.129.2.1"},{"dest":"100.64.0.0/16","nextHop":"10.129.2.1"}],"ip_address":"10.129.2.8/23","gateway_ip":"10.129.2.1","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "10.129.2.8"
+            ],
+            "mac": "0a:58:0a:81:02:08",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/required-scc: restricted-v2
+      openshift.io/scc: restricted-v2
+      seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      security.openshift.io/validated-scc-subject-type: user
+    creationTimestamp: "2026-12-17T13:46:33Z"
+    generateName: image-registry-5ddb65876f-
+    generation: 1
+    labels:
+      docker-registry: default
+      pod-template-hash: 5ddb65876f
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:imageregistry.operator.openshift.io/dependencies-checksum: {}
+            f:openshift.io/required-scc: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:docker-registry: {}
+            f:pod-template-hash: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"51a557c1-7e64-461c-a0a5-f49cf0ff3a9f"}: {}
+        f:spec:
+          f:affinity:
+            .: {}
+            f:podAntiAffinity:
+              .: {}
+              f:requiredDuringSchedulingIgnoredDuringExecution: {}
+          f:containers:
+            k:{"name":"registry"}:
+              .: {}
+              f:command: {}
+              f:env:
+                .: {}
+                k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_ENABLED"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_INTERVAL"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_THRESHOLD"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HTTP_ADDR"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HTTP_NET"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HTTP_SECRET"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HTTP_TLS_CERTIFICATE"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HTTP_TLS_KEY"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_LOG_LEVEL"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_OPENSHIFT_METRICS_ENABLED"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_OPENSHIFT_QUOTA_ENABLED"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_OPENSHIFT_SERVER_ADDR"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_CACHE_BLOBDESCRIPTOR"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_DELETE_ENABLED"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_S3_BUCKET"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_S3_CREDENTIALSCONFIGPATH"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_S3_ENCRYPT"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_S3_FORCEPATHSTYLE"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_S3_REGION"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_S3_USEDUALSTACK"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:lifecycle:
+                .: {}
+                f:preStop:
+                  .: {}
+                  f:exec:
+                    .: {}
+                    f:command: {}
+              f:livenessProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:name: {}
+              f:ports:
+                .: {}
+                k:{"containerPort":5000,"protocol":"TCP"}:
+                  .: {}
+                  f:containerPort: {}
+                  f:protocol: {}
+              f:readinessProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:readOnlyRootFilesystem: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/pki/ca-trust/extracted"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/etc/pki/ca-trust/source/anchors"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/etc/secrets"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/usr/share/pki/ca-trust-source"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/var/lib/kubelet/"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/var/run/secrets/cloud"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/var/run/secrets/openshift/serviceaccount"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext:
+            .: {}
+            f:fsGroup: {}
+            f:fsGroupChangePolicy: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:topologySpreadConstraints:
+            .: {}
+            k:{"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"DoNotSchedule"}:
+              .: {}
+              f:labelSelector: {}
+              f:maxSkew: {}
+              f:topologyKey: {}
+              f:whenUnsatisfiable: {}
+            k:{"topologyKey":"node-role.kubernetes.io/worker","whenUnsatisfiable":"DoNotSchedule"}:
+              .: {}
+              f:labelSelector: {}
+              f:maxSkew: {}
+              f:topologyKey: {}
+              f:whenUnsatisfiable: {}
+            k:{"topologyKey":"topology.kubernetes.io/zone","whenUnsatisfiable":"DoNotSchedule"}:
+              .: {}
+              f:labelSelector: {}
+              f:maxSkew: {}
+              f:topologyKey: {}
+              f:whenUnsatisfiable: {}
+          f:volumes:
+            .: {}
+            k:{"name":"bound-sa-token"}:
+              .: {}
+              f:name: {}
+              f:projected:
+                .: {}
+                f:defaultMode: {}
+                f:sources: {}
+            k:{"name":"ca-trust-extracted"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+            k:{"name":"image-registry-private-configuration"}:
+              .: {}
+              f:name: {}
+              f:secret:
+                .: {}
+                f:defaultMode: {}
+                f:optional: {}
+                f:secretName: {}
+            k:{"name":"installation-pull-secrets"}:
+              .: {}
+              f:name: {}
+              f:secret:
+                .: {}
+                f:defaultMode: {}
+                f:items: {}
+                f:optional: {}
+                f:secretName: {}
+            k:{"name":"registry-certificates"}:
+              .: {}
+              f:configMap:
+                .: {}
+                f:defaultMode: {}
+                f:name: {}
+              f:name: {}
+            k:{"name":"registry-tls"}:
+              .: {}
+              f:name: {}
+              f:projected:
+                .: {}
+                f:defaultMode: {}
+                f:sources: {}
+            k:{"name":"trusted-ca"}:
+              .: {}
+              f:configMap:
+                .: {}
+                f:defaultMode: {}
+                f:items: {}
+                f:name: {}
+                f:optional: {}
+              f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:33Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            .: {}
+            k:{"type":"PodScheduled"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:47:19Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.ovn.org/pod-networks: {}
+      manager: ip-10-0-1-34
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:47:23Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.v1.cni.cncf.io/network-status: {}
+      manager: multus-daemon
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:47:24Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.129.2.8"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:47:46Z"
+    name: image-registry-5ddb65876f-4dlqb
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: image-registry-5ddb65876f
+      uid: 51a557c1-7e64-461c-a0a5-f49cf0ff3a9f
+    resourceVersion: "26414"
+    uid: d55da134-ce16-452a-80da-cd247d74733d
+  spec:
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              docker-registry: default
+          namespaces:
+          - openshift-image-registry
+          topologyKey: kubernetes.io/hostname
+    containers:
+    - command:
+      - /bin/sh
+      - -c
+      - mkdir -p /etc/pki/ca-trust/extracted/edk2 /etc/pki/ca-trust/extracted/java
+        /etc/pki/ca-trust/extracted/openssl /etc/pki/ca-trust/extracted/pem && update-ca-trust
+        extract --output /etc/pki/ca-trust/extracted/ && exec /usr/bin/dockerregistry
+      env:
+      - name: REGISTRY_STORAGE
+        value: s3
+      - name: REGISTRY_STORAGE_S3_BUCKET
+        value: ci-ln-vvyxwr2-76ef8-hszvl-image-registry-us-west-1-bltfegwuehn
+      - name: REGISTRY_STORAGE_S3_REGION
+        value: us-west-1
+      - name: REGISTRY_STORAGE_S3_ENCRYPT
+        value: "true"
+      - name: REGISTRY_STORAGE_S3_FORCEPATHSTYLE
+        value: "true"
+      - name: REGISTRY_STORAGE_S3_CREDENTIALSCONFIGPATH
+        value: /var/run/secrets/cloud/credentials
+      - name: REGISTRY_STORAGE_S3_USEDUALSTACK
+        value: "true"
+      - name: REGISTRY_HTTP_ADDR
+        value: :5000
+      - name: REGISTRY_HTTP_NET
+        value: tcp
+      - name: REGISTRY_HTTP_SECRET
+        value: e1e3f2078eef55e78aeae87850712b66fbfadb6de603a3014bda39a8f299b29cb45704a82529c2754e84d3db1232f076985f11cb5cfb16dfbbe4c036db301044
+      - name: REGISTRY_LOG_LEVEL
+        value: info
+      - name: REGISTRY_OPENSHIFT_QUOTA_ENABLED
+        value: "true"
+      - name: REGISTRY_STORAGE_CACHE_BLOBDESCRIPTOR
+        value: inmemory
+      - name: REGISTRY_STORAGE_DELETE_ENABLED
+        value: "true"
+      - name: REGISTRY_HEALTH_STORAGEDRIVER_ENABLED
+        value: "true"
+      - name: REGISTRY_HEALTH_STORAGEDRIVER_INTERVAL
+        value: 10s
+      - name: REGISTRY_HEALTH_STORAGEDRIVER_THRESHOLD
+        value: "1"
+      - name: REGISTRY_OPENSHIFT_METRICS_ENABLED
+        value: "true"
+      - name: REGISTRY_OPENSHIFT_SERVER_ADDR
+        value: image-registry.openshift-image-registry.svc:5000
+      - name: REGISTRY_HTTP_TLS_CERTIFICATE
+        value: /etc/secrets/tls.crt
+      - name: REGISTRY_HTTP_TLS_KEY
+        value: /etc/secrets/tls.key
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imagePullPolicy: IfNotPresent
+      lifecycle:
+        preStop:
+          exec:
+            command:
+            - sleep
+            - "25"
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: 5000
+          scheme: HTTPS
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: registry
+      ports:
+      - containerPort: 5000
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: 5000
+          scheme: HTTPS
+        initialDelaySeconds: 15
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      resources:
+        requests:
+          cpu: 100m
+          memory: 256Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000320000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /var/run/secrets/cloud
+        name: image-registry-private-configuration
+        readOnly: true
+      - mountPath: /etc/secrets
+        name: registry-tls
+      - mountPath: /etc/pki/ca-trust/extracted
+        name: ca-trust-extracted
+      - mountPath: /etc/pki/ca-trust/source/anchors
+        name: registry-certificates
+      - mountPath: /usr/share/pki/ca-trust-source
+        name: trusted-ca
+      - mountPath: /var/lib/kubelet/
+        name: installation-pull-secrets
+      - mountPath: /var/run/secrets/openshift/serviceaccount
+        name: bound-sa-token
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-dp5n2
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: registry-dockercfg-5z4x7
+    nodeName: ip-10-0-1-34.us-west-1.compute.internal
+    nodeSelector:
+      kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000320000
+      fsGroupChangePolicy: OnRootMismatch
+      seLinuxOptions:
+        level: s0:c18,c7
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: registry
+    serviceAccountName: registry
+    terminationGracePeriodSeconds: 55
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    topologySpreadConstraints:
+    - labelSelector:
+        matchLabels:
+          docker-registry: default
+      maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: DoNotSchedule
+    - labelSelector:
+        matchLabels:
+          docker-registry: default
+      maxSkew: 1
+      topologyKey: node-role.kubernetes.io/worker
+      whenUnsatisfiable: DoNotSchedule
+    - labelSelector:
+        matchLabels:
+          docker-registry: default
+      maxSkew: 1
+      topologyKey: topology.kubernetes.io/zone
+      whenUnsatisfiable: DoNotSchedule
+    volumes:
+    - name: image-registry-private-configuration
+      secret:
+        defaultMode: 420
+        optional: false
+        secretName: image-registry-private-configuration
+    - name: registry-tls
+      projected:
+        defaultMode: 420
+        sources:
+        - secret:
+            name: image-registry-tls
+    - emptyDir: {}
+      name: ca-trust-extracted
+    - configMap:
+        defaultMode: 420
+        name: image-registry-certificates
+      name: registry-certificates
+    - configMap:
+        defaultMode: 420
+        items:
+        - key: ca-bundle.crt
+          path: anchors/ca-bundle.crt
+        name: trusted-ca
+        optional: true
+      name: trusted-ca
+    - name: installation-pull-secrets
+      secret:
+        defaultMode: 420
+        items:
+        - key: .dockerconfigjson
+          path: config.json
+        optional: true
+        secretName: installation-pull-secrets
+    - name: bound-sa-token
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            audience: openshift
+            expirationSeconds: 3600
+            path: token
+    - name: kube-api-access-dp5n2
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:47:25Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:47:23Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:47:46Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:47:46Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:47:23Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 256Mi
+      containerID: cri-o://bd51600611d7f8343046f450da168750e131b15d20f0fcaed4f3151e693f9166
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      lastState: {}
+      name: registry
+      ready: true
+      resources:
+        requests:
+          cpu: 100m
+          memory: 256Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:47:24Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000320000
+          uid: 1000320000
+      volumeMounts:
+      - mountPath: /var/run/secrets/cloud
+        name: image-registry-private-configuration
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /etc/secrets
+        name: registry-tls
+      - mountPath: /etc/pki/ca-trust/extracted
+        name: ca-trust-extracted
+      - mountPath: /etc/pki/ca-trust/source/anchors
+        name: registry-certificates
+      - mountPath: /usr/share/pki/ca-trust-source
+        name: trusted-ca
+      - mountPath: /var/lib/kubelet/
+        name: installation-pull-secrets
+      - mountPath: /var/run/secrets/openshift/serviceaccount
+        name: bound-sa-token
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-dp5n2
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.1.34
+    hostIPs:
+    - ip: 10.0.1.34
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.129.2.8
+    podIPs:
+    - ip: 10.129.2.8
+    qosClass: Burstable
+    startTime: "2026-12-17T13:47:23Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      imageregistry.operator.openshift.io/dependencies-checksum: sha256:533b068ef126e8947a3b6faf506755b2abdf6eb7f8676c006910e71569db6b7a
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.128.2.7/23"],"mac_address":"0a:58:0a:80:02:07","gateway_ips":["10.128.2.1"],"routes":[{"dest":"10.128.0.0/14","nextHop":"10.128.2.1"},{"dest":"172.30.0.0/16","nextHop":"10.128.2.1"},{"dest":"169.254.0.5/32","nextHop":"10.128.2.1"},{"dest":"100.64.0.0/16","nextHop":"10.128.2.1"}],"ip_address":"10.128.2.7/23","gateway_ip":"10.128.2.1","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "10.128.2.7"
+            ],
+            "mac": "0a:58:0a:80:02:07",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/required-scc: restricted-v2
+      openshift.io/scc: restricted-v2
+      seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      security.openshift.io/validated-scc-subject-type: user
+    creationTimestamp: "2026-12-17T13:46:33Z"
+    generateName: image-registry-5ddb65876f-
+    generation: 1
+    labels:
+      docker-registry: default
+      pod-template-hash: 5ddb65876f
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:imageregistry.operator.openshift.io/dependencies-checksum: {}
+            f:openshift.io/required-scc: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:docker-registry: {}
+            f:pod-template-hash: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"51a557c1-7e64-461c-a0a5-f49cf0ff3a9f"}: {}
+        f:spec:
+          f:affinity:
+            .: {}
+            f:podAntiAffinity:
+              .: {}
+              f:requiredDuringSchedulingIgnoredDuringExecution: {}
+          f:containers:
+            k:{"name":"registry"}:
+              .: {}
+              f:command: {}
+              f:env:
+                .: {}
+                k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_ENABLED"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_INTERVAL"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HEALTH_STORAGEDRIVER_THRESHOLD"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HTTP_ADDR"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HTTP_NET"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HTTP_SECRET"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HTTP_TLS_CERTIFICATE"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_HTTP_TLS_KEY"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_LOG_LEVEL"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_OPENSHIFT_METRICS_ENABLED"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_OPENSHIFT_QUOTA_ENABLED"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_OPENSHIFT_SERVER_ADDR"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_CACHE_BLOBDESCRIPTOR"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_DELETE_ENABLED"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_S3_BUCKET"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_S3_CREDENTIALSCONFIGPATH"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_S3_ENCRYPT"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_S3_FORCEPATHSTYLE"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_S3_REGION"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+                k:{"name":"REGISTRY_STORAGE_S3_USEDUALSTACK"}:
+                  .: {}
+                  f:name: {}
+                  f:value: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:lifecycle:
+                .: {}
+                f:preStop:
+                  .: {}
+                  f:exec:
+                    .: {}
+                    f:command: {}
+              f:livenessProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:name: {}
+              f:ports:
+                .: {}
+                k:{"containerPort":5000,"protocol":"TCP"}:
+                  .: {}
+                  f:containerPort: {}
+                  f:protocol: {}
+              f:readinessProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:readOnlyRootFilesystem: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/pki/ca-trust/extracted"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/etc/pki/ca-trust/source/anchors"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/etc/secrets"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/usr/share/pki/ca-trust-source"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/var/lib/kubelet/"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/var/run/secrets/cloud"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/var/run/secrets/openshift/serviceaccount"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext:
+            .: {}
+            f:fsGroup: {}
+            f:fsGroupChangePolicy: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:topologySpreadConstraints:
+            .: {}
+            k:{"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"DoNotSchedule"}:
+              .: {}
+              f:labelSelector: {}
+              f:maxSkew: {}
+              f:topologyKey: {}
+              f:whenUnsatisfiable: {}
+            k:{"topologyKey":"node-role.kubernetes.io/worker","whenUnsatisfiable":"DoNotSchedule"}:
+              .: {}
+              f:labelSelector: {}
+              f:maxSkew: {}
+              f:topologyKey: {}
+              f:whenUnsatisfiable: {}
+            k:{"topologyKey":"topology.kubernetes.io/zone","whenUnsatisfiable":"DoNotSchedule"}:
+              .: {}
+              f:labelSelector: {}
+              f:maxSkew: {}
+              f:topologyKey: {}
+              f:whenUnsatisfiable: {}
+          f:volumes:
+            .: {}
+            k:{"name":"bound-sa-token"}:
+              .: {}
+              f:name: {}
+              f:projected:
+                .: {}
+                f:defaultMode: {}
+                f:sources: {}
+            k:{"name":"ca-trust-extracted"}:
+              .: {}
+              f:emptyDir: {}
+              f:name: {}
+            k:{"name":"image-registry-private-configuration"}:
+              .: {}
+              f:name: {}
+              f:secret:
+                .: {}
+                f:defaultMode: {}
+                f:optional: {}
+                f:secretName: {}
+            k:{"name":"installation-pull-secrets"}:
+              .: {}
+              f:name: {}
+              f:secret:
+                .: {}
+                f:defaultMode: {}
+                f:items: {}
+                f:optional: {}
+                f:secretName: {}
+            k:{"name":"registry-certificates"}:
+              .: {}
+              f:configMap:
+                .: {}
+                f:defaultMode: {}
+                f:name: {}
+              f:name: {}
+            k:{"name":"registry-tls"}:
+              .: {}
+              f:name: {}
+              f:projected:
+                .: {}
+                f:defaultMode: {}
+                f:sources: {}
+            k:{"name":"trusted-ca"}:
+              .: {}
+              f:configMap:
+                .: {}
+                f:defaultMode: {}
+                f:items: {}
+                f:name: {}
+                f:optional: {}
+              f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:33Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            .: {}
+            k:{"type":"PodScheduled"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:46:59Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.ovn.org/pod-networks: {}
+      manager: ip-10-0-123-247
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:47:19Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:k8s.v1.cni.cncf.io/network-status: {}
+      manager: multus-daemon
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:47:20Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.128.2.7"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:47:41Z"
+    name: image-registry-5ddb65876f-755qv
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: image-registry-5ddb65876f
+      uid: 51a557c1-7e64-461c-a0a5-f49cf0ff3a9f
+    resourceVersion: "26237"
+    uid: fbca71e0-83ab-4063-9452-4cfa4cd6a73f
+  spec:
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              docker-registry: default
+          namespaces:
+          - openshift-image-registry
+          topologyKey: kubernetes.io/hostname
+    containers:
+    - command:
+      - /bin/sh
+      - -c
+      - mkdir -p /etc/pki/ca-trust/extracted/edk2 /etc/pki/ca-trust/extracted/java
+        /etc/pki/ca-trust/extracted/openssl /etc/pki/ca-trust/extracted/pem && update-ca-trust
+        extract --output /etc/pki/ca-trust/extracted/ && exec /usr/bin/dockerregistry
+      env:
+      - name: REGISTRY_STORAGE
+        value: s3
+      - name: REGISTRY_STORAGE_S3_BUCKET
+        value: ci-ln-vvyxwr2-76ef8-hszvl-image-registry-us-west-1-bltfegwuehn
+      - name: REGISTRY_STORAGE_S3_REGION
+        value: us-west-1
+      - name: REGISTRY_STORAGE_S3_ENCRYPT
+        value: "true"
+      - name: REGISTRY_STORAGE_S3_FORCEPATHSTYLE
+        value: "true"
+      - name: REGISTRY_STORAGE_S3_CREDENTIALSCONFIGPATH
+        value: /var/run/secrets/cloud/credentials
+      - name: REGISTRY_STORAGE_S3_USEDUALSTACK
+        value: "true"
+      - name: REGISTRY_HTTP_ADDR
+        value: :5000
+      - name: REGISTRY_HTTP_NET
+        value: tcp
+      - name: REGISTRY_HTTP_SECRET
+        value: e1e3f2078eef55e78aeae87850712b66fbfadb6de603a3014bda39a8f299b29cb45704a82529c2754e84d3db1232f076985f11cb5cfb16dfbbe4c036db301044
+      - name: REGISTRY_LOG_LEVEL
+        value: info
+      - name: REGISTRY_OPENSHIFT_QUOTA_ENABLED
+        value: "true"
+      - name: REGISTRY_STORAGE_CACHE_BLOBDESCRIPTOR
+        value: inmemory
+      - name: REGISTRY_STORAGE_DELETE_ENABLED
+        value: "true"
+      - name: REGISTRY_HEALTH_STORAGEDRIVER_ENABLED
+        value: "true"
+      - name: REGISTRY_HEALTH_STORAGEDRIVER_INTERVAL
+        value: 10s
+      - name: REGISTRY_HEALTH_STORAGEDRIVER_THRESHOLD
+        value: "1"
+      - name: REGISTRY_OPENSHIFT_METRICS_ENABLED
+        value: "true"
+      - name: REGISTRY_OPENSHIFT_SERVER_ADDR
+        value: image-registry.openshift-image-registry.svc:5000
+      - name: REGISTRY_HTTP_TLS_CERTIFICATE
+        value: /etc/secrets/tls.crt
+      - name: REGISTRY_HTTP_TLS_KEY
+        value: /etc/secrets/tls.key
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imagePullPolicy: IfNotPresent
+      lifecycle:
+        preStop:
+          exec:
+            command:
+            - sleep
+            - "25"
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: 5000
+          scheme: HTTPS
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: registry
+      ports:
+      - containerPort: 5000
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: 5000
+          scheme: HTTPS
+        initialDelaySeconds: 15
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      resources:
+        requests:
+          cpu: 100m
+          memory: 256Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000320000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /var/run/secrets/cloud
+        name: image-registry-private-configuration
+        readOnly: true
+      - mountPath: /etc/secrets
+        name: registry-tls
+      - mountPath: /etc/pki/ca-trust/extracted
+        name: ca-trust-extracted
+      - mountPath: /etc/pki/ca-trust/source/anchors
+        name: registry-certificates
+      - mountPath: /usr/share/pki/ca-trust-source
+        name: trusted-ca
+      - mountPath: /var/lib/kubelet/
+        name: installation-pull-secrets
+      - mountPath: /var/run/secrets/openshift/serviceaccount
+        name: bound-sa-token
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-7r5f7
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: registry-dockercfg-5z4x7
+    nodeName: ip-10-0-123-247.us-west-1.compute.internal
+    nodeSelector:
+      kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000320000
+      fsGroupChangePolicy: OnRootMismatch
+      seLinuxOptions:
+        level: s0:c18,c7
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: registry
+    serviceAccountName: registry
+    terminationGracePeriodSeconds: 55
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    topologySpreadConstraints:
+    - labelSelector:
+        matchLabels:
+          docker-registry: default
+      maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: DoNotSchedule
+    - labelSelector:
+        matchLabels:
+          docker-registry: default
+      maxSkew: 1
+      topologyKey: node-role.kubernetes.io/worker
+      whenUnsatisfiable: DoNotSchedule
+    - labelSelector:
+        matchLabels:
+          docker-registry: default
+      maxSkew: 1
+      topologyKey: topology.kubernetes.io/zone
+      whenUnsatisfiable: DoNotSchedule
+    volumes:
+    - name: image-registry-private-configuration
+      secret:
+        defaultMode: 420
+        optional: false
+        secretName: image-registry-private-configuration
+    - name: registry-tls
+      projected:
+        defaultMode: 420
+        sources:
+        - secret:
+            name: image-registry-tls
+    - emptyDir: {}
+      name: ca-trust-extracted
+    - configMap:
+        defaultMode: 420
+        name: image-registry-certificates
+      name: registry-certificates
+    - configMap:
+        defaultMode: 420
+        items:
+        - key: ca-bundle.crt
+          path: anchors/ca-bundle.crt
+        name: trusted-ca
+        optional: true
+      name: trusted-ca
+    - name: installation-pull-secrets
+      secret:
+        defaultMode: 420
+        items:
+        - key: .dockerconfigjson
+          path: config.json
+        optional: true
+        secretName: installation-pull-secrets
+    - name: bound-sa-token
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            audience: openshift
+            expirationSeconds: 3600
+            path: token
+    - name: kube-api-access-7r5f7
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:47:20Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:47:19Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:47:41Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:47:41Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:47:19Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 256Mi
+      containerID: cri-o://1d220e4cfe2a91b16582ef8e0dfddaba043897996cff72565cb22dbd06cd43b0
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      lastState: {}
+      name: registry
+      ready: true
+      resources:
+        requests:
+          cpu: 100m
+          memory: 256Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:47:20Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000320000
+          uid: 1000320000
+      volumeMounts:
+      - mountPath: /var/run/secrets/cloud
+        name: image-registry-private-configuration
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /etc/secrets
+        name: registry-tls
+      - mountPath: /etc/pki/ca-trust/extracted
+        name: ca-trust-extracted
+      - mountPath: /etc/pki/ca-trust/source/anchors
+        name: registry-certificates
+      - mountPath: /usr/share/pki/ca-trust-source
+        name: trusted-ca
+      - mountPath: /var/lib/kubelet/
+        name: installation-pull-secrets
+      - mountPath: /var/run/secrets/openshift/serviceaccount
+        name: bound-sa-token
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-7r5f7
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.123.247
+    hostIPs:
+    - ip: 10.0.123.247
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.128.2.7
+    podIPs:
+    - ip: 10.128.2.7
+    qosClass: Burstable
+    startTime: "2026-12-17T13:47:19Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      openshift.io/required-scc: privileged
+      openshift.io/scc: privileged
+      security.openshift.io/validated-scc-subject-type: serviceaccount
+    creationTimestamp: "2026-12-17T13:46:28Z"
+    generateName: node-ca-
+    generation: 1
+    labels:
+      controller-revision-hash: 69c6f74c5
+      name: node-ca
+      pod-template-generation: "1"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:openshift.io/required-scc: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:controller-revision-hash: {}
+            f:name: {}
+            f:pod-template-generation: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"9d5096cd-7bde-4269-86d8-20d80abe2ec7"}: {}
+        f:spec:
+          f:affinity:
+            .: {}
+            f:nodeAffinity:
+              .: {}
+              f:requiredDuringSchedulingIgnoredDuringExecution: {}
+          f:containers:
+            k:{"name":"node-ca"}:
+              .: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:privileged: {}
+                f:readOnlyRootFilesystem: {}
+                f:runAsGroup: {}
+                f:runAsUser: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/docker/certs.d"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/tmp/serviceca"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:hostNetwork: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"host"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"serviceca"}:
+              .: {}
+              f:configMap:
+                .: {}
+                f:defaultMode: {}
+                f:name: {}
+              f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:28Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.0.3.90"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:46:32Z"
+    name: node-ca-2qpwb
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: node-ca
+      uid: 9d5096cd-7bde-4269-86d8-20d80abe2ec7
+    resourceVersion: "22400"
+    uid: fccc3809-69a9-4027-ba05-1e2588fceccb
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - ip-10-0-3-90.us-west-1.compute.internal
+    containers:
+    - command:
+      - /bin/sh
+      - -c
+      - |
+        trap 'jobs -p | xargs -r kill; echo shutting down node-ca; exit 0' TERM
+        while [ true ];
+        do
+          for f in $(ls /tmp/serviceca); do
+              echo $f
+              ca_file_path="/tmp/serviceca/${f}"
+              f=$(echo $f | sed  -r 's/(.*)\.\./\1:/')
+              reg_dir_path="/etc/docker/certs.d/${f}"
+              if [ -e "${reg_dir_path}" ]; then
+                  cp -u $ca_file_path $reg_dir_path/ca.crt
+              else
+                  mkdir $reg_dir_path
+                  cp $ca_file_path $reg_dir_path/ca.crt
+              fi
+          done
+          for d in $(ls /etc/docker/certs.d); do
+              echo $d
+              dp=$(echo $d | sed  -r 's/(.*):/\1\.\./')
+              reg_conf_path="/tmp/serviceca/${dp}"
+              if [ ! -e "${reg_conf_path}" ]; then
+                  rm -rf /etc/docker/certs.d/$d
+              fi
+          done
+          sleep 60 & wait ${!}
+        done
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imagePullPolicy: IfNotPresent
+      name: node-ca
+      resources:
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      securityContext:
+        privileged: true
+        readOnlyRootFilesystem: true
+        runAsGroup: 0
+        runAsNonRoot: true
+        runAsUser: 1001
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /tmp/serviceca
+        name: serviceca
+      - mountPath: /etc/docker/certs.d
+        name: host
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-vbw95
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    imagePullSecrets:
+    - name: node-ca-dockercfg-fkn67
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    nodeSelector:
+      kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: node-ca
+    serviceAccountName: node-ca
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/docker/certs.d
+        type: ""
+      name: host
+    - configMap:
+        defaultMode: 420
+        name: image-registry-certificates
+      name: serviceca
+    - name: kube-api-access-vbw95
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:32Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:32Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:32Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 10Mi
+      containerID: cri-o://e43a7491b6dac2472633fea4c98ffdb55a0e9aff2e567f20e8f8ad8aafc694af
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      lastState: {}
+      name: node-ca
+      ready: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:46:32Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 1001
+      volumeMounts:
+      - mountPath: /tmp/serviceca
+        name: serviceca
+      - mountPath: /etc/docker/certs.d
+        name: host
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-vbw95
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.3.90
+    hostIPs:
+    - ip: 10.0.3.90
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.0.3.90
+    podIPs:
+    - ip: 10.0.3.90
+    qosClass: Burstable
+    startTime: "2026-12-17T13:46:28Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      openshift.io/required-scc: privileged
+      openshift.io/scc: privileged
+      security.openshift.io/validated-scc-subject-type: serviceaccount
+    creationTimestamp: "2026-12-17T13:46:28Z"
+    generateName: node-ca-
+    generation: 1
+    labels:
+      controller-revision-hash: 69c6f74c5
+      name: node-ca
+      pod-template-generation: "1"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:openshift.io/required-scc: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:controller-revision-hash: {}
+            f:name: {}
+            f:pod-template-generation: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"9d5096cd-7bde-4269-86d8-20d80abe2ec7"}: {}
+        f:spec:
+          f:affinity:
+            .: {}
+            f:nodeAffinity:
+              .: {}
+              f:requiredDuringSchedulingIgnoredDuringExecution: {}
+          f:containers:
+            k:{"name":"node-ca"}:
+              .: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:privileged: {}
+                f:readOnlyRootFilesystem: {}
+                f:runAsGroup: {}
+                f:runAsUser: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/docker/certs.d"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/tmp/serviceca"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:hostNetwork: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"host"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"serviceca"}:
+              .: {}
+              f:configMap:
+                .: {}
+                f:defaultMode: {}
+                f:name: {}
+              f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:28Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.0.1.34"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:46:55Z"
+    name: node-ca-97cw7
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: node-ca
+      uid: 9d5096cd-7bde-4269-86d8-20d80abe2ec7
+    resourceVersion: "23982"
+    uid: 6152fcc3-c1e9-4353-b607-00635394934f
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - ip-10-0-1-34.us-west-1.compute.internal
+    containers:
+    - command:
+      - /bin/sh
+      - -c
+      - |
+        trap 'jobs -p | xargs -r kill; echo shutting down node-ca; exit 0' TERM
+        while [ true ];
+        do
+          for f in $(ls /tmp/serviceca); do
+              echo $f
+              ca_file_path="/tmp/serviceca/${f}"
+              f=$(echo $f | sed  -r 's/(.*)\.\./\1:/')
+              reg_dir_path="/etc/docker/certs.d/${f}"
+              if [ -e "${reg_dir_path}" ]; then
+                  cp -u $ca_file_path $reg_dir_path/ca.crt
+              else
+                  mkdir $reg_dir_path
+                  cp $ca_file_path $reg_dir_path/ca.crt
+              fi
+          done
+          for d in $(ls /etc/docker/certs.d); do
+              echo $d
+              dp=$(echo $d | sed  -r 's/(.*):/\1\.\./')
+              reg_conf_path="/tmp/serviceca/${dp}"
+              if [ ! -e "${reg_conf_path}" ]; then
+                  rm -rf /etc/docker/certs.d/$d
+              fi
+          done
+          sleep 60 & wait ${!}
+        done
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imagePullPolicy: IfNotPresent
+      name: node-ca
+      resources:
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      securityContext:
+        privileged: true
+        readOnlyRootFilesystem: true
+        runAsGroup: 0
+        runAsNonRoot: true
+        runAsUser: 1001
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /tmp/serviceca
+        name: serviceca
+      - mountPath: /etc/docker/certs.d
+        name: host
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-xkrwd
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    imagePullSecrets:
+    - name: node-ca-dockercfg-fkn67
+    nodeName: ip-10-0-1-34.us-west-1.compute.internal
+    nodeSelector:
+      kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: node-ca
+    serviceAccountName: node-ca
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/docker/certs.d
+        type: ""
+      name: host
+    - configMap:
+        defaultMode: 420
+        name: image-registry-certificates
+      name: serviceca
+    - name: kube-api-access-xkrwd
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:55Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:55Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:55Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 10Mi
+      containerID: cri-o://d0522f8a555bd44241eaf6a08a6d57a060f559855eae2adb642d7e2811b102d3
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      lastState: {}
+      name: node-ca
+      ready: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:46:54Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 1001
+      volumeMounts:
+      - mountPath: /tmp/serviceca
+        name: serviceca
+      - mountPath: /etc/docker/certs.d
+        name: host
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-xkrwd
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.1.34
+    hostIPs:
+    - ip: 10.0.1.34
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.0.1.34
+    podIPs:
+    - ip: 10.0.1.34
+    qosClass: Burstable
+    startTime: "2026-12-17T13:46:28Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      openshift.io/required-scc: privileged
+      openshift.io/scc: privileged
+      security.openshift.io/validated-scc-subject-type: serviceaccount
+    creationTimestamp: "2026-12-17T13:46:28Z"
+    generateName: node-ca-
+    generation: 1
+    labels:
+      controller-revision-hash: 69c6f74c5
+      name: node-ca
+      pod-template-generation: "1"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:openshift.io/required-scc: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:controller-revision-hash: {}
+            f:name: {}
+            f:pod-template-generation: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"9d5096cd-7bde-4269-86d8-20d80abe2ec7"}: {}
+        f:spec:
+          f:affinity:
+            .: {}
+            f:nodeAffinity:
+              .: {}
+              f:requiredDuringSchedulingIgnoredDuringExecution: {}
+          f:containers:
+            k:{"name":"node-ca"}:
+              .: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:privileged: {}
+                f:readOnlyRootFilesystem: {}
+                f:runAsGroup: {}
+                f:runAsUser: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/docker/certs.d"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/tmp/serviceca"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:hostNetwork: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"host"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"serviceca"}:
+              .: {}
+              f:configMap:
+                .: {}
+                f:defaultMode: {}
+                f:name: {}
+              f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:28Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.0.123.247"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:46:49Z"
+    name: node-ca-bzcg5
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: node-ca
+      uid: 9d5096cd-7bde-4269-86d8-20d80abe2ec7
+    resourceVersion: "23757"
+    uid: c4dcecba-78e1-4325-852d-b537ac88f66e
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - ip-10-0-123-247.us-west-1.compute.internal
+    containers:
+    - command:
+      - /bin/sh
+      - -c
+      - |
+        trap 'jobs -p | xargs -r kill; echo shutting down node-ca; exit 0' TERM
+        while [ true ];
+        do
+          for f in $(ls /tmp/serviceca); do
+              echo $f
+              ca_file_path="/tmp/serviceca/${f}"
+              f=$(echo $f | sed  -r 's/(.*)\.\./\1:/')
+              reg_dir_path="/etc/docker/certs.d/${f}"
+              if [ -e "${reg_dir_path}" ]; then
+                  cp -u $ca_file_path $reg_dir_path/ca.crt
+              else
+                  mkdir $reg_dir_path
+                  cp $ca_file_path $reg_dir_path/ca.crt
+              fi
+          done
+          for d in $(ls /etc/docker/certs.d); do
+              echo $d
+              dp=$(echo $d | sed  -r 's/(.*):/\1\.\./')
+              reg_conf_path="/tmp/serviceca/${dp}"
+              if [ ! -e "${reg_conf_path}" ]; then
+                  rm -rf /etc/docker/certs.d/$d
+              fi
+          done
+          sleep 60 & wait ${!}
+        done
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imagePullPolicy: IfNotPresent
+      name: node-ca
+      resources:
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      securityContext:
+        privileged: true
+        readOnlyRootFilesystem: true
+        runAsGroup: 0
+        runAsNonRoot: true
+        runAsUser: 1001
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /tmp/serviceca
+        name: serviceca
+      - mountPath: /etc/docker/certs.d
+        name: host
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-gmf5s
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    imagePullSecrets:
+    - name: node-ca-dockercfg-fkn67
+    nodeName: ip-10-0-123-247.us-west-1.compute.internal
+    nodeSelector:
+      kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: node-ca
+    serviceAccountName: node-ca
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/docker/certs.d
+        type: ""
+      name: host
+    - configMap:
+        defaultMode: 420
+        name: image-registry-certificates
+      name: serviceca
+    - name: kube-api-access-gmf5s
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 10Mi
+      containerID: cri-o://5cd8642eb6bb696978ed13c8bdade4a261caf6fdde1f5540c711ca2a0d2b82e4
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      lastState: {}
+      name: node-ca
+      ready: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:46:49Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 1001
+      volumeMounts:
+      - mountPath: /tmp/serviceca
+        name: serviceca
+      - mountPath: /etc/docker/certs.d
+        name: host
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-gmf5s
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.123.247
+    hostIPs:
+    - ip: 10.0.123.247
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.0.123.247
+    podIPs:
+    - ip: 10.0.123.247
+    qosClass: Burstable
+    startTime: "2026-12-17T13:46:28Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      openshift.io/required-scc: privileged
+      openshift.io/scc: privileged
+      security.openshift.io/validated-scc-subject-type: serviceaccount
+    creationTimestamp: "2026-12-17T13:46:28Z"
+    generateName: node-ca-
+    generation: 1
+    labels:
+      controller-revision-hash: 69c6f74c5
+      name: node-ca
+      pod-template-generation: "1"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:openshift.io/required-scc: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:controller-revision-hash: {}
+            f:name: {}
+            f:pod-template-generation: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"9d5096cd-7bde-4269-86d8-20d80abe2ec7"}: {}
+        f:spec:
+          f:affinity:
+            .: {}
+            f:nodeAffinity:
+              .: {}
+              f:requiredDuringSchedulingIgnoredDuringExecution: {}
+          f:containers:
+            k:{"name":"node-ca"}:
+              .: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:privileged: {}
+                f:readOnlyRootFilesystem: {}
+                f:runAsGroup: {}
+                f:runAsUser: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/docker/certs.d"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/tmp/serviceca"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:hostNetwork: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"host"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"serviceca"}:
+              .: {}
+              f:configMap:
+                .: {}
+                f:defaultMode: {}
+                f:name: {}
+              f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:28Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.0.44.181"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:46:33Z"
+    name: node-ca-dp7jg
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: node-ca
+      uid: 9d5096cd-7bde-4269-86d8-20d80abe2ec7
+    resourceVersion: "22553"
+    uid: a9016e8e-4f11-4ebb-8886-86011b287fbd
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - ip-10-0-44-181.us-west-1.compute.internal
+    containers:
+    - command:
+      - /bin/sh
+      - -c
+      - |
+        trap 'jobs -p | xargs -r kill; echo shutting down node-ca; exit 0' TERM
+        while [ true ];
+        do
+          for f in $(ls /tmp/serviceca); do
+              echo $f
+              ca_file_path="/tmp/serviceca/${f}"
+              f=$(echo $f | sed  -r 's/(.*)\.\./\1:/')
+              reg_dir_path="/etc/docker/certs.d/${f}"
+              if [ -e "${reg_dir_path}" ]; then
+                  cp -u $ca_file_path $reg_dir_path/ca.crt
+              else
+                  mkdir $reg_dir_path
+                  cp $ca_file_path $reg_dir_path/ca.crt
+              fi
+          done
+          for d in $(ls /etc/docker/certs.d); do
+              echo $d
+              dp=$(echo $d | sed  -r 's/(.*):/\1\.\./')
+              reg_conf_path="/tmp/serviceca/${dp}"
+              if [ ! -e "${reg_conf_path}" ]; then
+                  rm -rf /etc/docker/certs.d/$d
+              fi
+          done
+          sleep 60 & wait ${!}
+        done
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imagePullPolicy: IfNotPresent
+      name: node-ca
+      resources:
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      securityContext:
+        privileged: true
+        readOnlyRootFilesystem: true
+        runAsGroup: 0
+        runAsNonRoot: true
+        runAsUser: 1001
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /tmp/serviceca
+        name: serviceca
+      - mountPath: /etc/docker/certs.d
+        name: host
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-fnr6q
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    imagePullSecrets:
+    - name: node-ca-dockercfg-fkn67
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    nodeSelector:
+      kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: node-ca
+    serviceAccountName: node-ca
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/docker/certs.d
+        type: ""
+      name: host
+    - configMap:
+        defaultMode: 420
+        name: image-registry-certificates
+      name: serviceca
+    - name: kube-api-access-fnr6q
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:33Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:33Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:33Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 10Mi
+      containerID: cri-o://930e9d2a9b71903d7b04833d8a51abb738720fa4d4950a06acdc63f9e11c94c5
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      lastState: {}
+      name: node-ca
+      ready: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:46:33Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 1001
+      volumeMounts:
+      - mountPath: /tmp/serviceca
+        name: serviceca
+      - mountPath: /etc/docker/certs.d
+        name: host
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-fnr6q
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.44.181
+    hostIPs:
+    - ip: 10.0.44.181
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.0.44.181
+    podIPs:
+    - ip: 10.0.44.181
+    qosClass: Burstable
+    startTime: "2026-12-17T13:46:28Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      openshift.io/required-scc: privileged
+      openshift.io/scc: privileged
+      security.openshift.io/validated-scc-subject-type: serviceaccount
+    creationTimestamp: "2026-12-17T13:46:28Z"
+    generateName: node-ca-
+    generation: 1
+    labels:
+      controller-revision-hash: 69c6f74c5
+      name: node-ca
+      pod-template-generation: "1"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:openshift.io/required-scc: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:controller-revision-hash: {}
+            f:name: {}
+            f:pod-template-generation: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"9d5096cd-7bde-4269-86d8-20d80abe2ec7"}: {}
+        f:spec:
+          f:affinity:
+            .: {}
+            f:nodeAffinity:
+              .: {}
+              f:requiredDuringSchedulingIgnoredDuringExecution: {}
+          f:containers:
+            k:{"name":"node-ca"}:
+              .: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:privileged: {}
+                f:readOnlyRootFilesystem: {}
+                f:runAsGroup: {}
+                f:runAsUser: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/docker/certs.d"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/tmp/serviceca"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:hostNetwork: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"host"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"serviceca"}:
+              .: {}
+              f:configMap:
+                .: {}
+                f:defaultMode: {}
+                f:name: {}
+              f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:28Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.0.96.3"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:46:33Z"
+    name: node-ca-sdvtd
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: node-ca
+      uid: 9d5096cd-7bde-4269-86d8-20d80abe2ec7
+    resourceVersion: "22547"
+    uid: 60327c8c-bfcc-4f02-b924-9da669eb1d99
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - ip-10-0-96-3.us-west-1.compute.internal
+    containers:
+    - command:
+      - /bin/sh
+      - -c
+      - |
+        trap 'jobs -p | xargs -r kill; echo shutting down node-ca; exit 0' TERM
+        while [ true ];
+        do
+          for f in $(ls /tmp/serviceca); do
+              echo $f
+              ca_file_path="/tmp/serviceca/${f}"
+              f=$(echo $f | sed  -r 's/(.*)\.\./\1:/')
+              reg_dir_path="/etc/docker/certs.d/${f}"
+              if [ -e "${reg_dir_path}" ]; then
+                  cp -u $ca_file_path $reg_dir_path/ca.crt
+              else
+                  mkdir $reg_dir_path
+                  cp $ca_file_path $reg_dir_path/ca.crt
+              fi
+          done
+          for d in $(ls /etc/docker/certs.d); do
+              echo $d
+              dp=$(echo $d | sed  -r 's/(.*):/\1\.\./')
+              reg_conf_path="/tmp/serviceca/${dp}"
+              if [ ! -e "${reg_conf_path}" ]; then
+                  rm -rf /etc/docker/certs.d/$d
+              fi
+          done
+          sleep 60 & wait ${!}
+        done
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imagePullPolicy: IfNotPresent
+      name: node-ca
+      resources:
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      securityContext:
+        privileged: true
+        readOnlyRootFilesystem: true
+        runAsGroup: 0
+        runAsNonRoot: true
+        runAsUser: 1001
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /tmp/serviceca
+        name: serviceca
+      - mountPath: /etc/docker/certs.d
+        name: host
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-m7kph
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    imagePullSecrets:
+    - name: node-ca-dockercfg-fkn67
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    nodeSelector:
+      kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: node-ca
+    serviceAccountName: node-ca
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/docker/certs.d
+        type: ""
+      name: host
+    - configMap:
+        defaultMode: 420
+        name: image-registry-certificates
+      name: serviceca
+    - name: kube-api-access-m7kph
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:33Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:33Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:33Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 10Mi
+      containerID: cri-o://08df62e54fa14f8b0e510222ff2ce70d35375da9ae5f5ad859ae066b8a461e4c
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      lastState: {}
+      name: node-ca
+      ready: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:46:32Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 1001
+      volumeMounts:
+      - mountPath: /tmp/serviceca
+        name: serviceca
+      - mountPath: /etc/docker/certs.d
+        name: host
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-m7kph
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.96.3
+    hostIPs:
+    - ip: 10.0.96.3
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.0.96.3
+    podIPs:
+    - ip: 10.0.96.3
+    qosClass: Burstable
+    startTime: "2026-12-17T13:46:28Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      openshift.io/required-scc: privileged
+      openshift.io/scc: privileged
+      security.openshift.io/validated-scc-subject-type: serviceaccount
+    creationTimestamp: "2026-12-17T13:46:28Z"
+    generateName: node-ca-
+    generation: 1
+    labels:
+      controller-revision-hash: 69c6f74c5
+      name: node-ca
+      pod-template-generation: "1"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:openshift.io/required-scc: {}
+            f:target.workload.openshift.io/management: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:controller-revision-hash: {}
+            f:name: {}
+            f:pod-template-generation: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"9d5096cd-7bde-4269-86d8-20d80abe2ec7"}: {}
+        f:spec:
+          f:affinity:
+            .: {}
+            f:nodeAffinity:
+              .: {}
+              f:requiredDuringSchedulingIgnoredDuringExecution: {}
+          f:containers:
+            k:{"name":"node-ca"}:
+              .: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:name: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+                  f:memory: {}
+              f:securityContext:
+                .: {}
+                f:privileged: {}
+                f:readOnlyRootFilesystem: {}
+                f:runAsGroup: {}
+                f:runAsUser: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/docker/certs.d"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                k:{"mountPath":"/tmp/serviceca"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:hostNetwork: {}
+          f:nodeSelector: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext: {}
+          f:serviceAccount: {}
+          f:serviceAccountName: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"host"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"serviceca"}:
+              .: {}
+              f:configMap:
+                .: {}
+                f:defaultMode: {}
+                f:name: {}
+              f:name: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:28Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              f:observedGeneration: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:observedGeneration: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:observedGeneration: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"10.0.36.117"}:
+              .: {}
+              f:ip: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:46:33Z"
+    name: node-ca-xc4cx
+    namespace: openshift-image-registry
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: node-ca
+      uid: 9d5096cd-7bde-4269-86d8-20d80abe2ec7
+    resourceVersion: "22492"
+    uid: 58e0683c-a838-43a7-a950-cfc9ae3047f2
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - ip-10-0-36-117.us-west-1.compute.internal
+    containers:
+    - command:
+      - /bin/sh
+      - -c
+      - |
+        trap 'jobs -p | xargs -r kill; echo shutting down node-ca; exit 0' TERM
+        while [ true ];
+        do
+          for f in $(ls /tmp/serviceca); do
+              echo $f
+              ca_file_path="/tmp/serviceca/${f}"
+              f=$(echo $f | sed  -r 's/(.*)\.\./\1:/')
+              reg_dir_path="/etc/docker/certs.d/${f}"
+              if [ -e "${reg_dir_path}" ]; then
+                  cp -u $ca_file_path $reg_dir_path/ca.crt
+              else
+                  mkdir $reg_dir_path
+                  cp $ca_file_path $reg_dir_path/ca.crt
+              fi
+          done
+          for d in $(ls /etc/docker/certs.d); do
+              echo $d
+              dp=$(echo $d | sed  -r 's/(.*):/\1\.\./')
+              reg_conf_path="/tmp/serviceca/${dp}"
+              if [ ! -e "${reg_conf_path}" ]; then
+                  rm -rf /etc/docker/certs.d/$d
+              fi
+          done
+          sleep 60 & wait ${!}
+        done
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imagePullPolicy: IfNotPresent
+      name: node-ca
+      resources:
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      securityContext:
+        privileged: true
+        readOnlyRootFilesystem: true
+        runAsGroup: 0
+        runAsNonRoot: true
+        runAsUser: 1001
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: FallbackToLogsOnError
+      volumeMounts:
+      - mountPath: /tmp/serviceca
+        name: serviceca
+      - mountPath: /etc/docker/certs.d
+        name: host
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-cvw9t
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    imagePullSecrets:
+    - name: node-ca-dockercfg-fkn67
+    nodeName: ip-10-0-36-117.us-west-1.compute.internal
+    nodeSelector:
+      kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: node-ca
+    serviceAccountName: node-ca
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/docker/certs.d
+        type: ""
+      name: host
+    - configMap:
+        defaultMode: 420
+        name: image-registry-certificates
+      name: serviceca
+    - name: kube-api-access-cvw9t
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:33Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:33Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:33Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-17T13:46:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 10Mi
+      containerID: cri-o://57f0c209b9fab289c232166e95fd10c2655ef0d1b84cef392f5b29ee7760c165
+      image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+      lastState: {}
+      name: node-ca
+      ready: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 10Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-17T13:46:33Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 1001
+      volumeMounts:
+      - mountPath: /tmp/serviceca
+        name: serviceca
+      - mountPath: /etc/docker/certs.d
+        name: host
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-cvw9t
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.0.36.117
+    hostIPs:
+    - ip: 10.0.36.117
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.0.36.117
+    podIPs:
+    - ip: 10.0.36.117
+    qosClass: Burstable
+    startTime: "2026-12-17T13:46:28Z"
+kind: PodList
+metadata:
+  resourceVersion: "42236"

@@ -1,0 +1,259 @@
+---
+apiVersion: machineconfiguration.openshift.io/v1
+kind: MachineConfigNode
+metadata:
+  creationTimestamp: "2026-12-17T13:31:55Z"
+  generation: 3
+  managedFields:
+  - apiVersion: machineconfiguration.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        f:configVersion:
+          f:desired: {}
+        f:node:
+          f:name: {}
+        f:pool:
+          f:name: {}
+    manager: machine-config-operator
+    operation: Apply
+    time: "2026-12-17T13:32:30Z"
+  - apiVersion: machineconfiguration.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"AppliedFilesAndOS"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Cordoned"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Drained"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"ImagePulledFromRegistry"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"NodeDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PinnedImageSetsDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PinnedImageSetsProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"RebootedNode"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Resumed"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Uncordoned"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"UpdateComplete"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"UpdateExecuted"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"UpdatePostActionComplete"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"UpdatePrepared"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Updated"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+        f:configVersion:
+          f:current: {}
+          f:desired: {}
+        f:observedGeneration: {}
+    manager: machine-config-operator
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:33:22Z"
+  - apiVersion: machineconfiguration.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"00315835-bb17-48dd-a81f-e402a28c0f88"}: {}
+      f:spec:
+        .: {}
+        f:configVersion: {}
+        f:node:
+          .: {}
+          f:name: {}
+        f:pool:
+          .: {}
+          f:name: {}
+    manager: machine-config-operator
+    operation: Update
+    time: "2026-12-17T13:32:29Z"
+  name: ip-10-0-3-90.us-west-1.compute.internal
+  ownerReferences:
+  - apiVersion: v1
+    kind: Node
+    name: ip-10-0-3-90.us-west-1.compute.internal
+    uid: 00315835-bb17-48dd-a81f-e402a28c0f88
+  resourceVersion: "10126"
+  uid: 63c53675-2980-4d15-9bc4-e5772c0469c0
+spec:
+  configVersion:
+    desired: rendered-master-215d3333c1d64d37524f19a232cedbf5
+  node:
+    name: ip-10-0-3-90.us-west-1.compute.internal
+  pool:
+    name: master
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:32:17Z"
+    message: All pinned image sets complete
+    reason: AsExpected
+    status: "False"
+    type: PinnedImageSetsProgressing
+  - lastTransitionTime: "2026-12-17T13:32:17Z"
+    message: This node has not yet entered the UpdatePrepared phase
+    reason: NotYetOccurred
+    status: "False"
+    type: UpdatePrepared
+  - lastTransitionTime: "2026-12-17T13:32:17Z"
+    message: This node has not yet entered the UpdateExecuted phase
+    reason: NotYetOccurred
+    status: "False"
+    type: UpdateExecuted
+  - lastTransitionTime: "2026-12-17T13:32:17Z"
+    message: This node has not yet entered the UpdatePostActionComplete phase
+    reason: NotYetOccurred
+    status: "False"
+    type: UpdatePostActionComplete
+  - lastTransitionTime: "2026-12-17T13:33:22Z"
+    message: 'Action during update to rendered-master-215d3333c1d64d37524f19a232cedbf5:
+      Uncordoned Node as part of completing upgrade phase'
+    reason: Uncordoned
+    status: "False"
+    type: UpdateComplete
+  - lastTransitionTime: "2026-12-17T13:33:22Z"
+    message: 'Action during update to rendered-master-215d3333c1d64d37524f19a232cedbf5:
+      In desired config . Resumed normal operations.'
+    reason: Resumed
+    status: "False"
+    type: Resumed
+  - lastTransitionTime: "2026-12-17T13:32:17Z"
+    message: This node has not yet entered the Drained phase
+    reason: NotYetOccurred
+    status: "False"
+    type: Drained
+  - lastTransitionTime: "2026-12-17T13:32:17Z"
+    message: This node has not yet entered the AppliedFilesAndOS phase
+    reason: NotYetOccurred
+    status: "False"
+    type: AppliedFilesAndOS
+  - lastTransitionTime: "2026-12-17T13:32:17Z"
+    message: This node has not yet entered the ImagePulledFromRegistry phase
+    reason: NotYetOccurred
+    status: "False"
+    type: ImagePulledFromRegistry
+  - lastTransitionTime: "2026-12-17T13:32:17Z"
+    message: This node has not yet entered the Cordoned phase
+    reason: NotYetOccurred
+    status: "False"
+    type: Cordoned
+  - lastTransitionTime: "2026-12-17T13:32:17Z"
+    message: This node has not yet entered the RebootedNode phase
+    reason: NotYetOccurred
+    status: "False"
+    type: RebootedNode
+  - lastTransitionTime: "2026-12-17T13:33:22Z"
+    message: Node ip-10-0-3-90.us-west-1.compute.internal Updated
+    reason: Updated
+    status: "True"
+    type: Updated
+  - lastTransitionTime: "2026-12-17T13:33:22Z"
+    message: 'Action during update to rendered-master-215d3333c1d64d37524f19a232cedbf5:
+      UnCordoned node. The node is reporting Unschedulable = false'
+    reason: UpdateCompleteUncordoned
+    status: "False"
+    type: Uncordoned
+  - lastTransitionTime: "2026-12-17T13:33:22Z"
+    message: 'Action during update to rendered-master-215d3333c1d64d37524f19a232cedbf5:
+      Node ip-10-0-3-90.us-west-1.compute.internal upgrade failure. could not get
+      ControllerConfig: controllerconfig.machineconfiguration.openshift.io "machine-config-controller"
+      not found'
+    reason: NodeDegraded
+    status: "False"
+    type: NodeDegraded
+  - lastTransitionTime: "2026-12-17T13:32:17Z"
+    message: All is good
+    reason: AsExpected
+    status: "False"
+    type: PinnedImageSetsDegraded
+  configVersion:
+    current: rendered-master-215d3333c1d64d37524f19a232cedbf5
+    desired: rendered-master-215d3333c1d64d37524f19a232cedbf5
+  observedGeneration: 4

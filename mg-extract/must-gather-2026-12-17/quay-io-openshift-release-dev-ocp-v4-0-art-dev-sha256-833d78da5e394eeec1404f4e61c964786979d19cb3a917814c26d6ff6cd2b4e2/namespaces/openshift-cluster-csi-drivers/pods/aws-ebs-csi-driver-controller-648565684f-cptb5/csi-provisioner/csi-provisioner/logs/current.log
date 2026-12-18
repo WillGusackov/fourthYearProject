@@ -1,0 +1,37 @@
+2026-12-17T13:33:37.547954141Z W1217 13:33:37.547839       1 feature_gate.go:352] Setting GA feature gate VolumeAttributesClass=true. It will be removed in a future release.
+2026-12-17T13:33:37.548100444Z W1217 13:33:37.548084       1 feature_gate.go:352] Setting GA feature gate Topology=true. It will be removed in a future release.
+2026-12-17T13:33:37.548151985Z I1217 13:33:37.548132       1 feature_gate.go:385] feature gates: {map[Topology:true VolumeAttributesClass:true]}
+2026-12-17T13:33:37.548190266Z I1217 13:33:37.548177       1 csi-provisioner.go:170] "Version" version="fd8f5b887a04227f3639e5533e3a4df281955de6"
+2026-12-17T13:33:37.548218977Z I1217 13:33:37.548208       1 csi-provisioner.go:193] Building kube configs for running in cluster...
+2026-12-17T13:33:37.548560234Z I1217 13:33:37.548536       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:33:37.548596905Z I1217 13:33:37.548583       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:33:37.548628096Z I1217 13:33:37.548615       1 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:33:37.548657676Z I1217 13:33:37.548645       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:33:37.548685977Z I1217 13:33:37.548674       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:33:37.550267963Z I1217 13:33:37.550249       1 common.go:143] "Probing CSI driver for readiness"
+2026-12-17T13:33:37.556437603Z I1217 13:33:37.556414       1 csi-provisioner.go:260] Detected CSI driver ebs.csi.aws.com
+2026-12-17T13:33:37.556485444Z I1217 13:33:37.556474       1 csi-provisioner.go:270] Supports migration from in-tree plugin: kubernetes.io/aws-ebs
+2026-12-17T13:33:37.557785603Z I1217 13:33:37.557766       1 common.go:143] "Probing CSI driver for readiness"
+2026-12-17T13:33:37.562737975Z I1217 13:33:37.562708       1 csi-provisioner.go:329] CSI driver supports PUBLISH_UNPUBLISH_VOLUME, watching VolumeAttachments
+2026-12-17T13:33:37.563016012Z I1217 13:33:37.562998       1 csi-provisioner.go:632] ServeMux listening at "localhost:8202"
+2026-12-17T13:33:37.563132594Z I1217 13:33:37.563113       1 controller.go:769] "Using saving PVs to API server in background"
+2026-12-17T13:33:37.563498483Z I1217 13:33:37.563478       1 leaderelection.go:257] attempting to acquire leader lease openshift-cluster-csi-drivers/ebs-csi-aws-com...
+2026-12-17T13:33:37.577467809Z I1217 13:33:37.577434       1 leaderelection.go:271] successfully acquired lease openshift-cluster-csi-drivers/ebs-csi-aws-com
+2026-12-17T13:33:37.577835207Z I1217 13:33:37.577818       1 leader_election.go:194] "became leader, starting"
+2026-12-17T13:33:37.580015527Z I1217 13:33:37.579991       1 reflector.go:436] "Caches populated" type="*v1.CSINode" reflector="k8s.io/client-go/informers/factory.go:160"
+2026-12-17T13:33:37.580577970Z I1217 13:33:37.580556       1 reflector.go:436] "Caches populated" type="*v1.StorageClass" reflector="k8s.io/client-go/informers/factory.go:160"
+2026-12-17T13:33:37.580809265Z I1217 13:33:37.580792       1 reflector.go:436] "Caches populated" type="*v1.VolumeAttachment" reflector="k8s.io/client-go/informers/factory.go:160"
+2026-12-17T13:33:37.581374628Z I1217 13:33:37.581352       1 reflector.go:436] "Caches populated" type="*v1.Node" reflector="k8s.io/client-go/informers/factory.go:160"
+2026-12-17T13:33:37.581622283Z I1217 13:33:37.581605       1 reflector.go:436] "Caches populated" type="*v1.PersistentVolumeClaim" reflector="k8s.io/client-go/informers/factory.go:160"
+2026-12-17T13:33:37.678719282Z I1217 13:33:37.678679       1 controller.go:855] "Starting provisioner controller" component="ebs.csi.aws.com_aws-ebs-csi-driver-controller-648565684f-cptb5_39c8bf74-b105-44ba-bfe9-d255c3daf343"
+2026-12-17T13:33:37.678810644Z I1217 13:33:37.678797       1 volume_store.go:98] "Starting save volume queue"
+2026-12-17T13:33:37.680202926Z I1217 13:33:37.680178       1 reflector.go:436] "Caches populated" type="*v1.PersistentVolume" reflector="sigs.k8s.io/sig-storage-lib-external-provisioner/v13/controller/controller.go:891"
+2026-12-17T13:33:37.680550564Z I1217 13:33:37.680521       1 reflector.go:436] "Caches populated" type="*v1.StorageClass" reflector="sigs.k8s.io/sig-storage-lib-external-provisioner/v13/controller/controller.go:894"
+2026-12-17T13:33:37.780305073Z I1217 13:33:37.780238       1 controller.go:914] "Started provisioner controller" component="ebs.csi.aws.com_aws-ebs-csi-driver-controller-648565684f-cptb5_39c8bf74-b105-44ba-bfe9-d255c3daf343"
+2026-12-17T13:45:27.721470726Z E1217 13:45:27.721424       1 leaderelection.go:441] Failed to update lock optimistically: Timeout: request did not complete within requested timeout - context deadline exceeded, falling back to slow path
+2026-12-17T13:52:41.738833808Z I1217 13:52:41.738477       1 event.go:389] "Event occurred" object="openshift-monitoring/prometheus-data-prometheus-k8s-0" fieldPath="" kind="PersistentVolumeClaim" apiVersion="v1" type="Normal" reason="Provisioning" message="External provisioner is provisioning volume for claim \"openshift-monitoring/prometheus-data-prometheus-k8s-0\""
+2026-12-17T13:52:41.769006406Z I1217 13:52:41.768946       1 event.go:389] "Event occurred" object="openshift-monitoring/prometheus-data-prometheus-k8s-1" fieldPath="" kind="PersistentVolumeClaim" apiVersion="v1" type="Normal" reason="Provisioning" message="External provisioner is provisioning volume for claim \"openshift-monitoring/prometheus-data-prometheus-k8s-1\""
+2026-12-17T13:52:43.975891631Z I1217 13:52:43.975829       1 controller.go:968] successfully created PV pvc-d0df0bd4-b65c-4c07-bf02-1220fd4e0949 for PVC prometheus-data-prometheus-k8s-1 and csi volume name vol-01d6e302dba79996c
+2026-12-17T13:52:43.976000493Z I1217 13:52:43.975836       1 controller.go:968] successfully created PV pvc-5f775387-9977-4c65-86f1-c68408099cba for PVC prometheus-data-prometheus-k8s-0 and csi volume name vol-08e9737d3b96296aa
+2026-12-17T13:52:43.982883350Z I1217 13:52:43.982848       1 event.go:389] "Event occurred" object="openshift-monitoring/prometheus-data-prometheus-k8s-0" fieldPath="" kind="PersistentVolumeClaim" apiVersion="v1" type="Normal" reason="ProvisioningSucceeded" message="Successfully provisioned volume pvc-5f775387-9977-4c65-86f1-c68408099cba"
+2026-12-17T13:52:43.985259964Z I1217 13:52:43.985197       1 event.go:389] "Event occurred" object="openshift-monitoring/prometheus-data-prometheus-k8s-1" fieldPath="" kind="PersistentVolumeClaim" apiVersion="v1" type="Normal" reason="ProvisioningSucceeded" message="Successfully provisioned volume pvc-d0df0bd4-b65c-4c07-bf02-1220fd4e0949"

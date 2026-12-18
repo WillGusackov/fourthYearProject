@@ -1,0 +1,97 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.0.79
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: apiserver-67b77dd47-tmjr9
+      namespace: openshift-oauth-apiserver
+      uid: 3cd7f0e7-44e6-4ef0-bebd-9a92d654fd81
+    zone: us-west-1c
+  - addresses:
+    - 10.129.0.65
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: apiserver-67b77dd47-6ct6b
+      namespace: openshift-oauth-apiserver
+      uid: dbe69bd2-312d-4903-a583-1d8e887763a3
+    zone: us-west-1a
+  - addresses:
+    - 10.130.0.66
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: apiserver-67b77dd47-tcq84
+      namespace: openshift-oauth-apiserver
+      uid: 2666de41-83fc-4e89-9f38-99a05fe44d43
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:49:40Z"
+    creationTimestamp: "2026-12-17T13:32:01Z"
+    generateName: api-
+    generation: 57
+    labels:
+      app: openshift-oauth-apiserver
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: api
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"a16d2aec-f5cf-482b-8cdb-7f8048d80224"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:49:40Z"
+    name: api-czr94
+    namespace: openshift-oauth-apiserver
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: api
+      uid: a16d2aec-f5cf-482b-8cdb-7f8048d80224
+    resourceVersion: "27521"
+    uid: 51846567-8870-4eb0-9fbe-d678bd722e48
+  ports:
+  - name: https
+    port: 8443
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42131"

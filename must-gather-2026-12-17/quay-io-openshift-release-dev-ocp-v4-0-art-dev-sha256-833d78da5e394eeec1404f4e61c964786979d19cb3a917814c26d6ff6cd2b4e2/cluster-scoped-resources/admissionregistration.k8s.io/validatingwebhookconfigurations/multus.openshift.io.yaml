@@ -1,0 +1,101 @@
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  annotations:
+    service.beta.openshift.io/inject-cabundle: "true"
+  creationTimestamp: "2026-12-17T13:30:29Z"
+  generation: 2
+  labels:
+    app: multus-admission-controller
+  managedFields:
+  - apiVersion: admissionregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:service.beta.openshift.io/inject-cabundle: {}
+        f:labels:
+          f:app: {}
+        f:ownerReferences:
+          k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+      f:webhooks:
+        k:{"name":"multus-validating-config.k8s.io"}:
+          .: {}
+          f:admissionReviewVersions: {}
+          f:clientConfig:
+            f:service:
+              f:name: {}
+              f:namespace: {}
+              f:path: {}
+          f:matchConditions:
+            k:{"name":"CreateDeleteOrUpdatedSpec"}:
+              .: {}
+              f:expression: {}
+              f:name: {}
+            k:{"name":"IgnoreDefaultOVNKubernetesNAD"}:
+              .: {}
+              f:expression: {}
+              f:name: {}
+          f:name: {}
+          f:rules: {}
+          f:sideEffects: {}
+          f:timeoutSeconds: {}
+    manager: cluster-network-operator/operconfig
+    operation: Apply
+    time: "2026-12-17T13:30:29Z"
+  - apiVersion: admissionregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:webhooks:
+        k:{"name":"multus-validating-config.k8s.io"}:
+          f:clientConfig:
+            f:caBundle: {}
+    manager: service-ca-operator
+    operation: Update
+    time: "2026-12-17T13:31:54Z"
+  name: multus.openshift.io
+  ownerReferences:
+  - apiVersion: operator.openshift.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Network
+    name: cluster
+    uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+  resourceVersion: "6069"
+  uid: 636c803b-56c7-4f5b-8980-c2dce4a12a61
+webhooks:
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURVVENDQWptZ0F3SUJBZ0lJTzlNVm5tYkV5T3d3RFFZSktvWklodmNOQVFFTEJRQXdOakUwTURJR0ExVUUKQXd3cmIzQmxibk5vYVdaMExYTmxjblpwWTJVdGMyVnlkbWx1WnkxemFXZHVaWEpBTVRjNU56VXhORE13T0RBZQpGdzB5TmpFeU1UY3hNek14TkRkYUZ3MHlPVEF5TVRReE16TXhORGhhTURZeE5EQXlCZ05WQkFNTUsyOXdaVzV6CmFHbG1kQzF6WlhKMmFXTmxMWE5sY25acGJtY3RjMmxuYm1WeVFERTNPVGMxTVRRek1EZ3dnZ0VpTUEwR0NTcUcKU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLQW9JQkFRRE9kSWMwUHVXbzFIUmFIWXVrWmQ2N096Z2hpL0xpQWR2TQppWGVoU1F5UjBMOXhDV2hLdGo1bC9zYWVrM0lqOEhHMmo3VlovV2FNcUNqRXJpOGUxQmxMK0VtdWEvUkxINVp6Ckg5Q09nODVZWW9nOWhNdk1Sc1Brd0wrd3EvRTl6dEM5TWkrYWI3VGJVOXBSWm1ERXBua0pnZHNLTWxUVEI5NmQKQ293d1RVRjVwN3hDMnFZdXVNeFlFMkdwZERZZWhxeE9YMmVhbmZpaGJjM2R0aHhtb2dwSWx1TDUyQXZ0NDAwTQpGb0JySDlCMndQZnBUcjE4Um4xd1NSZlBzWUp3UHFndGJlT2h6NFhFV1crV1VRN0c5VDJoYmthMU0rMkFzR1pyCldldnBhSXVnVWYrLzNtN2pzNnh4VFd2YXZpcmZTOThGSlNBUTZTRCsvNWZRMmI5NWhOdnJBZ01CQUFHall6QmgKTUE0R0ExVWREd0VCL3dRRUF3SUNwREFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQjBHQTFVZERnUVdCQlFVc3oxegpiU1QvS011M3BwSG5WeEtlWms1aGRqQWZCZ05WSFNNRUdEQVdnQlFVc3oxemJTVC9LTXUzcHBIblZ4S2VaazVoCmRqQU5CZ2txaGtpRzl3MEJBUXNGQUFPQ0FRRUFwTnk4a0F2emI5VXNXUlVRVmF2alQxUFp0aTBZOUFJMXJZUnMKMkhzWncwZDhiUm1Ya3U5QzVlVW55dlU1YnVieXZDb0V2eDNobWJyYi9uenYvTW5kMUliS0V3N1lXV3dwVXB2TgpUbUU5Zm1vZmJHdGpMcGFOVWdLbTFrRjhjWk50MGxzTDNEQVphcDE3MzE3K1cvWTVZSGkrdzlmMDZnZzF0aTNmCjRBSHFDQzNwOU84UlBsUHhaSG9nektWVERkdy9KSngxejVZcnozdTFmWmt4SGpQNlBGcGpXRDlnRmZwSW9ubk0KMWdoak9sTmViZTVaUGZENlJFSEhIS3lwWTJraFVETEF6OGRjUy9GY2pZbXlJVmpIN0FQQmJGdENJV0R5UnY1dwpGdm85Y1pya0g1bWxHM2wxR0d3amU3Q2FPRHk2Q29FMlJ3ODBpSGRNOFBlZ2NObUU0dz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+    service:
+      name: multus-admission-controller
+      namespace: openshift-multus
+      path: /validate
+      port: 443
+  failurePolicy: Fail
+  matchConditions:
+  - expression: oldObject == null || object == null || has(object.spec) != has(oldObject.spec)
+      || (has(object.spec) && object.spec != oldObject.spec)
+    name: CreateDeleteOrUpdatedSpec
+  - expression: object == null || object.metadata.namespace != "openshift-ovn-kubernetes"
+      || object.metadata.name != "default"
+    name: IgnoreDefaultOVNKubernetesNAD
+  matchPolicy: Equivalent
+  name: multus-validating-config.k8s.io
+  namespaceSelector: {}
+  objectSelector: {}
+  rules:
+  - apiGroups:
+    - k8s.cni.cncf.io
+    apiVersions:
+    - v1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - network-attachment-definitions
+    scope: '*'
+  sideEffects: NoneOnDryRun
+  timeoutSeconds: 30

@@ -1,0 +1,62 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:48Z"
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    labels:
+      app: oauth-openshift
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:48Z"
+    name: oauth-openshift
+    namespace: openshift-authentication
+    resourceVersion: "26482"
+    uid: d5837a56-e10f-4ef1-b595-eb78265088e2
+  subsets:
+  - addresses:
+    - ip: 10.128.0.80
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: oauth-openshift-575d599748-6ng4g
+        namespace: openshift-authentication
+        uid: 6f8e46d0-9b0b-4275-bdb5-0a5a601655c5
+    - ip: 10.129.0.59
+      nodeName: ip-10-0-3-90.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: oauth-openshift-575d599748-8qjbg
+        namespace: openshift-authentication
+        uid: bf1c382f-c692-483b-a132-388a5114f9b8
+    - ip: 10.130.0.63
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: oauth-openshift-575d599748-7xt7k
+        namespace: openshift-authentication
+        uid: 22973beb-805e-4b84-adee-327843726866
+    ports:
+    - name: https
+      port: 6443
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42044"

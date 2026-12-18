@@ -1,0 +1,72 @@
+---
+apiVersion: apiregistration.k8s.io/v1
+kind: APIService
+metadata:
+  creationTimestamp: "2026-12-17T13:33:40Z"
+  labels:
+    olm.managed: "true"
+    olm.owner: packageserver
+    olm.owner.kind: ClusterServiceVersion
+    olm.owner.namespace: openshift-operator-lifecycle-manager
+  managedFields:
+  - apiVersion: apiregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          .: {}
+          f:olm.managed: {}
+          f:olm.owner: {}
+          f:olm.owner.kind: {}
+          f:olm.owner.namespace: {}
+      f:spec:
+        f:caBundle: {}
+        f:group: {}
+        f:groupPriorityMinimum: {}
+        f:service:
+          .: {}
+          f:name: {}
+          f:namespace: {}
+          f:port: {}
+        f:version: {}
+        f:versionPriority: {}
+    manager: olm
+    operation: Update
+    time: "2026-12-17T13:33:40Z"
+  - apiVersion: apiregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          .: {}
+          k:{"type":"Available"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: kube-apiserver
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:44:42Z"
+  name: v1.packages.operators.coreos.com
+  resourceVersion: "20732"
+  uid: 04c8b06c-919c-4a46-97b2-2f618d0f9cf1
+spec:
+  caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJ2RENDQVdLZ0F3SUJBZ0lJZXQvS3JuSGlUaE13Q2dZSUtvWkl6ajBFQXdJd1FqRVdNQlFHQTFVRUNoTU4KVW1Wa0lFaGhkQ3dnU1c1akxqRW9NQ1lHQTFVRUF4TWZiMnh0TFhObGJHWnphV2R1WldRdE4yRmtabU5oWVdVMwpNV1V5TkdVeE16QWVGdzB5TmpFeU1UY3hNek16TXpsYUZ3MHlPREV5TVRZeE16TXpNemxhTUVJeEZqQVVCZ05WCkJBb1REVkpsWkNCSVlYUXNJRWx1WXk0eEtEQW1CZ05WQkFNVEgyOXNiUzF6Wld4bWMybG5ibVZrTFRkaFpHWmoKWVdGbE56RmxNalJsTVRNd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFUSWdDblhBT0hUcWpWcwpTeWFyelZGdzVlcWRlbTlHRm9adHN5bHYrS3JQUHhuTEYyRkc2Zmx3V2lWSjVrRFVJUDMzWStyekFTNnFmRHpJCkRoSWRDdWhpbzBJd1FEQU9CZ05WSFE4QkFmOEVCQU1DQWdRd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBZEJnTlYKSFE0RUZnUVVLZU8xUEViYmFNTFZJN2ZhbmdxQWk4Q1BZMTR3Q2dZSUtvWkl6ajBFQXdJRFNBQXdSUUlnSysvYQorQk9hWEVES2IwdnV2aHIzZ2Nickd4b2RvTG15aG1DMXM3ZkVtbUlDSVFDLzNyQ2FGYTdZL1lBK2NBdjdGd3BpCnAxOW55bUxadXNRRmFkQVh2SDdiZHc9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+  group: packages.operators.coreos.com
+  groupPriorityMinimum: 2000
+  service:
+    name: packageserver-service
+    namespace: openshift-operator-lifecycle-manager
+    port: 5443
+  version: v1
+  versionPriority: 15
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:44:42Z"
+    message: all checks passed
+    reason: Passed
+    status: "True"
+    type: Available

@@ -1,0 +1,959 @@
+2026-12-17T13:34:07.453413454Z I1217 13:34:07.453320       1 cmd.go:253] Using service-serving-cert provided certificates
+2026-12-17T13:34:07.453820283Z I1217 13:34:07.453798       1 observer_polling.go:159] Starting file observer
+2026-12-17T13:34:08.086113458Z I1217 13:34:08.085996       1 operator.go:77] Starting insights-operator v0.0.0-master+$Format:%H$
+2026-12-17T13:34:08.091462941Z I1217 13:34:08.091301       1 legacy_config.go:331] Current config: {"report":false,"storagePath":"/var/lib/insights-operator","interval":"2h","endpoint":"https://console.redhat.com/api/ingress/v1/upload","conditionalGathererEndpoint":"https://console.redhat.com/api/gathering/v2/%s/gathering_rules","pull_report":{"endpoint":"https://console.redhat.com/api/insights-results-aggregator/v2/cluster/%s/reports","delay":"60s","timeout":"3000s","min_retry":"30s"},"impersonate":"system:serviceaccount:openshift-insights:gather","enableGlobalObfuscation":false,"ocm":{"scaEndpoint":"https://api.openshift.com/api/accounts_mgmt/v1/entitlement_certificates","scaInterval":"8h","scaDisabled":false,"clusterTransferEndpoint":"https://api.openshift.com/api/accounts_mgmt/v1/cluster_transfers/","clusterTransferInterval":"12h"},"disableInsightsAlerts":false,"processingStatusEndpoint":"https://console.redhat.com/api/insights-results-aggregator/v2/cluster/%s/request/%s/status","reportEndpointTechPreview":"https://console.redhat.com/api/insights-results-aggregator/v2/cluster/%s/request/%s/report","disableRuntimeExtractor":false}
+2026-12-17T13:34:08.098567035Z I1217 13:34:08.097481       1 secure_serving.go:57] Forcing use of http/1.1 only
+2026-12-17T13:34:08.098567035Z W1217 13:34:08.097505       1 secure_serving.go:69] Use of insecure cipher 'TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256' detected.
+2026-12-17T13:34:08.098567035Z W1217 13:34:08.097511       1 secure_serving.go:69] Use of insecure cipher 'TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256' detected.
+2026-12-17T13:34:08.098567035Z W1217 13:34:08.097516       1 secure_serving.go:69] Use of insecure cipher 'TLS_RSA_WITH_AES_128_GCM_SHA256' detected.
+2026-12-17T13:34:08.098567035Z W1217 13:34:08.097531       1 secure_serving.go:69] Use of insecure cipher 'TLS_RSA_WITH_AES_256_GCM_SHA384' detected.
+2026-12-17T13:34:08.098567035Z W1217 13:34:08.097535       1 secure_serving.go:69] Use of insecure cipher 'TLS_RSA_WITH_AES_128_CBC_SHA' detected.
+2026-12-17T13:34:08.098567035Z W1217 13:34:08.097538       1 secure_serving.go:69] Use of insecure cipher 'TLS_RSA_WITH_AES_256_CBC_SHA' detected.
+2026-12-17T13:34:08.098768799Z W1217 13:34:08.098748       1 configmapobserver.go:64] Cannot get the configuration config map: configmaps "insights-config" not found. Default configuration is used.
+2026-12-17T13:34:08.098815160Z I1217 13:34:08.098803       1 secretconfigobserver.go:243] Legacy configuration set: enabled=false endpoint=https://console.redhat.com/api/ingress/v1/upload conditional_gatherer_endpoint=https://console.redhat.com/api/gathering/v2/%s/gathering_rules interval=2h0m0s token=false reportEndpoint=https://console.redhat.com/api/insights-results-aggregator/v2/cluster/%s/reports initialPollingDelay=1m0s minRetryTime=30s pollingTimeout=50m0s processingStatusEndpoint=https://console.redhat.com/api/insights-results-aggregator/v2/cluster/%s/request/%s/status
+2026-12-17T13:34:08.099239860Z I1217 13:34:08.099221       1 base_controller.go:76] Waiting for caches to sync for ConfigController
+2026-12-17T13:34:08.101211565Z I1217 13:34:08.101194       1 secure_serving.go:213] Serving securely on [::]:8443
+2026-12-17T13:34:08.103358145Z I1217 13:34:08.102552       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T13:34:08.103741763Z I1217 13:34:08.103724       1 secretconfigobserver.go:231] Legacy configuration updated: enabled=true endpoint=https://console.redhat.com/api/ingress/v1/upload conditional_gatherer_endpoint=https://console.redhat.com/api/gathering/v2/%s/gathering_rules interval=2h0m0s token=true reportEndpoint=https://console.redhat.com/api/insights-results-aggregator/v2/cluster/%s/reports initialPollingDelay=1m0s minRetryTime=30s pollingTimeout=50m0s processingStatusEndpoint=https://console.redhat.com/api/insights-results-aggregator/v2/cluster/%s/request/%s/status
+2026-12-17T13:34:08.103899727Z I1217 13:34:08.103148       1 requestheader_controller.go:180] Starting RequestHeaderAuthRequestController
+2026-12-17T13:34:08.103959288Z I1217 13:34:08.103944       1 shared_informer.go:313] Waiting for caches to sync for RequestHeaderAuthRequestController
+2026-12-17T13:34:08.104237185Z I1217 13:34:08.103180       1 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
+2026-12-17T13:34:08.104286536Z I1217 13:34:08.104270       1 shared_informer.go:313] Waiting for caches to sync for client-ca::kube-system::extension-apiserver-authentication::client-ca-file
+2026-12-17T13:34:08.104331777Z I1217 13:34:08.103205       1 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file"
+2026-12-17T13:34:08.104550252Z I1217 13:34:08.104535       1 shared_informer.go:313] Waiting for caches to sync for client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file
+2026-12-17T13:34:08.104587473Z I1217 13:34:08.103218       1 dynamic_serving_content.go:135] "Starting controller" name="serving-cert::/var/run/secrets/serving-cert/tls.crt::/var/run/secrets/serving-cert/tls.key"
+2026-12-17T13:34:08.105090905Z I1217 13:34:08.103235       1 tlsconfig.go:243] "Starting DynamicServingCertificateController"
+2026-12-17T13:34:08.127792727Z I1217 13:34:08.127761       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T13:34:08.128738189Z I1217 13:34:08.128718       1 base_controller.go:76] Waiting for caches to sync for RuntimeExtractorResourceInformer
+2026-12-17T13:34:08.128797540Z I1217 13:34:08.128785       1 controller.go:90] Starting runtime extractor controller
+2026-12-17T13:34:08.128826860Z I1217 13:34:08.128817       1 controller.go:129] Runtime extractor is enabled, creating resources
+2026-12-17T13:34:08.128851371Z I1217 13:34:08.128842       1 controller.go:152] Creating runtime extractor resources
+2026-12-17T13:34:08.140490519Z I1217 13:34:08.132973       1 daemonset.go:101] Updated kube-rbac-proxy container image to quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869
+2026-12-17T13:34:08.140557720Z I1217 13:34:08.140544       1 daemonset.go:96] Updated runtime exporter container image to quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9747a389a0498908f12c5818378a936deb46dea60fcc2d06d058f30927183fc5
+2026-12-17T13:34:08.140590401Z I1217 13:34:08.140578       1 daemonset.go:93] Updated runtime extractor container image to quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7cbd4d8588bd26c124fa4a363e57859fc0ae38506c1946ea44b21bbc50dee66
+2026-12-17T13:34:08.140893928Z I1217 13:34:08.133262       1 simple_featuregate_reader.go:171] Starting feature-gate-detector
+2026-12-17T13:34:08.140955170Z I1217 13:34:08.136977       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T13:34:08.144580233Z I1217 13:34:08.144526       1 event.go:377] Event(v1.ObjectReference{Kind:"Deployment", Namespace:"openshift-insights", Name:"insights-operator", UID:"670f136f-bad3-4932-96f8-a4378569756d", APIVersion:"apps/v1", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'FeatureGatesInitialized' FeatureGates updated to featuregates.Features{Enabled:[]v1.FeatureGateName{"AdditionalRoutingCapabilities", "AdminNetworkPolicy", "AlibabaPlatform", "AzureWorkloadIdentity", "BuildCSIVolumes", "CPMSMachineNamePrefix", "ConsolePluginContentSecurityPolicy", "EventTTL", "ExternalOIDC", "ExternalOIDCWithUIDAndExtraClaimMappings", "GCPClusterHostedDNSInstall", "GatewayAPI", "GatewayAPIController", "GatewayAPIWithoutOLM", "HighlyAvailableArbiter", "ImageStreamImportMode", "ImageVolume", "KMSv1", "MachineConfigNodes", "ManagedBootImages", "ManagedBootImagesAWS", "ManagedBootImagesAzure", "ManagedBootImagesvSphere", "MetricsCollectionProfiles", "NetworkDiagnosticsConfig", "NetworkLiveMigration", "NetworkSegmentation", "NewOLM", "NewOLMWebhookProviderOpenshiftServiceCA", "PinnedImages", "PreconfiguredUDNAddresses", "ProcMountType", "RouteAdvertisements", "RouteExternalCertificate", "ServiceAccountTokenNodeBinding", "SigstoreImageVerification", "SigstoreImageVerificationPKI", "StoragePerformantSecurityPolicy", "UpgradeStatus", "UserNamespacesPodSecurityStandards", "UserNamespacesSupport", "VSphereMultiDisk", "VSphereMultiNetworks", "VolumeAttributesClass"}, Disabled:[]v1.FeatureGateName{"AWSClusterHostedDNS", "AWSClusterHostedDNSInstall", "AWSDedicatedHosts", "AWSDualStackInstall", "AWSServiceLBNetworkSecurityGroup", "AutomatedEtcdBackup", "AzureClusterHostedDNSInstall", "AzureDedicatedHosts", "AzureDualStackInstall", "AzureMultiDisk", "BootImageSkewEnforcement", "BootcNodeManagement", "CBORServingAndStorage", "CRDCompatibilityRequirementOperator", "ClientsAllowCBOR", "ClientsPreferCBOR", "ClusterAPIInstall", "ClusterAPIInstallIBMCloud", "ClusterAPIMachineManagement", "ClusterAPIMachineManagementVSphere", "ClusterMonitoringConfig", "ClusterVersionOperatorConfiguration", "DNSNameResolver", "DualReplica", "DyanmicServiceEndpointIBMCloud", "EtcdBackendQuota", "EventedPLEG", "Example", "Example2", "ExternalSnapshotMetadata", "GCPClusterHostedDNS", "GCPCustomAPIEndpoints", "GCPCustomAPIEndpointsInstall", "GCPDualStackInstall", "HyperShiftOnlyDynamicResourceAllocation", "ImageModeStatusReporting", "IngressControllerDynamicConfigurationManager", "InsightsConfig", "InsightsOnDemandDataGather", "IrreconcilableMachineConfig", "KMSEncryption", "KMSEncryptionProvider", "MachineAPIMigration", "MachineAPIOperatorDisableMachineHealthCheckController", "ManagedBootImagesCPMS", "MaxUnavailableStatefulSet", "MinimumKubeletVersion", "MixedCPUsAllocation", "MultiArchInstallAzure", "MultiDiskSetup", "MutableCSINodeAllocatableCount", "MutatingAdmissionPolicy", "NewOLMBoxCutterRuntime", "NewOLMCatalogdAPIV1Metas", "NewOLMOwnSingleNamespace", "NewOLMPreflightPermissionChecks", "NoRegistryClusterInstall", "NutanixMultiSubnets", "OSStreams", "OVNObservability", "OnPremDNSRecords", "OpenShiftPodSecurityAdmission", "ProvisioningRequestAvailable", "SELinuxMount", "ShortCertRotation", "SignatureStores", "TranslateStreamCloseWebsocketRequests", "VSphereConfigurableMaxAllowedBlockVolumesPerNode", "VSphereHostVMGroupZonal", "VSphereMixedNodeEnv", "VSphereMultiVCenterDay2", "VolumeGroupSnapshot"}}
+2026-12-17T13:34:08.145334350Z I1217 13:34:08.145284       1 operator.go:190] FeatureGates initialized: knownFeatureGates=[AdditionalRoutingCapabilities AdminNetworkPolicy AlibabaPlatform AzureWorkloadIdentity BuildCSIVolumes CPMSMachineNamePrefix ConsolePluginContentSecurityPolicy EventTTL ExternalOIDC ExternalOIDCWithUIDAndExtraClaimMappings GCPClusterHostedDNSInstall GatewayAPI GatewayAPIController GatewayAPIWithoutOLM HighlyAvailableArbiter ImageStreamImportMode ImageVolume KMSv1 MachineConfigNodes ManagedBootImages ManagedBootImagesAWS ManagedBootImagesAzure ManagedBootImagesvSphere MetricsCollectionProfiles NetworkDiagnosticsConfig NetworkLiveMigration NetworkSegmentation NewOLM NewOLMWebhookProviderOpenshiftServiceCA PinnedImages PreconfiguredUDNAddresses ProcMountType RouteAdvertisements RouteExternalCertificate ServiceAccountTokenNodeBinding SigstoreImageVerification SigstoreImageVerificationPKI StoragePerformantSecurityPolicy UpgradeStatus UserNamespacesPodSecurityStandards UserNamespacesSupport VSphereMultiDisk VSphereMultiNetworks VolumeAttributesClass AWSClusterHostedDNS AWSClusterHostedDNSInstall AWSDedicatedHosts AWSDualStackInstall AWSServiceLBNetworkSecurityGroup AutomatedEtcdBackup AzureClusterHostedDNSInstall AzureDedicatedHosts AzureDualStackInstall AzureMultiDisk BootImageSkewEnforcement BootcNodeManagement CBORServingAndStorage CRDCompatibilityRequirementOperator ClientsAllowCBOR ClientsPreferCBOR ClusterAPIInstall ClusterAPIInstallIBMCloud ClusterAPIMachineManagement ClusterAPIMachineManagementVSphere ClusterMonitoringConfig ClusterVersionOperatorConfiguration DNSNameResolver DualReplica DyanmicServiceEndpointIBMCloud EtcdBackendQuota EventedPLEG Example Example2 ExternalSnapshotMetadata GCPClusterHostedDNS GCPCustomAPIEndpoints GCPCustomAPIEndpointsInstall GCPDualStackInstall HyperShiftOnlyDynamicResourceAllocation ImageModeStatusReporting IngressControllerDynamicConfigurationManager InsightsConfig InsightsOnDemandDataGather IrreconcilableMachineConfig KMSEncryption KMSEncryptionProvider MachineAPIMigration MachineAPIOperatorDisableMachineHealthCheckController ManagedBootImagesCPMS MaxUnavailableStatefulSet MinimumKubeletVersion MixedCPUsAllocation MultiArchInstallAzure MultiDiskSetup MutableCSINodeAllocatableCount MutatingAdmissionPolicy NewOLMBoxCutterRuntime NewOLMCatalogdAPIV1Metas NewOLMOwnSingleNamespace NewOLMPreflightPermissionChecks NoRegistryClusterInstall NutanixMultiSubnets OSStreams OVNObservability OnPremDNSRecords OpenShiftPodSecurityAdmission ProvisioningRequestAvailable SELinuxMount ShortCertRotation SignatureStores TranslateStreamCloseWebsocketRequests VSphereConfigurableMaxAllowedBlockVolumesPerNode VSphereHostVMGroupZonal VSphereMixedNodeEnv VSphereMultiVCenterDay2 VolumeGroupSnapshot]
+2026-12-17T13:34:08.151208555Z I1217 13:34:08.151187       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T13:34:08.158159265Z I1217 13:34:08.158094       1 daemonset.go:78] Runtime extractor DaemonSet openshift-insights/insights-runtime-extractor was created or updated
+2026-12-17T13:34:08.158439382Z I1217 13:34:08.158212       1 recorder.go:176] Pruning old reports every 6h46m52s, max age is 288h0m0s
+2026-12-17T13:34:08.158515694Z I1217 13:34:08.158401       1 event.go:377] Event(v1.ObjectReference{Kind:"Deployment", Namespace:"openshift-insights", Name:"insights-operator", UID:"670f136f-bad3-4932-96f8-a4378569756d", APIVersion:"apps/v1", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'DaemonSetUpdated' Updated DaemonSet.apps/insights-runtime-extractor -n openshift-insights because it changed
+2026-12-17T13:34:08.158574995Z I1217 13:34:08.158537       1 event.go:377] Event(v1.ObjectReference{Kind:"Deployment", Namespace:"openshift-insights", Name:"insights-operator", UID:"670f136f-bad3-4932-96f8-a4378569756d", APIVersion:"apps/v1", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'DaemonSet Updated' Runtime extractor DaemonSet openshift-insights/insights-runtime-extractor was created or updated
+2026-12-17T13:34:08.159793703Z I1217 13:34:08.159774       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:34:08.199908856Z I1217 13:34:08.199875       1 base_controller.go:82] Caches are synced for ConfigController 
+2026-12-17T13:34:08.200016898Z I1217 13:34:08.199978       1 base_controller.go:119] Starting #1 worker of ConfigController controller ...
+2026-12-17T13:34:08.202530696Z I1217 13:34:08.202509       1 configmapobserver.go:84] configmaps "insights-config" not found
+2026-12-17T13:34:08.204762557Z I1217 13:34:08.204744       1 shared_informer.go:320] Caches are synced for client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file
+2026-12-17T13:34:08.204838179Z I1217 13:34:08.204822       1 shared_informer.go:320] Caches are synced for RequestHeaderAuthRequestController
+2026-12-17T13:34:08.204959972Z I1217 13:34:08.204944       1 shared_informer.go:320] Caches are synced for client-ca::kube-system::extension-apiserver-authentication::client-ca-file
+2026-12-17T13:34:08.229844334Z I1217 13:34:08.229819       1 base_controller.go:82] Caches are synced for RuntimeExtractorResourceInformer 
+2026-12-17T13:34:08.229928016Z I1217 13:34:08.229913       1 base_controller.go:119] Starting #1 worker of RuntimeExtractorResourceInformer controller ...
+2026-12-17T13:34:28.161548624Z I1217 13:34:28.161496       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:34:48.161470954Z I1217 13:34:48.161421       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:35:08.161631249Z I1217 13:35:08.161589       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:35:28.161909800Z I1217 13:35:28.161866       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:35:48.161502119Z I1217 13:35:48.161455       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:36:08.161565910Z I1217 13:36:08.161524       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:36:28.161405179Z I1217 13:36:28.161352       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:36:48.166126586Z I1217 13:36:48.166080       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:37:08.161268123Z I1217 13:37:08.161216       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:37:28.161441369Z I1217 13:37:28.161395       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:37:48.161565578Z I1217 13:37:48.161518       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:38:08.161224297Z I1217 13:38:08.161173       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:38:28.161297987Z I1217 13:38:28.161249       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:38:48.161467701Z I1217 13:38:48.161427       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:39:08.154990030Z I1217 13:39:08.154940       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T13:39:08.156366592Z I1217 13:39:08.156332       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T13:39:08.160684551Z I1217 13:39:08.160652       1 operator.go:397] The last pod state is unhealthy
+2026-12-17T13:39:18.192306584Z I1217 13:39:18.192254       1 operator.go:329] Unable to check insights-operator pod status. Setting initial delay to 10m53.563348167s
+2026-12-17T13:39:18.196973901Z I1217 13:39:18.196939       1 controllerstatus.go:80] name=insightsreport healthy=true reason= message=
+2026-12-17T13:39:18.196973901Z I1217 13:39:18.196963       1 insightsreport.go:296] Starting report retriever
+2026-12-17T13:39:18.197007132Z I1217 13:39:18.196979       1 insightsreport.go:298] Insights analysis reports will be downloaded from the https://console.redhat.com/api/insights-results-aggregator/v2/cluster/%s/reports endpoint with a delay of 1m0s
+2026-12-17T13:39:18.197007132Z I1217 13:39:18.196943       1 controllerstatus.go:80] name=insightsuploader healthy=true reason= message=
+2026-12-17T13:39:18.198196409Z I1217 13:39:18.198169       1 controller.go:139] Initializing last reported time to 0001-01-01T00:00:00Z
+2026-12-17T13:39:18.198223329Z I1217 13:39:18.198193       1 controller.go:406] The initial operator extension status is healthy
+2026-12-17T13:39:18.198223329Z I1217 13:39:18.198201       1 controller.go:292] Source periodic-clusterconfig *controllerstatus.Simple is not ready
+2026-12-17T13:39:18.198223329Z I1217 13:39:18.198206       1 controller.go:292] Source periodic-conditional *controllerstatus.Simple is not ready
+2026-12-17T13:39:18.198223329Z I1217 13:39:18.198209       1 controller.go:292] Source periodic-workloads *controllerstatus.Simple is not ready
+2026-12-17T13:39:18.198248280Z I1217 13:39:18.198224       1 controller.go:569] The operator is still being initialized
+2026-12-17T13:39:18.198248280Z I1217 13:39:18.198228       1 controller.go:592] The operator is healthy
+2026-12-17T13:39:18.198344352Z I1217 13:39:18.198168       1 insightsuploader.go:86] Reporting status periodically to https://console.redhat.com/api/ingress/v1/upload every 2h0m0s, starting in 12m23s
+2026-12-17T13:39:18.198446284Z I1217 13:39:18.198390       1 sca.go:136] Pulling SCA certificates from https://api.openshift.com/api/accounts_mgmt/v1/entitlement_certificates. Next check is in 8h0m0s
+2026-12-17T13:39:18.198493375Z I1217 13:39:18.198462       1 cluster_transfer.go:83] checking the availability of cluster transfer. Next check is in 12h0m0s
+2026-12-17T13:39:18.199551590Z W1217 13:39:18.199530       1 operator.go:369] started
+2026-12-17T13:39:18.199596811Z I1217 13:39:18.199569       1 base_controller.go:76] Waiting for caches to sync for LoggingSyncer
+2026-12-17T13:39:18.200907830Z I1217 13:39:18.200884       1 controller.go:292] Source scaController *sca.Controller is not ready
+2026-12-17T13:39:18.200966422Z I1217 13:39:18.200952       1 controller.go:292] Source clusterTransferController *clustertransfer.Controller is not ready
+2026-12-17T13:39:18.200999793Z I1217 13:39:18.200987       1 controller.go:292] Source periodic-clusterconfig *controllerstatus.Simple is not ready
+2026-12-17T13:39:18.201088545Z I1217 13:39:18.201023       1 controller.go:292] Source periodic-conditional *controllerstatus.Simple is not ready
+2026-12-17T13:39:18.201160996Z I1217 13:39:18.201125       1 controller.go:292] Source periodic-workloads *controllerstatus.Simple is not ready
+2026-12-17T13:39:18.201249438Z I1217 13:39:18.201224       1 controller.go:569] The operator is still being initialized
+2026-12-17T13:39:18.201291439Z I1217 13:39:18.201279       1 controller.go:592] The operator is healthy
+2026-12-17T13:39:18.211186875Z I1217 13:39:18.211162       1 requests.go:205] Asking for SCA certificate with "{"arch": ["x86_64"]}" payload
+2026-12-17T13:39:18.300545354Z I1217 13:39:18.300512       1 base_controller.go:82] Caches are synced for LoggingSyncer 
+2026-12-17T13:39:18.300545354Z I1217 13:39:18.300526       1 base_controller.go:119] Starting #1 worker of LoggingSyncer controller ...
+2026-12-17T13:39:18.506366750Z I1217 13:39:18.506322       1 controllerstatus.go:89] name=scaController healthy=false reason=Forbidden message=Failed to pull SCA certs from https://api.openshift.com/api/accounts_mgmt/v1/entitlement_certificates: OCM API https://api.openshift.com/api/accounts_mgmt/v1/entitlement_certificates returned HTTP 403: {"code":"ACCT-MGMT-11","href":"/api/accounts_mgmt/v1/errors/11","id":"11","kind":"Error","operation_id":"4652f63b-db65-4dbc-ad1a-a7b432a7e753","reason":"Account with ID 2DUeKzzTD9ngfsQ6YgkzdJn1jA4 denied access to perform create on EntitlementCertificate with HTTP call POST /api/accounts_mgmt/v1/entitlement_certificates"}
+2026-12-17T13:39:19.695369851Z I1217 13:39:19.695318       1 cluster_transfer.go:102] no available accepted cluster transfer
+2026-12-17T13:39:19.695369851Z I1217 13:39:19.695344       1 controllerstatus.go:80] name=clusterTransferController healthy=true reason=NoClusterTransfer message=no available cluster transfer
+2026-12-17T13:41:18.201846294Z I1217 13:41:18.201790       1 controller.go:292] Source periodic-clusterconfig *controllerstatus.Simple is not ready
+2026-12-17T13:41:18.201846294Z I1217 13:41:18.201809       1 controller.go:292] Source periodic-conditional *controllerstatus.Simple is not ready
+2026-12-17T13:41:18.201846294Z I1217 13:41:18.201815       1 controller.go:292] Source periodic-workloads *controllerstatus.Simple is not ready
+2026-12-17T13:41:18.201928216Z I1217 13:41:18.201842       1 controller.go:569] The operator is still being initialized
+2026-12-17T13:41:18.201928216Z I1217 13:41:18.201849       1 controller.go:592] The operator is healthy
+2026-12-17T13:43:18.202052970Z I1217 13:43:18.201956       1 controller.go:292] Source periodic-clusterconfig *controllerstatus.Simple is not ready
+2026-12-17T13:43:18.202052970Z I1217 13:43:18.201973       1 controller.go:292] Source periodic-conditional *controllerstatus.Simple is not ready
+2026-12-17T13:43:18.202052970Z I1217 13:43:18.201978       1 controller.go:292] Source periodic-workloads *controllerstatus.Simple is not ready
+2026-12-17T13:43:18.202052970Z I1217 13:43:18.202003       1 controller.go:592] The operator is healthy
+2026-12-17T13:44:08.121340052Z I1217 13:44:08.121238       1 configmapobserver.go:84] configmaps "insights-config" not found
+2026-12-17T13:44:08.123263326Z I1217 13:44:08.123232       1 configmapobserver.go:84] configmaps "insights-config" not found
+2026-12-17T13:44:08.157175859Z I1217 13:44:08.157142       1 secretconfigobserver.go:144] Refreshing configuration from cluster pull secret
+2026-12-17T13:44:08.159211936Z I1217 13:44:08.159188       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T13:44:08.159236277Z I1217 13:44:08.159208       1 secretconfigobserver.go:189] Refreshing configuration from cluster support secret
+2026-12-17T13:44:08.162291297Z I1217 13:44:08.162259       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T13:44:24.796484401Z I1217 13:44:24.796440       1 configmapobserver.go:84] configmaps "insights-config" not found
+2026-12-17T13:46:18.200765024Z E1217 13:46:18.200695       1 controller.go:379] Unable to write cluster operator status: the server was unable to return a response in the time allotted, but may still be processing the request (get clusteroperators.config.openshift.io insights)
+2026-12-17T13:46:22.566606575Z I1217 13:46:22.566569       1 reflector.go:376] Caches populated for *v1.InsightsOperator from github.com/openshift/client-go/operator/informers/externalversions/factory.go:125
+2026-12-17T13:47:18.203690254Z I1217 13:47:18.203649       1 controller.go:292] Source periodic-clusterconfig *controllerstatus.Simple is not ready
+2026-12-17T13:47:18.203751665Z I1217 13:47:18.203740       1 controller.go:292] Source periodic-conditional *controllerstatus.Simple is not ready
+2026-12-17T13:47:18.203777905Z I1217 13:47:18.203768       1 controller.go:292] Source periodic-workloads *controllerstatus.Simple is not ready
+2026-12-17T13:47:18.203832437Z I1217 13:47:18.203821       1 controller.go:592] The operator is healthy
+2026-12-17T13:49:08.162762235Z I1217 13:49:08.162711       1 secretconfigobserver.go:144] Refreshing configuration from cluster pull secret
+2026-12-17T13:49:08.166185733Z I1217 13:49:08.166158       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T13:49:08.166185733Z I1217 13:49:08.166181       1 secretconfigobserver.go:189] Refreshing configuration from cluster support secret
+2026-12-17T13:49:08.167886732Z I1217 13:49:08.167854       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T13:49:18.203187111Z I1217 13:49:18.203135       1 controller.go:292] Source periodic-clusterconfig *controllerstatus.Simple is not ready
+2026-12-17T13:49:18.203187111Z I1217 13:49:18.203160       1 controller.go:292] Source periodic-conditional *controllerstatus.Simple is not ready
+2026-12-17T13:49:18.203187111Z I1217 13:49:18.203164       1 controller.go:292] Source periodic-workloads *controllerstatus.Simple is not ready
+2026-12-17T13:49:18.203236982Z I1217 13:49:18.203189       1 controller.go:592] The operator is healthy
+2026-12-17T13:50:11.756128937Z I1217 13:50:11.756043       1 periodic.go:216] Running clusterconfig gatherer
+2026-12-17T13:50:11.756280671Z I1217 13:50:11.756233       1 tasks_processing.go:45] number of workers: 16
+2026-12-17T13:50:11.756427104Z I1217 13:50:11.756395       1 tasks_processing.go:69] worker 15 listening for tasks.
+2026-12-17T13:50:11.756524526Z I1217 13:50:11.756494       1 tasks_processing.go:71] worker 15 working on maas_model_refs task.
+2026-12-17T13:50:11.756617788Z I1217 13:50:11.756576       1 tasks_processing.go:69] worker 1 listening for tasks.
+2026-12-17T13:50:11.756693260Z I1217 13:50:11.756639       1 tasks_processing.go:69] worker 2 listening for tasks.
+2026-12-17T13:50:11.756730951Z I1217 13:50:11.756568       1 tasks_processing.go:69] worker 0 listening for tasks.
+2026-12-17T13:50:11.756777562Z I1217 13:50:11.756760       1 tasks_processing.go:71] worker 1 working on storage_cluster task.
+2026-12-17T13:50:11.756901435Z I1217 13:50:11.756761       1 tasks_processing.go:71] worker 0 working on support_secret task.
+2026-12-17T13:50:11.756974137Z I1217 13:50:11.756686       1 tasks_processing.go:69] worker 8 listening for tasks.
+2026-12-17T13:50:11.756974137Z I1217 13:50:11.756693       1 tasks_processing.go:69] worker 9 listening for tasks.
+2026-12-17T13:50:11.756974137Z I1217 13:50:11.756968       1 tasks_processing.go:71] worker 9 working on sap_pods task.
+2026-12-17T13:50:11.758102792Z I1217 13:50:11.756699       1 tasks_processing.go:69] worker 10 listening for tasks.
+2026-12-17T13:50:11.758102792Z I1217 13:50:11.756707       1 tasks_processing.go:69] worker 13 listening for tasks.
+2026-12-17T13:50:11.758102792Z I1217 13:50:11.756712       1 tasks_processing.go:69] worker 12 listening for tasks.
+2026-12-17T13:50:11.758102792Z I1217 13:50:11.756720       1 tasks_processing.go:69] worker 14 listening for tasks.
+2026-12-17T13:50:11.758102792Z I1217 13:50:11.756735       1 tasks_processing.go:69] worker 5 listening for tasks.
+2026-12-17T13:50:11.758102792Z I1217 13:50:11.756738       1 tasks_processing.go:69] worker 4 listening for tasks.
+2026-12-17T13:50:11.758102792Z I1217 13:50:11.756742       1 tasks_processing.go:69] worker 6 listening for tasks.
+2026-12-17T13:50:11.758102792Z I1217 13:50:11.756751       1 tasks_processing.go:71] worker 2 working on node_features task.
+2026-12-17T13:50:11.758159373Z I1217 13:50:11.756679       1 tasks_processing.go:69] worker 11 listening for tasks.
+2026-12-17T13:50:11.758204705Z I1217 13:50:11.758191       1 tasks_processing.go:71] worker 11 working on jaegers task.
+2026-12-17T13:50:11.758284816Z I1217 13:50:11.758190       1 tasks_processing.go:71] worker 6 working on install_plans task.
+2026-12-17T13:50:11.759027893Z I1217 13:50:11.756772       1 tasks_processing.go:69] worker 7 listening for tasks.
+2026-12-17T13:50:11.759107125Z I1217 13:50:11.759059       1 tasks_processing.go:71] worker 7 working on machines task.
+2026-12-17T13:50:11.759511794Z I1217 13:50:11.756961       1 tasks_processing.go:71] worker 8 working on storage_classes task.
+2026-12-17T13:50:11.760118548Z I1217 13:50:11.758196       1 tasks_processing.go:71] worker 10 working on machine_sets task.
+2026-12-17T13:50:11.760524197Z I1217 13:50:11.758199       1 tasks_processing.go:71] worker 13 working on aggregated_monitoring_cr_names task.
+2026-12-17T13:50:11.760837665Z I1217 13:50:11.758202       1 tasks_processing.go:71] worker 12 working on openshift_logging task.
+2026-12-17T13:50:11.761100180Z I1217 13:50:11.758205       1 tasks_processing.go:71] worker 14 working on lokistack task.
+2026-12-17T13:50:11.765060081Z I1217 13:50:11.765039       1 gather_lokistack.go:58] Start LokiStack gathering
+2026-12-17T13:50:11.765137852Z I1217 13:50:11.758208       1 tasks_processing.go:71] worker 5 working on olm_operators task.
+2026-12-17T13:50:11.765172433Z I1217 13:50:11.758210       1 tasks_processing.go:71] worker 4 working on infrastructures task.
+2026-12-17T13:50:11.765196354Z I1217 13:50:11.756547       1 tasks_processing.go:69] worker 3 listening for tasks.
+2026-12-17T13:50:11.765224485Z I1217 13:50:11.765213       1 tasks_processing.go:71] worker 3 working on mutating_webhook_configurations task.
+2026-12-17T13:50:11.770142777Z I1217 13:50:11.770122       1 tasks_processing.go:71] worker 12 working on monitoring_persistent_volumes task.
+2026-12-17T13:50:11.770822312Z I1217 13:50:11.770707       1 gather.go:177] gatherer "clusterconfig" function "openshift_logging" took 9.241451ms to process 0 records
+2026-12-17T13:50:11.770822312Z I1217 13:50:11.770727       1 gather.go:177] gatherer "clusterconfig" function "lokistack" took 5.69691ms to process 0 records
+2026-12-17T13:50:11.770822312Z I1217 13:50:11.770734       1 gather.go:177] gatherer "clusterconfig" function "maas_model_refs" took 14.115162ms to process 0 records
+2026-12-17T13:50:11.770822312Z I1217 13:50:11.770740       1 gather.go:177] gatherer "clusterconfig" function "storage_cluster" took 13.891397ms to process 0 records
+2026-12-17T13:50:11.770822312Z I1217 13:50:11.770750       1 tasks_processing.go:71] worker 15 working on oauths task.
+2026-12-17T13:50:11.770848953Z I1217 13:50:11.770841       1 tasks_processing.go:71] worker 9 working on schedulers task.
+2026-12-17T13:50:11.770917564Z I1217 13:50:11.770901       1 gather.go:177] gatherer "clusterconfig" function "sap_pods" took 13.864817ms to process 0 records
+2026-12-17T13:50:11.770958515Z I1217 13:50:11.770944       1 gather.go:177] gatherer "clusterconfig" function "jaegers" took 12.667019ms to process 0 records
+2026-12-17T13:50:11.771011946Z I1217 13:50:11.770995       1 tasks_processing.go:71] worker 1 working on multicluster_engine task.
+2026-12-17T13:50:11.771330784Z I1217 13:50:11.771309       1 tasks_processing.go:71] worker 14 working on machine_config_pools task.
+2026-12-17T13:50:11.771769054Z E1217 13:50:11.771746       1 gather.go:140] gatherer "clusterconfig" function "support_secret" failed with the error: secrets "support" not found
+2026-12-17T13:50:11.771886717Z I1217 13:50:11.771799       1 gather.go:177] gatherer "clusterconfig" function "support_secret" took 14.825408ms to process 0 records
+2026-12-17T13:50:11.773287608Z E1217 13:50:11.773227       1 gather_node_features.go:86] GatherNodeFeatures: NodeFeatures resource not found in openshift-nfd namespace (may not be installed)
+2026-12-17T13:50:11.773342180Z I1217 13:50:11.773326       1 gather.go:177] gatherer "clusterconfig" function "node_features" took 16.280721ms to process 0 records
+2026-12-17T13:50:11.773480963Z I1217 13:50:11.773458       1 gather_multicluster_engine.go:54] Unable to list multicluster.openshift.io/v1, Resource=multiclusterengines resource due to: multiclusterengines.multicluster.openshift.io is forbidden: User "system:serviceaccount:openshift-insights:gather" cannot list resource "multiclusterengines" in API group "multicluster.openshift.io" at the cluster scope
+2026-12-17T13:50:11.773594185Z E1217 13:50:11.773509       1 gather.go:140] gatherer "clusterconfig" function "multicluster_engine" failed with the error: multiclusterengines.multicluster.openshift.io is forbidden: User "system:serviceaccount:openshift-insights:gather" cannot list resource "multiclusterengines" in API group "multicluster.openshift.io" at the cluster scope
+2026-12-17T13:50:11.773654257Z I1217 13:50:11.773639       1 gather.go:177] gatherer "clusterconfig" function "multicluster_engine" took 2.471466ms to process 0 records
+2026-12-17T13:50:11.774214050Z I1217 13:50:11.774174       1 tasks_processing.go:71] worker 4 working on overlapping_namespace_uids task.
+2026-12-17T13:50:11.774597748Z I1217 13:50:11.774521       1 tasks_processing.go:71] worker 0 working on nodes task.
+2026-12-17T13:50:11.775056209Z I1217 13:50:11.775018       1 tasks_processing.go:71] worker 11 working on ingress_certificates task.
+2026-12-17T13:50:11.778083038Z I1217 13:50:11.778035       1 recorder.go:75] Recording config/infrastructure with fingerprint=f52300a23c389a33283d40f34b475e8bfcfadefc27ef6c85593e2d87cf34e060
+2026-12-17T13:50:11.778111379Z I1217 13:50:11.778061       1 gather.go:177] gatherer "clusterconfig" function "infrastructures" took 7.714096ms to process 1 records
+2026-12-17T13:50:11.778404265Z I1217 13:50:11.778356       1 recorder.go:75] Recording config/mutatingwebhookconfigurations/catalogd-mutating-webhook-configuration with fingerprint=a53ed117cd1441eb1d4e23540d24fd6e027c15dfd9b8fcb37f93cb2a6eda102c
+2026-12-17T13:50:11.778469917Z I1217 13:50:11.778456       1 recorder.go:75] Recording config/mutatingwebhookconfigurations/machine-api with fingerprint=20abc13f04a93b5109cdaf1f5cfc63e656c31712e7ab52e6fe1d83ce164fc23f
+2026-12-17T13:50:11.778632180Z I1217 13:50:11.778617       1 recorder.go:75] Recording config/mutatingwebhookconfigurations/pod-identity-webhook with fingerprint=3a045df7c69e65179ab166d6e96d191822014201d3aefc9e34b1f4304570df6e
+2026-12-17T13:50:11.778653031Z I1217 13:50:11.778643       1 gather.go:177] gatherer "clusterconfig" function "mutating_webhook_configurations" took 9.071527ms to process 3 records
+2026-12-17T13:50:11.778665451Z I1217 13:50:11.778653       1 gather.go:177] gatherer "clusterconfig" function "olm_operators" took 10.339676ms to process 0 records
+2026-12-17T13:50:11.778676451Z I1217 13:50:11.778663       1 tasks_processing.go:71] worker 5 working on openstack_version task.
+2026-12-17T13:50:11.779220094Z I1217 13:50:11.779197       1 tasks_processing.go:71] worker 3 working on number_of_pods_and_netnamespaces_with_sdn_annotations task.
+2026-12-17T13:50:11.780765819Z I1217 13:50:11.780692       1 tasks_processing.go:71] worker 1 working on networks task.
+2026-12-17T13:50:11.781170698Z I1217 13:50:11.781144       1 tasks_processing.go:71] worker 2 working on kubeletconfigs task.
+2026-12-17T13:50:11.782822736Z I1217 13:50:11.782764       1 gather_machine_sets.go:86] error during anonymizing machineset: unable to find field '[spec template spec providerSpec value projectID]'
+2026-12-17T13:50:11.782876187Z I1217 13:50:11.782860       1 gather_machine_sets.go:86] error during anonymizing machineset: unable to find field '[spec template spec providerSpec value region]'
+2026-12-17T13:50:11.782922448Z I1217 13:50:11.782902       1 gather_machine_sets.go:98] error during anonymizing machineset: unable to find service accounts false <nil>
+2026-12-17T13:50:11.782979430Z I1217 13:50:11.782966       1 gather_machine_sets.go:86] error during anonymizing machineset: unable to find field '[spec template spec providerSpec value projectID]'
+2026-12-17T13:50:11.783014440Z I1217 13:50:11.783002       1 gather_machine_sets.go:86] error during anonymizing machineset: unable to find field '[spec template spec providerSpec value region]'
+2026-12-17T13:50:11.783048321Z I1217 13:50:11.783036       1 gather_machine_sets.go:98] error during anonymizing machineset: unable to find service accounts false <nil>
+2026-12-17T13:50:11.783107332Z I1217 13:50:11.783092       1 tasks_processing.go:71] worker 10 working on image_pruners task.
+2026-12-17T13:50:11.785310843Z I1217 13:50:11.785289       1 recorder.go:75] Recording machinesets/openshift-machine-api/ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a with fingerprint=6228a1b90994b2b1d478c4c8869365aae226361dd02617afcdc49564762032b7
+2026-12-17T13:50:11.785568309Z I1217 13:50:11.785549       1 recorder.go:75] Recording machinesets/openshift-machine-api/ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1c with fingerprint=46d55ca7bf4724bc6bf000e49a965c829c6d9cf05fc166a26148f20e85d582e9
+2026-12-17T13:50:11.785614599Z I1217 13:50:11.785599       1 gather.go:177] gatherer "clusterconfig" function "machine_sets" took 22.935553ms to process 2 records
+2026-12-17T13:50:11.785755133Z I1217 13:50:11.785736       1 recorder.go:75] Recording config/schedulers/cluster with fingerprint=da03ceb327a417cfb81961344a0eeb3ca169ebf3c9d814997287af30f3ab61b0
+2026-12-17T13:50:11.785800664Z I1217 13:50:11.785785       1 gather.go:177] gatherer "clusterconfig" function "schedulers" took 13.013526ms to process 1 records
+2026-12-17T13:50:11.786590412Z I1217 13:50:11.786491       1 recorder.go:75] Recording config/oauth with fingerprint=6477e6d29e195b971a6caa3ad2e39e99c65075dd04dde3e6ccf00ad70c673e35
+2026-12-17T13:50:11.786643423Z I1217 13:50:11.786628       1 gather.go:177] gatherer "clusterconfig" function "oauths" took 13.809294ms to process 1 records
+2026-12-17T13:50:11.786683864Z I1217 13:50:11.786670       1 gather.go:177] gatherer "clusterconfig" function "monitoring_persistent_volumes" took 14.646565ms to process 0 records
+2026-12-17T13:50:11.786714904Z I1217 13:50:11.786703       1 gather.go:177] gatherer "clusterconfig" function "openstack_version" took 6.180441ms to process 0 records
+2026-12-17T13:50:11.787040832Z I1217 13:50:11.787009       1 recorder.go:75] Recording config/machines/openshift-machine-api/ci-ln-vvyxwr2-76ef8-hszvl-master-0 with fingerprint=675b0340574f54d1b21e9cd510ec118bf37e617ddfce0a5b83b7665837c3a5e1
+2026-12-17T13:50:11.787370619Z I1217 13:50:11.787351       1 recorder.go:75] Recording config/machines/openshift-machine-api/ci-ln-vvyxwr2-76ef8-hszvl-master-1 with fingerprint=3768056a1a617c6442d3a818dfa9a9b101d8174a7922da8c27649b144d3a72d5
+2026-12-17T13:50:11.787563684Z I1217 13:50:11.787547       1 recorder.go:75] Recording config/machines/openshift-machine-api/ci-ln-vvyxwr2-76ef8-hszvl-master-2 with fingerprint=a15033ec8ed51f99aa26608dd470057c4b1dbd3c424567381576e27e963ef6ea
+2026-12-17T13:50:11.787774129Z I1217 13:50:11.787758       1 recorder.go:75] Recording config/machines/openshift-machine-api/ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a-hxxzr with fingerprint=022607c73a575c4724bfe0ddee7480aba1313702672ec99cf15e108ef822b068
+2026-12-17T13:50:11.788044405Z I1217 13:50:11.788020       1 recorder.go:75] Recording config/machines/openshift-machine-api/ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a-xf2bb with fingerprint=ac2a1eb3df5b570419449e666114b04f739a5cd6f1b8acbd3183433d9e695ff4
+2026-12-17T13:50:11.788257950Z I1217 13:50:11.788243       1 recorder.go:75] Recording config/machines/openshift-machine-api/ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1c-xxsmh with fingerprint=4f253df848622084de7d393e5ef27ec8c1f211bfd55e1668b5cfb0256cc26881
+2026-12-17T13:50:11.788298671Z I1217 13:50:11.788285       1 gather.go:177] gatherer "clusterconfig" function "machines" took 27.386645ms to process 6 records
+2026-12-17T13:50:11.788331941Z I1217 13:50:11.788321       1 tasks_processing.go:71] worker 7 working on version task.
+2026-12-17T13:50:11.788396213Z I1217 13:50:11.788372       1 tasks_processing.go:71] worker 2 working on crds task.
+2026-12-17T13:50:11.788452094Z I1217 13:50:11.788432       1 gather.go:177] gatherer "clusterconfig" function "kubeletconfigs" took 7.212274ms to process 0 records
+2026-12-17T13:50:11.788532106Z I1217 13:50:11.788514       1 tasks_processing.go:71] worker 8 working on machine_configs task.
+2026-12-17T13:50:11.788641139Z I1217 13:50:11.788622       1 tasks_processing.go:71] worker 15 working on validating_webhook_configurations task.
+2026-12-17T13:50:11.788683869Z I1217 13:50:11.788667       1 tasks_processing.go:71] worker 9 working on cost_management_metrics_configs task.
+2026-12-17T13:50:11.788739791Z I1217 13:50:11.788716       1 tasks_processing.go:71] worker 12 working on qemu_kubevirt_launcher_logs task.
+2026-12-17T13:50:11.788848913Z I1217 13:50:11.788830       1 tasks_processing.go:71] worker 5 working on image_registries task.
+2026-12-17T13:50:11.792457055Z I1217 13:50:11.792429       1 recorder.go:75] Recording config/storage/storageclasses/gp2-csi with fingerprint=6731e5cd464028ec63233bb34b98f09bb1072522e65bb89b6951181d7df99753
+2026-12-17T13:50:11.792488076Z I1217 13:50:11.792477       1 recorder.go:75] Recording config/storage/storageclasses/gp3-csi with fingerprint=292d35d4b9f3a77c2a14efbf74c6d8db22a210ece1c9d5b631a7f09704cc26be
+2026-12-17T13:50:11.792501967Z I1217 13:50:11.792486       1 gather.go:177] gatherer "clusterconfig" function "storage_classes" took 28.974251ms to process 2 records
+2026-12-17T13:50:11.792674991Z I1217 13:50:11.792603       1 recorder.go:75] Recording config/network with fingerprint=caa59882fa5412efab0d5366260c1f46dc8bbaea25ba146637411c0a80ff11d9
+2026-12-17T13:50:11.792745392Z I1217 13:50:11.792707       1 gather.go:177] gatherer "clusterconfig" function "networks" took 11.40852ms to process 1 records
+2026-12-17T13:50:11.792782733Z I1217 13:50:11.792770       1 tasks_processing.go:71] worker 1 working on machine_autoscalers task.
+2026-12-17T13:50:11.795810492Z I1217 13:50:11.795379       1 tasks_processing.go:71] worker 0 working on nodenetworkstates task.
+2026-12-17T13:50:11.799404754Z I1217 13:50:11.796483       1 recorder.go:75] Recording config/node/ip-10-0-1-34.us-west-1.compute.internal with fingerprint=46fbc1afa7ccabd06e2d576ca2347a4a5613ca1b034175a2cf925bda7e1b6bcb
+2026-12-17T13:50:11.799404754Z I1217 13:50:11.799361       1 recorder.go:75] Recording config/node/ip-10-0-123-247.us-west-1.compute.internal with fingerprint=6ba7d4de663036edd9e3aa31f2b018f2be1eeb076e2f753810b277e75b87ed84
+2026-12-17T13:50:11.799432375Z I1217 13:50:11.799424       1 recorder.go:75] Recording config/node/ip-10-0-3-90.us-west-1.compute.internal with fingerprint=5144449f55fd637c855bf33a506c33ec5105434480e3f05c5e512cb5df22346f
+2026-12-17T13:50:11.799501236Z I1217 13:50:11.799479       1 recorder.go:75] Recording config/node/ip-10-0-36-117.us-west-1.compute.internal with fingerprint=7b56c9c8d15ae29973695642a2f1b568cbf030444b8a52e663d52588bcaf653a
+2026-12-17T13:50:11.799567468Z I1217 13:50:11.799548       1 recorder.go:75] Recording config/node/ip-10-0-44-181.us-west-1.compute.internal with fingerprint=6e20f952e74387b3784ea89f5ccd5e67947cc5a554d16e6031c30cb367c7bef0
+2026-12-17T13:50:11.799633089Z I1217 13:50:11.799608       1 recorder.go:75] Recording config/node/ip-10-0-96-3.us-west-1.compute.internal with fingerprint=db47d64540adc983b192197c5f336cc7aaefc426b1e06f2dea62caa550fb421e
+2026-12-17T13:50:11.799673400Z I1217 13:50:11.799653       1 gather.go:177] gatherer "clusterconfig" function "nodes" took 20.837155ms to process 6 records
+2026-12-17T13:50:11.799928496Z I1217 13:50:11.799908       1 recorder.go:75] Recording config/machineconfigpools/master with fingerprint=a35ede68b8c223a9d108d693ebbbe10dc3f5b155470f0114c501a9fdf99144e0
+2026-12-17T13:50:11.800111320Z I1217 13:50:11.800096       1 recorder.go:75] Recording config/machineconfigpools/worker with fingerprint=e82f32196d37e7118fbf9ea10578d36c98527136d8ab31ab422507474213d1d1
+2026-12-17T13:50:11.800152491Z I1217 13:50:11.800139       1 gather.go:177] gatherer "clusterconfig" function "machine_config_pools" took 24.53995ms to process 2 records
+2026-12-17T13:50:11.800327145Z I1217 13:50:11.800305       1 recorder.go:75] Recording config/clusteroperator/imageregistry.operator.openshift.io/imagepruner/cluster with fingerprint=a24f9de25493bcddd1245e77d59433e2cbc5e34384ab59504cac5aea0f2639d9
+2026-12-17T13:50:11.800374956Z I1217 13:50:11.800359       1 gather.go:177] gatherer "clusterconfig" function "image_pruners" took 13.047438ms to process 1 records
+2026-12-17T13:50:11.800408407Z I1217 13:50:11.800397       1 gather.go:177] gatherer "clusterconfig" function "nodenetworkstates" took 3.184873ms to process 0 records
+2026-12-17T13:50:11.800434457Z I1217 13:50:11.800424       1 gather.go:177] gatherer "clusterconfig" function "cost_management_metrics_configs" took 10.475769ms to process 0 records
+2026-12-17T13:50:11.800551170Z I1217 13:50:11.800522       1 recorder.go:75] Recording config/validatingwebhookconfigurations/alertmanagerconfigs.openshift.io with fingerprint=0cd1527d634dde665a1b36a4014fa0823073ec897d4c6a7fa97735d5ef89ce6e
+2026-12-17T13:50:11.800611472Z I1217 13:50:11.800598       1 recorder.go:75] Recording config/validatingwebhookconfigurations/autoscaling.openshift.io with fingerprint=8fbe14357d8c734635495ab05d9221065ce439bef8cd005711f4507a2429bb15
+2026-12-17T13:50:11.800654913Z I1217 13:50:11.800643       1 recorder.go:75] Recording config/validatingwebhookconfigurations/cluster-baremetal-validating-webhook-configuration with fingerprint=1b8aa67a643bc5d5187799ef2f8c33e0ed5c0373c8aedcdcf81e9a3797b20b90
+2026-12-17T13:50:11.800706434Z I1217 13:50:11.800695       1 recorder.go:75] Recording config/validatingwebhookconfigurations/controlplanemachineset.machine.openshift.io with fingerprint=8c62fb0876f18b2aeac113258c456a60a612d714ad713ea03f7cf52d4e17c442
+2026-12-17T13:50:11.800764365Z I1217 13:50:11.800751       1 recorder.go:75] Recording config/validatingwebhookconfigurations/machine-api with fingerprint=74da3d428b5e6b1de5c4c4ba0acd371315e85f9091f73e844777c834efa89a16
+2026-12-17T13:50:11.800811706Z I1217 13:50:11.800800       1 recorder.go:75] Recording config/validatingwebhookconfigurations/multus.openshift.io with fingerprint=657736579b98ea9c54f1eec89b90bacee0d767670ff3e44071b83ab07d4f65ac
+2026-12-17T13:50:11.800863857Z I1217 13:50:11.800845       1 recorder.go:75] Recording config/validatingwebhookconfigurations/network-node-identity.openshift.io with fingerprint=bb7f36cf296ccf4e54b485fc0a69a565250a5af6a860c0ea4b784bf110fb78ec
+2026-12-17T13:50:11.800938079Z I1217 13:50:11.800897       1 recorder.go:75] Recording config/validatingwebhookconfigurations/performance-addon-operator with fingerprint=fe64d4d8bfb0b9075fea1a801ab121717a6af921743a3ce8ac534dff07c037e1
+2026-12-17T13:50:11.800994620Z I1217 13:50:11.800980       1 recorder.go:75] Recording config/validatingwebhookconfigurations/prometheusrules.openshift.io with fingerprint=24726aa29c20dfc17bd96bd927c2348568714f04095175b1743fd2927937ba9e
+2026-12-17T13:50:11.801034481Z I1217 13:50:11.801020       1 gather.go:177] gatherer "clusterconfig" function "validating_webhook_configurations" took 10.766246ms to process 9 records
+2026-12-17T13:50:11.801109853Z I1217 13:50:11.801093       1 recorder.go:75] Recording config/namespaces_with_overlapping_uids with fingerprint=4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-12-17T13:50:11.801149744Z I1217 13:50:11.801137       1 gather.go:177] gatherer "clusterconfig" function "overlapping_namespace_uids" took 25.979522ms to process 1 records
+2026-12-17T13:50:11.801182934Z I1217 13:50:11.801170       1 gather.go:177] gatherer "clusterconfig" function "machine_autoscalers" took 7.407389ms to process 0 records
+2026-12-17T13:50:11.801522372Z I1217 13:50:11.801504       1 recorder.go:75] Recording config/clusteroperator/imageregistry.operator.openshift.io/config/cluster with fingerprint=c845c830384a0668f2acdf5a6fffa890d2a68b7f20d4c12f440927d2a7135c82
+2026-12-17T13:50:11.801569533Z I1217 13:50:11.801556       1 gather.go:177] gatherer "clusterconfig" function "image_registries" took 12.310421ms to process 1 records
+2026-12-17T13:50:11.801600734Z I1217 13:50:11.801590       1 tasks_processing.go:71] worker 5 working on openstack_dataplanedeployments task.
+2026-12-17T13:50:11.801768458Z I1217 13:50:11.799192       1 gather_logs.go:145] no pods in  namespace were found
+2026-12-17T13:50:11.801805529Z I1217 13:50:11.801790       1 tasks_processing.go:71] worker 14 working on openstack_dataplanenodesets task.
+2026-12-17T13:50:11.802008413Z I1217 13:50:11.801773       1 tasks_processing.go:71] worker 0 working on ingress task.
+2026-12-17T13:50:11.802208228Z I1217 13:50:11.801777       1 tasks_processing.go:71] worker 9 working on image task.
+2026-12-17T13:50:11.802404532Z I1217 13:50:11.801780       1 tasks_processing.go:71] worker 15 working on sap_config task.
+2026-12-17T13:50:11.802680689Z I1217 13:50:11.801783       1 tasks_processing.go:71] worker 4 working on feature_gates task.
+2026-12-17T13:50:11.802833682Z I1217 13:50:11.801798       1 gather.go:177] gatherer "clusterconfig" function "qemu_kubevirt_launcher_logs" took 13.059857ms to process 0 records
+2026-12-17T13:50:11.802863963Z I1217 13:50:11.801769       1 tasks_processing.go:71] worker 1 working on opentelemetry_collectors task.
+2026-12-17T13:50:11.803038737Z I1217 13:50:11.801807       1 tasks_processing.go:71] worker 10 working on node_logs task.
+2026-12-17T13:50:11.805702948Z I1217 13:50:11.804204       1 tasks_processing.go:71] worker 13 working on ceph_cluster task.
+2026-12-17T13:50:11.805702948Z I1217 13:50:11.801810       1 tasks_processing.go:71] worker 12 working on machine_healthchecks task.
+2026-12-17T13:50:11.805702948Z I1217 13:50:11.804355       1 gather.go:177] gatherer "clusterconfig" function "aggregated_monitoring_cr_names" took 43.651215ms to process 0 records
+2026-12-17T13:50:11.805702948Z I1217 13:50:11.804669       1 tasks_processing.go:71] worker 2 working on pdbs task.
+2026-12-17T13:50:11.805702948Z I1217 13:50:11.805317       1 recorder.go:75] Recording config/crd/volumesnapshots.snapshot.storage.k8s.io with fingerprint=23a222641c8c4f21d5ab1ba5bcb14edbafbcda3e73ca9e45c3ef04ff590bfc36
+2026-12-17T13:50:11.805702948Z I1217 13:50:11.805507       1 recorder.go:75] Recording config/crd/volumesnapshotcontents.snapshot.storage.k8s.io with fingerprint=a75e4fd82cfe03348ccbabf3bda22de7ca87662455e29bdb2cfd849d905ebb07
+2026-12-17T13:50:11.805702948Z I1217 13:50:11.805518       1 gather.go:177] gatherer "clusterconfig" function "crds" took 16.277721ms to process 2 records
+2026-12-17T13:50:11.812756158Z I1217 13:50:11.812733       1 tasks_processing.go:71] worker 14 working on container_runtime_configs task.
+2026-12-17T13:50:11.813141197Z I1217 13:50:11.813054       1 gather.go:177] gatherer "clusterconfig" function "openstack_dataplanenodesets" took 10.895719ms to process 0 records
+2026-12-17T13:50:11.813668779Z I1217 13:50:11.813648       1 gather.go:177] gatherer "clusterconfig" function "opentelemetry_collectors" took 10.258054ms to process 0 records
+2026-12-17T13:50:11.813726971Z I1217 13:50:11.813712       1 gather.go:177] gatherer "clusterconfig" function "sap_config" took 10.719584ms to process 0 records
+2026-12-17T13:50:11.813776462Z I1217 13:50:11.813749       1 gather.go:177] gatherer "clusterconfig" function "openstack_dataplanedeployments" took 11.540944ms to process 0 records
+2026-12-17T13:50:11.813818033Z I1217 13:50:11.813803       1 tasks_processing.go:71] worker 5 working on silenced_alerts task.
+2026-12-17T13:50:11.813951976Z I1217 13:50:11.813844       1 gather.go:177] gatherer "clusterconfig" function "ceph_cluster" took 9.621879ms to process 0 records
+2026-12-17T13:50:11.813951976Z I1217 13:50:11.813855       1 tasks_processing.go:71] worker 15 working on cluster_apiserver task.
+2026-12-17T13:50:11.814199461Z I1217 13:50:11.813859       1 tasks_processing.go:71] worker 1 working on container_images task.
+2026-12-17T13:50:11.817087267Z I1217 13:50:11.813863       1 tasks_processing.go:71] worker 13 working on metrics task.
+2026-12-17T13:50:11.817844934Z I1217 13:50:11.817823       1 tasks_processing.go:71] worker 0 working on sap_datahubs task.
+2026-12-17T13:50:11.818782286Z I1217 13:50:11.818762       1 recorder.go:75] Recording config/ingress with fingerprint=ae65d3bf1e3d9b8c5dd533d99e2c59330b0dd202fa24ad45c1491c619739497c
+2026-12-17T13:50:11.818833307Z I1217 13:50:11.818819       1 gather.go:177] gatherer "clusterconfig" function "ingress" took 15.78159ms to process 1 records
+2026-12-17T13:50:11.818928939Z I1217 13:50:11.818903       1 tasks_processing.go:71] worker 4 working on nodenetworkconfigurationpolicies task.
+2026-12-17T13:50:11.820133327Z I1217 13:50:11.819572       1 recorder.go:75] Recording config/featuregate with fingerprint=6476ae41b8e9375608f56115af78bf6a35a6c4ddd9e35b80c575964aa83ddeb9
+2026-12-17T13:50:11.820133327Z I1217 13:50:11.819590       1 gather.go:177] gatherer "clusterconfig" function "feature_gates" took 16.191459ms to process 1 records
+2026-12-17T13:50:11.820133327Z I1217 13:50:11.819597       1 gather.go:177] gatherer "clusterconfig" function "container_runtime_configs" took 6.666572ms to process 0 records
+2026-12-17T13:50:11.820133327Z I1217 13:50:11.819609       1 tasks_processing.go:71] worker 14 working on tsdb_status task.
+2026-12-17T13:50:11.820133327Z I1217 13:50:11.819859       1 tasks_processing.go:71] worker 9 working on multiclusterhubs task.
+2026-12-17T13:50:11.820536476Z I1217 13:50:11.820512       1 recorder.go:75] Recording config/image with fingerprint=5d14d4c5e07b74ad3eca8387d753ac6057209b2aac6140a4daa5b6d9e4094bc0
+2026-12-17T13:50:11.820584297Z I1217 13:50:11.820568       1 gather.go:177] gatherer "clusterconfig" function "image" took 17.616722ms to process 1 records
+2026-12-17T13:50:11.820695430Z I1217 13:50:11.820681       1 recorder.go:75] Recording config/pdbs/openshift-apiserver/openshift-apiserver-pdb with fingerprint=22698e74ef92c0817f1e54dd38d301047f671ac3abcd4f34d7c8b5426439ac7e
+2026-12-17T13:50:11.820756211Z I1217 13:50:11.820741       1 recorder.go:75] Recording config/pdbs/openshift-cloud-controller-manager/aws-cloud-controller-manager with fingerprint=e4fdd15812ec08c3366806fa0cdf7bf35d39356c54bb2d780505501e59dc3b70
+2026-12-17T13:50:11.820805422Z I1217 13:50:11.820792       1 recorder.go:75] Recording config/pdbs/openshift-cloud-credential-operator/pod-identity-webhook with fingerprint=10c9a152da8515d0281208f1b4bfa01eb809289dbfa0b63b2ada5733aa8cad94
+2026-12-17T13:50:11.820854833Z I1217 13:50:11.820841       1 recorder.go:75] Recording config/pdbs/openshift-cluster-csi-drivers/aws-ebs-csi-driver-controller-pdb with fingerprint=4f927d3e58e6ce773cfb5010641699878c96783d8e8e1383ea20307c9d190004
+2026-12-17T13:50:11.820900644Z I1217 13:50:11.820887       1 recorder.go:75] Recording config/pdbs/openshift-cluster-storage-operator/csi-snapshot-controller-pdb with fingerprint=e9b39b3bde855afdc02d9e934e8972c1b3cac8ab0d4c15b4e98a80c9f1152837
+2026-12-17T13:50:11.820944235Z I1217 13:50:11.820932       1 recorder.go:75] Recording config/pdbs/openshift-console/console with fingerprint=a71dc35adf0c7ee8b04d927a8babab00fa09badac0611775f89681154e1bcc55
+2026-12-17T13:50:11.820987706Z I1217 13:50:11.820974       1 recorder.go:75] Recording config/pdbs/openshift-console/downloads with fingerprint=73e74e7b0668c947615cc913af242a1af62cba438253b7dc6d904ae9b102748f
+2026-12-17T13:50:11.821039227Z I1217 13:50:11.821027       1 recorder.go:75] Recording config/pdbs/openshift-etcd/etcd-guard-pdb with fingerprint=64fe1554ab50523670942451147919fe1135e999acec4d2c24eeb72b8c64bd57
+2026-12-17T13:50:11.821119909Z I1217 13:50:11.820687       1 tasks_processing.go:71] worker 2 working on authentication task.
+2026-12-17T13:50:11.821516588Z I1217 13:50:11.821474       1 recorder.go:75] Recording config/pdbs/openshift-image-registry/image-registry with fingerprint=b0d0b8feac0a2a7d479200e15b538e5135c2ecbce7f16afb986cd80ffbf9decd
+2026-12-17T13:50:11.821516588Z I1217 13:50:11.821506       1 recorder.go:75] Recording config/pdbs/openshift-ingress/router-default with fingerprint=2f5fae4cd765329e8345b5385b28efdbfcc9d92aca8abe409da08478e7c2baf2
+2026-12-17T13:50:11.821537519Z I1217 13:50:11.821520       1 recorder.go:75] Recording config/pdbs/openshift-kube-apiserver/kube-apiserver-guard-pdb with fingerprint=3c059d8d687c65b374ed1c2605a2277c457b3499d62658b8956b48ea145bf941
+2026-12-17T13:50:11.821537519Z I1217 13:50:11.821533       1 recorder.go:75] Recording config/pdbs/openshift-kube-controller-manager/kube-controller-manager-guard-pdb with fingerprint=aaa0b1d565ea996d6ae9998046e49430de79265e5147e82d6350d09991309b37
+2026-12-17T13:50:11.821552129Z I1217 13:50:11.821546       1 recorder.go:75] Recording config/pdbs/openshift-kube-scheduler/openshift-kube-scheduler-guard-pdb with fingerprint=3c7737aec239202db83757d3e6b06573fd15921c898720963b2aef4a7abbfd1d
+2026-12-17T13:50:11.821583650Z I1217 13:50:11.821563       1 recorder.go:75] Recording config/pdbs/openshift-monitoring/alertmanager-main with fingerprint=fd7823c46f8b63fd7b81f1f38113abe0192184f0da8ab0c4d211ca6963f2908c
+2026-12-17T13:50:11.821597350Z I1217 13:50:11.821587       1 recorder.go:75] Recording config/pdbs/openshift-monitoring/metrics-server with fingerprint=8a574fbedba50050af182185c847b75e67a68e871b11a77e47e45383df99e5c6
+2026-12-17T13:50:11.821655091Z I1217 13:50:11.821625       1 recorder.go:75] Recording config/pdbs/openshift-monitoring/monitoring-plugin with fingerprint=061dcf45c5192a03ef3479746f325ae5908bcbbbd13adeade9bb9ba6dd249ffc
+2026-12-17T13:50:11.821655091Z I1217 13:50:11.821645       1 recorder.go:75] Recording config/pdbs/openshift-monitoring/prometheus-operator-admission-webhook with fingerprint=fba6e00d49878c3f0c3b74965e0bb15fff8d300fdc108b25a35e80d315b58176
+2026-12-17T13:50:11.821673282Z I1217 13:50:11.821661       1 recorder.go:75] Recording config/pdbs/openshift-monitoring/thanos-querier-pdb with fingerprint=8adbdcb2bfe24336e7ebcfb0f1d3b146829ccf63be26cb5df2b6c5281a2d3ca0
+2026-12-17T13:50:11.821685302Z I1217 13:50:11.821673       1 recorder.go:75] Recording config/pdbs/openshift-oauth-apiserver/oauth-apiserver-pdb with fingerprint=752de22ceb26d44eb15a76f6013024d051a5effa93dac48a66ad280055f05609
+2026-12-17T13:50:11.821697022Z I1217 13:50:11.821686       1 recorder.go:75] Recording config/pdbs/openshift-operator-lifecycle-manager/packageserver-pdb with fingerprint=58a56fb603fc53c92d114af7522f6f5593b545e40e3fd47d3aadf92060d6bb86
+2026-12-17T13:50:11.821707862Z I1217 13:50:11.821694       1 gather.go:177] gatherer "clusterconfig" function "pdbs" took 15.206217ms to process 20 records
+2026-12-17T13:50:11.821764284Z I1217 13:50:11.821750       1 recorder.go:75] Recording config/machinehealthchecks/openshift-machine-api/machine-api-termination-handler with fingerprint=55fa531bfc543e6334373eaab655f7af02ac693b813e4e6b9f30d1219f9177e3
+2026-12-17T13:50:11.821780804Z I1217 13:50:11.821761       1 gather.go:177] gatherer "clusterconfig" function "machine_healthchecks" took 16.089067ms to process 1 records
+2026-12-17T13:50:11.821780804Z I1217 13:50:11.821769       1 tasks_processing.go:71] worker 12 working on active_alerts task.
+2026-12-17T13:50:11.823141775Z I1217 13:50:11.823109       1 tasks_processing.go:71] worker 15 working on config_maps task.
+2026-12-17T13:50:11.823343600Z I1217 13:50:11.823325       1 recorder.go:75] Recording config/apiserver with fingerprint=7abc737bf34223c431d9ef9d250fd9dbaf6192da7b2d1e7f7eac00319e7eefd3
+2026-12-17T13:50:11.823389201Z I1217 13:50:11.823375       1 gather.go:177] gatherer "clusterconfig" function "cluster_apiserver" took 9.167849ms to process 1 records
+2026-12-17T13:50:11.826091013Z I1217 13:50:11.823944       1 tasks_processing.go:71] worker 4 working on certificate_signing_requests task.
+2026-12-17T13:50:11.826091013Z I1217 13:50:11.824414       1 gather.go:177] gatherer "clusterconfig" function "nodenetworkconfigurationpolicies" took 5.022525ms to process 0 records
+2026-12-17T13:50:11.826091013Z I1217 13:50:11.824424       1 gather.go:177] gatherer "clusterconfig" function "sap_datahubs" took 6.538199ms to process 0 records
+2026-12-17T13:50:11.826091013Z I1217 13:50:11.824431       1 tasks_processing.go:71] worker 0 working on operators task.
+2026-12-17T13:50:11.826091013Z I1217 13:50:11.824926       1 gather_multiclusterhub.go:54] Unable to list operator.open-cluster-management.io/v1, Resource=multiclusterhubs resource due to: multiclusterhubs.operator.open-cluster-management.io is forbidden: User "system:serviceaccount:openshift-insights:gather" cannot list resource "multiclusterhubs" in API group "operator.open-cluster-management.io" at the cluster scope
+2026-12-17T13:50:11.826091013Z I1217 13:50:11.824939       1 tasks_processing.go:71] worker 9 working on pod_network_connectivity_checks task.
+2026-12-17T13:50:11.826091013Z E1217 13:50:11.825233       1 gather.go:140] gatherer "clusterconfig" function "multiclusterhubs" failed with the error: multiclusterhubs.operator.open-cluster-management.io is forbidden: User "system:serviceaccount:openshift-insights:gather" cannot list resource "multiclusterhubs" in API group "operator.open-cluster-management.io" at the cluster scope
+2026-12-17T13:50:11.826091013Z I1217 13:50:11.825247       1 gather.go:177] gatherer "clusterconfig" function "multiclusterhubs" took 5.069466ms to process 0 records
+2026-12-17T13:50:11.826263966Z I1217 13:50:11.826230       1 tasks_processing.go:71] worker 2 working on operators_pods_and_events task.
+2026-12-17T13:50:11.827143137Z I1217 13:50:11.826903       1 recorder.go:75] Recording config/authentication with fingerprint=9d1509ada1d4c9a6266bb327df04217a89dff7f1687f02d133b11a91f4f9fef6
+2026-12-17T13:50:11.827143137Z I1217 13:50:11.826947       1 gather.go:177] gatherer "clusterconfig" function "authentication" took 5.076676ms to process 1 records
+2026-12-17T13:50:11.827143137Z I1217 13:50:11.827024       1 tasks_processing.go:71] worker 9 working on openshift_machine_api_events task.
+2026-12-17T13:50:11.827439593Z E1217 13:50:11.827418       1 gather.go:140] gatherer "clusterconfig" function "pod_network_connectivity_checks" failed with the error: the server could not find the requested resource (get podnetworkconnectivitychecks.controlplane.operator.openshift.io)
+2026-12-17T13:50:11.827462734Z I1217 13:50:11.827453       1 gather.go:177] gatherer "clusterconfig" function "pod_network_connectivity_checks" took 2.076418ms to process 0 records
+2026-12-17T13:50:11.829230444Z E1217 13:50:11.829185       1 gather_prometheus_tsdb_status.go:49] Unable to tsdb status: Get "https://prometheus-k8s.openshift-monitoring.svc:9091/api/v1/status/tsdb": dial tcp: lookup prometheus-k8s.openshift-monitoring.svc on 172.30.0.10:53: no such host
+2026-12-17T13:50:11.829230444Z I1217 13:50:11.829209       1 tasks_processing.go:71] worker 14 working on service_accounts task.
+2026-12-17T13:50:11.829286105Z E1217 13:50:11.829255       1 gather_most_recent_metrics.go:87] Unable to retrieve most recent metrics: Get "https://prometheus-k8s.openshift-monitoring.svc:9091/federate?match%5B%5D=cluster_installer&match%5B%5D=namespace%3Acontainer_cpu_usage%3Asum&match%5B%5D=namespace%3Acontainer_memory_usage_bytes%3Asum&match%5B%5D=vsphere_node_hw_version_total&match%5B%5D=virt_platform&match%5B%5D=console_helm_installs_total&match%5B%5D=console_helm_upgrades_total&match%5B%5D=console_helm_uninstalls_total&match%5B%5D=openshift_apps_deploymentconfigs_strategy_total&match%5B%5D=etcd_server_slow_apply_total&match%5B%5D=etcd_server_slow_read_indexes_total&match%5B%5D=haproxy_exporter_server_threshold": dial tcp: lookup prometheus-k8s.openshift-monitoring.svc on 172.30.0.10:53: no such host
+2026-12-17T13:50:11.829341107Z E1217 13:50:11.829324       1 gather.go:140] gatherer "clusterconfig" function "tsdb_status" failed with the error: Get "https://prometheus-k8s.openshift-monitoring.svc:9091/api/v1/status/tsdb": dial tcp: lookup prometheus-k8s.openshift-monitoring.svc on 172.30.0.10:53: no such host
+2026-12-17T13:50:11.829376688Z I1217 13:50:11.829363       1 gather.go:177] gatherer "clusterconfig" function "tsdb_status" took 9.593928ms to process 0 records
+2026-12-17T13:50:11.829431589Z E1217 13:50:11.829410       1 gather.go:140] gatherer "clusterconfig" function "metrics" failed with the error: Get "https://prometheus-k8s.openshift-monitoring.svc:9091/federate?match%5B%5D=cluster_installer&match%5B%5D=namespace%3Acontainer_cpu_usage%3Asum&match%5B%5D=namespace%3Acontainer_memory_usage_bytes%3Asum&match%5B%5D=vsphere_node_hw_version_total&match%5B%5D=virt_platform&match%5B%5D=console_helm_installs_total&match%5B%5D=console_helm_upgrades_total&match%5B%5D=console_helm_uninstalls_total&match%5B%5D=openshift_apps_deploymentconfigs_strategy_total&match%5B%5D=etcd_server_slow_apply_total&match%5B%5D=etcd_server_slow_read_indexes_total&match%5B%5D=haproxy_exporter_server_threshold": dial tcp: lookup prometheus-k8s.openshift-monitoring.svc on 172.30.0.10:53: no such host
+2026-12-17T13:50:11.829466179Z I1217 13:50:11.829453       1 gather.go:177] gatherer "clusterconfig" function "metrics" took 14.636924ms to process 0 records
+2026-12-17T13:50:11.830545494Z I1217 13:50:11.829661       1 tasks_processing.go:71] worker 13 working on clusterroles task.
+2026-12-17T13:50:11.844502732Z I1217 13:50:11.844473       1 tasks_processing.go:71] worker 9 working on dvo_metrics task.
+2026-12-17T13:50:11.845380692Z I1217 13:50:11.845356       1 recorder.go:75] Recording events/openshift-machine-api with fingerprint=b22ace3d9dd266dbb92109e37ba371a8a7ed78c59d07745484b784b7dddcf842
+2026-12-17T13:50:11.845440364Z I1217 13:50:11.845425       1 gather.go:177] gatherer "clusterconfig" function "openshift_machine_api_events" took 17.436087ms to process 1 records
+2026-12-17T13:50:11.845661999Z I1217 13:50:11.845602       1 recorder.go:75] Recording cluster-scoped-resources/rbac.authorization.k8s.io/clusterroles/admin with fingerprint=2e70c9420edc647b8919a16031c0bbf18b3a8a64e68889d1be23f6ad5ac6f144
+2026-12-17T13:50:11.845787502Z I1217 13:50:11.845773       1 recorder.go:75] Recording cluster-scoped-resources/rbac.authorization.k8s.io/clusterroles/edit with fingerprint=64c2e1fa3110f9aa47ec4bdfc532967470a4f0272434de4869a107c90e4d9ec1
+2026-12-17T13:50:11.845822012Z I1217 13:50:11.845811       1 gather.go:177] gatherer "clusterconfig" function "clusterroles" took 15.605286ms to process 2 records
+2026-12-17T13:50:11.845850953Z I1217 13:50:11.845840       1 gather.go:177] gatherer "clusterconfig" function "certificate_signing_requests" took 21.371257ms to process 0 records
+2026-12-17T13:50:11.845887144Z I1217 13:50:11.845870       1 tasks_processing.go:71] worker 4 working on openstack_controlplanes task.
+2026-12-17T13:50:11.846248242Z I1217 13:50:11.846231       1 tasks_processing.go:71] worker 13 working on proxies task.
+2026-12-17T13:50:11.848115315Z I1217 13:50:11.848096       1 tasks_processing.go:71] worker 4 working on revisioned_objects task.
+2026-12-17T13:50:11.849369573Z I1217 13:50:11.848467       1 gather.go:177] gatherer "clusterconfig" function "openstack_controlplanes" took 2.18571ms to process 0 records
+2026-12-17T13:50:11.851677416Z W1217 13:50:11.851655       1 gather_dvo_metrics.go:92] No DVO metrics gathered
+2026-12-17T13:50:11.851727377Z I1217 13:50:11.851714       1 tasks_processing.go:74] worker 9 stopped.
+2026-12-17T13:50:11.851765808Z I1217 13:50:11.851752       1 gather.go:177] gatherer "clusterconfig" function "dvo_metrics" took 7.171094ms to process 0 records
+2026-12-17T13:50:11.851998483Z I1217 13:50:11.851981       1 tasks_processing.go:74] worker 13 stopped.
+2026-12-17T13:50:11.852146627Z I1217 13:50:11.852125       1 recorder.go:75] Recording config/proxy with fingerprint=1e1aae2f60094d9bfb328f0de222941ce9220001866b8d4ff9939ee4303b420f
+2026-12-17T13:50:11.852207458Z I1217 13:50:11.852179       1 gather.go:177] gatherer "clusterconfig" function "proxies" took 5.69752ms to process 1 records
+2026-12-17T13:50:11.856905685Z I1217 13:50:11.856884       1 tasks_processing.go:74] worker 3 stopped.
+2026-12-17T13:50:11.856954276Z I1217 13:50:11.856942       1 gather.go:177] gatherer "clusterconfig" function "number_of_pods_and_netnamespaces_with_sdn_annotations" took 77.626551ms to process 0 records
+2026-12-17T13:50:11.862749238Z I1217 13:50:11.862727       1 tasks_processing.go:74] worker 15 stopped.
+2026-12-17T13:50:11.862825690Z E1217 13:50:11.862784       1 gather.go:140] gatherer "clusterconfig" function "config_maps" failed with the error: configmaps "gateway-mode-config" not found
+2026-12-17T13:50:11.862825690Z E1217 13:50:11.862810       1 gather.go:140] gatherer "clusterconfig" function "config_maps" failed with the error: configmaps "insights-config" not found
+2026-12-17T13:50:11.862844480Z I1217 13:50:11.862831       1 recorder.go:75] Recording config/configmaps/openshift-config/admin-kubeconfig-client-ca/ca-bundle.crt with fingerprint=34cdf5d36d45a9e3ee7c2be31546e3d937ae4ebf144ac07b0210c06a1610a94d
+2026-12-17T13:50:11.862857021Z I1217 13:50:11.862842       1 recorder.go:75] Recording config/configmaps/openshift-config/cloud-provider-config/config with fingerprint=f17dd53242a628572c2a1e67982356f22f7a961e454b91bdae73f74b121fdf81
+2026-12-17T13:50:11.862871211Z I1217 13:50:11.862857       1 recorder.go:75] Recording config/configmaps/openshift-config/etcd-ca-bundle/ca-bundle.crt with fingerprint=34cdf5d36d45a9e3ee7c2be31546e3d937ae4ebf144ac07b0210c06a1610a94d
+2026-12-17T13:50:11.862888181Z W1217 13:50:11.862877       1 gather.go:155] issue recording gatherer "clusterconfig" function "config_maps" result "config/configmaps/openshift-config/etcd-ca-bundle/ca-bundle.crt" because of the warning: warning: the record with the same fingerprint "34cdf5d36d45a9e3ee7c2be31546e3d937ae4ebf144ac07b0210c06a1610a94d" was already recorded at path "config/configmaps/openshift-config/admin-kubeconfig-client-ca/ca-bundle.crt", recording another one with a different path "config/configmaps/openshift-config/etcd-ca-bundle/ca-bundle.crt"
+2026-12-17T13:50:11.862902022Z I1217 13:50:11.862895       1 recorder.go:75] Recording config/configmaps/openshift-config/etcd-serving-ca/ca-bundle.crt with fingerprint=34cdf5d36d45a9e3ee7c2be31546e3d937ae4ebf144ac07b0210c06a1610a94d
+2026-12-17T13:50:11.862913382Z W1217 13:50:11.862904       1 gather.go:155] issue recording gatherer "clusterconfig" function "config_maps" result "config/configmaps/openshift-config/etcd-serving-ca/ca-bundle.crt" because of the warning: warning: the record with the same fingerprint "34cdf5d36d45a9e3ee7c2be31546e3d937ae4ebf144ac07b0210c06a1610a94d" was already recorded at path "config/configmaps/openshift-config/etcd-ca-bundle/ca-bundle.crt", recording another one with a different path "config/configmaps/openshift-config/etcd-serving-ca/ca-bundle.crt"
+2026-12-17T13:50:11.862979404Z I1217 13:50:11.862945       1 recorder.go:75] Recording config/configmaps/openshift-config/initial-kube-apiserver-server-ca/ca-bundle.crt with fingerprint=b115cabb75d3a5abd871b8626a1e9e91f4b87698e6f540c0d58abddc29c34240
+2026-12-17T13:50:11.862979404Z I1217 13:50:11.862965       1 recorder.go:75] Recording config/configmaps/openshift-config/installer-images/images.json with fingerprint=ce5f7f701cad67493f3a545148daa6929f79451a2fb159c27772c87aba830349
+2026-12-17T13:50:11.863050255Z I1217 13:50:11.863013       1 recorder.go:75] Recording config/configmaps/openshift-config/kube-root-ca.crt/ca.crt with fingerprint=8f83ef1ecfe5c8bf1cdc6211109047b8218a3e3824396ed4c00cdb684c75b209
+2026-12-17T13:50:11.863130107Z I1217 13:50:11.863101       1 recorder.go:75] Recording config/configmaps/openshift-config/openshift-install/invoker with fingerprint=7fd0dd9f591ec4d5101d7b8e103c1411b235362491cc76882439c90f99e6bda4
+2026-12-17T13:50:11.863130107Z I1217 13:50:11.863115       1 recorder.go:75] Recording config/configmaps/openshift-config/openshift-install/version with fingerprint=6730fb04788465560799956efd3750cdcb28f422f099ebf49d24ef2da629dc0d
+2026-12-17T13:50:11.863130107Z I1217 13:50:11.863121       1 recorder.go:75] Recording config/configmaps/openshift-config/openshift-install-manifests/invoker with fingerprint=7fd0dd9f591ec4d5101d7b8e103c1411b235362491cc76882439c90f99e6bda4
+2026-12-17T13:50:11.863152107Z W1217 13:50:11.863131       1 gather.go:155] issue recording gatherer "clusterconfig" function "config_maps" result "config/configmaps/openshift-config/openshift-install-manifests/invoker" because of the warning: warning: the record with the same fingerprint "7fd0dd9f591ec4d5101d7b8e103c1411b235362491cc76882439c90f99e6bda4" was already recorded at path "config/configmaps/openshift-config/openshift-install/invoker", recording another one with a different path "config/configmaps/openshift-config/openshift-install-manifests/invoker"
+2026-12-17T13:50:11.863152107Z I1217 13:50:11.863144       1 recorder.go:75] Recording config/configmaps/openshift-config/openshift-install-manifests/version with fingerprint=6730fb04788465560799956efd3750cdcb28f422f099ebf49d24ef2da629dc0d
+2026-12-17T13:50:11.863163478Z W1217 13:50:11.863153       1 gather.go:155] issue recording gatherer "clusterconfig" function "config_maps" result "config/configmaps/openshift-config/openshift-install-manifests/version" because of the warning: warning: the record with the same fingerprint "6730fb04788465560799956efd3750cdcb28f422f099ebf49d24ef2da629dc0d" was already recorded at path "config/configmaps/openshift-config/openshift-install/version", recording another one with a different path "config/configmaps/openshift-config/openshift-install-manifests/version"
+2026-12-17T13:50:11.863174558Z I1217 13:50:11.863168       1 recorder.go:75] Recording config/configmaps/openshift-config/openshift-service-ca.crt/service-ca.crt with fingerprint=34cdf5d36d45a9e3ee7c2be31546e3d937ae4ebf144ac07b0210c06a1610a94d
+2026-12-17T13:50:11.863185358Z W1217 13:50:11.863178       1 gather.go:155] issue recording gatherer "clusterconfig" function "config_maps" result "config/configmaps/openshift-config/openshift-service-ca.crt/service-ca.crt" because of the warning: warning: the record with the same fingerprint "34cdf5d36d45a9e3ee7c2be31546e3d937ae4ebf144ac07b0210c06a1610a94d" was already recorded at path "config/configmaps/openshift-config/etcd-serving-ca/ca-bundle.crt", recording another one with a different path "config/configmaps/openshift-config/openshift-service-ca.crt/service-ca.crt"
+2026-12-17T13:50:11.863196809Z I1217 13:50:11.863189       1 recorder.go:75] Recording config/configmaps/openshift-monitoring/cluster-monitoring-config/config with fingerprint=f89772d2476abc20ca7319402a8272a3735e9b825ca8a97510cf6be9fee16090
+2026-12-17T13:50:11.863212169Z I1217 13:50:11.863200       1 recorder.go:75] Recording config/configmaps/kube-system/cluster-config-v1/install-config with fingerprint=e3c54c099859d25389a5211e9739716429b0c2e2dd30636ce6ce001145f85b6b
+2026-12-17T13:50:11.863212169Z I1217 13:50:11.863207       1 gather.go:177] gatherer "clusterconfig" function "config_maps" took 39.514241ms to process 14 records
+2026-12-17T13:50:11.870140407Z I1217 13:50:11.870039       1 tasks_processing.go:74] worker 4 stopped.
+2026-12-17T13:50:11.870140407Z I1217 13:50:11.870120       1 recorder.go:75] Recording config/versioned_object_revision_counts with fingerprint=da1cdd526be9acb20e15e23341d7569fd8848f40fcab960a433d75fd0811be91
+2026-12-17T13:50:11.870140407Z I1217 13:50:11.870132       1 gather.go:177] gatherer "clusterconfig" function "revisioned_objects" took 21.854908ms to process 1 records
+2026-12-17T13:50:11.886110231Z I1217 13:50:11.884830       1 tasks_processing.go:74] worker 7 stopped.
+2026-12-17T13:50:11.886110231Z I1217 13:50:11.885120       1 recorder.go:75] Recording config/version with fingerprint=eb3af129375a2f55f12739b3915606551809e104c0c1f32d73b52f5073f28970
+2026-12-17T13:50:11.886110231Z I1217 13:50:11.885133       1 recorder.go:75] Recording config/id with fingerprint=c159f04c64e5d333fb96180da35c04ab8b7b8f03c1b6b4201e4179a7e910106f
+2026-12-17T13:50:11.886110231Z I1217 13:50:11.885531       1 recorder.go:75] Recording config/pod/openshift-cluster-version/cluster-version-operator-7fc87dd465-ddtmj with fingerprint=d20e2099ec9c11272d65b1319eeecf12fb0a3acadf29ed668175444f9569fa78
+2026-12-17T13:50:11.886110231Z I1217 13:50:11.885544       1 gather.go:177] gatherer "clusterconfig" function "version" took 96.47745ms to process 3 records
+2026-12-17T13:50:11.908891801Z I1217 13:50:11.908857       1 tasks_processing.go:74] worker 11 stopped.
+2026-12-17T13:50:11.909685919Z I1217 13:50:11.909664       1 recorder.go:75] Recording aggregated/ingress_controllers_certs with fingerprint=da96751a3c84f78e4ad6025a3cf7edb3fe15e197393e267013b333a58a0bab8a
+2026-12-17T13:50:11.909730690Z I1217 13:50:11.909712       1 gather.go:177] gatherer "clusterconfig" function "ingress_certificates" took 133.817462ms to process 1 records
+2026-12-17T13:50:11.959102266Z I1217 13:50:11.958987       1 tasks_processing.go:74] worker 1 stopped.
+2026-12-17T13:50:11.959209308Z I1217 13:50:11.959189       1 recorder.go:75] Recording config/pod/openshift-authentication-operator/authentication-operator-5b4c467c95-tjmlc with fingerprint=ab1a48a0b8c65bc9cda2eceafb956407a36d52606a37dbeda9834fd669eefb5a
+2026-12-17T13:50:11.959338991Z I1217 13:50:11.959320       1 recorder.go:75] Recording config/pod/openshift-cloud-controller-manager-operator/cluster-cloud-controller-manager-operator-58c9b477c6-68x9j with fingerprint=c7f5a6981b521bc9ac26da8f0f90b48a3960300231dae593a63fd20bb6df0a21
+2026-12-17T13:50:11.960158990Z I1217 13:50:11.959421       1 recorder.go:75] Recording config/pod/openshift-cluster-olm-operator/cluster-olm-operator-668bdb57c-7vhrb with fingerprint=c0b31e15f34a7a8da1bddaedf98766e5fe854e84f53429c25bc211c64df87c53
+2026-12-17T13:50:11.960158990Z I1217 13:50:11.959505       1 recorder.go:75] Recording config/pod/openshift-console-operator/console-operator-5df6c7959d-2s9jt with fingerprint=eafe1b0c683a832e2cd2422006897c796729b385d78b4bb723856d318d7f2d6c
+2026-12-17T13:50:11.960158990Z I1217 13:50:11.959577       1 recorder.go:75] Recording config/pod/openshift-controller-manager-operator/openshift-controller-manager-operator-d678ccf5-wn8xs with fingerprint=06dbc90d9d495f544c22bbbb912a292cd129e06638c47dbed22a0c97f22e36eb
+2026-12-17T13:50:11.960158990Z I1217 13:50:11.959663       1 recorder.go:75] Recording config/pod/openshift-ingress-operator/ingress-operator-6fb4977c69-ggb25 with fingerprint=138f05b8e739be516f2aed6d62ebd7153c6a1f820c0ce8d091170079fb20291a
+2026-12-17T13:50:11.960158990Z I1217 13:50:11.959758       1 recorder.go:75] Recording config/pod/openshift-network-node-identity/network-node-identity-2tzh5 with fingerprint=e88bc71e1fec461054950fb927c6db97c37f97cc57f0fef0fa4ed7a9a5a8a3fe
+2026-12-17T13:50:11.960158990Z I1217 13:50:11.959976       1 recorder.go:75] Recording config/pod/openshift-ovn-kubernetes/ovnkube-node-9v6wv with fingerprint=5b2598cf0ce71870c9e7c31bd657a8d2b153c9cfe9038a11d3b16ed95c7faf11
+2026-12-17T13:50:11.960158990Z I1217 13:50:11.960117       1 recorder.go:75] Recording config/running_containers with fingerprint=a683af087dad0c4c5a9e3abcad01b61bbc2a66ba88d7322b5257fcc689d4071e
+2026-12-17T13:50:11.960158990Z I1217 13:50:11.960132       1 gather.go:177] gatherer "clusterconfig" function "container_images" took 144.790212ms to process 9 records
+2026-12-17T13:50:11.965615684Z I1217 13:50:11.965597       1 tasks_processing.go:74] worker 8 stopped.
+2026-12-17T13:50:11.965901751Z I1217 13:50:11.965882       1 recorder.go:75] Recording config/machineconfigs/rendered-master-215d3333c1d64d37524f19a232cedbf5 with fingerprint=0cd13428707541ba585324f741da9a6ca254e54b4f10c6019831109e4f74930c
+2026-12-17T13:50:11.966180147Z I1217 13:50:11.966157       1 recorder.go:75] Recording config/machineconfigs/rendered-worker-40811068f026fd829762e9ca1155eee9 with fingerprint=9b92f871836fd081bcd828546e1963b35feb0a810b07acbdf54c2121ff4e1df3
+2026-12-17T13:50:11.966201908Z I1217 13:50:11.966181       1 recorder.go:75] Recording aggregated/unused_machine_configs_count with fingerprint=bebc9c52ac115df8b88245b66f574caea0512d38e3461accaa6d13f3f59ff6b0
+2026-12-17T13:50:11.966201908Z I1217 13:50:11.966191       1 gather.go:177] gatherer "clusterconfig" function "machine_configs" took 177.063517ms to process 3 records
+2026-12-17T13:50:12.067377585Z I1217 13:50:12.067338       1 gather_cluster_operators.go:184] Unable to get dnsrecords.ingress.operator.openshift.io resource due to: dnsrecords.ingress.operator.openshift.io "default" not found
+2026-12-17T13:50:12.152317272Z I1217 13:50:12.152287       1 tasks_processing.go:74] worker 10 stopped.
+2026-12-17T13:50:12.152366763Z I1217 13:50:12.152315       1 recorder.go:75] Recording config/node/logs/ip-10-0-3-90.us-west-1.compute.internal.log with fingerprint=45a2998b9017dac4f513e2f7800c90c62517e9d4bd043419306c8206bdcb7507
+2026-12-17T13:50:12.153133130Z I1217 13:50:12.153112       1 recorder.go:75] Recording config/node/logs/ip-10-0-44-181.us-west-1.compute.internal.log with fingerprint=df2e451df69568d059794cbf1563dcad7cbf4ea773d2c3866c878578795cd7f8
+2026-12-17T13:50:12.153158041Z I1217 13:50:12.153138       1 recorder.go:75] Recording config/node/logs/ip-10-0-96-3.us-west-1.compute.internal.log with fingerprint=a64df4ad72f0a8c55bf8a4d3325d516f9d331f2e07c7322c5fb13620f5cfd519
+2026-12-17T13:50:12.153158041Z I1217 13:50:12.153144       1 gather.go:177] gatherer "clusterconfig" function "node_logs" took 349.166552ms to process 3 records
+2026-12-17T13:50:12.265537093Z I1217 13:50:12.265495       1 gather_cluster_operators.go:184] Unable to get dnsrecords.ingress.operator.openshift.io resource due to: dnsrecords.ingress.operator.openshift.io "default" not found
+2026-12-17T13:50:12.671653084Z I1217 13:50:12.671612       1 gather_cluster_operators.go:184] Unable to get podnetworkconnectivitychecks.controlplane.operator.openshift.io resource due to: name is required
+2026-12-17T13:50:12.854872282Z I1217 13:50:12.854827       1 tasks_processing.go:74] worker 5 stopped.
+2026-12-17T13:50:12.854872282Z I1217 13:50:12.854852       1 recorder.go:75] Recording config/silenced_alerts.json with fingerprint=37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+2026-12-17T13:50:12.854906653Z I1217 13:50:12.854867       1 gather.go:177] gatherer "clusterconfig" function "silenced_alerts" took 1.040919977s to process 1 records
+2026-12-17T13:50:12.854927954Z I1217 13:50:12.854904       1 recorder.go:75] Recording config/alerts with fingerprint=4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-12-17T13:50:12.854927954Z W1217 13:50:12.854915       1 gather.go:155] issue recording gatherer "clusterconfig" function "active_alerts" result "config/alerts.json" because of the warning: warning: the record with the same fingerprint "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945" was already recorded at path "config/namespaces_with_overlapping_uids.json", recording another one with a different path "config/alerts.json"
+2026-12-17T13:50:12.854944504Z I1217 13:50:12.854924       1 gather.go:177] gatherer "clusterconfig" function "active_alerts" took 1.033056727s to process 1 records
+2026-12-17T13:50:12.854944504Z I1217 13:50:12.854933       1 tasks_processing.go:74] worker 12 stopped.
+2026-12-17T13:50:13.068209167Z I1217 13:50:13.067919       1 gather_cluster_operators.go:184] Unable to get podnetworkconnectivitychecks.controlplane.operator.openshift.io resource due to: name is required
+2026-12-17T13:50:13.266180773Z I1217 13:50:13.266134       1 gather_cluster_operators.go:184] Unable to get machineconfigurations.operator.openshift.io resource due to: name is required
+2026-12-17T13:50:13.854339655Z I1217 13:50:13.854282       1 gather_cluster_operator_pods_and_events.go:121] Found 37 pods with 79 containers
+2026-12-17T13:50:13.854339655Z I1217 13:50:13.854305       1 gather_cluster_operator_pods_and_events.go:235] Maximum buffer size: 318554 bytes
+2026-12-17T13:50:13.854339655Z I1217 13:50:13.854333       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for oauth-openshift container oauth-openshift-575d599748-6ng4g pod in namespace openshift-authentication (previous: false).
+2026-12-17T13:50:14.060965378Z I1217 13:50:14.060912       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for oauth-openshift container oauth-openshift-575d599748-7xt7k pod in namespace openshift-authentication (previous: false).
+2026-12-17T13:50:14.268653063Z I1217 13:50:14.268610       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for oauth-openshift container oauth-openshift-575d599748-8qjbg pod in namespace openshift-authentication (previous: false).
+2026-12-17T13:50:14.461482111Z I1217 13:50:14.461443       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for authentication-operator container authentication-operator-5b4c467c95-tjmlc pod in namespace openshift-authentication-operator (previous: true).
+2026-12-17T13:50:14.467267233Z I1217 13:50:14.467239       1 gather_cluster_operators.go:184] Unable to get podnetworkconnectivitychecks.controlplane.operator.openshift.io resource due to: name is required
+2026-12-17T13:50:14.660595142Z I1217 13:50:14.660559       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for authentication-operator container authentication-operator-5b4c467c95-tjmlc pod in namespace openshift-authentication-operator (previous: false).
+2026-12-17T13:50:14.858948055Z I1217 13:50:14.858896       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for router container router-default-74747b6fc7-czlpp pod in namespace openshift-ingress (previous: false).
+2026-12-17T13:50:15.066230882Z I1217 13:50:15.066167       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for router container router-default-74747b6fc7-nl7nb pod in namespace openshift-ingress (previous: true).
+2026-12-17T13:50:15.264458643Z I1217 13:50:15.264424       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for router container router-default-74747b6fc7-nl7nb pod in namespace openshift-ingress (previous: false).
+2026-12-17T13:50:15.459027169Z I1217 13:50:15.458988       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for fix-audit-permissions container apiserver-67b77dd47-6ct6b pod in namespace openshift-oauth-apiserver (previous: false).
+2026-12-17T13:50:15.467988733Z I1217 13:50:15.467946       1 tasks_processing.go:74] worker 0 stopped.
+2026-12-17T13:50:15.468056845Z I1217 13:50:15.468021       1 recorder.go:75] Recording config/clusteroperator/authentication with fingerprint=cd511f8d89fcd06f94bb9db0b7ac166db12f263ea25bdd0b844c7529b9f34da6
+2026-12-17T13:50:15.468143257Z I1217 13:50:15.468117       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/authentication/cluster with fingerprint=e3aa117714d390aab7bcc8359a477785e4a36d800e4fc05ef3a94ad1f95256e8
+2026-12-17T13:50:15.468165708Z I1217 13:50:15.468157       1 recorder.go:75] Recording config/clusteroperator/baremetal with fingerprint=a592195c8fa46840c8ee0133a60c74239fb47419d5b04ecc9c65dac141658a50
+2026-12-17T13:50:15.468203328Z I1217 13:50:15.468187       1 recorder.go:75] Recording config/clusteroperator/cloud-controller-manager with fingerprint=cad1f56d4cafc1dc685006ffed794d6236828db51f339f92a940f583f26a2b1d
+2026-12-17T13:50:15.468265490Z I1217 13:50:15.468244       1 recorder.go:75] Recording config/clusteroperator/cloud-credential with fingerprint=84846fc957c415f98859f058f40fced9da543623d5239010ab340edf9d833927
+2026-12-17T13:50:15.468265490Z I1217 13:50:15.468260       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/cloudcredential/cluster with fingerprint=46c3957079df4e4653a808e6f850abac72c8b1276aa6de05929cc8264f4a1d93
+2026-12-17T13:50:15.468303180Z I1217 13:50:15.468283       1 recorder.go:75] Recording config/clusteroperator/cluster-autoscaler with fingerprint=3f40f5d4af4387c33f1af17576b90cda9dd50e441380a94b97f84f8f7cab69ac
+2026-12-17T13:50:15.468318731Z I1217 13:50:15.468312       1 recorder.go:75] Recording config/clusteroperator/config-operator with fingerprint=cccb5ae9b5b7c0cddbd661ab87166377ac11b7e5b41a5edf07f97b8774a97b61
+2026-12-17T13:50:15.468375452Z I1217 13:50:15.468344       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/config/cluster with fingerprint=7196eb59efe1f5998354aed5372544e9c59c3c8135aea7e3914ebf8f3330364b
+2026-12-17T13:50:15.468391122Z I1217 13:50:15.468381       1 recorder.go:75] Recording config/clusteroperator/console with fingerprint=d29011080d1a0579868ed36c589ec82fa926a503ba58c2b378476aeb24eabe69
+2026-12-17T13:50:15.468439504Z I1217 13:50:15.468416       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/console/cluster with fingerprint=37ceebe7978c3fa4b18f0688a17ca2aa70a363a54de207c9f23d16306709ab2d
+2026-12-17T13:50:15.468456994Z I1217 13:50:15.468440       1 recorder.go:75] Recording config/clusteroperator/control-plane-machine-set with fingerprint=1357e6a6feccf2c6fb46e2b754f31b52ebc19af4a6b81cc217db3fb64071fb4e
+2026-12-17T13:50:15.468513845Z I1217 13:50:15.468473       1 recorder.go:75] Recording config/clusteroperator/csi-snapshot-controller with fingerprint=be8cf61aaa56b604fcd20d0489cafa9233c773f2b12bef520ce8372b803f4fb7
+2026-12-17T13:50:15.468513845Z I1217 13:50:15.468484       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/csisnapshotcontroller/cluster with fingerprint=5adc514f4b63e2f1ecc68bf6f9c0af70c5eea04522a49524e102721b1c41f80e
+2026-12-17T13:50:15.468530236Z I1217 13:50:15.468522       1 recorder.go:75] Recording config/clusteroperator/dns with fingerprint=00af0362992ae5258c05e76e186cd72f48f0230b32027fb0d5f40bfee550eca7
+2026-12-17T13:50:15.468560957Z I1217 13:50:15.468539       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/dns/default with fingerprint=9e7b4ce029030d3d8c3b49af92c556acdcc415000b40d3f969dbdc42c432b47f
+2026-12-17T13:50:15.468582377Z I1217 13:50:15.468564       1 recorder.go:75] Recording config/clusteroperator/etcd with fingerprint=0e6a208f8be8b134cf286aa3da47c71a179292e96ff1189130a8fb843272d183
+2026-12-17T13:50:15.468599757Z I1217 13:50:15.468583       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/etcd/cluster with fingerprint=3900a703e0cf68e933242a95e660c99cd8f940f2f6a65013d2a338ae14136de9
+2026-12-17T13:50:15.468627868Z I1217 13:50:15.468605       1 recorder.go:75] Recording config/clusteroperator/image-registry with fingerprint=994b06a758f140652fc9fbd4eff7feb4ba5796457e4088c309440ffd4f0d5ed3
+2026-12-17T13:50:15.468642518Z I1217 13:50:15.468632       1 recorder.go:75] Recording config/clusteroperator/ingress with fingerprint=c35fdc5e902e9636207792785f4448848439bd2ec01e78c9c5da5e00af43843e
+2026-12-17T13:50:15.468656319Z I1217 13:50:15.468649       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/ingresscontroller/openshift-ingress-operator/default with fingerprint=3b28d1bd8572ec3ef4c2eff633971ca5364807dba494e89da735762f12f259c9
+2026-12-17T13:50:15.468704290Z I1217 13:50:15.468680       1 recorder.go:75] Recording config/clusteroperator/insights with fingerprint=c0e96d3642b9882e51e66a0a5986108603e1b0263a24946e9fa0504c33b3b08e
+2026-12-17T13:50:15.468704290Z I1217 13:50:15.468694       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/insightsoperator/cluster with fingerprint=e5ff11d57817f84a678f6fa9565af55bd1120227c16a21933637ab62675a6d70
+2026-12-17T13:50:15.468755791Z I1217 13:50:15.468733       1 recorder.go:75] Recording config/clusteroperator/kube-apiserver with fingerprint=a045222bd9761a71a4309f54b6b69fa29519def25b3e97ee057e47123f5af0e5
+2026-12-17T13:50:15.468835063Z I1217 13:50:15.468802       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/kubeapiserver/cluster with fingerprint=72070b15ae44ef1a0f8d26813fd26c384c7020b9761364697bac614fda29392e
+2026-12-17T13:50:15.468853573Z I1217 13:50:15.468834       1 recorder.go:75] Recording config/clusteroperator/kube-controller-manager with fingerprint=b9c154e6ef7e8f56bd5f33260819864dfc6a2c2dcf9d47b57ab48aefecb60312
+2026-12-17T13:50:15.468914545Z I1217 13:50:15.468891       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/kubecontrollermanager/cluster with fingerprint=592849b0fddd425764c1c8ea45a2e91baad0e33ae52b2601be05b6635253adca
+2026-12-17T13:50:15.468931425Z I1217 13:50:15.468921       1 recorder.go:75] Recording config/clusteroperator/kube-scheduler with fingerprint=2920e723702a5191357c3a3ffa1d4345e51849b179cb4981029899e29949f297
+2026-12-17T13:50:15.468945345Z I1217 13:50:15.468939       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/kubescheduler/cluster with fingerprint=9e133e9e1ce32536087dad8e9d28da71adc2615fbab8f4b40815fbfed76b2e85
+2026-12-17T13:50:15.468968866Z I1217 13:50:15.468959       1 recorder.go:75] Recording config/clusteroperator/kube-storage-version-migrator with fingerprint=7b21737ff175f0d876bb8a7a92607c520b56ebcc6174a59ec0ebfad15d1d5ab1
+2026-12-17T13:50:15.468980706Z I1217 13:50:15.468969       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/kubestorageversionmigrator/cluster with fingerprint=9351181aa7e6ada41ef581ab31e13516c6b934cc95710154bafb2eb222cb58db
+2026-12-17T13:50:15.468997506Z I1217 13:50:15.468990       1 recorder.go:75] Recording config/clusteroperator/machine-api with fingerprint=485f73dd3dccdd58751c311746452c21c9bd6a14bce584218c437695f9270331
+2026-12-17T13:50:15.469031997Z I1217 13:50:15.469007       1 recorder.go:75] Recording config/clusteroperator/machine-approver with fingerprint=74dc48b5a02309cacdf31aa0c97f0725dae73bc77b29f8d414b14af29dfc4333
+2026-12-17T13:50:15.469047357Z I1217 13:50:15.469038       1 recorder.go:75] Recording config/clusteroperator/machine-config with fingerprint=ccd3ed2a699d23a26abf15e5279a237f31f953b8d1b44ae4b4eacf2fc9b64af7
+2026-12-17T13:50:15.469092958Z I1217 13:50:15.469076       1 recorder.go:75] Recording config/clusteroperator/marketplace with fingerprint=f894b03da487c3ff5b978a174eeb44de76d45e5117ea88781f25bc2c57f7d75a
+2026-12-17T13:50:15.469112859Z I1217 13:50:15.469103       1 recorder.go:75] Recording config/clusteroperator/monitoring with fingerprint=d1429ee01a3ccaf677329801d0dfdd4a6b3e86bb944d97836d46589ec2c9fe58
+2026-12-17T13:50:15.469211671Z I1217 13:50:15.469188       1 recorder.go:75] Recording config/clusteroperator/network with fingerprint=2036fe7288ed652e58a9fedceb6a51e31c4761b06a89173e47389d61190e32bd
+2026-12-17T13:50:15.469211671Z I1217 13:50:15.469202       1 recorder.go:75] Recording config/clusteroperator/network.operator.openshift.io/operatorpki/openshift-ovn-kubernetes/ovn with fingerprint=626a89d20e0deaed5b6dfb533acfe65f4bb1618bd200a703b62e60c5d16d94ab
+2026-12-17T13:50:15.469230452Z I1217 13:50:15.469211       1 recorder.go:75] Recording config/clusteroperator/network.operator.openshift.io/operatorpki/openshift-ovn-kubernetes/signer with fingerprint=90410b16914712b85b3c4578716ad8c0ae072e688f4cd1e022bf76f20da3506d
+2026-12-17T13:50:15.469230452Z I1217 13:50:15.469221       1 recorder.go:75] Recording config/clusteroperator/network.operator.openshift.io/operatorpki/openshift-network-node-identity/network-node-identity with fingerprint=08919431e128863d45311f3253197a111485f56ed626a4470fd827a4da95f6d8
+2026-12-17T13:50:15.469270293Z I1217 13:50:15.469245       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/network/cluster with fingerprint=a93d15eaecb455a0e40ecb2826eeecc1533899204ddd3c3921d15ab70af7ae75
+2026-12-17T13:50:15.469305143Z I1217 13:50:15.469273       1 recorder.go:75] Recording config/clusteroperator/node-tuning with fingerprint=d9e44ed0aba7dedc5565c7b0e9e2adb8cc1f4479097aea18009e9936659017cc
+2026-12-17T13:50:15.469321474Z I1217 13:50:15.469315       1 recorder.go:75] Recording config/clusteroperator/olm with fingerprint=4a83d2442a65c0288a9f96666eea8b70445e255c20d90ce53ffee20662dab0c8
+2026-12-17T13:50:15.469333484Z I1217 13:50:15.469327       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/olm/cluster with fingerprint=dd00637ec22f3bd4663844edc46ae03144fefdd18a2c9e8c231bd1c5a057667c
+2026-12-17T13:50:15.469351415Z I1217 13:50:15.469344       1 recorder.go:75] Recording config/clusteroperator/openshift-apiserver with fingerprint=886d90790adc468264d0144e0ab0069b7a5e11d72a8924ec8979c45be073e1af
+2026-12-17T13:50:15.469406626Z I1217 13:50:15.469371       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/openshiftapiserver/cluster with fingerprint=28c70fcc836082cec9982cf94f9a2db8ddb2bdf2f4181ab393f3499fb16d0ead
+2026-12-17T13:50:15.469406626Z I1217 13:50:15.469399       1 recorder.go:75] Recording config/clusteroperator/openshift-controller-manager with fingerprint=ff1a427b8012d387ec8a8ab9bb762d4f6a78a8b51ffd849016e3d2fed75f2163
+2026-12-17T13:50:15.469441526Z I1217 13:50:15.469426       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/openshiftcontrollermanager/cluster with fingerprint=7f2b141a3b5bee05c70b554e685665e2952c4aa5af52a74d250ef2eaf23ff7a9
+2026-12-17T13:50:15.469455047Z I1217 13:50:15.469447       1 recorder.go:75] Recording config/clusteroperator/openshift-samples with fingerprint=aedf4ac56c38b45ca035de4dfa6f8961c536f7317514df3ab7953c86b7508a10
+2026-12-17T13:50:15.469466427Z I1217 13:50:15.469457       1 recorder.go:75] Recording config/clusteroperator/samples.operator.openshift.io/config/cluster with fingerprint=439a4284281b8dcef0621bb14ba23e2175a28a50613f86b33a171c49689474fd
+2026-12-17T13:50:15.469501648Z I1217 13:50:15.469476       1 recorder.go:75] Recording config/clusteroperator/operator-lifecycle-manager with fingerprint=c9a58f0b5307817f857452f6e8a373ec8d846a5bff6b3c91cab2dfdd9ae04945
+2026-12-17T13:50:15.469522898Z I1217 13:50:15.469499       1 recorder.go:75] Recording config/clusteroperator/operator-lifecycle-manager-catalog with fingerprint=54bab1be3f819eeabc605f85be895c3e5da05f7b597dd8ba432546c2fe2ea70c
+2026-12-17T13:50:15.469538219Z I1217 13:50:15.469521       1 recorder.go:75] Recording config/clusteroperator/operator-lifecycle-manager-packageserver with fingerprint=ca43aae56c53680d40466a977cc636978bcf789b49b19eb15a8c724d3c74342d
+2026-12-17T13:50:15.469552369Z I1217 13:50:15.469542       1 recorder.go:75] Recording config/clusteroperator/service-ca with fingerprint=4b61b6b6d9f3936501b7a96ee1184d1350290a9442f3205495088f42b2bfe0f2
+2026-12-17T13:50:15.469564029Z I1217 13:50:15.469551       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/serviceca/cluster with fingerprint=812f7edc2cdb30e61e7f2b29454357a40b1a507a4b0c2b7729193b67f0e3b4aa
+2026-12-17T13:50:15.469606680Z I1217 13:50:15.469581       1 recorder.go:75] Recording config/clusteroperator/storage with fingerprint=d90ad2d19e6f8c1d939efc2f78169c0a77c20768cd45dc812f2610d59a55d8d4
+2026-12-17T13:50:15.469623851Z I1217 13:50:15.469604       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/clustercsidriver/ebs.csi.aws.com with fingerprint=510064d6f6bcced87ab5bd2ddaff3d0edd7f93f4a4f7af2641f29fc53ffab21e
+2026-12-17T13:50:15.469623851Z I1217 13:50:15.469613       1 recorder.go:75] Recording config/clusteroperator/operator.openshift.io/storage/cluster with fingerprint=8e480f8c1ce1b39baac42d8ec780c57c2592929ae0c801b61ffad49ba13f33ad
+2026-12-17T13:50:15.469635851Z I1217 13:50:15.469621       1 gather.go:177] gatherer "clusterconfig" function "operators" took 3.643498317s to process 58 records
+2026-12-17T13:50:15.655909939Z I1217 13:50:15.655872       1 gather_cluster_operator_pods_and_events.go:280] Error: "log buffer is empty"
+2026-12-17T13:50:15.655909939Z I1217 13:50:15.655890       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for oauth-apiserver container apiserver-67b77dd47-6ct6b pod in namespace openshift-oauth-apiserver (previous: false).
+2026-12-17T13:50:15.878127186Z I1217 13:50:15.878089       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for fix-audit-permissions container apiserver-67b77dd47-tcq84 pod in namespace openshift-oauth-apiserver (previous: false).
+2026-12-17T13:50:16.055782998Z I1217 13:50:16.055746       1 gather_cluster_operator_pods_and_events.go:280] Error: "log buffer is empty"
+2026-12-17T13:50:16.055816518Z I1217 13:50:16.055788       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for oauth-apiserver container apiserver-67b77dd47-tcq84 pod in namespace openshift-oauth-apiserver (previous: false).
+2026-12-17T13:50:16.259087533Z I1217 13:50:16.259034       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for fix-audit-permissions container apiserver-67b77dd47-tmjr9 pod in namespace openshift-oauth-apiserver (previous: false).
+2026-12-17T13:50:16.458405789Z I1217 13:50:16.458275       1 gather_cluster_operator_pods_and_events.go:280] Error: "log buffer is empty"
+2026-12-17T13:50:16.458405789Z I1217 13:50:16.458296       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for oauth-apiserver container apiserver-67b77dd47-tmjr9 pod in namespace openshift-oauth-apiserver (previous: false).
+2026-12-17T13:50:16.659213368Z I1217 13:50:16.659140       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for init-config-reloader container alertmanager-main-0 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:16.857264014Z I1217 13:50:16.857226       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for alertmanager container alertmanager-main-0 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:17.057596442Z I1217 13:50:17.057560       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for config-reloader container alertmanager-main-0 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:17.257996172Z I1217 13:50:17.257954       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-web container alertmanager-main-0 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:17.486896062Z I1217 13:50:17.486861       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy container alertmanager-main-0 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:17.666129399Z I1217 13:50:17.666095       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-metric container alertmanager-main-0 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:17.874278906Z I1217 13:50:17.874229       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for prom-label-proxy container alertmanager-main-0 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:18.065593909Z I1217 13:50:18.065558       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for init-config-reloader container alertmanager-main-1 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:18.264353031Z I1217 13:50:18.264314       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for alertmanager container alertmanager-main-1 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:18.457385033Z I1217 13:50:18.457347       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for config-reloader container alertmanager-main-1 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:18.665926538Z I1217 13:50:18.665886       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-web container alertmanager-main-1 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:18.863680122Z I1217 13:50:18.863636       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy container alertmanager-main-1 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:19.065014557Z I1217 13:50:19.064974       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-metric container alertmanager-main-1 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:19.270676960Z I1217 13:50:19.270638       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for prom-label-proxy container alertmanager-main-1 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:19.460201594Z I1217 13:50:19.460162       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for cluster-monitoring-operator container cluster-monitoring-operator-68f54fd848-j8r2j pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:19.663940884Z I1217 13:50:19.663903       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-state-metrics container kube-state-metrics-55bb8b68fc-22w4j pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:19.869540505Z I1217 13:50:19.869495       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-main container kube-state-metrics-55bb8b68fc-22w4j pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:20.062807525Z I1217 13:50:20.062762       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-self container kube-state-metrics-55bb8b68fc-22w4j pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:20.258113581Z I1217 13:50:20.258046       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for metrics-server container metrics-server-5ddf96f89b-6jj4g pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:20.457640274Z I1217 13:50:20.457599       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for metrics-server container metrics-server-5ddf96f89b-wtkj5 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:20.656674396Z I1217 13:50:20.656637       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for monitoring-plugin container monitoring-plugin-5b69bbd4b5-rjdgl pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:20.862837130Z I1217 13:50:20.862799       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for monitoring-plugin container monitoring-plugin-5b69bbd4b5-xgp9n pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:21.056298805Z I1217 13:50:21.056253       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for init-textfile container node-exporter-6hrj6 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:21.258266044Z I1217 13:50:21.258223       1 gather_cluster_operator_pods_and_events.go:280] Error: "log buffer is empty"
+2026-12-17T13:50:21.258266044Z I1217 13:50:21.258239       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for node-exporter container node-exporter-6hrj6 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:21.459287741Z I1217 13:50:21.459245       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy container node-exporter-6hrj6 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:21.658228260Z I1217 13:50:21.658185       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for init-textfile container node-exporter-958nn pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:21.859241437Z I1217 13:50:21.859151       1 gather_cluster_operator_pods_and_events.go:280] Error: "log buffer is empty"
+2026-12-17T13:50:21.859241437Z I1217 13:50:21.859182       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for node-exporter container node-exporter-958nn pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:22.057093672Z I1217 13:50:22.057028       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy container node-exporter-958nn pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:22.256454541Z I1217 13:50:22.256410       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for init-textfile container node-exporter-cvxc2 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:22.455680727Z I1217 13:50:22.455636       1 gather_cluster_operator_pods_and_events.go:280] Error: "log buffer is empty"
+2026-12-17T13:50:22.455680727Z I1217 13:50:22.455658       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for node-exporter container node-exporter-cvxc2 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:22.658722300Z I1217 13:50:22.658670       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy container node-exporter-cvxc2 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:22.855858379Z I1217 13:50:22.855808       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for init-textfile container node-exporter-hsk5b pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:23.058195146Z I1217 13:50:23.058137       1 gather_cluster_operator_pods_and_events.go:280] Error: "log buffer is empty"
+2026-12-17T13:50:23.058195146Z I1217 13:50:23.058157       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for node-exporter container node-exporter-hsk5b pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:23.257813031Z I1217 13:50:23.257777       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy container node-exporter-hsk5b pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:23.457044568Z I1217 13:50:23.457000       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for init-textfile container node-exporter-plvk5 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:23.656434947Z I1217 13:50:23.656375       1 gather_cluster_operator_pods_and_events.go:280] Error: "log buffer is empty"
+2026-12-17T13:50:23.656434947Z I1217 13:50:23.656411       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for node-exporter container node-exporter-plvk5 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:23.779548403Z I1217 13:50:23.779499       1 tasks_processing.go:74] worker 6 stopped.
+2026-12-17T13:50:23.779548403Z I1217 13:50:23.779539       1 recorder.go:75] Recording config/installplans with fingerprint=7b887df561a3a9e6ef0dc672845aa5d56e348505006b7496d3a2f83892b0c95b
+2026-12-17T13:50:23.779587864Z I1217 13:50:23.779553       1 gather.go:177] gatherer "clusterconfig" function "install_plans" took 12.021158214s to process 1 records
+2026-12-17T13:50:23.857888035Z I1217 13:50:23.857841       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy container node-exporter-plvk5 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:24.055916813Z I1217 13:50:24.055848       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for init-textfile container node-exporter-sxr6w pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:24.256333916Z I1217 13:50:24.256295       1 gather_cluster_operator_pods_and_events.go:280] Error: "log buffer is empty"
+2026-12-17T13:50:24.256333916Z I1217 13:50:24.256313       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for node-exporter container node-exporter-sxr6w pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:24.458292795Z I1217 13:50:24.458256       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy container node-exporter-sxr6w pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:24.634266110Z I1217 13:50:24.634224       1 tasks_processing.go:74] worker 14 stopped.
+2026-12-17T13:50:24.634581387Z I1217 13:50:24.634557       1 recorder.go:75] Recording config/serviceaccounts with fingerprint=f660ac540b63c6dd70d856e2b4ac92c6f22ffd747a9ace60a7917979405dea2c
+2026-12-17T13:50:24.634611667Z I1217 13:50:24.634580       1 gather.go:177] gatherer "clusterconfig" function "service_accounts" took 12.804995764s to process 1 records
+2026-12-17T13:50:24.656881957Z I1217 13:50:24.656855       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-main container openshift-state-metrics-7ff9d687d9-xmcgk pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:24.859465509Z I1217 13:50:24.859422       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-self container openshift-state-metrics-7ff9d687d9-xmcgk pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:25.056676999Z I1217 13:50:25.056639       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for openshift-state-metrics container openshift-state-metrics-7ff9d687d9-xmcgk pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:25.256994390Z I1217 13:50:25.256951       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for prometheus-operator container prometheus-operator-79f655b55b-x8n8v pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:25.459197414Z I1217 13:50:25.459158       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy container prometheus-operator-79f655b55b-x8n8v pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:25.656507756Z I1217 13:50:25.656464       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for prometheus-operator-admission-webhook container prometheus-operator-admission-webhook-64c8f56485-pzcrd pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:25.856994041Z I1217 13:50:25.856942       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for prometheus-operator-admission-webhook container prometheus-operator-admission-webhook-64c8f56485-rxcpc pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:26.058351586Z I1217 13:50:26.058312       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for thanos-query container thanos-querier-77786c49b6-8vss5 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:26.256973239Z I1217 13:50:26.256938       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-web container thanos-querier-77786c49b6-8vss5 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:26.457586476Z I1217 13:50:26.457534       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy container thanos-querier-77786c49b6-8vss5 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:26.656389873Z I1217 13:50:26.656336       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for prom-label-proxy container thanos-querier-77786c49b6-8vss5 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:26.861790590Z I1217 13:50:26.861183       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-rules container thanos-querier-77786c49b6-8vss5 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:27.056998224Z I1217 13:50:27.056954       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-metrics container thanos-querier-77786c49b6-8vss5 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:27.257478999Z I1217 13:50:27.257435       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for thanos-query container thanos-querier-77786c49b6-gnwd4 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:27.457607056Z I1217 13:50:27.457571       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-web container thanos-querier-77786c49b6-gnwd4 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:27.657447486Z I1217 13:50:27.657413       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy container thanos-querier-77786c49b6-gnwd4 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:27.856596641Z I1217 13:50:27.856535       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for prom-label-proxy container thanos-querier-77786c49b6-gnwd4 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:28.058185731Z I1217 13:50:28.058141       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-rules container thanos-querier-77786c49b6-gnwd4 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:28.257757385Z I1217 13:50:28.257712       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for kube-rbac-proxy-metrics container thanos-querier-77786c49b6-gnwd4 pod in namespace openshift-monitoring (previous: false).
+2026-12-17T13:50:28.456954870Z I1217 13:50:28.456915       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for networking-console-plugin container networking-console-plugin-6456486b94-dr6dg pod in namespace openshift-network-console (previous: false).
+2026-12-17T13:50:28.656484942Z I1217 13:50:28.656441       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for networking-console-plugin container networking-console-plugin-6456486b94-gm5z8 pod in namespace openshift-network-console (previous: false).
+2026-12-17T13:50:28.856364364Z I1217 13:50:28.856311       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for console-operator container console-operator-5df6c7959d-2s9jt pod in namespace openshift-console-operator (previous: true).
+2026-12-17T13:50:29.060606144Z I1217 13:50:29.060571       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for console-operator container console-operator-5df6c7959d-2s9jt pod in namespace openshift-console-operator (previous: false).
+2026-12-17T13:50:29.260676490Z I1217 13:50:29.260607       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for console container console-5bf9cfb58f-gxkv4 pod in namespace openshift-console (previous: false).
+2026-12-17T13:50:29.456692473Z I1217 13:50:29.456656       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for console container console-6c449c6964-p5xs8 pod in namespace openshift-console (previous: false).
+2026-12-17T13:50:29.657241599Z I1217 13:50:29.657203       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for console container console-6c449c6964-pqgkl pod in namespace openshift-console (previous: false).
+2026-12-17T13:50:29.857154691Z I1217 13:50:29.857100       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for download-server container downloads-5f4f7459-ff64p pod in namespace openshift-console (previous: false).
+2026-12-17T13:50:30.059321044Z I1217 13:50:30.059278       1 gather_cluster_operator_pods_and_events.go:365] Fetching logs for download-server container downloads-5f4f7459-nv444 pod in namespace openshift-console (previous: false).
+2026-12-17T13:50:30.258291265Z I1217 13:50:30.258251       1 tasks_processing.go:74] worker 2 stopped.
+2026-12-17T13:50:30.258328135Z I1217 13:50:30.258299       1 recorder.go:75] Recording events/openshift-config-managed with fingerprint=78e736e79735e2e6b1b41476fc4cf593fb0e1524da0abacf628fbdef0ff9af4a
+2026-12-17T13:50:30.258424618Z I1217 13:50:30.258408       1 recorder.go:75] Recording events/openshift-authentication with fingerprint=4278cf72cb4d3d512b454e5675a0273ac4c4067110d3a7c8e04d194ab59a14bd
+2026-12-17T13:50:30.258932189Z I1217 13:50:30.258915       1 recorder.go:75] Recording events/openshift-authentication-operator with fingerprint=c42c98439f5fd1c23ff235576af909b46f4cb6e68be7123f41bd00b956ef28ca
+2026-12-17T13:50:30.258995261Z I1217 13:50:30.258972       1 recorder.go:75] Recording events/openshift-ingress with fingerprint=b53b6cfbe0240d27be5428eee72124f8e6be6e8a043db1cba986a32e0ac2c9b7
+2026-12-17T13:50:30.259287337Z I1217 13:50:30.259266       1 recorder.go:75] Recording events/openshift-oauth-apiserver with fingerprint=04a535a1fb7f3e6e3f7807b2e488ebd5f8900e4d7c047eb05f8ca6dab212e6a3
+2026-12-17T13:50:30.259661016Z I1217 13:50:30.259641       1 recorder.go:75] Recording events/openshift-monitoring with fingerprint=fc368e40170729ccdf58364a9ac7b0a1e78f0fe24d54e901e49a3d6e5d4f9b8b
+2026-12-17T13:50:30.259688557Z I1217 13:50:30.259672       1 recorder.go:75] Recording events/openshift-network-console with fingerprint=99652d586a28c89e4c89dcb2bfb2cf7b397f722cb85a0d98055c9ff0da595599
+2026-12-17T13:50:30.259803509Z I1217 13:50:30.259779       1 recorder.go:75] Recording events/openshift-console-operator with fingerprint=6b4ce7110732f2fe81025277cc0668b1e756f5d45bf62f343407200d2abc4076
+2026-12-17T13:50:30.259971793Z I1217 13:50:30.259943       1 recorder.go:75] Recording events/openshift-console with fingerprint=1f4173105932c944600508eeee07f506ed9c66c136fc503df229ee774a09a0d3
+2026-12-17T13:50:30.259993544Z I1217 13:50:30.259969       1 recorder.go:75] Recording config/pod/openshift-authentication/logs/oauth-openshift-575d599748-6ng4g/oauth-openshift_current.log with fingerprint=56e039e7ab92723caff6925d81f8ef3caacb7c5adf496beef53cedc50793bf90
+2026-12-17T13:50:30.260006244Z I1217 13:50:30.259992       1 recorder.go:75] Recording config/pod/openshift-authentication/logs/oauth-openshift-575d599748-7xt7k/oauth-openshift_current.log with fingerprint=f919cf08ed9ddcb3ec810385f6aa8dbebf98ae193378dfbdf6eae25b67017380
+2026-12-17T13:50:30.260017664Z I1217 13:50:30.260010       1 recorder.go:75] Recording config/pod/openshift-authentication/logs/oauth-openshift-575d599748-8qjbg/oauth-openshift_current.log with fingerprint=28180c81332bd176c81d210581c47a6a3736c735d5f24b5deed65422ed922d28
+2026-12-17T13:50:30.260178548Z I1217 13:50:30.260159       1 recorder.go:75] Recording config/pod/openshift-authentication-operator/authentication-operator-5b4c467c95-tjmlc with fingerprint=ab1a48a0b8c65bc9cda2eceafb956407a36d52606a37dbeda9834fd669eefb5a
+2026-12-17T13:50:30.260199608Z E1217 13:50:30.260185       1 gather.go:161] error recording gatherer "clusterconfig" function "operators_pods_and_events" result "config/pod/openshift-authentication-operator/authentication-operator-5b4c467c95-tjmlc.json" because of the error: the record with the same name "config/pod/openshift-authentication-operator/authentication-operator-5b4c467c95-tjmlc.json" was already recorded and had the fingerprint "ab1a48a0b8c65bc9cda2eceafb956407a36d52606a37dbeda9834fd669eefb5a", overwriting with the record having fingerprint "ab1a48a0b8c65bc9cda2eceafb956407a36d52606a37dbeda9834fd669eefb5a"
+2026-12-17T13:50:30.260212218Z W1217 13:50:30.260200       1 gather.go:155] issue recording gatherer "clusterconfig" function "operators_pods_and_events" result "config/pod/openshift-authentication-operator/authentication-operator-5b4c467c95-tjmlc.json" because of the warning: warning: the record with the same fingerprint "ab1a48a0b8c65bc9cda2eceafb956407a36d52606a37dbeda9834fd669eefb5a" was already recorded at path "config/pod/openshift-authentication-operator/authentication-operator-5b4c467c95-tjmlc.json", recording another one with a different path "config/pod/openshift-authentication-operator/authentication-operator-5b4c467c95-tjmlc.json"
+2026-12-17T13:50:30.260255999Z I1217 13:50:30.260235       1 recorder.go:75] Recording config/pod/openshift-authentication-operator/logs/authentication-operator-5b4c467c95-tjmlc/authentication-operator_previous.log with fingerprint=aa795bf918f9df3701a6543938db83b5fec432f624a34adce6ad0fe689dbcb92
+2026-12-17T13:50:30.260321041Z I1217 13:50:30.260291       1 recorder.go:75] Recording config/pod/openshift-authentication-operator/logs/authentication-operator-5b4c467c95-tjmlc/authentication-operator_current.log with fingerprint=cbcf334e658d2a94dbf563678021dd480d16ff9b05f539d5fad110a745382b2d
+2026-12-17T13:50:30.260321041Z I1217 13:50:30.260309       1 recorder.go:75] Recording config/pod/openshift-ingress/logs/router-default-74747b6fc7-czlpp/router_current.log with fingerprint=3cfbd7641a62aabf26031b86aaf12b91e4a87b1419a643b5a21c9b2f88e9d0ff
+2026-12-17T13:50:30.260480505Z I1217 13:50:30.260452       1 recorder.go:75] Recording config/pod/openshift-ingress/router-default-74747b6fc7-nl7nb with fingerprint=f69a144ae0ecd3839a455bedc548bb53a7613bc8cab4826547e2a9cc5d0173d2
+2026-12-17T13:50:30.260480505Z I1217 13:50:30.260475       1 recorder.go:75] Recording config/pod/openshift-ingress/logs/router-default-74747b6fc7-nl7nb/router_previous.log with fingerprint=2ab4d7c1de41a5bfb4559962ae305914ea73eb7cc8ca7c6eee9f6312c27665ec
+2026-12-17T13:50:30.260506085Z I1217 13:50:30.260490       1 recorder.go:75] Recording config/pod/openshift-ingress/logs/router-default-74747b6fc7-nl7nb/router_current.log with fingerprint=18fe4cf13dbb470d0ebd1bf68cd7a78f92a9c7ed8317d4fb1c72f3c10ac36e1e
+2026-12-17T13:50:30.260537686Z I1217 13:50:30.260520       1 recorder.go:75] Recording config/pod/openshift-oauth-apiserver/logs/apiserver-67b77dd47-6ct6b/oauth-apiserver_current.log with fingerprint=fb43d862131658c1503fe911c0f43ef0a344f9fcb41fb16f84d5314d3f99dcc5
+2026-12-17T13:50:30.260572037Z I1217 13:50:30.260554       1 recorder.go:75] Recording config/pod/openshift-oauth-apiserver/logs/apiserver-67b77dd47-tcq84/oauth-apiserver_current.log with fingerprint=02e271e86c90a8e7842dc9fda118f00c9de36a91c59cdffa6e861db7b2f239a6
+2026-12-17T13:50:30.260638598Z I1217 13:50:30.260617       1 recorder.go:75] Recording config/pod/openshift-oauth-apiserver/logs/apiserver-67b77dd47-tmjr9/oauth-apiserver_current.log with fingerprint=a959fa77f671ec589a9fc77a39314a8f6c23b64c5009bf24f0264b0ce827ea0f
+2026-12-17T13:50:30.260700050Z I1217 13:50:30.260676       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-0/init-config-reloader_current.log with fingerprint=15a92538b27e0f377aa0b145877ad6a7521ea0e28602688bdbafa245a8fe95a4
+2026-12-17T13:50:30.260700050Z I1217 13:50:30.260693       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-0/alertmanager_current.log with fingerprint=adae3f21081f5f5a6a1fe7ce2a053c056c4b53481e726fbf6d90251f38bbbd54
+2026-12-17T13:50:30.260714720Z I1217 13:50:30.260701       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-0/config-reloader_current.log with fingerprint=4bb742cf97c0132ea728d1588bdc052ddce8e63cfb17bc7ebde69e9a5f2256f9
+2026-12-17T13:50:30.260714720Z I1217 13:50:30.260710       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-0/kube-rbac-proxy-web_current.log with fingerprint=0b06b8f274fb6ef72e6a53d04aaa738eb86a1b97ef18310e2a8bc5ba508703ba
+2026-12-17T13:50:30.260746591Z I1217 13:50:30.260716       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-0/kube-rbac-proxy_current.log with fingerprint=3b817a875754b08899611f35b1390cd8faa834c75214e77db708e47e345c98ee
+2026-12-17T13:50:30.260746591Z I1217 13:50:30.260733       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-0/kube-rbac-proxy-metric_current.log with fingerprint=41eb9512042608ac43869b51a800b7fff8d06c3c26e4ce43ace0e53ab422fc8e
+2026-12-17T13:50:30.260746591Z I1217 13:50:30.260739       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-0/prom-label-proxy_current.log with fingerprint=3ac826b59b2f7897f21afe1bf5e7f0d3469835eec91f3327c674d56c4195bec7
+2026-12-17T13:50:30.260760151Z I1217 13:50:30.260744       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-1/init-config-reloader_current.log with fingerprint=d9245782cb91a58a77c47e8bcb08553a42ffb427a91d273835615d896eb77393
+2026-12-17T13:50:30.260760151Z I1217 13:50:30.260754       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-1/alertmanager_current.log with fingerprint=73bfe88785d7f5b706738bcc9b3a9a17e494d5f3b8d3e91356ab05e94e858946
+2026-12-17T13:50:30.260768391Z I1217 13:50:30.260762       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-1/config-reloader_current.log with fingerprint=f78775ceafb25c55a8c32e9ebd64e646208af6d239e57a737b3633402d2b573f
+2026-12-17T13:50:30.260808232Z I1217 13:50:30.260774       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-1/kube-rbac-proxy-web_current.log with fingerprint=63474a79b1c66ac3c69f7a1d9c947471e5940d279473f40cd6a2bc32dfbe3349
+2026-12-17T13:50:30.260808232Z I1217 13:50:30.260786       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-1/kube-rbac-proxy_current.log with fingerprint=fdc13de0fe61506dcfd180c066debacaf0d783fe11667773e20a440572b92a0a
+2026-12-17T13:50:30.260808232Z I1217 13:50:30.260792       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-1/kube-rbac-proxy-metric_current.log with fingerprint=74113cf3a960c17dc399cd0609e3765f2dd1582144bd5eb6d0558a1f9f7ec0c8
+2026-12-17T13:50:30.260808232Z I1217 13:50:30.260798       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/alertmanager-main-1/prom-label-proxy_current.log with fingerprint=55d66b742c27a84f4203404e3b700e6705b73ca3f4b5da023387b0d6cbe76498
+2026-12-17T13:50:30.260857123Z I1217 13:50:30.260846       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/cluster-monitoring-operator-68f54fd848-j8r2j/cluster-monitoring-operator_current.log with fingerprint=9bdeb8d1ad9dc9bc94fbcddb787be955c833f4288fbc1fcbabeeb5304cb9b6bf
+2026-12-17T13:50:30.260871264Z I1217 13:50:30.260859       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/kube-state-metrics-55bb8b68fc-22w4j/kube-state-metrics_current.log with fingerprint=a353274b2938710898435da3c15d72da1b18e21970c479b834a28f69cc8d81fa
+2026-12-17T13:50:30.260871264Z I1217 13:50:30.260867       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/kube-state-metrics-55bb8b68fc-22w4j/kube-rbac-proxy-main_current.log with fingerprint=feee8c83abb174bd012ea62a9afe1a2810aa6266187091a21b4bee539261dcd2
+2026-12-17T13:50:30.260884984Z I1217 13:50:30.260873       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/kube-state-metrics-55bb8b68fc-22w4j/kube-rbac-proxy-self_current.log with fingerprint=d9e084e679c77a04cffba5bef3e372d56cb38b7c58beaaac43a2a9590db9d484
+2026-12-17T13:50:30.260884984Z I1217 13:50:30.260880       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/metrics-server-5ddf96f89b-6jj4g/metrics-server_current.log with fingerprint=1dd60ce9f299f1f287cb6b207763a7df837be509a5a1bf14070bce2e7cfb2523
+2026-12-17T13:50:30.260896304Z I1217 13:50:30.260886       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/metrics-server-5ddf96f89b-wtkj5/metrics-server_current.log with fingerprint=adde1a0875e0792ba923d3669fe611c1a59f70cecd8c8ca112aa7e31ddc8450d
+2026-12-17T13:50:30.260896304Z I1217 13:50:30.260893       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/monitoring-plugin-5b69bbd4b5-rjdgl/monitoring-plugin_current.log with fingerprint=f02f1a6f953cf40788533efa78293474dc8a9b072410a64d7d5b7d94752e8e3e
+2026-12-17T13:50:30.260914335Z I1217 13:50:30.260899       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/monitoring-plugin-5b69bbd4b5-xgp9n/monitoring-plugin_current.log with fingerprint=62707e5892abe933827611b0b47bebe487186d705bbc98be29db2861369e43c3
+2026-12-17T13:50:30.260914335Z I1217 13:50:30.260911       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/node-exporter-6hrj6/node-exporter_current.log with fingerprint=0667928eda514ddc264e23d015d9581d7484cf0d2927292bbeef5353306e19d8
+2026-12-17T13:50:30.260936815Z I1217 13:50:30.260917       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/node-exporter-6hrj6/kube-rbac-proxy_current.log with fingerprint=d36f27a76452fe64a2bb96bf363d8a508c285b1106f9f7da1a21a2cb85df6bbc
+2026-12-17T13:50:30.260936815Z I1217 13:50:30.260927       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/node-exporter-958nn/node-exporter_current.log with fingerprint=3fd6bced0e4b1ce5e0aafd5515d5722cd9f59fb6b8f8a24f47962af2ea3b910e
+2026-12-17T13:50:30.260936815Z I1217 13:50:30.260933       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/node-exporter-958nn/kube-rbac-proxy_current.log with fingerprint=9f085b2d1618509d6008759303d5e9c8cd927d89e68e706e25cef62a420f2d8f
+2026-12-17T13:50:30.260955426Z I1217 13:50:30.260943       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/node-exporter-cvxc2/node-exporter_current.log with fingerprint=abcf6ab9c04ac0ae0ae8c634242220fccedcf8b6aef2ce9310721bb506b421ad
+2026-12-17T13:50:30.260955426Z I1217 13:50:30.260949       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/node-exporter-cvxc2/kube-rbac-proxy_current.log with fingerprint=a58e96e2d8b1fa93b1a487caa47abdad74ca89e6043209a9526c335348062b26
+2026-12-17T13:50:30.260967276Z I1217 13:50:30.260960       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/node-exporter-hsk5b/node-exporter_current.log with fingerprint=42b52bc3f8fd6abe048e8941f8b14aa21d2faa26f6d38402987e4c742a3df7f5
+2026-12-17T13:50:30.260978216Z I1217 13:50:30.260966       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/node-exporter-hsk5b/kube-rbac-proxy_current.log with fingerprint=75d8d170fabf1f21636993dd7e9e428a8f5c11575dfe215ca6e022e343b0a20e
+2026-12-17T13:50:30.260992316Z I1217 13:50:30.260976       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/node-exporter-plvk5/node-exporter_current.log with fingerprint=246bbd116846491d5acf86427a1594c72747ddf3c19d3ac7370908760136d514
+2026-12-17T13:50:30.260992316Z I1217 13:50:30.260983       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/node-exporter-plvk5/kube-rbac-proxy_current.log with fingerprint=47b165bdd75a15e5ff893110988aa32da5b6ea331f44412e735c3d2f0875b1e5
+2026-12-17T13:50:30.261003867Z I1217 13:50:30.260994       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/node-exporter-sxr6w/node-exporter_current.log with fingerprint=7a9bc4f71cdaf9e9c000b06263a488d62393f6ee0dff51e3fe29a96adc0b8768
+2026-12-17T13:50:30.261003867Z I1217 13:50:30.261000       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/node-exporter-sxr6w/kube-rbac-proxy_current.log with fingerprint=183e622edd3df896072851c16c08fcc35199ed8024a29d255fc0a58af547545d
+2026-12-17T13:50:30.261016547Z I1217 13:50:30.261006       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/openshift-state-metrics-7ff9d687d9-xmcgk/kube-rbac-proxy-main_current.log with fingerprint=4dff8bcfef66686ecb0d49035f3b672047356796474a4af520c6f662c738c100
+2026-12-17T13:50:30.261016547Z I1217 13:50:30.261012       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/openshift-state-metrics-7ff9d687d9-xmcgk/kube-rbac-proxy-self_current.log with fingerprint=c7f9d73593a31f7b285d4585d0c3b58b3544d0d30eba355722ff838f14685adb
+2026-12-17T13:50:30.261027977Z I1217 13:50:30.261019       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/openshift-state-metrics-7ff9d687d9-xmcgk/openshift-state-metrics_current.log with fingerprint=40a38c64b017c3a0b2ce3d4e70753b240882f509e1df37a5315b7d09fbe674c3
+2026-12-17T13:50:30.261043298Z I1217 13:50:30.261037       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/prometheus-operator-79f655b55b-x8n8v/prometheus-operator_current.log with fingerprint=f1ac9a5a6fa8e93ecc61c190c9ad1c9f35d1e1be62226cdaf2fdb35e36baa8fd
+2026-12-17T13:50:30.261054848Z I1217 13:50:30.261045       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/prometheus-operator-79f655b55b-x8n8v/kube-rbac-proxy_current.log with fingerprint=f974c9c6869fbb58d63c2af07ec0e29c73b9cb36de8ee9c77d5ea831c5d84f22
+2026-12-17T13:50:30.261116239Z I1217 13:50:30.261103       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/prometheus-operator-admission-webhook-64c8f56485-pzcrd/prometheus-operator-admission-webhook_current.log with fingerprint=da683bbae21d20324127dea40514d573e0d1544449a755cc43337211220faec8
+2026-12-17T13:50:30.261140220Z I1217 13:50:30.261113       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/prometheus-operator-admission-webhook-64c8f56485-rxcpc/prometheus-operator-admission-webhook_current.log with fingerprint=6cae2c610102773c78b06f88594ccf5d9c2d4d541a97ee14411dccdb092c5d67
+2026-12-17T13:50:30.261140220Z I1217 13:50:30.261122       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/thanos-querier-77786c49b6-8vss5/thanos-query_current.log with fingerprint=d266e5437a4ff594e0ec521bf2b02794cccb5c95b50490497fffe9b051390433
+2026-12-17T13:50:30.261140220Z I1217 13:50:30.261130       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/thanos-querier-77786c49b6-8vss5/kube-rbac-proxy-web_current.log with fingerprint=4f55083dc3911c34ed02fad471d47a70437bfab706ed621ba9e06503e41e9ebc
+2026-12-17T13:50:30.261140220Z I1217 13:50:30.261136       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/thanos-querier-77786c49b6-8vss5/kube-rbac-proxy_current.log with fingerprint=2af9b35b5752dbaaf49a83c4352bd0ca02fd2062e74448708a8447a00122290b
+2026-12-17T13:50:30.261154020Z I1217 13:50:30.261141       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/thanos-querier-77786c49b6-8vss5/prom-label-proxy_current.log with fingerprint=07bd7e4d66bfe69244ccad9cadd979d3fe389057e640ae7bf976f89bc9c98223
+2026-12-17T13:50:30.261182711Z I1217 13:50:30.261175       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/thanos-querier-77786c49b6-8vss5/kube-rbac-proxy-rules_current.log with fingerprint=fc05e339f46829f6e1786d1e9569bab36a9671241684943f2df84523ae32d0eb
+2026-12-17T13:50:30.261199421Z I1217 13:50:30.261183       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/thanos-querier-77786c49b6-8vss5/kube-rbac-proxy-metrics_current.log with fingerprint=cc5eb999cd7ef45888031568aab386f4dc69e319b7f469f25bd079c122c36e7f
+2026-12-17T13:50:30.261199421Z I1217 13:50:30.261190       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/thanos-querier-77786c49b6-gnwd4/thanos-query_current.log with fingerprint=6ba9c4712af1db9d701b2f188fa4fe85f29623d422e1509dad82f38330dc67cb
+2026-12-17T13:50:30.261199421Z I1217 13:50:30.261196       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/thanos-querier-77786c49b6-gnwd4/kube-rbac-proxy-web_current.log with fingerprint=4a79dc66a92f455109ed6ae7043352bf1249d8e927bc4ba887326539ab944181
+2026-12-17T13:50:30.261212181Z I1217 13:50:30.261203       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/thanos-querier-77786c49b6-gnwd4/kube-rbac-proxy_current.log with fingerprint=28102b08344a41443bdd951fe55a60e5e4999c7ae2af0ae6a8d641611b73280a
+2026-12-17T13:50:30.261212181Z I1217 13:50:30.261209       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/thanos-querier-77786c49b6-gnwd4/prom-label-proxy_current.log with fingerprint=f337182bcf4bfcfdee3c0188a0be6fd84a665ee3d84ed703e246d39a6ee62778
+2026-12-17T13:50:30.261226172Z I1217 13:50:30.261214       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/thanos-querier-77786c49b6-gnwd4/kube-rbac-proxy-rules_current.log with fingerprint=832a1b2e196c55895ea6a936187ecdb0f587e785ac2ec49029301f0ecd1ed7ca
+2026-12-17T13:50:30.261226172Z I1217 13:50:30.261220       1 recorder.go:75] Recording config/pod/openshift-monitoring/logs/thanos-querier-77786c49b6-gnwd4/kube-rbac-proxy-metrics_current.log with fingerprint=b019e7b9c3fc61231b99cb76b666f33161ae06f2a9bc9ab1f1d04d45cec80e0f
+2026-12-17T13:50:30.261238342Z I1217 13:50:30.261227       1 recorder.go:75] Recording config/pod/openshift-network-console/logs/networking-console-plugin-6456486b94-dr6dg/networking-console-plugin_current.log with fingerprint=d4e88a551dec3855a0aaf69c97e9cf3ef4020887e5904dbf7948376847cdc13a
+2026-12-17T13:50:30.261238342Z I1217 13:50:30.261233       1 recorder.go:75] Recording config/pod/openshift-network-console/logs/networking-console-plugin-6456486b94-gm5z8/networking-console-plugin_current.log with fingerprint=a9a7e11bc7163c26a63a2060501f10b0e3468d98462a8826912642c63cc56584
+2026-12-17T13:50:30.261335664Z I1217 13:50:30.261318       1 recorder.go:75] Recording config/pod/openshift-console-operator/console-operator-5df6c7959d-2s9jt with fingerprint=eafe1b0c683a832e2cd2422006897c796729b385d78b4bb723856d318d7f2d6c
+2026-12-17T13:50:30.261353025Z E1217 13:50:30.261340       1 gather.go:161] error recording gatherer "clusterconfig" function "operators_pods_and_events" result "config/pod/openshift-console-operator/console-operator-5df6c7959d-2s9jt.json" because of the error: the record with the same name "config/pod/openshift-console-operator/console-operator-5df6c7959d-2s9jt.json" was already recorded and had the fingerprint "eafe1b0c683a832e2cd2422006897c796729b385d78b4bb723856d318d7f2d6c", overwriting with the record having fingerprint "eafe1b0c683a832e2cd2422006897c796729b385d78b4bb723856d318d7f2d6c"
+2026-12-17T13:50:30.261364825Z W1217 13:50:30.261354       1 gather.go:155] issue recording gatherer "clusterconfig" function "operators_pods_and_events" result "config/pod/openshift-console-operator/console-operator-5df6c7959d-2s9jt.json" because of the warning: warning: the record with the same fingerprint "eafe1b0c683a832e2cd2422006897c796729b385d78b4bb723856d318d7f2d6c" was already recorded at path "config/pod/openshift-console-operator/console-operator-5df6c7959d-2s9jt.json", recording another one with a different path "config/pod/openshift-console-operator/console-operator-5df6c7959d-2s9jt.json"
+2026-12-17T13:50:30.261413556Z I1217 13:50:30.261396       1 recorder.go:75] Recording config/pod/openshift-console-operator/logs/console-operator-5df6c7959d-2s9jt/console-operator_previous.log with fingerprint=373d2fa431292fdd829634cdd2c19a5eb9c19d8ce135c060f19bceb434eb1f11
+2026-12-17T13:50:30.261450907Z I1217 13:50:30.261431       1 recorder.go:75] Recording config/pod/openshift-console-operator/logs/console-operator-5df6c7959d-2s9jt/console-operator_current.log with fingerprint=dfa6abee2511a4ee07f01f6a9b2e25c27e46364ddd54c321566efb8458786b3b
+2026-12-17T13:50:30.261450907Z I1217 13:50:30.261444       1 recorder.go:75] Recording config/pod/openshift-console/logs/console-5bf9cfb58f-gxkv4/console_current.log with fingerprint=8ee628366f72d36f1af4da8e566728bd6368a2240dd7e20fbffb5e09e295bf22
+2026-12-17T13:50:30.261468257Z I1217 13:50:30.261451       1 recorder.go:75] Recording config/pod/openshift-console/logs/console-6c449c6964-p5xs8/console_current.log with fingerprint=d07208b3344483eefc0891c7c9f2abc0df84f431d96a879a631d9e6464a22230
+2026-12-17T13:50:30.261468257Z I1217 13:50:30.261457       1 recorder.go:75] Recording config/pod/openshift-console/logs/console-6c449c6964-pqgkl/console_current.log with fingerprint=a5f499bacfb55572a09ee928a792a75fb172eebfc6df4d1787a9a05faf6fadbf
+2026-12-17T13:50:30.261480698Z I1217 13:50:30.261468       1 recorder.go:75] Recording config/pod/openshift-console/logs/downloads-5f4f7459-ff64p/download-server_current.log with fingerprint=a5c6066206006e29010b879371232183a90827599797589137bac5e7348ab542
+2026-12-17T13:50:30.261493488Z I1217 13:50:30.261479       1 recorder.go:75] Recording config/pod/openshift-console/logs/downloads-5f4f7459-nv444/download-server_current.log with fingerprint=63b00d040ef71bebf4a2bdb4c4c72c681a248905769822ab3221c147c297cd1b
+2026-12-17T13:50:30.261493488Z I1217 13:50:30.261487       1 gather.go:177] gatherer "clusterconfig" function "operators_pods_and_events" took 18.431945596s to process 85 records
+2026-12-17T13:50:30.261567509Z E1217 13:50:30.261550       1 periodic.go:254] "Unhandled Error" err="clusterconfig failed after 18.505s with: function \"support_secret\" failed with an error, function \"multicluster_engine\" failed with an error, function \"multiclusterhubs\" failed with an error, function \"pod_network_connectivity_checks\" failed with an error, function \"tsdb_status\" failed with an error, function \"metrics\" failed with an error, function \"config_maps\" failed with an error, unable to record function \"operators_pods_and_events\" record \"config/pod/openshift-authentication-operator/authentication-operator-5b4c467c95-tjmlc.json\", unable to record function \"operators_pods_and_events\" record \"config/pod/openshift-console-operator/console-operator-5df6c7959d-2s9jt.json\""
+2026-12-17T13:50:30.262684865Z I1217 13:50:30.262660       1 controllerstatus.go:89] name=periodic-clusterconfig healthy=false reason=PeriodicGatherFailed message=Source clusterconfig could not be retrieved: function "support_secret" failed with an error, function "multicluster_engine" failed with an error, function "multiclusterhubs" failed with an error, function "pod_network_connectivity_checks" failed with an error, function "tsdb_status" failed with an error, function "metrics" failed with an error, function "config_maps" failed with an error, unable to record function "operators_pods_and_events" record "config/pod/openshift-authentication-operator/authentication-operator-5b4c467c95-tjmlc.json", unable to record function "operators_pods_and_events" record "config/pod/openshift-console-operator/console-operator-5df6c7959d-2s9jt.json"
+2026-12-17T13:50:30.262684865Z I1217 13:50:30.262673       1 periodic.go:216] Running workloads gatherer
+2026-12-17T13:50:30.262708046Z I1217 13:50:30.262695       1 tasks_processing.go:45] number of workers: 2
+2026-12-17T13:50:30.262708046Z I1217 13:50:30.262704       1 tasks_processing.go:69] worker 1 listening for tasks.
+2026-12-17T13:50:30.262720076Z I1217 13:50:30.262709       1 tasks_processing.go:71] worker 1 working on workload_info task.
+2026-12-17T13:50:30.262730756Z I1217 13:50:30.262716       1 tasks_processing.go:69] worker 0 listening for tasks.
+2026-12-17T13:50:30.262741406Z I1217 13:50:30.262729       1 tasks_processing.go:71] worker 0 working on helmchart_info task.
+2026-12-17T13:50:30.267747061Z I1217 13:50:30.267725       1 gather_workloads_runtime_infos.go:63] Gathering workload runtime info for node ip-10-0-1-34.us-west-1.compute.internal...
+2026-12-17T13:50:30.267811962Z I1217 13:50:30.267752       1 gather_workloads_runtime_infos.go:63] Gathering workload runtime info for node ip-10-0-123-247.us-west-1.compute.internal...
+2026-12-17T13:50:30.267986306Z I1217 13:50:30.267757       1 gather_workloads_runtime_infos.go:63] Gathering workload runtime info for node ip-10-0-36-117.us-west-1.compute.internal...
+2026-12-17T13:50:30.281621358Z I1217 13:50:30.281601       1 tasks_processing.go:74] worker 0 stopped.
+2026-12-17T13:50:30.281621358Z I1217 13:50:30.281615       1 gather.go:177] gatherer "workloads" function "helmchart_info" took 18.856141ms to process 0 records
+2026-12-17T13:50:34.049724780Z I1217 13:50:34.049664       1 gather_workloads_runtime_infos.go:84] Gathered workload runtime infos in 4s
+2026-12-17T13:50:34.287005557Z I1217 13:50:34.286950       1 gather_workloads_info.go:278] Loaded pods in 0s, will wait 42s for image data
+2026-12-17T13:50:34.294998269Z I1217 13:50:34.294959       1 gather_workloads_info.go:387] No image sha256:19086bfdc6d54c57cf15067064cbe067f1072dac87e15501081bee849190dbe7 (11ms)
+2026-12-17T13:50:34.302090072Z I1217 13:50:34.302037       1 gather_workloads_info.go:387] No image sha256:5bc4d12a13474157e4eb7afc375422e0010677a9286f725db91fc671717d6449 (7ms)
+2026-12-17T13:50:34.308827316Z I1217 13:50:34.308800       1 gather_workloads_info.go:387] No image sha256:70c49d60a445505d15d79ad1970725a4593e1a8993868417ffe6c5fb2309191c (7ms)
+2026-12-17T13:50:34.314593908Z I1217 13:50:34.314563       1 gather_workloads_info.go:387] No image sha256:6091038e3e04ea2cc3c7fa383e39acad4ef56e16d31c935ada15198633fa4d18 (6ms)
+2026-12-17T13:50:34.320349359Z I1217 13:50:34.320300       1 gather_workloads_info.go:387] No image sha256:dc20f6605e5b2d1c4f8335544a4412b8214764d98a84902624e33ba0167c5e25 (6ms)
+2026-12-17T13:50:34.326006299Z I1217 13:50:34.325978       1 gather_workloads_info.go:387] No image sha256:7996696a382ad141ab33a4fcf0ddda31178009cac38d6bfb361f2501b326c3f8 (6ms)
+2026-12-17T13:50:34.331836792Z I1217 13:50:34.331793       1 gather_workloads_info.go:387] No image sha256:02aa9fd5ad7cdd1094039833d238e2e376ba2d04c366942139ca6450f06f83ed (6ms)
+2026-12-17T13:50:34.339027376Z I1217 13:50:34.339003       1 gather_workloads_info.go:387] No image sha256:6285808dc1db6b4f4ee02431599f232c947fd3daceff60c90064094a1b8bceff (7ms)
+2026-12-17T13:50:34.345236349Z I1217 13:50:34.345200       1 gather_workloads_info.go:387] No image sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de (6ms)
+2026-12-17T13:50:34.350573080Z I1217 13:50:34.350551       1 gather_workloads_info.go:387] No image sha256:9937cf4b8bddd6a8057e4c402730040e39a434a2913043526b3ca7d3059994f1 (5ms)
+2026-12-17T13:50:34.391759102Z I1217 13:50:34.391735       1 gather_workloads_info.go:387] No image sha256:d26714b9d04152fbb7682e316aa50c1d4a3986366e1aa323b4f30efad86f8700 (41ms)
+2026-12-17T13:50:34.492707981Z I1217 13:50:34.492673       1 gather_workloads_info.go:387] No image sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744 (101ms)
+2026-12-17T13:50:34.593170728Z I1217 13:50:34.593135       1 gather_workloads_info.go:387] No image sha256:9b2adec09ba3140abee8252d3d5dd8cd1d8e40794ce7fe11bbe209346652b519 (100ms)
+2026-12-17T13:50:34.691553958Z I1217 13:50:34.691514       1 gather_workloads_info.go:387] No image sha256:a1b57bb826bcbd2a0c9cbb781f78070552ba1de961e6748bc45134aa271a4549 (98ms)
+2026-12-17T13:50:34.792465216Z I1217 13:50:34.792421       1 gather_workloads_info.go:387] No image sha256:cdf90a560f298078e89bc3c504ebfe1f1303564fcf5e4b399323acae337dd4ba (101ms)
+2026-12-17T13:50:34.891787798Z I1217 13:50:34.891743       1 gather_workloads_info.go:387] No image sha256:2a928cf913eaac6f951cd1852e8c35fff9f5fa10957da7908dcffc83f6595659 (99ms)
+2026-12-17T13:50:34.992576633Z I1217 13:50:34.992528       1 gather_workloads_info.go:387] No image sha256:af46bd74e9a9a31fee8cdecaeafd38cb98d878779013dc715ce13982ada1baef (101ms)
+2026-12-17T13:50:35.092605559Z I1217 13:50:35.092563       1 gather_workloads_info.go:387] No image sha256:404b986823d87f6a052156b029b38e9ff39c4ba306f0f7d06da1711d083e430c (100ms)
+2026-12-17T13:50:35.191425803Z I1217 13:50:35.191379       1 gather_workloads_info.go:387] No image sha256:35058f4a40259a3b3b320fb9165504f5110e2acee9bd2ae96b3502fe9e92d3f2 (99ms)
+2026-12-17T13:50:35.293316297Z I1217 13:50:35.293279       1 gather_workloads_info.go:387] No image sha256:7fe2c7b4c684b6d50c1321f1dce59ee95f3b6a0bef63b397018bf3ce8c418009 (102ms)
+2026-12-17T13:50:35.392333096Z I1217 13:50:35.392284       1 gather_workloads_info.go:387] No image sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869 (99ms)
+2026-12-17T13:50:35.491346424Z I1217 13:50:35.491314       1 gather_workloads_info.go:387] No image sha256:06502b3fe45fd2eefa9811dca87d850333b9075f05789e44142cf5f6e0c00ac3 (99ms)
+2026-12-17T13:50:35.592627585Z I1217 13:50:35.592596       1 gather_workloads_info.go:387] No image sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad (101ms)
+2026-12-17T13:50:35.696803981Z I1217 13:50:35.696761       1 gather_workloads_info.go:387] No image sha256:264126322aa0124e65de0d5acfd675f4f6fcb86258caff73c8ebe71dd4d47a16 (104ms)
+2026-12-17T13:50:35.806151576Z I1217 13:50:35.806102       1 gather_workloads_info.go:387] No image sha256:d8c8b9384ed188d185b4f6518124719f51fc95c708763222ac6f5d02dc392752 (109ms)
+2026-12-17T13:50:35.891821150Z I1217 13:50:35.891773       1 gather_workloads_info.go:387] No image sha256:fb2cacf2c47f05868e6dacc5063a17996fb45cc03a9eb86e034cc73fb298d0e6 (86ms)
+2026-12-17T13:50:35.991291729Z I1217 13:50:35.991243       1 gather_workloads_info.go:387] No image sha256:c6f089adc52c4b6ebe89e19d2b135b8fba05ecbecefbf7e1763da303e153d823 (99ms)
+2026-12-17T13:50:36.095860145Z I1217 13:50:36.095822       1 gather_workloads_info.go:387] No image sha256:88310b686a349f16a3342c21a8c234e95cb91e5f629b0ed362593b497c0a4f76 (105ms)
+2026-12-17T13:50:36.192113020Z I1217 13:50:36.192050       1 gather_workloads_info.go:387] No image sha256:d513a5e3545c45f12830c444f8091bd2de2058ca2e583721a6b7aa9155c6de40 (96ms)
+2026-12-17T13:50:36.293776709Z I1217 13:50:36.293722       1 gather_workloads_info.go:387] No image sha256:37c4c781fb99ad787118c4ebebc1d81ac6415ba62c4d5965e3852e5721509909 (102ms)
+2026-12-17T13:50:36.392253996Z I1217 13:50:36.392038       1 gather_workloads_info.go:387] No image sha256:51b051decaf995ea9b6aa2becb820086fba0b28f4239b0e078eae22f14726574 (98ms)
+2026-12-17T13:50:36.497224420Z I1217 13:50:36.497188       1 gather_workloads_info.go:387] No image sha256:7c3da7391ecb7302a16e8af904549a078c2c6dd4071148fc15b2729f7a27f85d (105ms)
+2026-12-17T13:50:36.592796041Z I1217 13:50:36.592754       1 gather_workloads_info.go:387] No image sha256:9594009e4030254765fd14c35d7ce23fd3260d52bfaed6fc66b05298ed5832c6 (95ms)
+2026-12-17T13:50:36.690669093Z I1217 13:50:36.690634       1 gather_workloads_info.go:387] No image sha256:83a4cb1a9386381d76f523ea77c1d680f47f23dbb947dad2a386043afc5b20ef (98ms)
+2026-12-17T13:50:36.792910375Z I1217 13:50:36.792872       1 gather_workloads_info.go:387] No image sha256:33a4a981d76ddf9a9e84942ec13cac8d228fc9b4f00bc81d2cd56d2c0c540aac (102ms)
+2026-12-17T13:50:36.893593712Z I1217 13:50:36.893554       1 gather_workloads_info.go:387] No image sha256:e7cbd4d8588bd26c124fa4a363e57859fc0ae38506c1946ea44b21bbc50dee66 (101ms)
+2026-12-17T13:50:36.991836973Z I1217 13:50:36.991805       1 gather_workloads_info.go:387] No image sha256:9747a389a0498908f12c5818378a936deb46dea60fcc2d06d058f30927183fc5 (98ms)
+2026-12-17T13:50:37.092353506Z I1217 13:50:37.092320       1 gather_workloads_info.go:387] No image sha256:79fd0c4bc02abe078afb24274b68f61a7d20886b0d1bd7bbb1b932114b87b809 (100ms)
+2026-12-17T13:50:37.192479130Z I1217 13:50:37.192441       1 gather_workloads_info.go:387] No image sha256:7508893d82be1ba0013d0921c71ac981a0b236f4cdaa99ac9c40a5152591672e (100ms)
+2026-12-17T13:50:37.294471697Z I1217 13:50:37.294432       1 gather_workloads_info.go:387] No image sha256:9bf570d66c8311a0b111f2e34a1591c9bd6edeff11be59f64fc9863e1a8eda66 (102ms)
+2026-12-17T13:50:37.391919750Z I1217 13:50:37.391884       1 gather_workloads_info.go:387] No image sha256:99117202d490301e28687c1120d4f8d07920de1337badfe0db27fb8bec2be16c (97ms)
+2026-12-17T13:50:37.493635360Z I1217 13:50:37.493598       1 gather_workloads_info.go:387] No image sha256:be61fed529e120823c87387f27fd27bd293ab106791a93570ffde091cb510ff9 (102ms)
+2026-12-17T13:50:37.592758601Z I1217 13:50:37.592635       1 gather_workloads_info.go:387] No image sha256:5b2b3e886dde340212502ed53131a934f19093fe02d0963b3c53b5afdfcd7c16 (99ms)
+2026-12-17T13:50:37.691598826Z I1217 13:50:37.691558       1 gather_workloads_info.go:387] No image sha256:3416c2666da58a77a08df3f66554a27d4633fea92f795362dbc2af2df1788ecb (99ms)
+2026-12-17T13:50:37.793680165Z I1217 13:50:37.793584       1 gather_workloads_info.go:387] No image sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18 (102ms)
+2026-12-17T13:50:37.895265762Z I1217 13:50:37.895234       1 gather_workloads_info.go:387] No image sha256:a4cab669eb6d19252497cb6db9a02db832256d0385e1433a1fa22a0e4bd7b420 (102ms)
+2026-12-17T13:50:37.992123422Z I1217 13:50:37.991989       1 gather_workloads_info.go:387] No image sha256:2004d69429773b4af3f6f5b33c73f690d5e5eed98ceee3d2dedf9d207ffbaf5d (97ms)
+2026-12-17T13:50:38.094657961Z I1217 13:50:38.094606       1 gather_workloads_info.go:387] No image sha256:4aae77bd4739acfa0dfa1689a24cd86b44a36787772c3495df82a6c44b30ad4f (103ms)
+2026-12-17T13:50:38.193043215Z I1217 13:50:38.193009       1 gather_workloads_info.go:387] No image sha256:24267fdb1e3b0ef48af5d461afd0566c89d22116b7bb7cf13e84d6f22aa54495 (98ms)
+2026-12-17T13:50:38.293323322Z I1217 13:50:38.293287       1 gather_workloads_info.go:387] No image sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5 (100ms)
+2026-12-17T13:50:38.392593797Z I1217 13:50:38.392557       1 gather_workloads_info.go:387] No image sha256:61a2da29d945437c269e1f3eaa8129776fcdb1debac53da0699fde48b2fb080b (99ms)
+2026-12-17T13:50:38.494752737Z I1217 13:50:38.494716       1 gather_workloads_info.go:387] No image sha256:8f91764109ec484e76e2af65dcde6310dc0dce6a81f022f166fe2b283b9cd00f (102ms)
+2026-12-17T13:50:38.592338424Z I1217 13:50:38.592290       1 gather_workloads_info.go:387] No image sha256:87c144959488cbc37cdd0c94ba70fd6fa461791cb339a5141fdd3af1f9194a3f (98ms)
+2026-12-17T13:50:38.692590270Z I1217 13:50:38.692559       1 gather_workloads_info.go:387] No image sha256:f4743319e5e47f58b0fb109807b16b382fa824aff32e7508860fccb482135a3b (100ms)
+2026-12-17T13:50:38.792034089Z I1217 13:50:38.791994       1 gather_workloads_info.go:387] No image sha256:2215deee75e89019584a9ebe1e08e9db009719cd2b5ce643af8ea0831ccc57a2 (99ms)
+2026-12-17T13:50:38.891512268Z I1217 13:50:38.891477       1 gather_workloads_info.go:387] No image sha256:4690c296d5ed381266951876cd258eafef77c337a0ad9d53e035caa2c6267efc (99ms)
+2026-12-17T13:50:38.992893421Z I1217 13:50:38.992860       1 gather_workloads_info.go:387] No image sha256:d2f75be536a42436b47a556ac74a60ecefe666d60271923d7b18fe735e4241ef (101ms)
+2026-12-17T13:50:39.092579425Z I1217 13:50:39.092551       1 gather_workloads_info.go:387] No image sha256:952d23b752247c53c689bfbe98f11cce3993926ac77f4b9b9fe7166de3f2cece (100ms)
+2026-12-17T13:50:39.191088662Z I1217 13:50:39.191032       1 gather_workloads_info.go:387] No image sha256:db151ad3ce1081456a0bb572952fa5b29ac57a25137f7d22218d5fbf517563fd (98ms)
+2026-12-17T13:50:39.291512113Z I1217 13:50:39.291476       1 gather_workloads_info.go:387] No image sha256:9da388ea14279b9d8bd8f014094253c9b246dc666b1113e246cae42f708522f1 (100ms)
+2026-12-17T13:50:39.393182512Z I1217 13:50:39.393135       1 gather_workloads_info.go:398] Found image sha256:258d159a4baedbd7e924f46d095c80dc95dcbc297e012e6eb6f3453270f9619f (102ms)
+2026-12-17T13:50:39.493032790Z I1217 13:50:39.492995       1 gather_workloads_info.go:387] No image sha256:46bd711e21f5067eb62bb37c3c454eae979e7df915413e71f449a67562c7d2e9 (100ms)
+2026-12-17T13:50:39.591951266Z I1217 13:50:39.591917       1 gather_workloads_info.go:387] No image sha256:e6e84487e6ab3de56fcf39977c5c3ba164c5a8ac48fec8d415167e93c9fe7fe4 (99ms)
+2026-12-17T13:50:39.692213573Z I1217 13:50:39.692175       1 gather_workloads_info.go:387] No image sha256:003ef8e40385d111fb73b43431b018b6f6f18152fc77b3250b6df963be82c3ae (100ms)
+2026-12-17T13:50:39.791926738Z I1217 13:50:39.791890       1 gather_workloads_info.go:387] No image sha256:e7a83f0ab3465ef1068170866d671f6de4e6818f118c7aa9012e7befad8fb60d (100ms)
+2026-12-17T13:50:39.892403740Z I1217 13:50:39.892368       1 gather_workloads_info.go:387] No image sha256:f59d8d58e1a713dea1cf893862c52493b2c30d418fa0fbd1ee10c3513cad2662 (100ms)
+2026-12-17T13:50:39.991465140Z I1217 13:50:39.991405       1 gather_workloads_info.go:387] No image sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551 (99ms)
+2026-12-17T13:50:40.092119586Z I1217 13:50:40.092030       1 gather_workloads_info.go:387] No image sha256:8424e6fa63d1d866ed6b1ecfcc15f6b7b91e15803d24969f096f40789a7ed8df (101ms)
+2026-12-17T13:50:40.191948773Z I1217 13:50:40.191903       1 gather_workloads_info.go:387] No image sha256:7c19d867554caf98193506f9ae1b2d23ba1a1f740281c515bcf75bacad6ee62d (100ms)
+2026-12-17T13:50:40.293667843Z I1217 13:50:40.293619       1 gather_workloads_info.go:387] No image sha256:42bfdf85c484cd9180ec8932e21a55efe536281f1d72a2314f857debba18ceba (102ms)
+2026-12-17T13:50:40.391563286Z I1217 13:50:40.391526       1 gather_workloads_info.go:387] No image sha256:38312c2ae5e7dbdea4407436830372558fc0ef66a933c9bf47f06dfd7b5e4680 (98ms)
+2026-12-17T13:50:40.491499696Z I1217 13:50:40.491441       1 gather_workloads_info.go:387] No image sha256:436c515e5efb9c403ba0a73337c2ad81e3fb79930b65aad93955890c751cac81 (100ms)
+2026-12-17T13:50:40.592876718Z I1217 13:50:40.592841       1 gather_workloads_info.go:398] Found image sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2 (101ms)
+2026-12-17T13:50:40.691955568Z I1217 13:50:40.691919       1 gather_workloads_info.go:398] Found image sha256:27d15f395e9750122813f7e8caff1430c8167191140271be3458f063845caac6 (99ms)
+2026-12-17T13:50:40.793718730Z I1217 13:50:40.793684       1 gather_workloads_info.go:387] No image sha256:95551f0bc1a0ceed1aa511b8545a4ae13affff9187af94baabde20fe4581532a (102ms)
+2026-12-17T13:50:40.892639926Z I1217 13:50:40.892605       1 gather_workloads_info.go:387] No image sha256:249f4048f8d7d0b27a7e9c0baa58e9a2a57215297110126da25369af96e68835 (99ms)
+2026-12-17T13:50:40.992165137Z I1217 13:50:40.992133       1 gather_workloads_info.go:387] No image sha256:a8109271155766ac5eacd191f4b990423cf7e60568d50d3365390f64a4357603 (100ms)
+2026-12-17T13:50:41.093320234Z I1217 13:50:41.093271       1 gather_workloads_info.go:387] No image sha256:6183c64387d1808f9c372bc13970875f53e7eaa01af54339082658f190a2c5fd (101ms)
+2026-12-17T13:50:41.192905186Z I1217 13:50:41.192859       1 gather_workloads_info.go:387] No image sha256:17a34c0756588d878a0c1de6ab548f3a90f6bd80f7bffafd130bed5f47880252 (100ms)
+2026-12-17T13:50:41.293102801Z I1217 13:50:41.293037       1 gather_workloads_info.go:387] No image sha256:10b187dd67585be93057b7ddf882d9b97a064d2a6563febdc3d58a7051fd8d22 (100ms)
+2026-12-17T13:50:41.391901505Z I1217 13:50:41.391866       1 gather_workloads_info.go:387] No image sha256:516392bbb92621915f75cf7f10afc1d634328caa2009a92adbefea8b2eeb4200 (99ms)
+2026-12-17T13:50:41.495503008Z I1217 13:50:41.495457       1 gather_workloads_info.go:387] No image sha256:8089b5706b1d3378cf0f70959fdcc10485c18d208e7989d6beec4ea5f4bd28c2 (104ms)
+2026-12-17T13:50:41.591574239Z I1217 13:50:41.591538       1 gather_workloads_info.go:387] No image sha256:9d7b931f37beb61f32e603a5229152212255e2d0320cde4cb475fb63df65213e (96ms)
+2026-12-17T13:50:41.692093143Z I1217 13:50:41.692046       1 gather_workloads_info.go:387] No image sha256:11b6a406c92933c8895609b528dafac89f48e128e5abc8aba175527ddf37d31b (100ms)
+2026-12-17T13:50:41.791969991Z I1217 13:50:41.791928       1 gather_workloads_info.go:387] No image sha256:11d8a523ec988780db283a29419c520a92619019423bc1f7ba33ee8e0f2d8c9a (100ms)
+2026-12-17T13:50:41.895260307Z I1217 13:50:41.895206       1 gather_workloads_info.go:387] No image sha256:a6f99f581525368f8d3dede809628af1ddbaf4bc863f226f18cde6c8d95f13e9 (103ms)
+2026-12-17T13:50:41.992563587Z I1217 13:50:41.992526       1 gather_workloads_info.go:387] No image sha256:4708101903373d49b0c8dafae61351ef8dd4e0dd21d375a6d204d6ca1a9d6b5c (97ms)
+2026-12-17T13:50:42.092019656Z I1217 13:50:42.091983       1 gather_workloads_info.go:387] No image sha256:ca0a7d6343fd360663cfeef101a14adb4cc7a92377e1178492423d9eef99a395 (99ms)
+2026-12-17T13:50:42.192964069Z I1217 13:50:42.192928       1 gather_workloads_info.go:387] No image sha256:462d148fc4f429a36f638ee293d4aaa581dac9a64c924f81159784d11d0ef6ed (101ms)
+2026-12-17T13:50:42.292857028Z I1217 13:50:42.292807       1 gather_workloads_info.go:387] No image sha256:2ee290b8eb50b63027b2a29d75de41dabfe589ef1ff16a8cf0032ea9d24495ab (100ms)
+2026-12-17T13:50:42.402121570Z I1217 13:50:42.402086       1 gather_workloads_info.go:387] No image sha256:46cbc217a98ff9204857cf4261011a0ab983bacb2be6d45c5c6480ddc6bdee99 (109ms)
+2026-12-17T13:50:42.506259216Z I1217 13:50:42.506220       1 gather_workloads_info.go:387] No image sha256:6093ddd62894cf5f07af20002338f36c97e0bc1d86ee75274a7ae83a8fa3b4dd (104ms)
+2026-12-17T13:50:42.592729808Z I1217 13:50:42.592683       1 gather_workloads_info.go:387] No image sha256:9bca72f74c8de862af0cb1aed0294d2f530cdd36eccbb7f3a790eed5095992e6 (86ms)
+2026-12-17T13:50:42.695711517Z I1217 13:50:42.695676       1 gather_workloads_info.go:387] No image sha256:ecdcee3b48b1aaa83ade9ad70736b04eef5375b5d878d7af97026468de482c9c (103ms)
+2026-12-17T13:50:42.793330104Z I1217 13:50:42.793285       1 gather_workloads_info.go:387] No image sha256:0bc93e7bb4011f076639f3313ab45800293c162ff7ed96324ef9ae34f4ed6940 (98ms)
+2026-12-17T13:50:42.891429602Z I1217 13:50:42.891392       1 gather_workloads_info.go:387] No image sha256:d0ac755e2db676b382146e732e042114d75456b535a3b4abe0ed079e505998d9 (98ms)
+2026-12-17T13:50:42.992174830Z I1217 13:50:42.992123       1 gather_workloads_info.go:387] No image sha256:3d4c1108f4e15ea6eb78816f8bfd6faadd96bad13c3fe6d5d5377070fb7750fa (101ms)
+2026-12-17T13:50:43.093137163Z I1217 13:50:43.093103       1 gather_workloads_info.go:387] No image sha256:7e738a1e6cd99ac1ca1557784c6a53d1ca23d6126b2bfabb27bf03bb64b3153d (101ms)
+2026-12-17T13:50:43.192233684Z I1217 13:50:43.192198       1 gather_workloads_info.go:387] No image sha256:6c51524ae1741787a1005052323edb18a27dd5b504322baef9ad746c6329dabf (99ms)
+2026-12-17T13:50:43.192292735Z I1217 13:50:43.192272       1 tasks_processing.go:74] worker 1 stopped.
+2026-12-17T13:50:43.192700464Z I1217 13:50:43.192663       1 recorder.go:75] Recording config/workload_info with fingerprint=84a9ed97ea9304dad061ca8f9c99e58e59a8466430e8d0262781fcd9953ca571
+2026-12-17T13:50:43.192700464Z I1217 13:50:43.192683       1 gather.go:177] gatherer "workloads" function "workload_info" took 12.929552368s to process 1 records
+2026-12-17T13:50:43.192730535Z I1217 13:50:43.192700       1 periodic.go:263] Periodic gather workloads completed in 12.93s
+2026-12-17T13:50:43.192730535Z I1217 13:50:43.192710       1 controllerstatus.go:80] name=periodic-workloads healthy=true reason= message=
+2026-12-17T13:50:43.192730535Z I1217 13:50:43.192716       1 periodic.go:216] Running conditional gatherer
+2026-12-17T13:50:43.197122115Z I1217 13:50:43.197095       1 requests.go:294] Making HTTP GET request at: https://console.redhat.com/api/gathering/v2/4.21.42/gathering_rules
+2026-12-17T13:50:43.465470866Z I1217 13:50:43.465417       1 conditional_gatherer.go:338] updating alerts cache for conditional gatherer
+2026-12-17T13:50:43.470190844Z E1217 13:50:43.470150       1 conditional_gatherer.go:324] unable to update alerts cache: Get "https://prometheus-k8s.openshift-monitoring.svc:9091/api/v1/query?match%5B%5D=ALERTS%7Balertstate%3D%22firing%22%7D&query=ALERTS": dial tcp: lookup prometheus-k8s.openshift-monitoring.svc on 172.30.0.10:53: no such host
+2026-12-17T13:50:43.470267726Z I1217 13:50:43.470245       1 conditional_gatherer.go:384] updating version cache for conditional gatherer
+2026-12-17T13:50:43.474694877Z I1217 13:50:43.474607       1 conditional_gatherer.go:392] cluster version is '4.21.42'
+2026-12-17T13:50:43.474694877Z E1217 13:50:43.474630       1 conditional_gatherer.go:209] error checking conditions for a gathering rule: alerts cache is missing
+2026-12-17T13:50:43.474694877Z E1217 13:50:43.474640       1 conditional_gatherer.go:209] error checking conditions for a gathering rule: alerts cache is missing
+2026-12-17T13:50:43.474694877Z E1217 13:50:43.474646       1 conditional_gatherer.go:209] error checking conditions for a gathering rule: alerts cache is missing
+2026-12-17T13:50:43.474694877Z E1217 13:50:43.474651       1 conditional_gatherer.go:209] error checking conditions for a gathering rule: alerts cache is missing
+2026-12-17T13:50:43.474694877Z E1217 13:50:43.474658       1 conditional_gatherer.go:209] error checking conditions for a gathering rule: alerts cache is missing
+2026-12-17T13:50:43.474694877Z E1217 13:50:43.474664       1 conditional_gatherer.go:209] error checking conditions for a gathering rule: alerts cache is missing
+2026-12-17T13:50:43.474694877Z E1217 13:50:43.474669       1 conditional_gatherer.go:209] error checking conditions for a gathering rule: alerts cache is missing
+2026-12-17T13:50:43.474694877Z E1217 13:50:43.474675       1 conditional_gatherer.go:209] error checking conditions for a gathering rule: alerts cache is missing
+2026-12-17T13:50:43.474694877Z E1217 13:50:43.474680       1 conditional_gatherer.go:209] error checking conditions for a gathering rule: alerts cache is missing
+2026-12-17T13:50:43.474694877Z E1217 13:50:43.474688       1 conditional_gatherer.go:209] error checking conditions for a gathering rule: alerts cache is missing
+2026-12-17T13:50:43.474733628Z I1217 13:50:43.474707       1 tasks_processing.go:45] number of workers: 3
+2026-12-17T13:50:43.474733628Z I1217 13:50:43.474716       1 tasks_processing.go:69] worker 2 listening for tasks.
+2026-12-17T13:50:43.474733628Z I1217 13:50:43.474721       1 tasks_processing.go:71] worker 2 working on remote_configuration task.
+2026-12-17T13:50:43.474748668Z I1217 13:50:43.474731       1 tasks_processing.go:69] worker 0 listening for tasks.
+2026-12-17T13:50:43.474748668Z I1217 13:50:43.474737       1 tasks_processing.go:69] worker 1 listening for tasks.
+2026-12-17T13:50:43.474748668Z I1217 13:50:43.474743       1 tasks_processing.go:74] worker 1 stopped.
+2026-12-17T13:50:43.474761809Z I1217 13:50:43.474748       1 tasks_processing.go:71] worker 2 working on conditional_gatherer_rules task.
+2026-12-17T13:50:43.474761809Z I1217 13:50:43.474753       1 tasks_processing.go:71] worker 0 working on rapid_container_logs task.
+2026-12-17T13:50:43.474806139Z I1217 13:50:43.474771       1 recorder.go:75] Recording insights-operator/remote-configuration with fingerprint=5f681cc1442447fd2c1534f876836dff54caf3c545b582a5a8aae894f9203c5d
+2026-12-17T13:50:43.474806139Z I1217 13:50:43.474789       1 gather.go:177] gatherer "conditional" function "remote_configuration" took 1.19µs to process 1 records
+2026-12-17T13:50:43.474928842Z I1217 13:50:43.474849       1 recorder.go:75] Recording insights-operator/conditional-gatherer-rules with fingerprint=9fafdcbf373f1f367f1d69551ea59114592cce1681189be0f3dde774e0530661
+2026-12-17T13:50:43.474928842Z I1217 13:50:43.474861       1 gather.go:177] gatherer "conditional" function "conditional_gatherer_rules" took 650ns to process 1 records
+2026-12-17T13:50:43.474928842Z I1217 13:50:43.474869       1 tasks_processing.go:74] worker 2 stopped.
+2026-12-17T13:50:43.475074916Z I1217 13:50:43.475049       1 tasks_processing.go:74] worker 0 stopped.
+2026-12-17T13:50:43.475100696Z I1217 13:50:43.475061       1 gather.go:177] gatherer "conditional" function "rapid_container_logs" took 289.157µs to process 0 records
+2026-12-17T13:50:43.475115186Z I1217 13:50:43.475106       1 controllerstatus.go:80] name=periodic-conditional healthy=true reason=Succeeded message=
+2026-12-17T13:50:43.475132427Z I1217 13:50:43.475115       1 recorder.go:75] Recording insights-operator/remote-configuration.json with fingerprint=363fa5c8fa2573b18bc685faeca9ca9f021a8f80760895b7701f54e3dcd5c85f
+2026-12-17T13:50:43.492594965Z I1217 13:50:43.492550       1 recorder.go:75] Recording insights-operator/gathers with fingerprint=686c439edd65572c089f0a7f4d31dc4ae759c0c267f573768a26d3a2f05fcc33
+2026-12-17T13:50:43.492769219Z I1217 13:50:43.492748       1 diskrecorder.go:70] Writing 252 records to /var/lib/insights-operator/insights-2026-12-17-135043.tar.gz
+2026-12-17T13:50:43.513318778Z I1217 13:50:43.513287       1 diskrecorder.go:51] Wrote 252 records to disk in 20ms
+2026-12-17T13:50:43.513346919Z I1217 13:50:43.513326       1 periodic.go:285] Gathering cluster info every 2h0m0s
+2026-12-17T13:50:43.513361509Z I1217 13:50:43.513347       1 periodic.go:286] Configuration is 
+2026-12-17T13:50:43.513361509Z 	dataReporting:
+2026-12-17T13:50:43.513361509Z 		interval: 2h0m0s,
+2026-12-17T13:50:43.513361509Z 		uploadEndpoint: https://console.redhat.com/api/ingress/v1/upload,
+2026-12-17T13:50:43.513361509Z 		storagePath: /var/lib/insights-operator,
+2026-12-17T13:50:43.513361509Z 		downloadEndpoint: https://console.redhat.com/api/insights-results-aggregator/v2/cluster/%s/reports, 
+2026-12-17T13:50:43.513361509Z 		conditionalGathererEndpoint: https://console.redhat.com/api/gathering/v2/%s/gathering_rules,
+2026-12-17T13:50:43.513361509Z 		obfuscation: [],
+2026-12-17T13:50:43.513361509Z 		disableRuntimeExtractor: false
+2026-12-17T13:50:43.513361509Z 	sca:
+2026-12-17T13:50:43.513361509Z 		disabled: false,
+2026-12-17T13:50:43.513361509Z 		endpoint: https://api.openshift.com/api/accounts_mgmt/v1/entitlement_certificates,
+2026-12-17T13:50:43.513361509Z 		interval: 8h0m0s
+2026-12-17T13:50:43.513361509Z 	alerting:
+2026-12-17T13:50:43.513361509Z 		disabled: false
+2026-12-17T13:50:43.513361509Z 	clusterTransfer:
+2026-12-17T13:50:43.513361509Z 		endpoint: https://api.openshift.com/api/accounts_mgmt/v1/cluster_transfers/,
+2026-12-17T13:50:43.513361509Z 		interval: 12h0m0s
+2026-12-17T13:50:43.513361509Z 	proxy:
+2026-12-17T13:50:43.513361509Z 		httpProxy: ,
+2026-12-17T13:50:43.513361509Z 		httpsProxy: ,
+2026-12-17T13:50:43.513361509Z 		noProxy: 
+2026-12-17T13:51:18.204290491Z I1217 13:51:18.204253       1 controller.go:592] The operator is healthy
+2026-12-17T13:51:41.761961835Z I1217 13:51:41.761919       1 diskrecorder.go:223] Found files to send: insights-2026-12-17-135043.tar.gz
+2026-12-17T13:51:41.762129829Z I1217 13:51:41.762043       1 insightsuploader.go:150] Checking archives to upload periodically every 15m17.672766287s
+2026-12-17T13:51:41.762180450Z I1217 13:51:41.762167       1 insightsuploader.go:165] Uploading latest report since 0001-01-01T00:00:00Z
+2026-12-17T13:51:41.770788584Z I1217 13:51:41.770763       1 requests.go:46] Uploading application/vnd.redhat.openshift.periodic to https://console.redhat.com/api/ingress/v1/upload
+2026-12-17T13:51:42.002110735Z I1217 13:51:42.002028       1 requests.go:87] Successfully reported id=2026-12-17T13:51:41Z x-rh-insights-request-id=92d2010c17f74087bbb8cf133c8c9efb, wrote=174758
+2026-12-17T13:51:42.002215088Z I1217 13:51:42.002174       1 insightsuploader.go:191] Uploaded report successfully in 240.003517ms
+2026-12-17T13:51:42.002215088Z I1217 13:51:42.002211       1 controller.go:139] Initializing last reported time to 2026-12-17T13:51:41Z
+2026-12-17T13:51:42.002247388Z I1217 13:51:42.002228       1 insightsreport.go:304] Archive uploaded, starting pulling report...
+2026-12-17T13:51:42.002247388Z I1217 13:51:42.002238       1 insightsreport.go:215] Starting retrieving report from Smart Proxy
+2026-12-17T13:51:42.002267379Z I1217 13:51:42.002248       1 insightsreport.go:221] Initial delay for pulling: 1m0s
+2026-12-17T13:51:42.006760910Z I1217 13:51:42.006714       1 controller.go:592] The operator is healthy
+2026-12-17T13:52:44.243755739Z I1217 13:52:44.243700       1 insightsreport.go:137] Pulling report from smart-proxy
+2026-12-17T13:52:44.243755739Z I1217 13:52:44.243735       1 insightsreport.go:149] Retrieving report
+2026-12-17T13:52:44.248027737Z I1217 13:52:44.247990       1 requests.go:110] Retrieving report for cluster: 6ca88d22-149c-423c-81ae-f5b0f374bb30
+2026-12-17T13:52:44.248027737Z I1217 13:52:44.248003       1 requests.go:111] Endpoint: https://console.redhat.com/api/insights-results-aggregator/v2/cluster/6ca88d22-149c-423c-81ae-f5b0f374bb30/reports
+2026-12-17T13:52:44.249790157Z I1217 13:52:44.249753       1 requests.go:121] Retrieving report from https://console.redhat.com/api/insights-results-aggregator/v2/cluster/6ca88d22-149c-423c-81ae-f5b0f374bb30/reports
+2026-12-17T13:52:44.400701763Z I1217 13:52:44.400619       1 insightsreport.go:184] Report retrieved
+2026-12-17T13:52:44.418708733Z I1217 13:52:44.418671       1 insightsreport.go:239] Report retrieved correctly
+2026-12-17T13:53:18.203339829Z I1217 13:53:18.203295       1 controller.go:592] The operator is healthy
+2026-12-17T13:54:08.122854808Z I1217 13:54:08.122810       1 configmapobserver.go:84] configmaps "insights-config" not found
+2026-12-17T13:54:08.126396309Z I1217 13:54:08.126352       1 configmapobserver.go:84] configmaps "insights-config" not found
+2026-12-17T13:54:08.168571622Z I1217 13:54:08.168500       1 secretconfigobserver.go:144] Refreshing configuration from cluster pull secret
+2026-12-17T13:54:08.170983737Z I1217 13:54:08.170899       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T13:54:08.170983737Z I1217 13:54:08.170940       1 secretconfigobserver.go:189] Refreshing configuration from cluster support secret
+2026-12-17T13:54:08.172606265Z I1217 13:54:08.172576       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T13:55:18.202198172Z I1217 13:55:18.202149       1 controller.go:592] The operator is healthy
+2026-12-17T13:57:18.202865880Z I1217 13:57:18.202820       1 controller.go:592] The operator is healthy
+2026-12-17T13:59:08.172787158Z I1217 13:59:08.172675       1 secretconfigobserver.go:144] Refreshing configuration from cluster pull secret
+2026-12-17T13:59:08.176049092Z I1217 13:59:08.176021       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T13:59:08.176049092Z I1217 13:59:08.176040       1 secretconfigobserver.go:189] Refreshing configuration from cluster support secret
+2026-12-17T13:59:08.177736961Z I1217 13:59:08.177708       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T13:59:18.203867193Z I1217 13:59:18.203825       1 controller.go:592] The operator is healthy
+2026-12-17T14:01:18.202839328Z I1217 14:01:18.202797       1 controller.go:592] The operator is healthy
+2026-12-17T14:03:18.202447525Z I1217 14:03:18.202406       1 controller.go:592] The operator is healthy
+2026-12-17T14:04:08.122169968Z I1217 14:04:08.122123       1 configmapobserver.go:84] configmaps "insights-config" not found
+2026-12-17T14:04:08.178380039Z I1217 14:04:08.178285       1 secretconfigobserver.go:144] Refreshing configuration from cluster pull secret
+2026-12-17T14:04:08.180798286Z I1217 14:04:08.180770       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T14:04:08.180798286Z I1217 14:04:08.180789       1 secretconfigobserver.go:189] Refreshing configuration from cluster support secret
+2026-12-17T14:04:08.182420623Z I1217 14:04:08.182397       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T14:05:18.202616432Z I1217 14:05:18.202573       1 controller.go:592] The operator is healthy
+2026-12-17T14:07:04.675731551Z I1217 14:07:04.675687       1 insightsuploader.go:146] Nothing to report since 2026-12-17T13:51:41Z
+2026-12-17T14:07:18.204317137Z I1217 14:07:18.204275       1 controller.go:592] The operator is healthy
+2026-12-17T14:09:08.182748596Z I1217 14:09:08.182669       1 secretconfigobserver.go:144] Refreshing configuration from cluster pull secret
+2026-12-17T14:09:08.185324244Z I1217 14:09:08.185297       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T14:09:08.185324244Z I1217 14:09:08.185315       1 secretconfigobserver.go:189] Refreshing configuration from cluster support secret
+2026-12-17T14:09:08.187282879Z I1217 14:09:08.187256       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T14:09:18.202986070Z I1217 14:09:18.202927       1 controller.go:592] The operator is healthy
+2026-12-17T14:11:18.202996870Z I1217 14:11:18.202954       1 controller.go:592] The operator is healthy
+2026-12-17T14:13:18.202340659Z I1217 14:13:18.202293       1 controller.go:592] The operator is healthy
+2026-12-17T14:14:08.123308129Z I1217 14:14:08.123267       1 configmapobserver.go:84] configmaps "insights-config" not found
+2026-12-17T14:14:08.125473018Z I1217 14:14:08.125434       1 configmapobserver.go:84] configmaps "insights-config" not found
+2026-12-17T14:14:08.188191250Z I1217 14:14:08.188159       1 secretconfigobserver.go:144] Refreshing configuration from cluster pull secret
+2026-12-17T14:14:08.190246036Z I1217 14:14:08.190219       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T14:14:08.190246036Z I1217 14:14:08.190239       1 secretconfigobserver.go:189] Refreshing configuration from cluster support secret
+2026-12-17T14:14:08.191847253Z I1217 14:14:08.191828       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T14:15:18.202119851Z I1217 14:15:18.202053       1 controller.go:592] The operator is healthy
+2026-12-17T14:17:18.204450856Z I1217 14:17:18.204382       1 controller.go:592] The operator is healthy
+2026-12-17T14:19:08.192693502Z I1217 14:19:08.192639       1 secretconfigobserver.go:144] Refreshing configuration from cluster pull secret
+2026-12-17T14:19:08.195461245Z I1217 14:19:08.195429       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T14:19:08.195461245Z I1217 14:19:08.195447       1 secretconfigobserver.go:189] Refreshing configuration from cluster support secret
+2026-12-17T14:19:08.197417240Z I1217 14:19:08.197390       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T14:19:18.204502315Z I1217 14:19:18.204462       1 controller.go:592] The operator is healthy
+2026-12-17T14:21:18.201959304Z I1217 14:21:18.201919       1 controller.go:592] The operator is healthy
+2026-12-17T14:23:15.877757365Z I1217 14:23:15.877684       1 insightsuploader.go:146] Nothing to report since 2026-12-17T13:51:41Z
+2026-12-17T14:23:18.202852608Z I1217 14:23:18.202805       1 controller.go:592] The operator is healthy
+2026-12-17T14:24:08.123374513Z I1217 14:24:08.123278       1 configmapobserver.go:84] configmaps "insights-config" not found
+2026-12-17T14:24:08.198036289Z I1217 14:24:08.198005       1 secretconfigobserver.go:144] Refreshing configuration from cluster pull secret
+2026-12-17T14:24:08.200495415Z I1217 14:24:08.200471       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T14:24:08.200495415Z I1217 14:24:08.200490       1 secretconfigobserver.go:189] Refreshing configuration from cluster support secret
+2026-12-17T14:24:08.203823651Z I1217 14:24:08.203782       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T14:25:18.203142242Z I1217 14:25:18.203054       1 controller.go:592] The operator is healthy
+2026-12-17T14:27:18.202347190Z I1217 14:27:18.202299       1 controller.go:592] The operator is healthy
+2026-12-17T14:29:08.204568563Z I1217 14:29:08.204513       1 secretconfigobserver.go:144] Refreshing configuration from cluster pull secret
+2026-12-17T14:29:08.208675148Z I1217 14:29:08.208645       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T14:29:08.208745469Z I1217 14:29:08.208730       1 secretconfigobserver.go:189] Refreshing configuration from cluster support secret
+2026-12-17T14:29:08.210545310Z I1217 14:29:08.210504       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T14:29:18.203723669Z I1217 14:29:18.203683       1 controller.go:592] The operator is healthy
+2026-12-17T14:31:18.202046653Z I1217 14:31:18.202011       1 controller.go:592] The operator is healthy
+2026-12-17T14:33:18.202396318Z I1217 14:33:18.202351       1 controller.go:592] The operator is healthy
+2026-12-17T14:34:08.125688405Z I1217 14:34:08.125645       1 configmapobserver.go:84] configmaps "insights-config" not found
+2026-12-17T14:34:08.210907704Z I1217 14:34:08.210871       1 secretconfigobserver.go:144] Refreshing configuration from cluster pull secret
+2026-12-17T14:34:08.213708418Z I1217 14:34:08.213675       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T14:34:08.213708418Z I1217 14:34:08.213697       1 secretconfigobserver.go:189] Refreshing configuration from cluster support secret
+2026-12-17T14:34:08.215232113Z I1217 14:34:08.215197       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T14:35:18.202727182Z I1217 14:35:18.202679       1 controller.go:592] The operator is healthy
+2026-12-17T14:37:18.202267158Z I1217 14:37:18.202219       1 controller.go:592] The operator is healthy
+2026-12-17T14:38:24.374004620Z I1217 14:38:24.373927       1 insightsuploader.go:146] Nothing to report since 2026-12-17T13:51:41Z
+2026-12-17T14:39:08.216126418Z I1217 14:39:08.216082       1 secretconfigobserver.go:144] Refreshing configuration from cluster pull secret
+2026-12-17T14:39:08.220861217Z I1217 14:39:08.220828       1 secretconfigobserver.go:276] Found cloud.openshift.com token
+2026-12-17T14:39:08.220861217Z I1217 14:39:08.220849       1 secretconfigobserver.go:189] Refreshing configuration from cluster support secret
+2026-12-17T14:39:08.223997529Z I1217 14:39:08.223970       1 secretconfigobserver.go:127] openshift-config/support secret does not exist
+2026-12-17T14:39:18.203651576Z I1217 14:39:18.203607       1 controller.go:592] The operator is healthy
+2026-12-17T14:41:18.201749391Z I1217 14:41:18.201702       1 controller.go:592] The operator is healthy

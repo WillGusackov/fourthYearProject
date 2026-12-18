@@ -1,0 +1,179 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:41Z"
+    creationTimestamp: "2026-12-17T13:29:13Z"
+    labels:
+      app: catalog-operator
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:41Z"
+    name: catalog-operator-metrics
+    namespace: openshift-operator-lifecycle-manager
+    resourceVersion: "10954"
+    uid: c37ce8cc-d876-43b7-bc58-a7d0b102b8fd
+  subsets:
+  - addresses:
+    - ip: 10.128.0.33
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: catalog-operator-545fdf5bbf-r6c6t
+        namespace: openshift-operator-lifecycle-manager
+        uid: f1938051-879b-4983-9273-af276b93c49b
+    ports:
+    - name: https-metrics
+      port: 8443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:41Z"
+    creationTimestamp: "2026-12-17T13:29:12Z"
+    labels:
+      app: olm-operator
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:41Z"
+    name: olm-operator-metrics
+    namespace: openshift-operator-lifecycle-manager
+    resourceVersion: "10961"
+    uid: c595e54e-bc09-4ba4-b718-8d4edda652d2
+  subsets:
+  - addresses:
+    - ip: 10.128.0.19
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: olm-operator-54bd7f5c54-2dgk8
+        namespace: openshift-operator-lifecycle-manager
+        uid: 615adb63-e9cd-44b1-a923-bd4a5600e0ba
+    ports:
+    - name: https-metrics
+      port: 8443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:34:12Z"
+    creationTimestamp: "2026-12-17T13:29:14Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:34:12Z"
+    name: package-server-manager-metrics
+    namespace: openshift-operator-lifecycle-manager
+    resourceVersion: "11966"
+    uid: b21fef71-c605-4a0a-9ffa-4400beb1316b
+  subsets:
+  - addresses:
+    - ip: 10.128.0.35
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: package-server-manager-6b5684bd5c-766st
+        namespace: openshift-operator-lifecycle-manager
+        uid: 70765d44-3251-4d75-89a0-9d909af67eb9
+    ports:
+    - name: metrics
+      port: 8443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:34:01Z"
+    creationTimestamp: "2026-12-17T13:33:40Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      olm.managed: "true"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:olm.managed: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:34:03Z"
+    name: packageserver-service
+    namespace: openshift-operator-lifecycle-manager
+    resourceVersion: "11745"
+    uid: e835e676-e916-45eb-8aa1-efd826ba537f
+  subsets:
+  - addresses:
+    - ip: 10.128.0.49
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: packageserver-59cdb4b8fb-d5mwk
+        namespace: openshift-operator-lifecycle-manager
+        uid: 9150254b-8990-481f-b19a-fd47ec2d9cf5
+    - ip: 10.130.0.26
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: packageserver-59cdb4b8fb-f44mm
+        namespace: openshift-operator-lifecycle-manager
+        uid: 38fff69a-7bd3-4187-b012-ff53f6e071aa
+    ports:
+    - name: "5443"
+      port: 5443
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42374"

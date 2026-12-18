@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cluster Security Topology</title>
+<style>
+:root{--bg:#f2f2f2;--panel:#fff;--ink:#151515;--mute:#6a6e73;--line:#d2d2d2;--blue:#06c;--crit:#a30000;--high:#ec7a08;--med:#f0ab00;--ok:#3e8635;--group:#ffffffb0}
+body.dark{--bg:#151515;--panel:#212427;--ink:#f0f0f0;--mute:#a0a4a8;--line:#444548;--blue:#73bcf7;--crit:#f0564a;--group:#21242790}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column;font:14px/1.45 "Red Hat Text",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#151515;color:#fff;padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font-size:16px}
+#banner{background:#f0ab00;color:#151515;padding:2px 8px;border-radius:10px;font-size:12px}
+#bar{background:var(--panel);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,button,.btn{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 10px}
+button,.btn{cursor:pointer}
+#stats{margin-left:auto;color:var(--mute)}
+main{flex:1;display:flex;min-height:0}
+#canvas{flex:1;cursor:grab;touch-action:none;min-width:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.group{cursor:zoom-in}
+.group rect{fill:var(--group);stroke:var(--line);stroke-dasharray:5 4}
+.group rect:hover{stroke:var(--blue)}
+.group text{fill:var(--ink);font-weight:600}
+/* zoomed into one node: a caption instead of a box */
+.group.bare{cursor:default}
+.group.bare .big{font-size:19px}
+.group .sub{fill:var(--mute);font-weight:400;font-size:12px}
+.pod{cursor:pointer}
+.pod .body{fill:var(--panel)}
+.pod .ring{fill:none;stroke-width:6}
+.pod text{text-anchor:middle;fill:var(--ink);font-size:13px}
+.pod .ip{fill:var(--mute);font-size:11px}
+.pod .short{font-weight:600}
+.pod .chip{fill:var(--panel);stroke:var(--line)}
+.pod .nm{font-weight:600}
+.pod .ns{fill:hsl(var(--nsh,210) 65% 30%)}
+body.dark .pod .ns{fill:hsl(var(--nsh,210) 70% 72%)}
+.pod.row text{text-anchor:start}
+.pod.row .ring{stroke-width:4}
+.pod.row .nm{font-size:11.5px}
+.pod.row .ns{font-size:9.5px}
+.pod.disc .nm{font-size:12.5px}
+.pod.disc .ns{font-size:11px}
+.pod.sel .body{stroke:var(--blue);stroke-width:4}
+.pod.row.sel .body{stroke-width:3}
+.pod.sel .chip{stroke:var(--blue);stroke-width:2}
+.pod.unknown .body{stroke:var(--mute);stroke-dasharray:4 3}
+/* a failed pod is drawn because it is the fault, not because it is running */
+.pod.dead .body{fill:var(--group);stroke:var(--crit);stroke-width:2;stroke-dasharray:3 3}
+.pod.dead .nm{text-decoration:line-through;fill:var(--mute)}
+.emptybox{fill:var(--panel);stroke:var(--line)}
+.empty{text-anchor:middle;fill:var(--mute);font-size:14px}
+.empty .lead{fill:var(--ink);font-size:17px;font-weight:600}
+.edge{fill:none;stroke:#8a8d90;stroke-width:1.6}
+.edge.fail{stroke:var(--high);stroke-width:2.4;stroke-dasharray:2 4}
+.edge.mismatch{stroke:var(--crit);stroke-width:2.6;stroke-dasharray:8 5;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-13}}
+.dim{opacity:.12}
+aside{width:min(620px,55vw);background:var(--panel);border-left:1px solid var(--line);display:none;flex-direction:column;min-height:0}
+aside.open{display:flex}
+aside h2{margin:0;font-size:18px;overflow-wrap:anywhere}
+.head{padding:14px 16px 0;display:flex;justify-content:space-between;gap:8px}
+nav{display:flex;border-bottom:1px solid var(--line);padding:0 8px;overflow-x:auto}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap}
+nav button.on{border-color:var(--blue)}
+#content{overflow:auto;padding:14px 16px;flex:1}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+th{color:var(--mute);font-weight:600}
+.mono{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:12px;word-break:break-all}
+.prose{font-family:"Red Hat Text",system-ui,sans-serif;word-break:normal;overflow-wrap:break-word}
+tr.bad td{background:#c9190b22}
+.sev{display:inline-block;padding:0 7px;border-radius:10px;color:#fff;font-size:11px;background:#6a6e73;white-space:nowrap;word-break:normal}
+.sev.CRITICAL{background:#a30000}.sev.HIGH{background:#c46100}.sev.MEDIUM{background:#795600}.sev.LOW{background:#4d5258}
+.issue{border-left:4px solid var(--high);padding:8px 10px;margin-bottom:8px;background:var(--bg)}
+.issue.crit{border-color:var(--crit)}
+code{background:var(--bg);padding:2px 5px;border-radius:3px;overflow-wrap:anywhere}
+.filter{width:100%;margin:8px 0}
+.why{color:var(--mute);margin:0 0 8px}
+.cveid{white-space:nowrap}
+.cwe{color:var(--mute);font-size:11.5px;margin-top:2px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.grp button{font-size:12px;padding:3px 10px;border-radius:12px}
+.grp button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+body.dark .grp button.on{color:#151515}
+#content a{color:var(--blue)}
+@media(max-width:700px){aside{position:fixed;inset:0;width:100%}}
+
+/* ---------- main menu ---------- */
+#menu{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;display:none}
+#menu.open{display:block}
+.sheet{max-width:860px;margin:0 auto;padding:40px 24px 64px}
+.sheet h1{font-size:28px;margin:0 0 4px}
+.sheet .lede{color:var(--mute);font-size:16px;margin:0 0 28px}
+.sheet h2{font-size:16px;margin:28px 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+#drop{border:2px dashed var(--line);border-radius:8px;padding:34px 20px;text-align:center;background:var(--panel);transition:border-color .15s,background .15s}
+#drop.over{border-color:var(--blue);background:#06c1}
+#drop p{margin:6px 0;color:var(--mute)}
+.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;padding:7px 16px}
+.linkish{background:none;border:none;color:var(--blue);text-decoration:underline;padding:0;cursor:pointer;font:inherit}
+.kinds{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.kinds li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kinds b{display:block}
+.kinds span{color:var(--mute);font-size:13px}
+#log{margin-top:18px}
+#log:empty{display:none}
+.row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:3px;padding:2px 7px;margin-top:2px;color:#fff;background:var(--mute)}
+.tag.ok{background:var(--ok)}.tag.warn{background:#c46100}.tag.err{background:var(--crit)}
+.row .what{min-width:0}
+.row code{word-break:break-all}
+pre.cmd{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow:auto;font-size:13px;margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+.muted{color:var(--mute)}
+#go{margin-top:20px;display:none}
+#go.on{display:inline-block}
+</style>
+</head>
+<body>
+
+<div id="menu" class="open">
+ <div class="sheet">
+  <h1>Cluster Security Topology</h1>
+  <p class="lede">One view of an OpenShift cluster's pods, the traffic between them and the
+  vulnerabilities they carry, built offline from files you already have.</p>
+
+  <div class="card">
+   <p style="margin-top:0">Packet captures tell you what was said on the network but not which pod
+   said it. Cluster data tells you which pods exist but not what they did. Image scans tell you
+   what is vulnerable but not what is exposed. This page joins the three, so a pod, its
+   connections, its failed connections, its packets and its known CVEs are all in one place,
+   and you can go from a symptom to the packets behind it without changing tools.</p>
+   <p style="margin-bottom:0">Everything happens in this browser tab. Nothing is uploaded and no
+   external script is loaded, which matters because captures routinely contain credentials.</p>
+  </div>
+
+  <h2>Load your files</h2>
+  <div id="drop">
+   <label class="btn primary">Choose files<input id="pick" type="file" multiple hidden></label>
+   <label class="btn">Choose a folder<input id="pickdir" type="file" webkitdirectory hidden></label>
+   <p>or drag them here: files or a whole must-gather folder, several at once is fine</p>
+  </div>
+
+  <div id="log"></div>
+  <button id="go" class="btn primary">Open the topology</button>
+
+  <h2>What you can load</h2>
+  <ul class="kinds">
+   <li><b>Packet capture</b><span><code>.pcap</code>, <code>.pcapng</code>, <code>.cap</code>.
+   Read here in the page, no tooling needed</span></li>
+   <li><b>Zeek connection log</b><span><code>conn.log</code>, TSV or JSON. Read here</span></li>
+   <li><b>Trivy report</b><span><code>.json</code> from <code>trivy image</code>. Read here and
+   matched to pods by image digest</span></li>
+   <li><b>Red Hat CVE feed</b><span><code>.json</code> from the Security Data API. Names no pod,
+   so it fills in the CWE and the CVSS score of CVEs a scan already found</span></li>
+   <li><b>Prebuilt model</b><span><code>data.json</code> from <code>build_data.py</code>.
+   Read here</span></li>
+   <li><b>must-gather</b><span><code>.zip</code>, <code>.tar</code>, <code>.tar.gz</code> or the
+   unpacked folder. Unpacked and read here; only the pod, service and node files are
+   touched</span></li>
+   <li><b>sos report</b><span><code>.tar.xz</code>. No browser can decompress xz, so the
+   page writes the command instead</span></li>
+  </ul>
+
+  <h2 style="margin-top:32px">No files to hand?</h2>
+  <p class="muted" style="margin-top:0">
+   <button id="trysample" class="linkish">Open the built-in sample</button>.
+   It is five made-up pods with invented CVE IDs, enough to see how the view works.</p>
+ </div>
+</div>
+
+<header><b>Cluster Security Topology</b><span id="banner">SAMPLE DATA · made-up pods and CVE IDs</span></header>
+<div id="bar">
+  <button id="home">&larr; Menu</button>
+  <label class="btn">Open data.json <input id="file" type="file" accept=".json" hidden></label>
+  <input id="search" placeholder="Find pod, IP, CVE or CWE">
+  <select id="show"><option value="all">Show everything</option><option value="cve">Critical / High CVEs</option><option value="net">Network issues</option></select>
+  <button id="fit">Fit</button><button id="theme">Light / dark</button>
+  <button id="back" hidden></button>
+  <span id="stats"></span>
+</div>
+<main>
+  <svg id="canvas" aria-label="Topology graph"></svg>
+  <aside id="side">
+    <div class="head"><div><h2 id="title"></h2><div id="subtitle" style="color:var(--mute)"></div></div><button id="close" aria-label="Close">✕</button></div>
+    <nav id="tabs"></nav>
+    <div id="content"></div>
+  </aside>
+</main>
+<script>
+"use strict";
+/* ---------- sample data ---------- */
+function sample(){
+  const T=1796000000;
+  const nodes=[{name:"worker-1",ip:"192.168.1.21",role:"dmz"},{name:"worker-2",ip:"192.168.1.22",role:"app"},{name:"worker-3",ip:"192.168.1.23",role:"data"}];
+  const P=(name,node,ip,restarts=0)=>({id:"bank/"+name,name,ns:"bank",node,ip,status:"Running",restarts,images:["registry.example.com/bank/"+name+":1.0"]});
+  const pods=[P("web-portal","worker-1","10.244.1.5"),P("auth-svc","worker-1","10.244.1.6"),P("accounts-api","worker-2","10.244.2.7"),P("payments-api","worker-2","10.244.2.8",3),P("ledger-db","worker-3","10.244.3.12")];
+  const C=(pod,id,severity,pkg,installed,fixed,title,cwes,score)=>({pod:"bank/"+pod,id,severity,pkg,installed,fixed,title,cwes,score});
+  const cves=[C("accounts-api","CVE-0000-0001","CRITICAL","example-http","2.1.0","2.1.4","Sample: remote code execution",["CWE-94"],9.8),C("web-portal","CVE-0000-0002","HIGH","example-tls","1.0.2","1.0.9","Sample: certificate check bypass",["CWE-295"],7.4),C("payments-api","CVE-0000-0003","HIGH","example-json","3.3.1","3.3.2","Sample: unsafe deserialisation",["CWE-502"],8.1),C("payments-api","CVE-0000-0004","MEDIUM","example-log","0.9","1.1","Sample: log injection",["CWE-117"],5.3)];
+  const flows=[],packets=[],zeek=[];
+  const flow=(src,dst,dport,state,at)=>{
+    const ip=x=>{const p=pods.find(p=>p.name===x);return p?p.ip:x};
+    const id=x=>pods.some(p=>p.name===x)?"bank/"+x:x;
+    const s=ip(src),d=ip(dst),sp=40000+flows.length*137;
+    flows.push({src:id(src),dst:id(dst),dport,proto:"tcp",count:1,bytes:state==="S0"?180:5320,states:{[state]:1}});
+    const pk=(dt,a,ap,b,bp,len,info)=>packets.push({t:T+at+dt,src:a,sport:ap,dst:b,dport:bp,proto:"TCP",len,info});
+    pk(0,s,sp,d,dport,60,"[SYN] Seq=0");
+    if(state==="S0"){pk(1,s,sp,d,dport,60,"[SYN] retransmission");pk(3,s,sp,d,dport,60,"[SYN] retransmission")}
+    else{pk(.002,d,dport,s,sp,60,"[SYN, ACK] Seq=0 Ack=1");pk(.003,s,sp,d,dport,52,"[ACK] Ack=1");pk(.01,s,sp,d,dport,517,"[PSH, ACK] Len=465");pk(.04,d,dport,s,sp,1420,"[PSH, ACK] Len=1368");pk(.09,s,sp,d,dport,52,"[FIN, ACK]")}
+    zeek.push({ts:T+at,uid:"Csample"+flows.length,"id.orig_h":s,"id.orig_p":sp,"id.resp_h":d,"id.resp_p":dport,proto:"tcp",conn_state:state});
+  };
+  flow("web-portal","accounts-api",8080,"SF",1);flow("web-portal","auth-svc",8443,"SF",2);flow("auth-svc","payments-api",8080,"SF",3);
+  flow("accounts-api","payments-api",8080,"SF",4);flow("accounts-api","ledger-db",5432,"SF",5);flow("payments-api","10.244.3.19",5432,"S0",6);
+  return {meta:{sample:true},nodes,pods,cves,flows,packets,zeek,expected:[{src:"bank/payments-api",dst:"bank/ledger-db",dport:5432}]};
+}
+
+/* ---------- state ---------- */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RANK={CRITICAL:4,HIGH:3,MEDIUM:2,LOW:1};
+/* Trivy says CRITICAL/HIGH/MEDIUM/LOW, the Red Hat feed says critical/important/
+   moderate/low, and other scanners add their own words. Everything is folded onto
+   one internal scale for ranking and colour; the label shown stays as it arrived. */
+const SEVMAP={CRITICAL:"CRITICAL",IMPORTANT:"HIGH",HIGH:"HIGH",MODERATE:"MEDIUM",MEDIUM:"MEDIUM",
+  LOW:"LOW",NEGLIGIBLE:"LOW",MINOR:"LOW",UNIMPORTANT:"LOW"};
+const sevOf=s=>SEVMAP[String(s??"").trim().toUpperCase()]??"UNKNOWN";
+const num=v=>{const n=typeof v==="number"?v:parseFloat(v);return Number.isFinite(n)?n:null};
+/* CVSS v3 bands. A record can arrive with a score and no word for it, and
+   leaving that one UNKNOWN would paint the pod's ring the same green as a pod
+   with nothing wrong, which is the single thing this view must not say. */
+const sevFromScore=n=>n>=9?"CRITICAL":n>=7?"HIGH":n>=4?"MEDIUM":n>0?"LOW":"UNKNOWN";
+function grade(c){
+  c.sev=sevOf(c.severity);
+  if(c.sev==="UNKNOWN"&&c.score!=null){c.sev=sevFromScore(c.score);c.sevFrom="CVSS "+c.score}
+  return c;
+}
+/* the word the scanner used, or the one derived from its score, never blank */
+const sevLabel=c=>c.severity||c.sev||"UNKNOWN";
+
+/* ---------- CWE: what kind of weakness, not just which CVE ----------
+   The page never fetches, so the weakness catalogue has to travel with it:
+   the 2024 CWE Top 25 plus every id the Red Hat network feed in this project
+   uses, name only. An id that is not listed is still shown, just unnamed. */
+const CWE_NAMES=Object.fromEntries(`
+15 External control of system or configuration setting|20 Improper input validation|
+22 Path traversal|41 Improper resolution of path equivalence|59 Link following|
+61 UNIX symbolic link following|73 External control of file name or path|
+76 Improper neutralization of equivalent special elements|77 Command injection|
+78 OS command injection|79 Cross-site scripting|88 Argument injection|89 SQL injection|
+91 XML injection|93 CRLF injection|94 Code injection|95 Eval injection|
+117 Improper output neutralization for logs|119 Operation outside the bounds of a memory buffer|
+120 Classic buffer overflow|121 Stack-based buffer overflow|122 Heap-based buffer overflow|
+124 Buffer underwrite|125 Out-of-bounds read|126 Buffer over-read|
+129 Improper validation of array index|130 Improper handling of length parameter inconsistency|
+131 Incorrect calculation of buffer size|134 Externally controlled format string|
+140 Improper neutralization of delimiters|166 Improper handling of missing special element|
+170 Improper null termination|178 Improper handling of case sensitivity|
+179 Incorrect behaviour order: early validation|184 Incomplete list of disallowed inputs|
+190 Integer overflow or wraparound|191 Integer underflow|193 Off-by-one error|
+200 Exposure of sensitive information|201 Sensitive information inserted into sent data|
+205 Observable behavioural discrepancy|208 Observable timing discrepancy|
+209 Error message contains sensitive information|212 Sensitive information left in before transfer|
+214 Process invoked with visible sensitive information|215 Sensitive information in debugging code|
+222 Truncation of security-relevant information|248 Uncaught exception|
+250 Execution with unnecessary privileges|252 Unchecked return value|
+253 Incorrect check of function return value|266 Incorrect privilege assignment|
+269 Improper privilege management|272 Least privilege violation|
+273 Improper check for dropped privileges|279 Incorrect execution-assigned permissions|
+281 Improper preservation of permissions|287 Improper authentication|
+289 Authentication bypass by alternate name|290 Authentication bypass by spoofing|
+294 Authentication bypass by capture-replay|295 Improper certificate validation|
+303 Incorrect implementation of authentication algorithm|
+305 Authentication bypass by primary weakness|306 Missing authentication for critical function|
+312 Cleartext storage of sensitive information|319 Cleartext transmission of sensitive information|
+327 Broken or risky cryptographic algorithm|331 Insufficient entropy|
+341 Predictable from observable state|345 Insufficient verification of data authenticity|
+346 Origin validation error|347 Improper verification of cryptographic signature|
+349 Extraneous untrusted data accepted with trusted data|352 Cross-site request forgery|
+354 Improper validation of integrity check value|364 Signal handler race condition|
+366 Race condition within a thread|367 Time-of-check time-of-use race condition|
+368 Context switching race condition|369 Divide by zero|
+386 Symbolic name not mapping to correct object|390 Error condition detected without action|
+400 Uncontrolled resource consumption|401 Missing release of memory after effective lifetime|
+405 Asymmetric resource consumption|407 Inefficient algorithmic complexity|
+409 Improper handling of highly compressed data|413 Improper resource locking|
+414 Missing lock check|415 Double free|416 Use after free|425 Direct request, forced browsing|
+426 Untrusted search path|431 Missing handler|434 Unrestricted upload of dangerous file type|
+444 HTTP request or response smuggling|451 User interface misrepresentation|
+468 Incorrect pointer scaling|472 External control of assumed-immutable web parameter|
+476 NULL pointer dereference|480 Use of incorrect operator|489 Active debug code|
+494 Download of code without integrity check|497 Exposure of sensitive system information|
+501 Trust boundary violation|502 Deserialization of untrusted data|
+523 Unprotected transport of credentials|524 Cache contains sensitive information|
+532 Sensitive information written to a log file|538 Sensitive information in an accessible file|
+551 Incorrect behaviour order: authorization before canonicalization|601 Open redirect|
+606 Unchecked input for loop condition|611 XML external entity reference|
+613 Insufficient session expiration|617 Reachable assertion|
+628 Function call with incorrectly specified arguments|
+639 Authorization bypass through user-controlled key|
+641 Improper restriction of names for files and other resources|
+653 Improper isolation or compartmentalization|663 Non-reentrant function used concurrently|
+664 Improper control of a resource through its lifetime|667 Improper locking|
+693 Protection mechanism failure|706 Use of an incorrectly resolved name or reference|
+708 Incorrect ownership assignment|732 Incorrect permission assignment for critical resource|
+749 Exposed dangerous method or function|763 Release of invalid pointer or reference|
+764 Multiple locks of a critical resource|770 Allocation of resources without limits|
+771 Missing reference to active allocated resource|
+772 Missing release of resource after effective lifetime|
+775 Missing release of file descriptor or handle|776 XML entity expansion|
+779 Logging of excessive data|787 Out-of-bounds write|
+791 Incomplete filtering of special elements|798 Use of hard-coded credentials|
+805 Buffer access with incorrect length value|807 Untrusted input relied on in a security decision|
+820 Missing synchronization|821 Incorrect synchronization|
+823 Use of out-of-range pointer offset|824 Access of uninitialized pointer|
+825 Expired pointer dereference|826 Premature release of resource during expected lifetime|
+829 Functionality included from an untrusted control sphere|
+832 Unlock of a resource that is not locked|833 Deadlock|835 Infinite loop|
+838 Inappropriate encoding for output context|843 Type confusion|862 Missing authorization|
+863 Incorrect authorization|908 Use of uninitialized resource|
+909 Missing initialization of resource|910 Use of expired file descriptor|
+911 Improper update of reference count|913 Improper control of dynamically managed code|
+915 Uncontrolled modification of dynamically determined attributes|
+917 Expression language injection|918 Server-side request forgery|
+1021 Improper restriction of rendered UI layers, clickjacking|
+1046 Immutable text created by string concatenation|
+1050 Excessive platform resource consumption within a loop|
+1104 Use of unmaintained third party components|
+1188 Insecure default initialization of resource|1204 Generation of weak initialization vector|
+1220 Insufficient granularity of access control|1265 Unintended reentrant invocation|
+1284 Improper validation of specified quantity in input|
+1285 Improper validation of specified index or offset in input|
+1286 Improper validation of syntactic correctness of input|
+1287 Improper validation of specified type of input|
+1288 Improper validation of consistency within input|
+1289 Improper validation of unsafe equivalence in input|
+1327 Binding to an unrestricted IP address|1333 Inefficient regular expression complexity|
+1336 Improper neutralization of special elements in a template engine|
+1341 Multiple releases of the same resource or handle|
+1357 Reliance on an insufficiently trustworthy component`
+  .split("|").map(s=>s.trim()).filter(Boolean)
+  .map(s=>{const i=s.indexOf(" ");return ["CWE-"+s.slice(0,i),s.slice(i+1)]}));
+
+/* A pod carrying forty CVEs says nothing on its own. The class is the answer to
+   "why is this marked": twelve out-of-bounds reads is one problem with the
+   image, not twelve. Ids outside these sets fall through to "other". */
+const CWE_CLASSES={
+"memory safety":"119 120 121 122 124 125 126 129 130 131 134 170 190 191 193 401 415 416 468 476 480 763 787 805 823 824 825 826 843 908 909 910 911 1341",
+"injection":"76 77 78 79 88 89 91 93 94 95 117 140 166 184 611 776 791 838 917 1046 1336",
+"access control":"15 250 266 269 272 273 279 281 287 289 290 294 303 305 306 425 639 653 732 749 807 862 863 1021 1188 1220",
+"cryptography and trust":"295 312 319 327 331 341 345 346 347 349 354 494 523 798 829 1104 1204 1357",
+"resource exhaustion":"248 369 390 400 405 407 409 431 617 770 771 772 775 779 835 1050 1265 1333",
+"concurrency":"364 366 367 368 413 414 663 667 764 820 821 832 833",
+"information disclosure":"200 201 205 208 209 212 214 215 222 497 524 532 538",
+"path and file handling":"22 41 59 61 73 426 641 706 708",
+"input handling":"20 178 179 252 253 352 386 434 444 451 472 489 501 502 551 601 606 613 628 664 693 913 915 918 1284 1285 1286 1287 1288 1289 1327"};
+const CWE_CLASS=new Map();
+for(const [k,v] of Object.entries(CWE_CLASSES))for(const n of v.split(" "))CWE_CLASS.set("CWE-"+n,k);
+const cweClass=id=>CWE_CLASS.get(id)??"other";
+const cweName=id=>CWE_NAMES[id]??"";
+const cweLabel=id=>CWE_NAMES[id]?id+" "+CWE_NAMES[id]:id;
+/* Trivy gives an array of ids. The Red Hat feed gives one string, which can be
+   "(CWE-20|CWE-787)" for either-of or "CWE-119->CWE-787" for a chain. Both
+   forms name weaknesses that really apply, so every id in it is kept. */
+const normCwe=v=>[...new Set(String(Array.isArray(v)?v.join(" "):v??"").toUpperCase().match(/CWE-\d+/g)??[])];
+
+const FAIL={S0:"no reply to SYN",REJ:"connection refused",RSTO:"reset by client",RSTR:"reset by server",RSTOS0:"SYN then reset",SH:"half-open"};
+let D,V,sel=null,tab="Overview",cweSel=null,view={x:20,y:20,k:1};
+const byId=id=>V.items.find(i=>i.id===id);
+
+function load(data){
+  for(const k of ["nodes","pods","cves","flows","packets","zeek","expected","health"]) if(!Array.isArray(data[k])) data[k]=[];
+  D=data;
+  const items=D.pods.map(p=>({...p,cves:[],issues:[]}));
+  const have=new Set(items.map(i=>i.id));
+  for(const f of D.flows) for(const e of [f.src,f.dst]) if(!have.has(e)){have.add(e);items.push({id:e,name:D.names?.[e]??e,ip:e,unknown:true,cves:[],issues:[]})}
+  /* A pod that failed is dropped from the model, because a dead pod sends no
+     traffic, but it is exactly what someone looking for a fault wants to see.
+     Those come back as dead items: drawn in their node, never counted as live. */
+  for(const f of D.health){
+    if(f.dead&&f.id&&!have.has(f.id)){
+      have.add(f.id);
+      items.push({id:f.id,name:f.name??f.id,ns:f.ns,node:f.node,ip:f.ip||"",
+        status:f.phase??"Failed",dead:true,cves:[],issues:[]});
+    }
+  }
+  V={items,orphans:[]};
+  for(const f of D.health){
+    const p=f.id?byId(f.id):null;
+    if(p)p.issues.push({crit:f.crit,text:f.text});
+    else V.orphans.push(f);
+  }
+  /* Records that came from a scan are already graded and already share one
+     object between every pod running the image, so they are left alone; only
+     a hand-made or prebuilt data.json still needs normalising here. */
+  for(const c of D.cves){
+    if(!Array.isArray(c.cwes))c.cwes=normCwe(c.cwes??c.cwe);
+    if(!c.sev)grade(c);
+    const p=byId(c.pod);if(p)p.cves.push(c);
+  }
+  for(const p of items) p.cves.sort((a,b)=>(RANK[b.sev]||0)-(RANK[a.sev]||0));
+  const nm=id=>byId(id)?.name??id;
+  V.flows=D.flows.map(f=>{
+    const src=byId(f.src),dst=byId(f.dst);
+    const rules=D.expected.filter(e=>e.src===f.src&&Number(e.dport)===Number(f.dport));
+    const mismatch=rules.length>0&&!rules.some(e=>e.dst===f.dst);
+    const failed=Object.keys(f.states||{}).filter(s=>FAIL[s]);
+    const add=(crit,text)=>{src.issues.push({crit,text});if(dst!==src)dst.issues.push({crit,text})};
+    if(mismatch) add(true,`${nm(f.src)} expected ${rules.map(e=>nm(e.dst)+" ("+(byId(e.dst)?.ip??e.dst)+")").join(" or ")} on port ${f.dport}, saw ${dst.ip}`);
+    /* a failing probe already has a fault entry naming the reason and the
+       outage, so the generic wording here would only say it again, worse */
+    if(failed.length&&!f.probe) add(false,`${nm(f.src)} → ${nm(f.dst)}:${f.dport} ${failed.map(s=>FAIL[s]+" ("+s+" ×"+f.states[s]+")").join(", ")}`);
+    if(dst.unknown&&!D.names?.[dst.id]&&!mismatch&&!f.probe) add(false,`${nm(f.src)} talks to ${dst.ip}:${f.dport}, which matches no known pod`);
+    return {...f,mismatch,failed:failed.length>0};
+  });
+  $("banner").style.display=D.meta?.sample?"":"none";
+  sel=null;$("side").classList.remove("open");
+  layout();draw();fit();focusUI();
+}
+
+const short=n=>n.replace(/-[a-z0-9]{8,10}-[a-z0-9]{5}$/,"");
+const worst=p=>p.cves[0]?.sev;
+
+/* ---------- labels ----------
+   Real pod names are long, share prefixes and repeat per replica, so a blunt
+   truncation turns half a cluster into "apiserve". What is dropped here is only
+   what the surroundings already say: the node name a static pod carries, and the
+   "openshift-" every platform namespace starts with (shown as a leading ellipsis).
+   What is kept is the part that differs, including the replica suffix. */
+const hueOf=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*37+s.charCodeAt(i))%360;return h};
+const cut=(s,max)=>{s=String(s??"");return s.length<=max?s:s.slice(0,Math.max(1,max-1))+"…"};
+const chars=(px,fs)=>Math.max(4,Math.floor(px/(fs*0.54)));
+const fitText=(s,px,fs)=>cut(s,chars(px,fs));
+/* A replica suffix is what tells one "apiserver" from the next, so it survives
+   truncation while the workload name gives way. */
+const labelLine=(lab,px,fs)=>{
+  const max=chars(px,fs);
+  return lab.sfx?cut(lab.base,Math.max(3,max-lab.sfx.length-1))+" "+lab.sfx:cut(lab.base,max);
+};
+/* Kubernetes builds both halves of a generated pod suffix from a vowel-free
+   alphabet, so requiring that keeps "kube-apiserver-guard" whole where the
+   looser pattern in short() reads "-apiserver-guard" as a hash. */
+const RSUFFIX=/-[b-df-hj-np-tv-z0-9]{8,10}-([b-df-hj-np-tv-z0-9]{5})$/;
+function podLabel(p){
+  let n=String(p.name??p.id??"");
+  if(p.node&&n.length>p.node.length+1&&n.endsWith("-"+p.node))n=n.slice(0,-(p.node.length+1));
+  const m=RSUFFIX.exec(n),ns=String(p.ns??"");
+  return {base:m?n.slice(0,m.index):n,sfx:m?m[1]:"",
+          ns:ns.startsWith("openshift-")?"…"+ns.slice(10):ns};
+}
+const abbrev=s=>{
+  const seg=String(s).split(/[-.]/).filter(Boolean);
+  return seg.length>1?seg.map(w=>w[0]).join("").toUpperCase().slice(0,4):(seg[0]||"?").slice(0,5);
+};
+
+/* ---------- layout ----------
+   Five fixed rows per node turned a 131-pod cluster into a strip six times wider
+   than it was tall, which "Fit" then shrank into illegibility. Instead: past about
+   three dozen pods each pod becomes a row (a status disc with its name beside it)
+   rather than a disc with text under it, and both the columns inside a node box and
+   the arrangement of the node boxes are searched for the shape that survives "Fit"
+   best in the window at hand. */
+function layout(){
+  let groups=D.nodes.map(n=>({...n,pods:V.items.filter(i=>i.node===n.name)})).filter(g=>g.pods.length);
+  const named=new Set(groups.map(g=>g.name));
+  const rest=V.items.filter(i=>!named.has(i.node));
+  if(rest.length) groups.push({name:"Unknown / outside",ip:"not matched to a pod",pods:rest,last:true});
+
+  /* Zooming into one node is not the same as scaling up the whole picture. With
+     the window no longer shared six ways the pods get drawn the way the small
+     view draws them, as full discs with their name, namespace and address
+     underneath, and the dashed box is dropped: there is only one node left, so
+     a boundary around it encloses nothing and only costs room. */
+  V.total=V.items.length;
+  if(V.focus){
+    const one=groups.find(g=>g.name===V.focus);
+    if(one)groups=[one];else V.focus=null;
+  }
+  const on=groups.flatMap(g=>g.pods);
+  V.shown=new Set(on.map(p=>p.id));
+
+  const st=V.focus
+    ?{row:false,R:32,CW:172,CH:152,trim:34,bare:true}
+    :on.length>36
+    ?{row:true,R:14,CW:200,CH:36,trim:18}
+    :{row:false,R:38,CW:190,CH:172,trim:40};
+  V.style=st;
+  for(const p of V.items){p.lab=podLabel(p);p.nsh=hueOf(p.ns||p.id||"")}
+
+  const PADX=20,HEAD=52,PADB=16,GAP=40;
+  const c=$("canvas"),cw=c.clientWidth||1280,ch=c.clientHeight||720;
+  const aspect=Math.min(2.6,Math.max(.8,cw/ch));
+  groups.sort((a,b)=>(a.last?1:0)-(b.last?1:0)||b.pods.length-a.pods.length
+    ||String(a.name).localeCompare(String(b.name)));
+  for(const g of groups)
+    g.pods.sort((a,b)=>String(a.ns??"").localeCompare(String(b.ns??""))
+      ||String(a.name??"").localeCompare(String(b.name??"")));
+
+  const shape=bias=>groups.map(g=>{
+    const cols=Math.max(1,Math.min(g.pods.length,
+      Math.round(Math.sqrt(g.pods.length*st.CH*bias/st.CW))||1));
+    return {g,cols,w:PADX*2+cols*st.CW,h:HEAD+Math.ceil(g.pods.length/cols)*st.CH+PADB};
+  });
+  const shelve=(boxes,targetW)=>{
+    let x=0,y=0,rowH=0,W=0;
+    for(const b of boxes){
+      if(x>0&&x+b.w>targetW){x=0;y+=rowH+GAP;rowH=0}
+      b.x=x;b.y=y;x+=b.w+GAP;rowH=Math.max(rowH,b.h);W=Math.max(W,x-GAP);
+    }
+    return {W,H:y+rowH};
+  };
+  let best=null;
+  for(const bias of [.3,.45,.6,.8,1,1.3,1.7,2.2,3,4,6]){
+    const boxes=shape(bias);
+    /* every cumulative width is a shelf break worth trying, so no arrangement
+       that a greedy pass could reach is missed */
+    const widths=[];let run=0;
+    for(const b of boxes){run+=b.w+GAP;widths.push(run)}
+    for(const targetW of widths){
+      const got=shelve(boxes,targetW);
+      const k=Math.min(cw/got.W,ch/got.H,1.4);
+      const dev=Math.abs(got.W/got.H-aspect);
+      if(!best||k>best.k+1e-6||(Math.abs(k-best.k)<=1e-6&&dev<best.dev))
+        best={k,dev,W:got.W,H:got.H,boxes:boxes.map(b=>({...b}))};
+    }
+  }
+  for(const b of best.boxes){
+    b.g.box={x:b.x,y:b.y,w:b.w,h:b.h};
+    b.g.pods.forEach((p,i)=>{
+      p.x=b.x+PADX+(i%b.cols)*st.CW+(st.row?st.R+6:st.CW/2);
+      p.y=b.y+HEAD+Math.floor(i/b.cols)*st.CH+(st.row?st.CH/2:st.R+16);
+    });
+  }
+  V.groups=groups;
+  V.bbox={x:0,y:0,w:best.W,h:best.H};
+}
+function visible(p){
+  const q=$("search").value.trim().toLowerCase(),m=$("show").value;
+  /* a weakness is searchable by id and by name, so "use after free" finds the
+     pods carrying one without anyone having to remember it is CWE-416 */
+  const hay=[p.id,p.ip,...p.cves.flatMap(c=>[c.id,c.pkg,...(c.cwes||[]).flatMap(w=>[w,cweName(w),cweClass(w)])])];
+  if(q&&!hay.some(s=>String(s??"").toLowerCase().includes(q))) return false;
+  if(m==="cve") return (RANK[worst(p)]||0)>=3;
+  if(m==="net") return p.issues.length>0;
+  return true;
+}
+
+function path(f){
+  const a=byId(f.src),b=byId(f.dst),R=V.style?.trim??40;
+  let c1x,c1y,c2x,c2y;
+  if(Math.abs(a.x-b.x)<60){const bend=(b.y>a.y?1:-1)*(70+Math.abs(b.y-a.y)/8);c1x=a.x+bend;c1y=a.y;c2x=b.x+bend;c2y=b.y}
+  else if(Math.abs(a.x-b.x)>320){const y=a.y===b.y?a.y-110:Math.max(a.y,b.y)+60,s=Math.sign(b.x-a.x)*90;c1x=a.x+s;c1y=y;c2x=b.x-s*(a.y===b.y?1:2);c2y=a.y===b.y?y:b.y+20}
+  else{const dx=(b.x-a.x)/2;c1x=a.x+dx;c1y=a.y;c2x=b.x-dx;c2y=b.y}
+  const trim=(p,cx,cy)=>{const d=Math.hypot(cx-p.x,cy-p.y)||1;return [p.x+(cx-p.x)/d*R,p.y+(cy-p.y)/d*R]};
+  const [x1,y1]=trim(a,c1x,c1y),[x2,y2]=trim(b,c2x,c2y);
+  return `M${x1},${y1} C${c1x},${c1y} ${c2x},${c2y} ${x2},${y2}`;
+}
+
+function draw(){
+  const vis=new Set(V.items.filter(visible).map(p=>p.id));
+  let h=`<defs>${[["a","#8a8d90"],["f","#ec7a08"],["m","#c9190b"]].map(([i,c])=>`<marker id="${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${c}"/></marker>`).join("")}</defs><g id="world" transform="translate(${view.x},${view.y}) scale(${view.k})">`;
+  for(const g of V.groups){
+    const b=g.box,tw=b.w-28;
+    /* node names run to 40 characters and would spill out of a narrow box */
+    const sub=[g.ip,g.role,`${g.pods.length} pod(s)`].filter(Boolean).join(" · ");
+    const hint=V.focus?"click the background to go back to every node":"click to zoom into this node on its own";
+    /* focused: a caption, no boundary. unfocused: the dashed box that separates
+       one node's pods from the next */
+    const body=V.style.bare
+      ?`<text class="big" x="${b.x+4}" y="${b.y+22}">${esc(g.name)}</text><text class="sub" x="${b.x+4}" y="${b.y+42}">${esc(sub)}</text>`
+      :`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="14"/><text x="${b.x+14}" y="${b.y+24}">${esc(fitText(g.name,tw,14))}</text><text class="sub" x="${b.x+14}" y="${b.y+42}">${esc(fitText(sub,tw,12))}</text>`;
+    h+=`<g class="group ${V.style.bare?"bare":""}" data-group="${esc(g.name)}"><title>${esc(g.name+(g.role?" ("+g.role+")":""))}\n${hint}</title>${body}</g>`;
+  }
+  for(const f of V.flows){
+    if(!V.shown.has(f.src)||!V.shown.has(f.dst))continue;
+    const cls=f.mismatch?"mismatch":f.failed?"fail":"",m=f.mismatch?"m":f.failed?"f":"a";
+    const near=!sel||f.src===sel||f.dst===sel;
+    const on=near&&vis.has(f.src)&&vis.has(f.dst);
+    h+=`<path class="edge ${cls} ${on?"":"dim"}" d="${path(f)}" marker-end="url(#${m})"><title>${esc(f.proto)}/${esc(f.dport)} · ${esc(f.count)} connection(s)</title></path>`;
+  }
+  const st=V.style;
+  for(const p of V.items){
+    if(!V.shown.has(p.id))continue;
+    /* an unrated CVE is not a clean pod: grey says "scanned, not ranked", green
+       is reserved for a pod whose worst finding really is low or absent */
+    const w=worst(p),col=p.unknown?"none":w==="CRITICAL"?"var(--crit)":w==="HIGH"?"var(--high)":w==="MEDIUM"?"var(--med)":w==="UNKNOWN"?"var(--mute)":"var(--ok)";
+    const ipText=p.unknown?(D.names?.[p.id]?p.ip:"unknown"):p.ip;
+    const tip=[p.name,p.unknown?"not matched to any pod":`${p.ns??"no namespace"} · ${p.node??"unscheduled"}`,ipText,
+      p.dead?`${p.status??"Failed"}: kept on the graph because it is a fault, not because it is running`:"",
+      p.cves.length?`${p.cves.length} CVE(s), worst ${sevLabel(p.cves[0])}`:"",
+      p.issues.length?`${p.issues.length} issue(s)`:""].filter(Boolean).join("\n");
+    let g;
+    if(st.row){
+      const tx=st.R+8,tw=st.CW-tx-28;
+      const dot=(cy,fill,t)=>`<circle cx="11" cy="${cy}" r="8" fill="${fill}"/><text x="11" y="${cy+3.5}" style="text-anchor:middle;fill:#fff;font-weight:700;font-size:9.5px">${t}</text>`;
+      g=`<rect class="chip" x="${-st.R-6}" y="${-st.CH/2+2}" width="${st.CW-14}" height="${st.CH-5}" rx="6"/>
+<circle class="body" r="${st.R}"/><circle class="ring" r="${st.R-2}" style="stroke:${col}"/>
+<text class="nm" x="${tx}" y="-1">${esc(labelLine(p.lab,tw,11.5))}</text>
+<text class="ns" x="${tx}" y="11" style="--nsh:${p.nsh}">${esc(fitText(p.unknown?ipText:(p.lab.ns||"no namespace"),tw,9.5))}</text>
+${p.cves.length?dot(-10,col==="none"?"#6a6e73":col,p.cves.length):""}${p.issues.length?dot(10,p.issues.some(i=>i.crit)?"#c9190b":"#c46100","⇄"):""}`;
+    }else{
+      const tw=st.CW-16;
+      const badge=(dx,fill,t)=>`<circle cx="${dx}" cy="-30" r="13" fill="${fill}"/><text y="-25" x="${dx}" style="fill:#fff;font-weight:700">${t}</text>`;
+      g=`<circle class="body" r="${st.R}"/><circle class="ring" r="${st.R-4}" style="stroke:${col}"/>
+<text class="short" y="5">${esc(p.unknown?"?":abbrev(p.lab.base))}</text>
+<text class="nm" y="58">${esc(labelLine(p.lab,tw,12.5))}</text>
+<text class="ns" y="74" style="--nsh:${p.nsh}">${esc(p.unknown?"":fitText(p.lab.ns||"no namespace",tw,11))}</text>
+<text class="ip" y="90">${esc(ipText)}</text>
+${p.cves.length?badge(-30,col,p.cves.length):""}${p.issues.length?badge(30,p.issues.some(i=>i.crit)?"#c9190b":"#c46100","⇄"):""}`;
+    }
+    h+=`<g class="pod ${st.row?"row":"disc"} ${p.unknown?"unknown":""} ${p.dead?"dead":""} ${p.id===sel?"sel":""} ${vis.has(p.id)?"":"dim"}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.name)}" transform="translate(${p.x},${p.y})"><title>${esc(tip)}</title>${g}</g>`;
+  }
+  $("canvas").innerHTML=h+"</g>"+nothingShown(vis.size);
+  const bad=V.flows.filter(f=>f.mismatch||f.failed).length;
+  const sevCount=s=>D.cves.filter(c=>(c.sev??sevOf(c.severity))===s).length;
+  /* "0 critical" reads as a clean bill of health, and when no scanner has run it
+     is nothing of the kind. Say which of the two it is. */
+  /* and an unrated finding is counted out loud, because dropping it from the
+     headline would turn "the scanner did not say" into "there is nothing" */
+  const unrated=sevCount("UNKNOWN");
+  const cve=D.cves.length?`${sevCount("CRITICAL")} critical · ${sevCount("HIGH")} high`+
+      (unrated?` · ${unrated} unrated`:"")
+    :"no image scan loaded";
+  const flow=D.flows.length?`${bad} bad flow(s)`:"no traffic loaded";
+  const here=V.items.filter(i=>V.shown.has(i.id)&&!i.unknown).length;
+  const parts=[V.focus?`${here} of ${D.pods.length} pods`:`${D.pods.length} pods`,cve,flow];
+  /* A fault on a host-network pod has no pod in the model to hang off, and
+     dropping it silently would be the same mistake as reporting 0 critical. */
+  const lost=V.orphans.length;
+  if(D.health.length)parts.push(`${D.health.length} recorded fault(s)`+(lost?`, ${lost} unplaced`:""));
+  $("stats").textContent=parts.join(" · ");
+  $("stats").title=lost
+    ?`${lost} recorded fault(s) belong to pods the model leaves out, usually host-network pods, `+
+     `so they are not marked on any pod:\n\n`+V.orphans.map(o=>`${o.where??o.id??"?"}: ${o.text}`).join("\n")
+    :"";
+}
+
+/* Why is the canvas blank? A filter with nothing behind it used to dim every pod
+   and say nothing at all. */
+function nothingShown(count){
+  if(count||!V.items.length)return "";
+  const c=$("canvas"),mode=$("show").value,q=$("search").value.trim();
+  const said=[];
+  const unrated=D.cves.filter(c=>(c.sev??sevOf(c.severity))==="UNKNOWN").length;
+  if(mode==="cve")said.push(D.cves.length
+    ?"No pod carries a critical or high vulnerability."+
+      (unrated?` ${unrated} finding(s) carry no severity at all and cannot be ranked.`:"")
+    :"No vulnerability data is loaded, so no pod can be ranked critical or high.");
+  if(mode==="net")said.push(D.flows.length||D.health.length
+    ?"No pod has a network issue or a recorded fault."
+    :"No traffic is loaded and the cluster recorded no faults of its own.");
+  if(q)said.push(`Nothing matches the search "${q}".`);
+  if(!said.length)said.push("There is nothing to show.");
+  said.push(mode==="cve"&&!D.cves.length
+    ?"A must-gather carries no vulnerability data. Add a Trivy report in the menu, or rebuild data.json with --trivy."
+    :mode==="net"&&!D.flows.length&&!D.health.length
+    ?"Add a capture or a Zeek log in the menu, or rebuild data.json with --pcap."
+    :V.focus
+    ?`Showing ${V.focus} on its own; press Escape to go back to all ${V.total} pods.`
+    :`All ${V.items.length} pods are still there; clear the filter to see them.`);
+  const x=(c.clientWidth||1280)/2,y=(c.clientHeight||720)/2;
+  const wide=Math.max(32,...said.map(s=>s.length))*7.6+56;
+  const high=58+said.length*22;
+  return `<rect class="emptybox" x="${x-wide/2}" y="${y-44}" width="${wide}" height="${high}" rx="10"/>`+
+    `<text class="empty" x="${x}" y="${y-10}"><tspan class="lead">Nothing matches the current view</tspan>`+
+    said.map((s,i)=>`<tspan x="${x}" dy="${i?22:28}">${esc(s)}</tspan>`).join("")+`</text>`;
+}
+
+/* ---------- side panel ---------- */
+const table=(head,rows)=>rows.length?`<table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.join("")}</table>`:"<p>Nothing recorded for this pod.</p>";
+const time=t=>{const d=new Date(t*1000);return isNaN(d)?"":d.toISOString().slice(11,23)};
+
+/* ---------- why is this pod marked? ----------
+   A list of forty CVE ids is a receipt, not an answer. Grouped by the class of
+   weakness behind them it reads as "most of this image is one out-of-bounds
+   problem" or "three of these are injection", which is what decides whether
+   the image gets rebuilt today. Clicking a class narrows the table to it. */
+const cweOf=c=>c.cwes??[];
+function cweGroups(cves){
+  const g=new Map();
+  for(const c of cves){
+    /* a finding with no weakness stated is its own group rather than silently
+       absent, otherwise the counts stop adding up to the pod's CVE count */
+    const classes=cweOf(c).length?[...new Set(cweOf(c).map(cweClass))]:["not stated"];
+    for(const k of classes){
+      const e=g.get(k)??{n:0,ids:new Set()};
+      e.n++;for(const id of cweOf(c))if(cweClass(id)===k)e.ids.add(id);
+      g.set(k,e);
+    }
+  }
+  return [...g].sort((a,b)=>b[1].n-a[1].n||a[0].localeCompare(b[0]));
+}
+const inClass=(c,k)=>k==="not stated"?!cweOf(c).length:cweOf(c).some(id=>cweClass(id)===k);
+/* only http(s) is followed: the url arrives inside a scanner report, which is
+   data, and a javascript: reference in it must not become a clickable link */
+const link=(u,t)=>/^https?:\/\//i.test(String(u??""))
+  ?`<a href="${esc(u)}" target="_blank" rel="noreferrer noopener">${esc(t)}</a>`:esc(t);
+function cvePanel(p){
+  const groups=cweGroups(p.cves);
+  if(cweSel&&!groups.some(([k])=>k===cweSel))cweSel=null;
+  const rows=cweSel?p.cves.filter(c=>inClass(c,cweSel)):p.cves;
+  const named=new Set(p.cves.flatMap(cweOf));
+  const chip=(val,label,n,ids,on)=>`<button data-cwe="${esc(val)}" class="${on?"on":""}"
+    title="${esc(ids.length?ids.map(cweLabel).join("\n"):"no weakness recorded for these")}">${esc(label)} ${n}</button>`;
+  const why=named.size
+    ?`<p class="why">${p.cves.length} finding(s) across ${named.size} distinct weakness(es). Pick a class to narrow the table.</p>`
+    :`<p class="why">No scanner gave a weakness class for these findings. Load the Red Hat CVE feed alongside the scan to fill in the CWE where it can.</p>`;
+  const bar=`<div class="grp">`+(groups.length>1?chip("","everything",p.cves.length,[...named],!cweSel):"")+
+    groups.map(([k,e])=>chip(k,k,e.n,[...e.ids],k===cweSel)).join("")+`</div>`;
+  /* the weakness goes under its own CVE rather than in a fifth column: the
+     panel is 620px wide and a fifth column pushed the fix version off it */
+  return why+bar+table(["CVE and weakness","Severity","Package","Installed → fixed"],rows.map(c=>
+    `<tr><td><span class="cveid mono">${link(c.url,c.id)}</span>`+
+    `<div class="prose">${esc(c.title||"no title given")}</div>`+
+    (cweOf(c).length?cweOf(c).map(id=>`<div class="cwe prose" title="${esc(cweClass(id))}">${esc(cweLabel(id))}</div>`).join("")
+                    :`<div class="cwe muted">weakness not stated</div>`)+`</td>`+
+    `<td><span class="sev ${esc(c.sev??"UNKNOWN")}" title="ranked as ${esc(c.sev??"UNKNOWN")}${c.sevFrom?", taken from "+esc(c.sevFrom):""}">${esc(sevLabel(c))}</span>`+
+    `${c.score!=null?`<br><span class="muted">CVSS ${esc(c.score)}</span>`:""}</td>`+
+    `<td>${esc(c.pkg)}${c.where?`<br><span class="muted">${esc(c.where)}</span>`:""}</td>`+
+    `<td>${esc(c.installed)} → ${esc(c.fixed||"no fix listed")}</td></tr>`));
+}
+
+function panel(){
+  const p=byId(sel);if(!p)return;
+  $("title").textContent=p.name;
+  $("subtitle").textContent=p.unknown?"Not matched to any pod":`${p.ns} · ${p.node??"unscheduled"}`;
+  const pk=D.packets.filter(k=>k.src===p.ip||k.dst===p.ip).sort((a,b)=>a.t-b.t);
+  const zk=D.zeek.filter(z=>z["id.orig_h"]===p.ip||z["id.resp_h"]===p.ip);
+  const tabs={Overview:null,CVEs:p.cves.length,Network:p.issues.length,Packets:pk.length,Zeek:zk.length};
+  $("tabs").innerHTML=Object.entries(tabs).map(([t,n])=>`<button class="${t===tab?"on":""}" data-tab="${t}">${t}${n==null?"":" ("+n+")"}</button>`).join("");
+  const wf=`ip.addr == ${p.ip}`,tc=`tcpdump -nn -i any host ${p.ip} -w ${short(p.name).replace(/[^\w.-]/g,"_")}.pcap`;
+  let h="";
+  if(tab==="Overview"){
+    const rows=[["IP",p.ip],["Namespace",p.ns],["Node",p.node],["Status",p.status],["Restarts",p.restarts]]
+      .filter(r=>r[1]!=null&&r[1]!=="").map(r=>`<tr><td>${r[0]}</td><td class="mono">${esc(r[1])}</td></tr>`);
+    /* image references are sha256 digests; one per line, broken at the digest */
+    const imgs=(p.images||[]).filter(Boolean);
+    if(imgs.length)rows.push(`<tr><td>Image${imgs.length>1?"s":""}</td><td class="mono">`+
+      imgs.map(s=>esc(String(s)).replace("@sha256:","<wbr>@sha256:<wbr>")).join("<br>")+`</td></tr>`);
+    h=table(["Field","Value"],rows)
+      +`<p>Wireshark display filter<br><code>${esc(wf)}</code></p><p>Capture on the node<br><code>${esc(tc)}</code></p>`;
+  }else if(tab==="CVEs"){
+    h=cvePanel(p);
+  }else if(tab==="Network"){
+    h=p.issues.map(i=>`<div class="issue ${i.crit?"crit":""}">${esc(i.text)}</div>`).join("")
+      ||"<p>Nothing wrong was found for this pod, in the traffic or in what the cluster recorded about it.</p>";
+    h+="<h3>Connections</h3>"+table(["Direction","Peer","Port","Count","States"],V.flows.filter(f=>f.src===sel||f.dst===sel).map(f=>`<tr class="${f.mismatch||f.failed?"bad":""}"><td>${f.src===sel?"out":"in"}</td><td>${esc(byId(f.src===sel?f.dst:f.src).name)}</td><td>${esc(f.proto)}/${esc(f.dport)}</td><td>${esc(f.count)}</td><td>${esc(Object.entries(f.states||{}).map(e=>e.join(" ×")).join(", "))}</td></tr>`));
+  }else{
+    h=`<input class="filter" id="q" placeholder="Filter rows, e.g. SYN or 5432"><div id="rows"></div>`;
+  }
+  $("content").innerHTML=h;
+  if(tab==="Packets"||tab==="Zeek"){
+    const paint=()=>{
+      const q=$("q").value.toLowerCase(),src=tab==="Packets"?pk:zk;
+      const m=src.filter(r=>!q||Object.values(r).join(" ").toLowerCase().includes(q)),cut=m.slice(0,500);
+      const rows=tab==="Packets"
+        ?table(["Time (UTC)","Source","Destination","Proto","Len","Info"],cut.map(k=>`<tr class="mono ${/RST|retrans/i.test(k.info)?"bad":""}"><td>${time(k.t)}</td><td>${esc(k.src)}:${esc(k.sport)}</td><td>${esc(k.dst)}:${esc(k.dport)}</td><td>${esc(k.proto)}</td><td>${esc(k.len)}</td><td>${esc(k.info)}</td></tr>`))
+        :table(["Time (UTC)","UID","Origin","Responder","Proto","State"],cut.map(z=>`<tr class="mono ${FAIL[z.conn_state]?"bad":""}"><td>${time(z.ts)}</td><td>${esc(z.uid)}</td><td>${esc(z["id.orig_h"])}:${esc(z["id.orig_p"])}</td><td>${esc(z["id.resp_h"])}:${esc(z["id.resp_p"])}</td><td>${esc(z.proto)}</td><td>${esc(z.conn_state)}</td></tr>`));
+      $("rows").innerHTML=rows+(m.length>500?`<p>Showing 500 of ${m.length} rows. Filter to narrow.</p>`:"");
+    };
+    $("q").oninput=paint;paint();
+  }
+}
+function select(id){
+  sel=id;cweSel=null;$("side").classList.add("open");
+  const p=byId(id),w=$("canvas").clientWidth,x=p.x*view.k+view.x;
+  if(w&&(x<60||x>w-60))view.x+=w/2-x;
+  draw();panel();
+}
+function close(){sel=null;$("side").classList.remove("open");draw()}
+
+/* ---------- zooming into one node ----------
+   A cluster-wide view answers "where is the problem", and then stops being the
+   right picture: the answer is one node, and the other five are in the way.
+   Clicking a node box re-lays out that node alone, so its pods get the whole
+   window. Clicking the background, pressing Escape or the toolbar button
+   returns to all of them. */
+function focusOn(name){
+  if(!name||V.focus===name)return;
+  V.focus=name;sel=null;$("side").classList.remove("open");
+  layout();draw();fit();focusUI();
+}
+function unfocus(){
+  if(!V.focus)return;
+  V.focus=null;sel=null;$("side").classList.remove("open");
+  layout();draw();fit();focusUI();
+}
+function focusUI(){
+  const b=$("back");
+  b.hidden=!V.focus;
+  if(V.focus)b.textContent=`← All nodes (showing ${V.focus})`;
+}
+
+/* ---------- interaction ---------- */
+function fit(){
+  const c=$("canvas"),b=V.bbox;
+  if(!b||!b.w||!b.h)return;
+  /* pods the user has dragged can sit outside the laid-out boxes */
+  const st=V.style,pw=st.row?st.CW:st.CW/2,ph=st.row?st.CH:st.CH/2;
+  const on=V.items.filter(p=>V.shown.has(p.id));
+  if(!on.length)return;
+  const xs=on.map(p=>p.x),ys=on.map(p=>p.y);
+  const M=26,x0=Math.min(b.x,Math.min(...xs)-pw)-M,y0=Math.min(b.y,Math.min(...ys)-ph)-M;
+  const w=Math.max(b.x+b.w,Math.max(...xs)+pw)-x0+M,h=Math.max(b.y+b.h,Math.max(...ys)+ph)-y0+M;
+  const k=Math.min(c.clientWidth/w,c.clientHeight/h,1.4)||1;
+  view={k,x:(c.clientWidth-w*k)/2-x0*k,y:(c.clientHeight-h*k)/2-y0*k};draw();
+}
+let drag=null;
+const svg=$("canvas");
+svg.onpointerdown=e=>{const g=e.target.closest(".pod"),b=e.target.closest(".group");
+  drag={id:g?.dataset.id,grp:g?null:b?.dataset.group,x:e.clientX,y:e.clientY,moved:false};
+  svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)<4)return;drag.moved=true;drag.x=e.clientX;drag.y=e.clientY;
+  if(drag.id){const p=byId(drag.id);p.x+=dx/view.k;p.y+=dy/view.k}else{view.x+=dx;view.y+=dy}
+  draw();
+};
+svg.onpointerup=()=>{
+  if(drag&&!drag.moved){
+    if(drag.id)select(drag.id);
+    else if(drag.grp&&!V.focus)focusOn(drag.grp);
+    else if(V.focus)unfocus();
+    else close();
+  }
+  drag=null;
+};
+svg.onkeydown=e=>{const g=e.target.closest(".pod");if(g&&e.key==="Enter")select(g.dataset.id)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&V?.focus&&!$("menu").classList.contains("open"))unfocus()});
+svg.addEventListener("wheel",e=>{e.preventDefault();const r=svg.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=Math.min(3,Math.max(.15,view.k*(e.deltaY<0?1.12:1/1.12)));view.x=mx-(mx-view.x)*k/view.k;view.y=my-(my-view.y)*k/view.k;view.k=k;draw()},{passive:false});
+$("tabs").onclick=e=>{const t=e.target.dataset.tab;if(t){tab=t;panel()}};
+$("content").onclick=e=>{const b=e.target.closest("[data-cwe]");if(!b)return;cweSel=b.dataset.cwe||null;panel()};
+$("close").onclick=close;
+$("search").oninput=draw;$("show").onchange=draw;$("fit").onclick=fit;
+$("back").onclick=unfocus;
+$("theme").onclick=()=>document.body.classList.toggle("dark");
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{load(JSON.parse(await f.text()))}catch(err){alert("Could not load that file: "+err.message)}e.target.value=""};
+
+/* ================= main menu: reading files in the page ================= */
+const MAX_PACKETS=20000;
+const empty=()=>({meta:{sample:false},nodes:[],pods:[],names:{},cves:[],packets:[],zeek:[],flows:[],expected:[],health:[],probes:[]});
+
+/* ---------- pcap / pcapng ---------- */
+const RAW_LT=new Set([12,14,101]);
+function decodePacket(dv,lt,t,wire){
+  let off=0,eth;
+  if(lt===1){                                   // Ethernet
+    if(dv.byteLength<14)return null;
+    eth=dv.getUint16(12);off=14;
+    while(eth===0x8100||eth===0x88a8||eth===0x9100){if(dv.byteLength<off+4)return null;eth=dv.getUint16(off+2);off+=4}
+  }
+  else if(lt===113){if(dv.byteLength<16)return null;eth=dv.getUint16(14);off=16}        // Linux SLL
+  else if(lt===276){if(dv.byteLength<20)return null;eth=dv.getUint16(0);off=20}         // Linux SLL2
+  else if(lt===0){if(dv.byteLength<4)return null;eth=dv.getUint32(0,true)===2?0x0800:0x86dd;off=4}
+  else if(lt===228)eth=0x0800;
+  else if(lt===229)eth=0x86dd;
+  else if(RAW_LT.has(lt)){if(!dv.byteLength)return null;const v=dv.getUint8(0)>>4;eth=v===4?0x0800:v===6?0x86dd:0}
+  else return {skip:"linktype"};
+  if(eth===0x86dd)return {skip:"ipv6"};         // build_data.py filters on "ip", i.e. IPv4
+  if(eth!==0x0800)return {skip:"nonip"};
+  if(dv.byteLength<off+20)return null;
+  const ihl=(dv.getUint8(off)&15)*4;
+  if(ihl<20||dv.byteLength<off+ihl)return null;
+  if(dv.getUint16(off+6)&0x1fff)return {skip:"fragment"};
+  const proto=dv.getUint8(off+9);
+  if(proto!==6&&proto!==17)return {skip:"nontcpudp"};
+  const ip=o=>`${dv.getUint8(o)}.${dv.getUint8(o+1)}.${dv.getUint8(o+2)}.${dv.getUint8(o+3)}`;
+  const src=ip(off+12),dst=ip(off+16),hdr=off+ihl,tcp=proto===6;
+  if(dv.byteLength<hdr+(tcp?20:8))return null;
+  const sport=dv.getUint16(hdr),dport=dv.getUint16(hdr+2);
+  let flags=0,info;
+  if(tcp){
+    flags=dv.getUint8(hdr+13);
+    const names=["FIN","SYN","RST","PSH","ACK","URG","ECE","CWR"].filter((_,i)=>flags&(1<<i));
+    const dlen=Math.max(0,dv.getUint16(off+2)-ihl-((dv.getUint8(hdr+12)>>4)*4));
+    info=`${sport} → ${dport} [${names.join(", ")}] Len=${dlen}`;
+  } else info=`${sport} → ${dport} Len=${Math.max(0,dv.getUint16(hdr+4)-8)}`;
+  return {t,src,dst,sport,dport,len:wire,proto:tcp?"TCP":"UDP",info,flags,tcp};
+}
+
+function parsePcap(buf,skips){
+  const dv=new DataView(buf),m=dv.getUint32(0);
+  let le,div=1e6;
+  if(m===0xa1b2c3d4)le=false;else if(m===0xd4c3b2a1)le=true;
+  else if(m===0xa1b23c4d){le=false;div=1e9}else if(m===0x4d3cb2a1){le=true;div=1e9}
+  else throw new Error("not a pcap file");
+  const lt=dv.getUint32(20,le)&0xffff;
+  const out=[];let off=24;
+  while(off+16<=buf.byteLength){
+    const incl=dv.getUint32(off+8,le);
+    const t=dv.getUint32(off,le)+dv.getUint32(off+4,le)/div;
+    off+=16;
+    if(incl<0||off+incl>buf.byteLength)break;
+    const p=decodePacket(new DataView(buf,off,incl),lt,t,dv.getUint32(off-4,le)||incl);
+    if(p&&p.skip)skips[p.skip]=(skips[p.skip]||0)+1;else if(p)out.push(p);
+    off+=incl;
+  }
+  return out;
+}
+
+function parsePcapng(buf,skips){
+  const dv=new DataView(buf);const out=[];
+  let le=true,off=0;const lts=[],res=[];
+  while(off+12<=buf.byteLength){
+    if(dv.getUint32(off,true)===0x0a0d0d0a||dv.getUint32(off,false)===0x0a0d0d0a)
+      le=dv.getUint32(off+8,false)!==0x1a2b3c4d;
+    const type=dv.getUint32(off,le),len=dv.getUint32(off+4,le);
+    if(len<12||off+len>buf.byteLength)break;
+    if(type===1){                                   // interface description
+      lts.push(dv.getUint16(off+8,le));
+      let r=6,o=off+16;                             // option 9 = if_tsresol
+      while(o+4<=off+len-4){
+        const code=dv.getUint16(o,le),ln=dv.getUint16(o+2,le);
+        if(code===0)break;
+        if(code===9&&ln>=1)r=dv.getUint8(o+4);
+        o+=4+Math.ceil(ln/4)*4;
+      }
+      res.push(r&0x80?0:r);
+    } else if(type===6&&off+32<=buf.byteLength){     // enhanced packet
+      const i=dv.getUint32(off+8,le);
+      const t=(dv.getUint32(off+12,le)*4294967296+dv.getUint32(off+16,le))/Math.pow(10,res[i]??6);
+      const incl=dv.getUint32(off+20,le),wire=dv.getUint32(off+24,le);
+      if(off+28+incl<=buf.byteLength){
+        const p=decodePacket(new DataView(buf,off+28,incl),lts[i]??1,t,wire||incl);
+        if(p&&p.skip)skips[p.skip]=(skips[p.skip]||0)+1;else if(p)out.push(p);
+      }
+    }
+    off+=len;
+  }
+  return out;
+}
+
+/* Rebuild TCP connections from packets -- the same rules as build_data.py */
+function pcapConnections(packets){
+  const conns=new Map();
+  for(const p of [...packets].sort((a,b)=>a.t-b.t)){
+    if(!p.tcp)continue;
+    const fwd=[p.src,p.sport,p.dst,p.dport].join("|"),rev=[p.dst,p.dport,p.src,p.sport].join("|");
+    const syn=p.flags&2,ack=p.flags&16,rst=p.flags&4;
+    if(syn&&!ack&&!conns.has(fwd))conns.set(fwd,{state:"S0",bytes:0});
+    const key=conns.has(fwd)?fwd:conns.has(rev)?rev:null;
+    if(key===null)continue;
+    const c=conns.get(key);
+    c.bytes+=p.len;
+    if(syn&&ack)c.state="SF";
+    else if(rst){
+      if(c.state==="S0")c.state=key===rev?"REJ":"RSTOS0";
+      else if(c.state==="SF")c.state=key===rev?"RSTR":"RSTO";
+    }
+  }
+  return [...conns].map(([k,c])=>{const[src,sp,dst,dp]=k.split("|");return{src,dst,dport:+dp,proto:"tcp",state:c.state,bytes:c.bytes}});
+}
+
+/* ---------- Zeek conn.log, TSV or JSON lines ---------- */
+function parseZeek(text){
+  let fields=null,sep="\t";const out=[];
+  for(const raw of text.split("\n")){
+    const line=raw.replace(/\r$/,"");
+    if(!line)continue;
+    if(line[0]==="{"){try{out.push(JSON.parse(line))}catch{}}
+    else if(line.startsWith("#separator"))sep=line.slice(11).trim().replace(/\\x([0-9a-f]{2})/gi,(m,h)=>String.fromCharCode(parseInt(h,16)));
+    else if(line.startsWith("#fields"))fields=line.split(sep).slice(1);
+    else if(line[0]!=="#"&&fields){const v=line.split(sep);out.push(Object.fromEntries(fields.map((f,i)=>[f,v[i]])))}
+  }
+  return out;
+}
+
+/* ---------- Trivy report, matched to pods by digest then by tag ----------
+   Attributing a CVE to the wrong pod is worse than missing one: it sends
+   somebody to rebuild an image that was never scanned. So a digest is only
+   believed at its full 64 characters (a short or empty one is a substring of
+   every reference and would match the whole cluster), and a tag is only
+   believed against a pod reference that is not itself pinned to a digest,
+   because every pod in an OpenShift cluster runs the same release repository
+   at a different digest. */
+const DIGEST=/sha256:[0-9a-f]{64}/i;
+const digestOf=s=>(String(s??"").match(DIGEST)??[""])[0].toLowerCase();
+/* "nginx", "nginx:latest" and "docker.io/library/nginx:latest" are one image */
+const imgName=s=>{
+  const r=String(s??"").split("@")[0].replace(/^[a-z-]+:\/\//,"")   // docker-pullable://
+    .replace(/^(index\.)?docker\.io\/(library\/)?/,"");
+  const sl=r.lastIndexOf("/"),cl=r.lastIndexOf(":");
+  return r?(cl>sl?r:r+":latest"):"";          // a colon before the last slash is a registry port
+};
+/* Trivy carries per-source CVSS scores beside the word, and for some sources
+   only the scores. Red Hat first because this is a Red Hat cluster. */
+const CVSS_SOURCES=["redhat","nvd","ghsa","bitnami","oracle-oval","photon","amazon","alma","rocky"];
+function cvssOf(v){
+  const c=v.CVSS||{};
+  for(const k of [...CVSS_SOURCES,...Object.keys(c)]){
+    const n=c[k]&&num(c[k].V3Score??c[k].V40Score??c[k].V4Score??c[k].V2Score);
+    if(n!=null)return n;
+  }
+  return null;
+}
+/* Which Results target a finding came from is what tells the OS copy of a
+   library from the one vendored into a jar, but the target repeats the whole
+   image reference the panel already shows, so only the tail of it is kept. */
+const shortTarget=t=>String(t??"").replace(/\S*@sha256:[0-9a-f]{64}\s*/i,"").replace(/^[\s(]+|[\s)]+$/g,"");
+function trivyCves(report,pods){
+  const image=report.ArtifactName||"";
+  const md=report.Metadata||{};
+  const digests=new Set([...(md.RepoDigests||[]),image,md.ImageID].map(digestOf).filter(Boolean));
+  const tags=new Set([...(md.RepoTags||[]),digestOf(image)?"":image].map(imgName).filter(Boolean));
+  const hits=pods.filter(p=>{
+    const refs=[...(p.imageIDs||[]),...(p.images||[])].filter(Boolean);
+    return refs.some(r=>digests.has(digestOf(r)))
+        || refs.some(r=>!digestOf(r)&&tags.has(imgName(r)));
+  });
+  const found=new Map();
+  for(const r of report.Results||[])for(const v of r.Vulnerabilities||[]){
+    /* The same CVE and package appear once per Results target: the OS copy of
+       a library and the copy vendored into a jar are two findings at two
+       versions, and keying on the id and the name alone dropped one of them. */
+    const k=[r.Target,r.Class,v.VulnerabilityID,v.PkgName,v.PkgPath??"",v.InstalledVersion??""].join("|");
+    if(found.has(k))continue;
+    found.set(k,grade({id:v.VulnerabilityID,severity:v.Severity||"",pkg:v.PkgName,
+      installed:v.InstalledVersion,fixed:v.FixedVersion,title:v.Title||"",
+      cwes:normCwe(v.CweIDs),score:cvssOf(v),url:v.PrimaryURL||"",where:shortTarget(r.Target)}));
+  }
+  const recs=[...found.values()];
+  const cves=[];
+  /* Thirty-seven pods run one image in this cluster and a report can list a
+     thousand findings. A full copy per pod is 37,000 objects of the same text,
+     so each pod entry owns only its pod id and inherits the finding; the panel
+     reads c.title and c.sev exactly as before. */
+  for(const p of hits)for(const c of recs)cves.push(Object.assign(Object.create(c),{pod:p.id}));
+  return {cves,recs,pods:hits.length,unique:new Set(recs.map(c=>c.id)).size,rows:recs.length,image};
+}
+
+/* The shared record behind a pod entry, or the entry itself when it came from
+   a prebuilt data.json. Enrichment has to write to the one the pods inherit,
+   or it would be written once per pod and seen by none of them. */
+const baseCve=c=>Object.getPrototypeOf(c)===Object.prototype?c:Object.getPrototypeOf(c);
+
+/* ---------- Red Hat CVE feed ----------
+   The feed is a catalogue of CVEs, not a scan: it cannot say which pod runs a
+   vulnerable image, which is why it alone marks nothing. What it can do is
+   finish the records a scan already pinned to a pod, filling in the CWE and
+   the CVSS score Trivy leaves out for packages Red Hat tracks and it does not. */
+function enrichFromFeed(cves,rows){
+  const feed=new Map();
+  for(const r of rows){
+    const id=String(r.CVE??"").toUpperCase();
+    if(id&&!feed.has(id))feed.set(id,r);
+  }
+  let matched=0,filled=0;
+  for(const c of new Set(cves.map(baseCve))){
+    const f=feed.get(String(c.id??"").toUpperCase());
+    if(!f)continue;
+    matched++;
+    const was=[c.cwes?.length??0,c.score,c.severity,c.title].join("|");
+    const cwes=normCwe(f.CWE);
+    if(!(c.cwes??[]).length&&cwes.length)c.cwes=cwes;
+    if(c.score==null)c.score=num(f.cvss3_score??f.cvss_score);
+    if(sevOf(c.severity)==="UNKNOWN"&&f.severity)c.severity=f.severity;
+    if(!c.title&&f.bugzilla_description)c.title=f.bugzilla_description;
+    grade(c);
+    if(was!==[c.cwes?.length??0,c.score,c.severity,c.title].join("|"))filled++;
+  }
+  return {matched,filled};
+}
+
+/* ---------- YAML, the block subset Kubernetes writes ----------
+   Not a general parser: no anchors, aliases or tags, and no non-empty flow
+   collections, none of which appear in must-gather output. Checked against
+   PyYAML over every pods.yaml, services.yaml and node file of a real
+   must-gather: 140 of 140 parsed identically. */
+function parseYaml(text){
+  const raw=text.split("\n");
+  let i=0;
+  const peek=()=>{
+    while(i<raw.length){
+      const l=raw[i],t=l.trimStart();
+      if(t===""||t[0]==="#"||t==="---"||t==="..."){i++;continue}
+      return {ind:l.length-t.length,t};
+    }
+    return null;
+  };
+  const keyEnd=s=>{
+    let q=0;
+    for(let k=0;k<s.length;k++){
+      const c=s[k];
+      if(q){if(q==="'"&&c==="'"&&s[k+1]==="'"){k++;continue}if(c===q)q=0;else if(q==='"'&&c==="\\")k++;continue}
+      if(c==='"'||c==="'"){q=c;continue}
+      if(c===":"&&(k+1===s.length||s[k+1]===" "))return k;
+    }
+    return -1;
+  };
+  const quoteClosed=(s,q)=>{
+    for(let k=1;k<s.length;k++){
+      const c=s[k];
+      if(q==='"'){if(c==="\\"){k++;continue}if(c==='"')return true}
+      else{if(c==="'"){if(s[k+1]==="'"){k++;continue}return true}}
+    }
+    return false;
+  };
+  const unquote=s=>{
+    if(s[0]==='"'){try{return JSON.parse(s)}catch{return s.slice(1,-1).replace(/\\(.)/g,(m,c)=>({n:"\n",t:"\t",r:"\r"}[c]??c))}}
+    return s.slice(1,-1).replace(/''/g,"'");
+  };
+  const scalar=s=>{
+    s=s.trim();
+    if(s===""||s==="null"||s==="~")return null;
+    if(s[0]==='"'||s[0]==="'")return unquote(s);
+    if(s==="true")return true;
+    if(s==="false")return false;
+    if(/^-?\d+$/.test(s))return +s;
+    if(/^-?(\d+\.\d*|\.\d+)$/.test(s))return +s;
+    return s;
+  };
+  const blockScalar=(head,parent)=>{
+    const fold=head[0]===">",chomp=(head.match(/[+-]/)||[""])[0],exp=head.match(/\d+/);
+    let ind=exp?parent+ +exp[0]:null;
+    const out=[];
+    while(i<raw.length){
+      const l=raw[i];
+      if(l.trim()===""){out.push("");i++;continue}
+      const li=l.length-l.trimStart().length;
+      if(ind===null){if(li<=parent)break;ind=li}
+      if(li<ind)break;
+      out.push(l.slice(ind));i++;
+    }
+    while(out.length&&out[out.length-1]==="")out.pop();
+    let s;
+    if(fold){
+      s="";
+      for(let k=0;k<out.length;k++){
+        s+=out[k];
+        if(out[k+1]!==undefined)s+=(out[k]===""||out[k+1]===""||/^\s/.test(out[k+1]))?"\n":" ";
+      }
+    } else s=out.join("\n");
+    if(chomp!=="-"&&s!=="")s+="\n";
+    return s;
+  };
+  const value=(rest,parent)=>{
+    rest=rest.trim();
+    if(rest==="{}"){i++;return {}}
+    if(rest==="[]"){i++;return []}
+    if(rest[0]==="|"||rest[0]===">"){i++;return blockScalar(rest,parent)}
+    if(rest!==""){
+      i++;
+      if((rest[0]==='"'||rest[0]==="'")&&!quoteClosed(rest,rest[0])){
+        while(i<raw.length){
+          const l=raw[i];i++;
+          if(l.trim()===""){rest+="\\n";continue}
+          rest=rest.replace(/\s+$/,"")+" "+l.trimStart();
+          if(quoteClosed(rest,rest[0]))break;
+        }
+      }
+      if(rest[0]!=='"'&&rest[0]!=="'"){
+        while(i<raw.length){
+          const l=raw[i];
+          if(l.trim()==="")break;
+          const li=l.length-l.trimStart().length;
+          if(li<=parent)break;
+          const t=l.trimStart();
+          if(t[0]==="#"||keyEnd(t)>=0)break;
+          if(t[0]==="-"&&(t.length===1||t[1]===" "))break;
+          rest+=" "+t;i++;
+        }
+      }
+      return scalar(rest);
+    }
+    i++;
+    const p=peek();
+    if(!p)return null;
+    if(p.ind>parent)return block(p.ind);
+    if(p.ind===parent&&p.t[0]==="-"&&(p.t.length===1||p.t[1]===" "))return seq(parent);
+    return null;
+  };
+  const isItem=t=>t[0]==="-"&&(t.length===1||t[1]===" ");
+  const block=ind=>{const p=peek();return !p||p.ind<ind?null:isItem(p.t)?seq(ind):map(ind)};
+  const map=ind=>{
+    const o={};
+    for(;;){
+      const p=peek();
+      if(!p||p.ind!==ind||isItem(p.t))break;
+      const ke=keyEnd(p.t);
+      if(ke<0)break;
+      const k=p.t.slice(0,ke);
+      o[(k[0]==='"'||k[0]==="'")?unquote(k):k]=value(p.t.slice(ke+1),ind);
+    }
+    return o;
+  };
+  const seq=ind=>{
+    const a=[];
+    for(;;){
+      const p=peek();
+      if(!p||p.ind!==ind||!isItem(p.t))break;
+      const after=p.t.slice(1),lead=after.length-after.trimStart().length,rest=after.trimStart();
+      if(rest===""){i++;const q=peek();a.push(q&&q.ind>ind?block(q.ind):null);continue}
+      if(rest[0]==="|"||rest[0]===">"){i++;a.push(blockScalar(rest,ind));continue}
+      const inner=ind+1+lead;
+      raw[i]=" ".repeat(inner)+rest;
+      a.push(keyEnd(rest)>=0?map(inner):value(rest,ind));
+    }
+    return a;
+  };
+  const p=peek();
+  return p?block(p.ind):null;
+}
+
+/* ---------- zip, central directory only, inflated with the platform codec ---------- */
+async function zipEntries(file){
+  const tail=new Uint8Array(await file.slice(Math.max(0,file.size-66000)).arrayBuffer());
+  let eo=-1;
+  for(let k=tail.length-22;k>=0;k--)
+    if(tail[k]===0x50&&tail[k+1]===0x4b&&tail[k+2]===0x05&&tail[k+3]===0x06){eo=k;break}
+  if(eo<0)throw new Error("no zip end-of-directory record; is it a zip?");
+  const td=new DataView(tail.buffer,eo);
+  const base=file.size-tail.length;
+  let count=td.getUint16(10,true),size=td.getUint32(12,true),start=td.getUint32(16,true);
+  if(count===0xffff||start===0xffffffff)throw new Error("zip64 archives are not supported");
+  const cd=new DataView(await file.slice(start,start+size).arrayBuffer());
+  const out=[];let o=0;
+  for(let n=0;n<count&&o+46<=cd.byteLength;n++){
+    if(cd.getUint32(o,true)!==0x02014b50)break;
+    const method=cd.getUint16(o+10,true),csize=cd.getUint32(o+20,true);
+    const nlen=cd.getUint16(o+28,true),elen=cd.getUint16(o+30,true),clen=cd.getUint16(o+32,true);
+    const local=cd.getUint32(o+42,true);
+    const name=new TextDecoder().decode(new Uint8Array(cd.buffer,cd.byteOffset+o+46,nlen));
+    out.push({name,method,csize,local});
+    o+=46+nlen+elen+clen;
+  }
+  void base;
+  return out;
+}
+async function zipRead(file,e){
+  const head=new DataView(await file.slice(e.local,e.local+30).arrayBuffer());
+  if(head.getUint32(0,true)!==0x04034b50)throw new Error("bad local header for "+e.name);
+  const at=e.local+30+head.getUint16(26,true)+head.getUint16(28,true);
+  const blob=file.slice(at,at+e.csize);
+  if(e.method===0)return blob.text();
+  if(e.method!==8)throw new Error("unsupported compression in "+e.name);
+  return new Response(blob.stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+}
+
+/* ---------- tar, optionally gzipped ---------- */
+async function tarEntries(file,gz){
+  const buf=new Uint8Array(gz
+    ? await new Response(file.stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()
+    : await file.arrayBuffer());
+  const dec=new TextDecoder();
+  const str=(o,n)=>{const s=dec.decode(buf.subarray(o,o+n));const z=s.indexOf("\0");return z<0?s:s.slice(0,z)};
+  const out=[];let o=0,longName=null;
+  while(o+512<=buf.length){
+    const name=str(o,100);
+    if(!name){o+=512;if(o+512>buf.length||!str(o,100))break;continue}
+    const size=parseInt(str(o+124,12).trim()||"0",8)||0;
+    const type=String.fromCharCode(buf[o+156]);
+    const data=o+512;
+    if(type==="L"){longName=str(data,size).replace(/\0+$/,"")}
+    else{
+      if(type==="0"||type==="\0")out.push({name:longName||str(o+345,155)+name,text:()=>dec.decode(buf.subarray(data,data+size))});
+      longName=null;
+    }
+    o=data+Math.ceil(size/512)*512;
+  }
+  return out;
+}
+
+/* ---------- must-gather tree -> nodes, pods and service names ---------- */
+const MG_NODE=/(^|\/)core\/nodes\/[^/]+\.ya?ml$|(^|\/)core\/nodes\.ya?ml$/;
+const MG_POD=/(^|\/)core\/pods\.ya?ml$|(^|\/)pods\/[^/]+\/[^/]+\.ya?ml$/;
+const MG_SVC=/(^|\/)core\/services\.ya?ml$|(^|\/)services\/[^/]+\.ya?ml$/;
+/* OpenShift continuously probes its own control plane and records the result as
+   PodNetworkConnectivityCheck objects. A must-gather therefore carries the
+   reachability failures that were live when it was taken, which is a fault the
+   cluster has already found and no capture is needed to see. */
+const MG_CHECK=/podnetworkconnectivitychecks?\.ya?ml$/i;
+const wantedMg=p=>MG_NODE.test(p)||MG_POD.test(p)||MG_SVC.test(p)||MG_CHECK.test(p);
+
+function* k8sObjects(docs,kind){
+  const seen=new Set();
+  for(const d of docs){
+    if(!d||typeof d!=="object")continue;
+    for(const o of Array.isArray(d.items)?d.items:[d]){
+      if(!o||typeof o!=="object")continue;
+      if((o.kind??kind)!==kind)continue;
+      const m=o.metadata||{},k=(m.namespace??"")+"/"+(m.name??"");
+      if(seen.has(k))continue;
+      seen.add(k);yield o;
+    }
+  }
+}
+
+/* The same selection build_data.py makes, so both routes agree. */
+function readCluster(docs){
+  const nodes=[],pods=[],names={};
+  for(const n of k8sObjects(docs,"Node")){
+    const m=n.metadata||{};
+    const ip=((n.status||{}).addresses||[]).find(a=>a.type==="InternalIP")?.address??"";
+    const roles=Object.keys(m.labels||{}).filter(k=>k.startsWith("node-role.kubernetes.io/"))
+      .map(k=>k.split("/")[1]);
+    nodes.push({name:m.name,ip,role:roles.join(",")});
+    if(ip)names[ip]="node "+m.name;
+  }
+  let host=0,done=0;
+  for(const p of k8sObjects(docs,"Pod")){
+    const m=p.metadata||{},spec=p.spec||{},st=p.status||{};
+    if(spec.hostNetwork||!st.podIP){host++;continue}
+    if(st.phase==="Succeeded"||st.phase==="Failed"){done++;continue}
+    const cs=st.containerStatuses||[];
+    pods.push({id:`${m.namespace??"default"}/${m.name}`,name:m.name,ns:m.namespace??"default",
+      node:spec.nodeName,ip:st.podIP,status:st.phase,
+      restarts:cs.reduce((n,c)=>n+(c.restartCount||0),0),
+      images:(spec.containers||[]).map(c=>c.image),
+      imageIDs:cs.map(c=>c.imageID||"")});
+  }
+  const have=new Set(nodes.map(n=>n.name));
+  for(const name of [...new Set(pods.map(p=>p.node).filter(Boolean))].filter(n=>!have.has(n)).sort())
+    nodes.push({name,ip:"",role:""});
+  for(const s of k8sObjects(docs,"Service")){
+    const ip=(s.spec||{}).clusterIP;
+    if(ip&&ip!=="None")names[ip]=`svc ${(s.metadata||{}).namespace}/${(s.metadata||{}).name}`;
+  }
+  return {nodes,pods,names,host,done};
+}
+
+/* ---------- faults the archive already records ----------
+   readCluster answers "what exists". This answers "what was wrong", from the
+   two places a must-gather states it outright: the cluster's own connectivity
+   probes, and pod status. Neither needs a capture, so a must-gather on its own
+   is no longer a graph with nothing marked on it. Kept apart from readCluster
+   so that the model it builds still matches build_data.py field for field. */
+function readFaults(docs){
+  const out=[],probes=[];
+  for(const c of k8sObjects(docs,"PodNetworkConnectivityCheck")){
+    const m=c.metadata||{},spec=c.spec||{},st=c.status||{};
+    const reach=(st.conditions||[]).find(x=>x.type==="Reachable");
+    const fails=st.failures||[],outages=st.outages||[],wins=st.successes||[];
+    const src=spec.sourcePod?`${m.namespace??"default"}/${spec.sourcePod}`:null;
+
+    /* A probe is a connection the cluster attempted and recorded the outcome
+       of, which is the same thing a capture gives and is drawn the same way.
+       An archive on its own therefore still has edges. */
+    const ep=String(spec.targetEndpoint??"");
+    const at=ep.lastIndexOf(":"),host=at>0?ep.slice(0,at):ep,port=at>0?+ep.slice(at+1):0;
+    if(src&&host){
+      const states={};
+      /* an i/o timeout is a SYN that was never answered, which is what S0 means */
+      if(fails.length)states[/dns/i.test(fails[0]?.reason||"")?"OTH":"S0"]=fails.length;
+      if(wins.length)states.SF=wins.length;
+      if(!fails.length&&!wins.length)states[reach?.status==="True"?"SF":"S0"]=1;
+      probes.push({src,host,port,states});
+    }
+
+    if(reach?.status==="True"&&!fails.length)continue;
+    const why=fails[0]?.reason||reach?.reason||"Unreachable";
+    const detail=String(fails[0]?.message||reach?.message||"").split(": dial")[0];
+    const open=outages.filter(o=>!o.end).length;
+    out.push({id:src,kind:"probe",crit:true,
+      text:`cluster probe failed: cannot reach ${spec.targetEndpoint??"its target"} (${why}`+
+        `${fails.length?", "+fails.length+" failure(s)":""}`+
+        `${outages.length?", "+outages.length+" outage(s)"+(open?", still open":""):""})`+
+        (detail?`. ${detail}`:""),
+      where:m.namespace?`${m.namespace}/${spec.sourcePod??m.name}`:m.name});
+  }
+  for(const p of k8sObjects(docs,"Pod")){
+    const m=p.metadata||{},spec=p.spec||{},st=p.status||{};
+    const id=`${m.namespace??"default"}/${m.name}`;
+    const cs=st.containerStatuses||[];
+    const restarts=cs.reduce((n,c)=>n+(c.restartCount||0),0);
+    const waiting=[],broke=[];
+    for(const c of cs){
+      const w=(c.state||{}).waiting||{},t=(c.state||{}).terminated||{};
+      if(w.reason&&w.reason!=="ContainerCreating")waiting.push(`${c.name}: ${w.reason}`);
+      if(t.reason&&t.reason!=="Completed")
+        broke.push(`${c.name}: ${t.reason}${t.exitCode!=null?" exit "+t.exitCode:""}`);
+    }
+    const base={id,where:id,name:m.name,ns:m.namespace??"default",node:spec.nodeName,
+      ip:st.podIP||"",phase:st.phase};
+    if(st.phase==="Failed")
+      out.push({...base,kind:"pod",crit:true,dead:true,
+        text:`pod failed: ${st.reason||broke.join("; ")||"no reason recorded"}`});
+    else if(st.phase!=="Succeeded"){
+      if(waiting.length)out.push({...base,kind:"pod",crit:true,
+        text:`container not running (${waiting.join("; ")})`});
+      if(restarts>3)out.push({...base,kind:"pod",crit:false,
+        text:`${restarts} container restart(s)`+(broke.length?` (${broke.join("; ")})`:"")});
+    }
+  }
+  return {faults:out,probes};
+}
+
+/* ---------- what is this file? ---------- */
+async function sniff(file){
+  const head=new Uint8Array(await file.slice(0,265).arrayBuffer());
+  const be=((head[0]<<24)|(head[1]<<16)|(head[2]<<8)|head[3])>>>0;
+  if(head.length>=262&&String.fromCharCode(...head.subarray(257,262))==="ustar")return "tar";
+  if(head[0]===0x50&&head[1]===0x4b)return "zip";
+  if(head[0]===0x1f&&head[1]===0x8b)return "gzip";
+  if(head[0]===0xfd&&head[1]===0x37&&head[2]===0x7a)return "xz";
+  if(head[0]===0x42&&head[1]===0x5a&&head[2]===0x68)return "bzip2";
+  if(be===0x0a0d0d0a)return "pcapng";
+  if([0xa1b2c3d4,0xd4c3b2a1,0xa1b23c4d,0x4d3cb2a1].includes(be))return "pcap";
+  return "text";
+}
+
+/* ---------- the menu itself ---------- */
+let staged=null,stagedCmd=null;
+const logEl=()=>$("log");
+function say(level,title,detail){
+  const d=document.createElement("div");
+  d.className="row";
+  d.innerHTML=`<span class="tag ${level}">${esc(level==="ok"?"read":level==="warn"?"note":level==="err"?"error":"info")}</span>`+
+    `<div class="what"><b>${esc(title)}</b><div class="muted">${detail}</div></div>`;
+  logEl().appendChild(d);
+}
+
+function buildCommand(archives,pcaps,zeeks,trivys){
+  const q=s=>/^[\w.\/@:=-]+$/.test(s)?s:`'${s.replace(/'/g,`'\\''`)}'`;
+  const a=archives[0];
+  const lines=[];
+  if(a) lines.push(`# 1. unpack the archive, then point --must-gather at the unpacked folder`,
+                   `mkdir mg && tar -xf ${q(a)} -C mg`,``);
+  let cmd=`python3 build_data.py --must-gather ${a?"mg":"<unpacked must-gather folder>"} -n <namespace>`;
+  for(const f of pcaps)cmd+=` \\\n  --pcap ${q(f)}`;
+  for(const f of zeeks)cmd+=` \\\n  --zeek ${q(f)}`;
+  for(const f of trivys)cmd+=` \\\n  --trivy ${q(f)}`;
+  lines.push(cmd,``,`# then come back here and load the data.json it writes`);
+  return lines.join("\n");
+}
+
+/* Pull the cluster objects out of a list of {path, text()} and fold them in. */
+async function absorbCluster(model,entries,label){
+  const wanted=entries.filter(e=>wantedMg(e.name));
+  if(!wanted.length){
+    say("err",label,`No <code>core/pods.yaml</code>, <code>core/services.yaml</code> or node YAML
+      inside it. A must-gather or <code>oc adm inspect</code> tree is expected.`);
+    return false;
+  }
+  const docs=[];let failed=0;
+  for(const e of wanted){
+    try{docs.push(parseYaml(await e.text()))}catch{failed++}
+  }
+  const c=readCluster(docs);
+  for(const p of c.pods)model.pods.push(p);
+  for(const n of c.nodes)if(!model.nodes.some(x=>x.name===n.name))model.nodes.push(n);
+  Object.assign(model.names,c.names);
+  const {faults,probes}=readFaults(docs);
+  for(const f of faults)model.health.push(f);
+  for(const pr of probes)model.probes.push(pr);
+  say("ok",label,`${wanted.length} cluster files read in the page. `+
+    `${c.pods.length} pods on ${c.nodes.length} nodes, ${Object.keys(c.names).length} named addresses. `+
+    `Left out: ${c.host} host-network and ${c.done} finished pods, which cannot be told apart from `+
+    `their node in a capture.`+(failed?` ${failed} file(s) could not be parsed.`:""));
+  if(faults.length||probes.length){
+    const nbad=faults.filter(f=>f.kind==="probe").length;
+    say(faults.length?"warn":"ok",
+      `${probes.length} connection(s) and ${faults.length} fault(s) recorded in this archive`,
+      `The cluster's own connectivity probes give ${probes.length} connection(s), ${nbad} of them
+       failing, which are drawn as edges without any capture. Pod status adds
+       ${faults.length-nbad} fault(s). Open the Network tab of a marked pod to read them.`);
+  }
+  return true;
+}
+
+async function intake(files){
+  logEl().innerHTML="";$("go").classList.remove("on");
+  const model=empty();
+  const archives=[],pcapNames=[],zeekNames=[],trivyNames=[];
+  /* Scans and the CVE feed are held back until every file has been read: a
+     report picked before the archive it belongs to used to find no pods and
+     report, wrongly, that nothing in the cluster runs that image. */
+  const reports=[],feeds=[];
+  let gotModel=false,newPackets=[],zeekRecs=[],sosSeen=false;
+
+  /* a dropped or picked folder arrives as many files carrying their path */
+  const loose=[],tree=[];
+  for(const f of files)(f.webkitRelativePath||f._path?tree:loose).push(f);
+  if(tree.length){
+    const root=(tree[0].webkitRelativePath||tree[0]._path).split("/")[0];
+    const entries=tree.map(f=>({name:f.webkitRelativePath||f._path,text:()=>f.text()}));
+    if(await absorbCluster(model,entries,`${root}/ (folder, ${tree.length} files)`))gotModel=true;
+  }
+  files=loose;
+
+  for(const file of files){
+    const name=file.name,kind=await sniff(file);
+    try{
+      if(kind==="pcap"||kind==="pcapng"){
+        const skips={};
+        const pk=(kind==="pcap"?parsePcap:parsePcapng)(await file.arrayBuffer(),skips);
+        newPackets=newPackets.concat(pk);pcapNames.push(name);
+        const extra=Object.entries(skips).map(([k,v])=>`${v} ${k}`).join(", ");
+        say("ok",`${name} (${kind})`,`${pk.length.toLocaleString()} IPv4 TCP/UDP packets`+
+          (extra?`, skipped ${esc(extra)}`:"")+`. Matches the filter build_data.py gives tshark.`);
+      }
+      else if(kind==="zip"){
+        const list=await zipEntries(file);
+        const want=list.filter(e=>wantedMg(e.name));
+        if(await absorbCluster(model,
+            want.map(e=>({name:e.name,text:()=>zipRead(file,e)})),
+            `${name} (zip, ${list.length.toLocaleString()} entries)`))gotModel=true;
+      }
+      else if(kind==="gzip"||kind==="tar"){
+        const list=await tarEntries(file,kind==="gzip");
+        if(await absorbCluster(model,list,`${name} (tar, ${list.length.toLocaleString()} entries)`))gotModel=true;
+      }
+      else if(kind==="xz"||kind==="bzip2"){
+        const sos=/sosreport|^sos[-_]/i.test(name);
+        sosSeen=sosSeen||sos;
+        if(!sos)archives.push(name);
+        say("warn",`${name} (${sos?"sos report":"xz archive"})`,
+          `No browser can decompress ${kind==="xz"?"xz":"bzip2"}, so this one has to be unpacked
+           outside the page.`+(sos?` An sos report is in any case not read by
+           <code>build_data.py</code>, which expects <code>must-gather</code> or
+           <code>oc adm inspect</code> output; unpack it and load any capture inside it here.`:""));
+      }
+      else{
+        const text=await file.text();
+        const t=text.trimStart();
+        if(t.startsWith("#separator")||t.startsWith("#fields")||/^\{.*"id\.orig_h"/.test(t)){
+          const rows=parseZeek(text);zeekRecs=zeekRecs.concat(rows);zeekNames.push(name);
+          say("ok",`${name} (Zeek log)`,`${rows.length.toLocaleString()} connection records.`);
+        } else {
+          let j;try{j=JSON.parse(text)}catch(err){say("err",name,`Not a file this page knows: ${esc(err.message)}`);continue}
+          if(j&&!Array.isArray(j)&&(Array.isArray(j.pods)||Array.isArray(j.nodes))){
+            for(const k of ["nodes","pods","cves","packets","zeek","flows","expected"])
+              if(Array.isArray(j[k]))model[k]=model[k].concat(j[k]);
+            Object.assign(model.names,j.names||{});
+            gotModel=true;
+            say("ok",`${name} (prebuilt model)`,
+              `${(j.pods||[]).length} pods, ${(j.flows||[]).length} flows, ${(j.cves||[]).length} CVE entries.`);
+          } else if(j&&j.Results&&("ArtifactName" in j)){
+            trivyNames.push(name);reports.push({name,json:j});
+          } else if(Array.isArray(j)&&j.length&&j[0]&&("CVE" in j[0])){
+            feeds.push({name,rows:j});
+          } else say("err",name,`JSON, but not a model, a Trivy report or a CVE feed.`);
+        }
+      }
+    }catch(err){say("err",name,esc(err.message))}
+  }
+
+  /* ---- scans and the feed, now that every pod in the drop is known ---- */
+  for(const {name,json} of reports){
+    const r=trivyCves(json,model.pods);
+    model.cves=model.cves.concat(r.cves);
+    const what=`${r.rows} finding(s), ${r.unique} distinct CVE(s), in <code>${esc(r.image)}</code>`;
+    if(!model.pods.length) say("warn",`${name} (Trivy report)`,
+      `${what}, but no pods were loaded with it, so they cannot be attached to anything.
+       Add the must-gather or a <code>data.json</code> to the same drop.`);
+    else if(!r.pods) say("warn",`${name} (Trivy report)`,
+      `${what}, but no loaded pod runs that image. Pods are matched on the image digest, and
+       on the tag only when neither side names a digest, so a report for a different build of
+       the same repository is deliberately not attached.`);
+    else say("ok",`${name} (Trivy report)`,`${what}, affecting ${r.pods} pod(s).`);
+  }
+  if(feeds.length){
+    const rows=feeds.flatMap(f=>f.rows),who=feeds.map(f=>f.name).join(", ");
+    const {matched,filled}=enrichFromFeed(model.cves,rows);
+    if(!model.cves.length) say("warn",`${who} (CVE feed)`,
+      `${rows.length.toLocaleString()} records from the Red Hat Security Data API. The feed says
+       which CVEs exist, not which pod runs a vulnerable image, so on its own it can mark nothing
+       here. Add a Trivy report to the same drop and these records fill in the CWE and the CVSS
+       score the scan leaves out.`);
+    else say("ok",`${who} (CVE feed)`,
+      `${rows.length.toLocaleString()} records read. ${matched} of them name a CVE the scan found
+       in a running image; ${filled} added a weakness class, a CVSS score or a description that
+       the scan did not give.`);
+  }
+
+  /* join whatever traffic we read to whatever pods we have */
+  const byIp=new Map(model.pods.map(p=>[p.ip,p.id]));
+  const known=ip=>byIp.get(ip)??ip;
+  const relevant=(a,b)=>!byIp.size||byIp.has(a)||byIp.has(b);
+  const flows=new Map();
+  const addFlow=(src,dst,dport,proto,state,size)=>{
+    const k=[src,dst,dport,proto].join("|");
+    const f=flows.get(k)||{count:0,bytes:0,states:{}};
+    f.count++;f.bytes+=size;
+    const s=proto==="tcp"?state:"OTH";f.states[s]=(f.states[s]||0)+1;
+    flows.set(k,f);
+  };
+  for(const r of zeekRecs){
+    const src=r["id.orig_h"],dst=r["id.resp_h"];
+    if(!src||!dst||!relevant(src,dst))continue;
+    const size=["orig_bytes","resp_bytes"].reduce((n,k)=>n+(/^\d+$/.test(String(r[k]))?+r[k]:0),0);
+    addFlow(src,dst,+r["id.resp_p"],r.proto||"tcp",r.conn_state||"OTH",size);
+    model.zeek.push({uid:r.uid,"id.orig_h":src,"id.orig_p":r["id.orig_p"],"id.resp_h":dst,
+      "id.resp_p":r["id.resp_p"],proto:r.proto,conn_state:r.conn_state,ts:+r.ts||r.ts});
+  }
+  const fromZeek=new Set(flows.keys());
+  const kept=newPackets.filter(p=>relevant(p.src,p.dst));
+  for(const c of pcapConnections(kept)){
+    const k=[c.src,c.dst,c.dport,c.proto].join("|");
+    if(!fromZeek.has(k))addFlow(c.src,c.dst,c.dport,c.proto,c.state,c.bytes);
+  }
+  /* Probes name their source as a pod rather than an address, so they go in
+     already resolved; known() leaves an id that is not an IP alone. Marked as
+     probes so the panel does not repeat, in weaker words, what the recorded
+     fault for the same connection already says. */
+  for(const pr of model.probes){
+    if(!pr.port)continue;
+    const k=[pr.src,pr.host,pr.port,"tcp"].join("|");
+    const f=flows.get(k)||{count:0,bytes:0,states:{}};
+    for(const [s,n] of Object.entries(pr.states)){f.states[s]=(f.states[s]||0)+n;f.count+=n}
+    f.probe=true;flows.set(k,f);
+    /* an endpoint given as a hostname resolves to no pod and has no name */
+    if(!/^[\d.]+$/.test(pr.host)&&!model.names[pr.host])model.names[pr.host]=pr.host;
+  }
+  const dropped=newPackets.length-kept.length;
+  model.packets=model.packets.concat(kept.sort((a,b)=>a.t-b.t).slice(0,MAX_PACKETS)
+    .map(({flags,tcp,...rest})=>rest));
+  model.flows=model.flows.concat([...flows].map(([k,f])=>{
+    const[src,dst,dport,proto]=k.split("|");
+    return {src:known(src),dst:known(dst),dport:+dport,proto,...f};
+  }));
+  model.zeek=model.zeek.slice(0,MAX_PACKETS);
+
+  if(dropped)say("warn","Traffic outside the cluster",
+    `${dropped.toLocaleString()} packets involved no loaded pod and were left out, the same rule build_data.py uses.`);
+  if(kept.length>MAX_PACKETS)say("warn","Capture trimmed",
+    `Kept the first ${MAX_PACKETS.toLocaleString()} of ${kept.length.toLocaleString()} packets. Narrow the capture with a tcpdump filter.`);
+  if(newPackets.length&&!byIp.size)say("warn","No cluster data",
+    `Flows are shown by IP address because no <code>data.json</code> was loaded, so nothing can be attributed to a pod.`);
+
+  stagedCmd=(archives.length||sosSeen)?buildCommand(archives,pcapNames,zeekNames,trivyNames):null;
+  if(stagedCmd){
+    const d=document.createElement("div");
+    d.innerHTML=`<h2>Run this, then load the data.json</h2><pre class="cmd">${esc(stagedCmd)}</pre>`;
+    logEl().appendChild(d);
+  }
+  staged=(gotModel||model.flows.length||model.packets.length)?model:null;
+  if(staged){
+    $("go").classList.add("on");
+    $("go").textContent=`Open the topology: ${model.pods.length} pods, ${model.flows.length} flows`;
+  } else if(!stagedCmd) say("err","Nothing to show","None of those files produced pods, flows or packets.");
+}
+
+function showMenu(){$("menu").classList.add("open")}
+function openStaged(data){$("menu").classList.remove("open");load(data)}
+
+$("pick").onchange=e=>{if(e.target.files.length)intake([...e.target.files]);e.target.value=""};
+$("pickdir").onchange=e=>{
+  /* only the cluster files are worth reading; a must-gather holds thousands */
+  const all=[...e.target.files],keep=all.filter(f=>wantedMg(f.webkitRelativePath||f.name));
+  if(all.length)intake(keep.length?keep:all);
+  e.target.value="";
+};
+$("go").onclick=()=>{if(staged)openStaged(staged)};
+$("home").onclick=showMenu;
+$("trysample").onclick=()=>openStaged(sample());
+
+/* a dropped directory arrives as entries, not files, and has to be walked */
+async function walkEntry(entry,path,out){
+  if(entry.isFile){
+    const p=path+entry.name;
+    if(!wantedMg(p))return;
+    const f=await new Promise((res,rej)=>entry.file(res,rej));
+    f._path=p;out.push(f);
+    return;
+  }
+  const reader=entry.createReader();
+  for(;;){
+    const batch=await new Promise((res,rej)=>reader.readEntries(res,rej));
+    if(!batch.length)break;
+    for(const e of batch)await walkEntry(e,path+entry.name+"/",out);
+  }
+}
+
+const drop=$("drop");
+for(const ev of ["dragenter","dragover"])drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")});
+for(const ev of ["dragleave","drop"])drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")});
+drop.addEventListener("drop",async e=>{
+  const items=[...(e.dataTransfer?.items||[])].map(it=>it.webkitGetAsEntry?.()).filter(Boolean);
+  if(items.some(en=>en.isDirectory)){
+    logEl().innerHTML="";say("info","Reading folder","Walking the directory for cluster files…");
+    const out=[];
+    for(const en of items){
+      if(en.isDirectory)await walkEntry(en,"",out);
+      else{const f=await new Promise(r=>en.file(r));out.push(f)}
+    }
+    if(out.length)intake(out);
+    else{logEl().innerHTML="";say("err","Nothing usable in that folder",
+      `No <code>core/pods.yaml</code>, <code>core/services.yaml</code> or node YAML was found in it.`);}
+    return;
+  }
+  const f=[...(e.dataTransfer?.files||[])];
+  if(f.length)intake(f);
+});
+/* stop a near miss from making the browser navigate away to the file */
+for(const ev of ["dragover","drop"])document.addEventListener(ev,e=>{if(!drop.contains(e.target))e.preventDefault()});
+
+load(sample());
+showMenu();
+</script>
+</body>
+</html>

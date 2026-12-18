@@ -1,0 +1,40 @@
+2026-12-17T13:45:24.496190316Z + timeout 3m /bin/bash -exuo pipefail -c 'while [ -n "$(ss -Htanop \( sport = 11443 \))" ]; do sleep 1; done'
+2026-12-17T13:45:24.499979012Z ++ ss -Htanop '(' sport = 11443 ')'
+2026-12-17T13:45:24.508578239Z + '[' -n '' ']'
+2026-12-17T13:45:24.509073241Z + exec cluster-kube-scheduler-operator cert-recovery-controller --kubeconfig=/etc/kubernetes/static-pod-resources/configmaps/kube-scheduler-cert-syncer-kubeconfig/kubeconfig --namespace=openshift-kube-scheduler --listen=0.0.0.0:11443 -v=2
+2026-12-17T13:45:24.560829947Z W1217 13:45:24.560737       1 cmd.go:257] Using insecure, self-signed certificates
+2026-12-17T13:45:24.560903279Z I1217 13:45:24.560884       1 crypto.go:594] Generating new CA for cert-recovery-controller-signer@1797515124 cert, and key in /tmp/serving-cert-1505438971/serving-signer.crt, /tmp/serving-cert-1505438971/serving-signer.key
+2026-12-17T13:45:24.560903279Z Validity period of the certificate for "cert-recovery-controller-signer@1797515124" is unset, resetting to 43800h0m0s!
+2026-12-17T13:45:24.871401616Z I1217 13:45:24.865560       1 leaderelection.go:121] The leader election gives 4 retries and allows for 30s of clock skew. The kube-apiserver downtime tolerance is 78s. Worst non-graceful lease acquisition is 2m43s. Worst graceful lease acquisition is {26s}.
+2026-12-17T13:45:24.871401616Z I1217 13:45:24.868415       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:45:24.871401616Z I1217 13:45:24.868451       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:45:24.871401616Z I1217 13:45:24.868457       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:45:24.871401616Z I1217 13:45:24.868464       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:45:24.871401616Z I1217 13:45:24.868469       1 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:45:24.871401616Z I1217 13:45:24.870199       1 observer_polling.go:159] Starting file observer
+2026-12-17T13:45:24.878816133Z I1217 13:45:24.878786       1 builder.go:304] cert-recovery-controller version v0.0.0-master+$Format:%H$-$Format:%H$
+2026-12-17T13:45:24.882416564Z I1217 13:45:24.882392       1 leaderelection.go:257] attempting to acquire leader lease openshift-kube-scheduler/cert-recovery-controller-lock...
+2026-12-17T13:45:24.888931168Z I1217 13:45:24.888898       1 leaderelection.go:271] successfully acquired lease openshift-kube-scheduler/cert-recovery-controller-lock
+2026-12-17T13:45:24.889136193Z I1217 13:45:24.889100       1 event.go:377] Event(v1.ObjectReference{Kind:"Lease", Namespace:"openshift-kube-scheduler", Name:"cert-recovery-controller-lock", UID:"9c6f3ebe-3f91-48f8-b042-037f7f233c44", APIVersion:"coordination.k8s.io/v1", ResourceVersion:"20927", FieldPath:""}): type: 'Normal' reason: 'LeaderElection' ip-10-0-3-90_2f0792f2-825f-4426-80c8-1e163788e038 became leader
+2026-12-17T13:45:24.889730198Z I1217 13:45:24.889708       1 base_controller.go:76] Waiting for caches to sync for kube-scheduler
+2026-12-17T13:45:24.893168485Z I1217 13:45:24.893142       1 reflector.go:436] "Caches populated" type="*v1.Secret" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:45:24.894068248Z I1217 13:45:24.893637       1 reflector.go:436] "Caches populated" type="*v1.Secret" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:45:24.895672578Z I1217 13:45:24.895634       1 reflector.go:436] "Caches populated" type="operator.openshift.io/v1, Resource=kubeschedulers" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:45:24.903329702Z I1217 13:45:24.902110       1 reflector.go:436] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:45:24.909012515Z I1217 13:45:24.908982       1 reflector.go:436] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:45:24.990117492Z I1217 13:45:24.990081       1 base_controller.go:82] Caches are synced for kube-scheduler 
+2026-12-17T13:45:24.990158093Z I1217 13:45:24.990138       1 base_controller.go:119] Starting #1 worker of kube-scheduler controller ...
+2026-12-17T13:47:34.922815052Z E1217 13:47:34.922702       1 leaderelection.go:441] Failed to update lock optimistically: Put "https://localhost:6443/apis/coordination.k8s.io/v1/namespaces/openshift-kube-scheduler/leases/cert-recovery-controller-lock?timeout=1m47s": dial tcp [::1]:6443: connect: connection refused, falling back to slow path
+2026-12-17T13:47:34.923439497Z E1217 13:47:34.923395       1 leaderelection.go:448] error retrieving resource lock openshift-kube-scheduler/cert-recovery-controller-lock: Get "https://localhost:6443/apis/coordination.k8s.io/v1/namespaces/openshift-kube-scheduler/leases/cert-recovery-controller-lock?timeout=1m47s": dial tcp [::1]:6443: connect: connection refused
+2026-12-17T13:48:08.489945080Z I1217 13:48:08.489900       1 reflector.go:436] "Caches populated" type="*v1.Secret" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:48:09.847959798Z I1217 13:48:09.847924       1 reflector.go:436] "Caches populated" type="operator.openshift.io/v1, Resource=kubeschedulers" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:48:10.191248545Z I1217 13:48:10.191208       1 reflector.go:436] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:48:13.804371223Z I1217 13:48:13.804305       1 reflector.go:436] "Caches populated" type="*v1.Secret" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:48:14.240281818Z I1217 13:48:14.240243       1 reflector.go:436] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:50:10.957052226Z E1217 13:50:10.957001       1 leaderelection.go:441] Failed to update lock optimistically: Put "https://localhost:6443/apis/coordination.k8s.io/v1/namespaces/openshift-kube-scheduler/leases/cert-recovery-controller-lock?timeout=1m47s": dial tcp [::1]:6443: connect: connection refused, falling back to slow path
+2026-12-17T13:50:10.957620157Z E1217 13:50:10.957576       1 leaderelection.go:448] error retrieving resource lock openshift-kube-scheduler/cert-recovery-controller-lock: Get "https://localhost:6443/apis/coordination.k8s.io/v1/namespaces/openshift-kube-scheduler/leases/cert-recovery-controller-lock?timeout=1m47s": dial tcp [::1]:6443: connect: connection refused
+2026-12-17T13:50:34.289300907Z I1217 13:50:34.289267       1 reflector.go:436] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:50:36.471063204Z I1217 13:50:36.471016       1 reflector.go:436] "Caches populated" type="*v1.Secret" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:50:41.135221890Z I1217 13:50:41.135184       1 reflector.go:436] "Caches populated" type="*v1.Secret" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:50:44.422030177Z I1217 13:50:44.421980       1 reflector.go:436] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"
+2026-12-17T13:50:46.463692875Z I1217 13:50:46.462881       1 reflector.go:436] "Caches populated" type="operator.openshift.io/v1, Resource=kubeschedulers" reflector="k8s.io/client-go@v0.34.1/tools/cache/reflector.go:290"

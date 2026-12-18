@@ -1,0 +1,44 @@
+---
+apiVersion: migration.k8s.io/v1alpha1
+kind: StorageVersionMigration
+metadata:
+  creationTimestamp: "2026-12-17T13:32:05Z"
+  generation: 1
+  managedFields:
+  - apiVersion: migration.k8s.io/v1alpha1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        .: {}
+        f:resource:
+          .: {}
+          f:group: {}
+          f:resource: {}
+          f:version: {}
+    manager: cluster-kube-apiserver-operator
+    operation: Update
+    time: "2026-12-17T13:32:05Z"
+  - apiVersion: migration.k8s.io/v1alpha1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        .: {}
+        f:conditions: {}
+    manager: migrator
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:32:06Z"
+  name: flowcontrol-flowschema-storage-version-migration
+  resourceVersion: "7135"
+  uid: 158ef106-f9ea-42ff-ab82-2915d8a6d927
+spec:
+  resource:
+    group: flowcontrol.apiserver.k8s.io
+    resource: flowschemas
+    version: v1beta1
+status:
+  conditions:
+  - lastUpdateTime: "2026-12-17T13:32:06Z"
+    message: 'failed to list resources: the server could not find the requested resource'
+    status: "True"
+    type: Failed

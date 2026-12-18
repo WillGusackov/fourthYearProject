@@ -1,0 +1,4757 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-5svvk
+    namespace: openshift-dns
+    resourceVersion: "7802"
+    uid: 0073c137-f6d6-475d-bcba-701006bdf13b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: Successfully assigned openshift-dns/dns-default-5svvk to ip-10-0-44-181.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: dns-default-5svvk.18f20dc37a6c1999
+    namespace: openshift-dns
+    resourceVersion: "7824"
+    uid: 1d1905be-b392-41aa-9f6c-661d388de9d2
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-5svvk
+    namespace: openshift-dns
+    resourceVersion: "7805"
+    uid: 0073c137-f6d6-475d-bcba-701006bdf13b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: 'MountVolume.SetUp failed for volume "metrics-tls" : secret "dns-default-metrics-tls"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: dns-default-5svvk.18f20dc383622816
+    namespace: openshift-dns
+    resourceVersion: "7863"
+    uid: f43afb91-f652-404a-a759-4608866bdd7d
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-5svvk
+    namespace: openshift-dns
+    resourceVersion: "7826"
+    uid: 0073c137-f6d6-475d-bcba-701006bdf13b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: Add eth0 [10.130.0.14/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: dns-default-5svvk.18f20dc3c4c12818
+    namespace: openshift-dns
+    resourceVersion: "8142"
+    uid: 5e3a90c9-f6e7-4004-a9f6-c184cee2183d
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-5svvk
+    namespace: openshift-dns
+    resourceVersion: "7805"
+    uid: 0073c137-f6d6-475d-bcba-701006bdf13b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744"
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: dns-default-5svvk.18f20dc3c5fdda91
+    namespace: openshift-dns
+    resourceVersion: "8144"
+    uid: a216b370-dc30-4ab2-94af-42d78e43016e
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-5svvk
+    namespace: openshift-dns
+    resourceVersion: "7805"
+    uid: 0073c137-f6d6-475d-bcba-701006bdf13b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:19Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744"
+    in 3.857s (3.857s including waiting). Image size: 307391111 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:19Z"
+    name: dns-default-5svvk.18f20dc4abe5f890
+    namespace: openshift-dns
+    resourceVersion: "8467"
+    uid: e723d287-cf79-4f84-b6d7-989e9a3108f2
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-5svvk
+    namespace: openshift-dns
+    resourceVersion: "7805"
+    uid: 0073c137-f6d6-475d-bcba-701006bdf13b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:19Z"
+  message: 'Created container: dns'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:19Z"
+    name: dns-default-5svvk.18f20dc4bb27247c
+    namespace: openshift-dns
+    resourceVersion: "8490"
+    uid: 66165133-db82-4a10-bff3-7695d8f3ef37
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-5svvk
+    namespace: openshift-dns
+    resourceVersion: "7805"
+    uid: 0073c137-f6d6-475d-bcba-701006bdf13b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:19Z"
+  message: Started container dns
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:19Z"
+    name: dns-default-5svvk.18f20dc4bc4be16c
+    namespace: openshift-dns
+    resourceVersion: "8497"
+    uid: 936245fb-ea7a-4e5f-be20-ca3cdb96f6d7
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-5svvk
+    namespace: openshift-dns
+    resourceVersion: "7805"
+    uid: 0073c137-f6d6-475d-bcba-701006bdf13b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:19Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:19Z"
+    name: dns-default-5svvk.18f20dc4bc57ee60
+    namespace: openshift-dns
+    resourceVersion: "8498"
+    uid: d62d5842-7082-4276-b107-ee955b69b620
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:20Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-5svvk
+    namespace: openshift-dns
+    resourceVersion: "7805"
+    uid: 0073c137-f6d6-475d-bcba-701006bdf13b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:20Z"
+  message: 'Created container: kube-rbac-proxy'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:20Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:20Z"
+    name: dns-default-5svvk.18f20dc4c90477f2
+    namespace: openshift-dns
+    resourceVersion: "8521"
+    uid: 6ef9b4e4-7200-449c-9569-e96b2b0a2a1f
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:20Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-5svvk
+    namespace: openshift-dns
+    resourceVersion: "7805"
+    uid: 0073c137-f6d6-475d-bcba-701006bdf13b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:20Z"
+  message: Started container kube-rbac-proxy
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:20Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:20Z"
+    name: dns-default-5svvk.18f20dc4c9acb3bb
+    namespace: openshift-dns
+    resourceVersion: "8522"
+    uid: 5ea9a8e5-ddbf-4dec-a55d-1540dd9c21fb
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:47:19.122028Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-7j4vg
+    namespace: openshift-dns
+    resourceVersion: "24591"
+    uid: ecf27983-1b83-47c0-8fc9-d2319165eea4
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-dns/dns-default-7j4vg to ip-10-0-123-247.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:19Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:47:19Z"
+    name: dns-default-7j4vg.18f20e961a385421
+    namespace: openshift-dns
+    resourceVersion: "24651"
+    uid: 0ed15cec-0477-4a53-a25a-08f0e3621070
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-96-3
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:19Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-7j4vg
+    namespace: openshift-dns
+    resourceVersion: "24673"
+    uid: ecf27983-1b83-47c0-8fc9-d2319165eea4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:19Z"
+  message: Add eth0 [10.128.2.6/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:47:19Z"
+    name: dns-default-7j4vg.18f20e963e4ccc2f
+    namespace: openshift-dns
+    resourceVersion: "24698"
+    uid: b2958505-872c-4afc-bb17-75a31ea73cee
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-7j4vg
+    namespace: openshift-dns
+    resourceVersion: "24646"
+    uid: ecf27983-1b83-47c0-8fc9-d2319165eea4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:19Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744"
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:19Z"
+    name: dns-default-7j4vg.18f20e963ff361fe
+    namespace: openshift-dns
+    resourceVersion: "24702"
+    uid: 1362abba-6b3d-4d97-92b8-1fc202343ddb
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:22Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-7j4vg
+    namespace: openshift-dns
+    resourceVersion: "24646"
+    uid: ecf27983-1b83-47c0-8fc9-d2319165eea4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:22Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744"
+    in 3.169s (3.169s including waiting). Image size: 307391111 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:22Z"
+    name: dns-default-7j4vg.18f20e96fce39fce
+    namespace: openshift-dns
+    resourceVersion: "25016"
+    uid: bec4c12a-9c25-4084-80d3-0f326dcd8638
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-7j4vg
+    namespace: openshift-dns
+    resourceVersion: "24646"
+    uid: ecf27983-1b83-47c0-8fc9-d2319165eea4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:23Z"
+  message: 'Created container: dns'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: dns-default-7j4vg.18f20e97040508ba
+    namespace: openshift-dns
+    resourceVersion: "25023"
+    uid: b1399700-36b7-472b-b1d7-85191aa5ce33
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-7j4vg
+    namespace: openshift-dns
+    resourceVersion: "24646"
+    uid: ecf27983-1b83-47c0-8fc9-d2319165eea4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:23Z"
+  message: Started container dns
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: dns-default-7j4vg.18f20e9704747360
+    namespace: openshift-dns
+    resourceVersion: "25025"
+    uid: 6f7b753b-eb29-4a38-9907-0d68a0403fbf
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-7j4vg
+    namespace: openshift-dns
+    resourceVersion: "24646"
+    uid: ecf27983-1b83-47c0-8fc9-d2319165eea4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:23Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: dns-default-7j4vg.18f20e97047ee7a3
+    namespace: openshift-dns
+    resourceVersion: "25026"
+    uid: f735b359-9129-4f6e-84bb-285786a03491
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-7j4vg
+    namespace: openshift-dns
+    resourceVersion: "24646"
+    uid: ecf27983-1b83-47c0-8fc9-d2319165eea4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:23Z"
+  message: 'Created container: kube-rbac-proxy'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: dns-default-7j4vg.18f20e970b280e59
+    namespace: openshift-dns
+    resourceVersion: "25032"
+    uid: a016e2a8-ddc9-4299-b4c6-279a762848d1
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-7j4vg
+    namespace: openshift-dns
+    resourceVersion: "24646"
+    uid: ecf27983-1b83-47c0-8fc9-d2319165eea4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:23Z"
+  message: Started container kube-rbac-proxy
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: dns-default-7j4vg.18f20e970ba58713
+    namespace: openshift-dns
+    resourceVersion: "25033"
+    uid: 9591b21e-5d0c-4157-8415-216f5574fd37
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-8fwq8
+    namespace: openshift-dns
+    resourceVersion: "7804"
+    uid: 9e914f6b-0e28-4056-8a5a-21b96bf80c2a
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: Successfully assigned openshift-dns/dns-default-8fwq8 to ip-10-0-3-90.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: dns-default-8fwq8.18f20dc37bf2af82
+    namespace: openshift-dns
+    resourceVersion: "7827"
+    uid: d3c89369-136d-4266-8454-7751b98a39f6
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:16Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-8fwq8
+    namespace: openshift-dns
+    resourceVersion: "7872"
+    uid: 9e914f6b-0e28-4056-8a5a-21b96bf80c2a
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:16Z"
+  message: Add eth0 [10.129.0.15/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:32:16Z"
+    name: dns-default-8fwq8.18f20dc3e7c34f37
+    namespace: openshift-dns
+    resourceVersion: "8221"
+    uid: 701b1914-43c7-4c11-8f78-d832e5d03b1d
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:16Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-8fwq8
+    namespace: openshift-dns
+    resourceVersion: "7806"
+    uid: 9e914f6b-0e28-4056-8a5a-21b96bf80c2a
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:16Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744"
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:16Z"
+    name: dns-default-8fwq8.18f20dc40c2253e5
+    namespace: openshift-dns
+    resourceVersion: "8283"
+    uid: abe6b85a-f848-4bed-b153-a2de1c3f9b94
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-8fwq8
+    namespace: openshift-dns
+    resourceVersion: "7806"
+    uid: 9e914f6b-0e28-4056-8a5a-21b96bf80c2a
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:19Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744"
+    in 2.885s (2.885s including waiting). Image size: 307391111 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:19Z"
+    name: dns-default-8fwq8.18f20dc4b81ca722
+    namespace: openshift-dns
+    resourceVersion: "8485"
+    uid: a0db4bf0-e473-4d58-b89d-fe128ab4960c
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-8fwq8
+    namespace: openshift-dns
+    resourceVersion: "7806"
+    uid: 9e914f6b-0e28-4056-8a5a-21b96bf80c2a
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:19Z"
+  message: 'Created container: dns'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:19Z"
+    name: dns-default-8fwq8.18f20dc4beff7d66
+    namespace: openshift-dns
+    resourceVersion: "8507"
+    uid: c751556e-a75d-4f07-b8e5-877ba03cd98b
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-8fwq8
+    namespace: openshift-dns
+    resourceVersion: "7806"
+    uid: 9e914f6b-0e28-4056-8a5a-21b96bf80c2a
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:19Z"
+  message: Started container dns
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:19Z"
+    name: dns-default-8fwq8.18f20dc4bf70f546
+    namespace: openshift-dns
+    resourceVersion: "8509"
+    uid: 657ddeca-36dd-4271-8dc7-a025ada00847
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-8fwq8
+    namespace: openshift-dns
+    resourceVersion: "7806"
+    uid: 9e914f6b-0e28-4056-8a5a-21b96bf80c2a
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:19Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:19Z"
+    name: dns-default-8fwq8.18f20dc4bf7e7eb6
+    namespace: openshift-dns
+    resourceVersion: "8510"
+    uid: 154bae2f-af16-46c8-aff9-7087bc2b8773
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:20Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-8fwq8
+    namespace: openshift-dns
+    resourceVersion: "7806"
+    uid: 9e914f6b-0e28-4056-8a5a-21b96bf80c2a
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:20Z"
+  message: 'Created container: kube-rbac-proxy'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:20Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:20Z"
+    name: dns-default-8fwq8.18f20dc4c6802ef3
+    namespace: openshift-dns
+    resourceVersion: "8518"
+    uid: 76beb429-8f56-4300-97d7-e95f9b22d9f7
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:20Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-8fwq8
+    namespace: openshift-dns
+    resourceVersion: "7806"
+    uid: 9e914f6b-0e28-4056-8a5a-21b96bf80c2a
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:20Z"
+  message: Started container kube-rbac-proxy
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:20Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:20Z"
+    name: dns-default-8fwq8.18f20dc4c70baac1
+    namespace: openshift-dns
+    resourceVersion: "8520"
+    uid: 214546d6-c474-4967-abe7-94e761287a80
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:38:22.413937Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-llq57
+    namespace: openshift-dns
+    resourceVersion: "15280"
+    uid: 3e79d3ff-b0be-4486-95c6-6f96312333db
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-dns/dns-default-llq57 to ip-10-0-36-117.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:22Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:38:22Z"
+    name: dns-default-llq57.18f20e1923ecce54
+    namespace: openshift-dns
+    resourceVersion: "15292"
+    uid: 856c17b7-4d46-48c0-9bef-9638e0805eca
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-44-181
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:22Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-llq57
+    namespace: openshift-dns
+    resourceVersion: "15280"
+    uid: 3e79d3ff-b0be-4486-95c6-6f96312333db
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:22Z"
+  message: 'running Bind plugin "DefaultBinder": Operation cannot be fulfilled on
+    pods/binding "dns-default-llq57": pod dns-default-llq57 is already assigned to
+    node "ip-10-0-36-117.us-west-1.compute.internal"'
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:38:22Z"
+    name: dns-default-llq57.18f20e192532d65f
+    namespace: openshift-dns
+    resourceVersion: "15304"
+    uid: e9387d0a-6a26-483b-bbd6-de744c7f4693
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:23Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-llq57
+    namespace: openshift-dns
+    resourceVersion: "15320"
+    uid: 3e79d3ff-b0be-4486-95c6-6f96312333db
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:23Z"
+  message: Add eth0 [10.131.0.6/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:38:23Z"
+    name: dns-default-llq57.18f20e1947bf13b0
+    namespace: openshift-dns
+    resourceVersion: "15346"
+    uid: 807358f2-885e-4a2e-a2f5-fbb7ad499a1e
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:23Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-llq57
+    namespace: openshift-dns
+    resourceVersion: "15288"
+    uid: 3e79d3ff-b0be-4486-95c6-6f96312333db
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:23Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744"
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:38:23Z"
+    name: dns-default-llq57.18f20e19495360ac
+    namespace: openshift-dns
+    resourceVersion: "15350"
+    uid: 892a23b4-c5b5-4001-8c67-378133530300
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:27Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-llq57
+    namespace: openshift-dns
+    resourceVersion: "15288"
+    uid: 3e79d3ff-b0be-4486-95c6-6f96312333db
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:27Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744"
+    in 4.322s (4.322s including waiting). Image size: 307391111 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:27Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:38:27Z"
+    name: dns-default-llq57.18f20e1a4af63161
+    namespace: openshift-dns
+    resourceVersion: "15444"
+    uid: 58c1b4e3-2541-4051-89a7-7bb4e25b9d73
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:27Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-llq57
+    namespace: openshift-dns
+    resourceVersion: "15288"
+    uid: 3e79d3ff-b0be-4486-95c6-6f96312333db
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:27Z"
+  message: 'Created container: dns'
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:27Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:38:27Z"
+    name: dns-default-llq57.18f20e1a5b85c800
+    namespace: openshift-dns
+    resourceVersion: "15463"
+    uid: f8e19841-27f3-4b1f-93b5-d270a78bcacf
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:27Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-llq57
+    namespace: openshift-dns
+    resourceVersion: "15288"
+    uid: 3e79d3ff-b0be-4486-95c6-6f96312333db
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:27Z"
+  message: Started container dns
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:27Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:38:27Z"
+    name: dns-default-llq57.18f20e1a5c298f44
+    namespace: openshift-dns
+    resourceVersion: "15464"
+    uid: aa933e62-fa49-4e41-bd7f-e46aac2753dc
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:28Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-llq57
+    namespace: openshift-dns
+    resourceVersion: "15288"
+    uid: 3e79d3ff-b0be-4486-95c6-6f96312333db
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:28Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:28Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:38:28Z"
+    name: dns-default-llq57.18f20e1a9bff34de
+    namespace: openshift-dns
+    resourceVersion: "15511"
+    uid: a64fc692-6b32-42ba-b8da-d30b0400e024
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:28Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-llq57
+    namespace: openshift-dns
+    resourceVersion: "15288"
+    uid: 3e79d3ff-b0be-4486-95c6-6f96312333db
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:28Z"
+  message: 'Created container: kube-rbac-proxy'
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:28Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:38:28Z"
+    name: dns-default-llq57.18f20e1aa2abea7d
+    namespace: openshift-dns
+    resourceVersion: "15528"
+    uid: 9efbfde3-d5b4-459c-a5aa-a8988a298fd8
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:28Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-llq57
+    namespace: openshift-dns
+    resourceVersion: "15288"
+    uid: 3e79d3ff-b0be-4486-95c6-6f96312333db
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:28Z"
+  message: Started container kube-rbac-proxy
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:28Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:38:28Z"
+    name: dns-default-llq57.18f20e1aa36d2265
+    namespace: openshift-dns
+    resourceVersion: "15530"
+    uid: 09ae11fe-b361-4250-806d-3cdd8a592333
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-sfvmb
+    namespace: openshift-dns
+    resourceVersion: "7798"
+    uid: 0b2cd73d-1129-4f50-9f84-2409ce3d6817
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: Successfully assigned openshift-dns/dns-default-sfvmb to ip-10-0-96-3.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: dns-default-sfvmb.18f20dc3799bb17a
+    namespace: openshift-dns
+    resourceVersion: "7807"
+    uid: 0e2d4f40-e007-4670-85ab-6e3986540531
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-sfvmb
+    namespace: openshift-dns
+    resourceVersion: "7800"
+    uid: 0b2cd73d-1129-4f50-9f84-2409ce3d6817
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: 'MountVolume.SetUp failed for volume "metrics-tls" : secret "dns-default-metrics-tls"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: dns-default-sfvmb.18f20dc38a4a157d
+    namespace: openshift-dns
+    resourceVersion: "7882"
+    uid: e123eaf5-8597-4524-8fa5-70763d692236
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-sfvmb
+    namespace: openshift-dns
+    resourceVersion: "7836"
+    uid: 0b2cd73d-1129-4f50-9f84-2409ce3d6817
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: Add eth0 [10.128.0.43/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: dns-default-sfvmb.18f20dc3d35ac9db
+    namespace: openshift-dns
+    resourceVersion: "8155"
+    uid: b7b80582-f27d-44b6-9d66-0b65a66d3d4b
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:16Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-sfvmb
+    namespace: openshift-dns
+    resourceVersion: "7800"
+    uid: 0b2cd73d-1129-4f50-9f84-2409ce3d6817
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:16Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744"
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:16Z"
+    name: dns-default-sfvmb.18f20dc3d60ae188
+    namespace: openshift-dns
+    resourceVersion: "8160"
+    uid: acd2d867-131a-4e0c-8d7b-2758f98cbb49
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:22Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-sfvmb
+    namespace: openshift-dns
+    resourceVersion: "7800"
+    uid: 0b2cd73d-1129-4f50-9f84-2409ce3d6817
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:22Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744"
+    in 6.31s (6.31s including waiting). Image size: 307391111 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:22Z"
+    name: dns-default-sfvmb.18f20dc54e339ebc
+    namespace: openshift-dns
+    resourceVersion: "8639"
+    uid: 7a6cf253-7eec-4b01-a798-0644b84c1e77
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:22Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-sfvmb
+    namespace: openshift-dns
+    resourceVersion: "7800"
+    uid: 0b2cd73d-1129-4f50-9f84-2409ce3d6817
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:22Z"
+  message: 'Created container: dns'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:22Z"
+    name: dns-default-sfvmb.18f20dc568e1fa2a
+    namespace: openshift-dns
+    resourceVersion: "8669"
+    uid: bb1123d2-72b7-4636-829f-d3957c265235
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:22Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-sfvmb
+    namespace: openshift-dns
+    resourceVersion: "7800"
+    uid: 0b2cd73d-1129-4f50-9f84-2409ce3d6817
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:22Z"
+  message: Started container dns
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:22Z"
+    name: dns-default-sfvmb.18f20dc56ab5df76
+    namespace: openshift-dns
+    resourceVersion: "8679"
+    uid: 93c2c63d-ebd1-4be5-85be-8e6e59926275
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:22Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-sfvmb
+    namespace: openshift-dns
+    resourceVersion: "7800"
+    uid: 0b2cd73d-1129-4f50-9f84-2409ce3d6817
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:22Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:22Z"
+    name: dns-default-sfvmb.18f20dc56cd2f92c
+    namespace: openshift-dns
+    resourceVersion: "8684"
+    uid: 0fd19bba-487a-417c-88d8-070db8094add
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:23Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-sfvmb
+    namespace: openshift-dns
+    resourceVersion: "7800"
+    uid: 0b2cd73d-1129-4f50-9f84-2409ce3d6817
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:23Z"
+  message: 'Created container: kube-rbac-proxy'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:23Z"
+    name: dns-default-sfvmb.18f20dc57a6752ca
+    namespace: openshift-dns
+    resourceVersion: "8697"
+    uid: 88c545d8-656f-4be2-802b-1b37c5d77b2c
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:23Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-sfvmb
+    namespace: openshift-dns
+    resourceVersion: "7800"
+    uid: 0b2cd73d-1129-4f50-9f84-2409ce3d6817
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:23Z"
+  message: Started container kube-rbac-proxy
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:23Z"
+    name: dns-default-sfvmb.18f20dc57ce29563
+    namespace: openshift-dns
+    resourceVersion: "8700"
+    uid: 00615c41-b22f-456e-b04f-d25dd3dc916e
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:47:23.431138Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-t7pw9
+    namespace: openshift-dns
+    resourceVersion: "25047"
+    uid: d4f3f248-6458-45aa-ae75-0cd79d453047
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-dns/dns-default-t7pw9 to ip-10-0-1-34.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: dns-default-t7pw9.18f20e971b103112
+    namespace: openshift-dns
+    resourceVersion: "25057"
+    uid: 9706797c-172b-41c3-8760-986443cd0739
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-96-3
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:24Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: dns-default-t7pw9
+    namespace: openshift-dns
+    resourceVersion: "25061"
+    uid: d4f3f248-6458-45aa-ae75-0cd79d453047
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:24Z"
+  message: Add eth0 [10.129.2.6/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:24Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:47:24Z"
+    name: dns-default-t7pw9.18f20e973d0d74a8
+    namespace: openshift-dns
+    resourceVersion: "25148"
+    uid: 2291c7ff-5c98-4050-85c5-68bca0acb8a1
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:24Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-t7pw9
+    namespace: openshift-dns
+    resourceVersion: "25054"
+    uid: d4f3f248-6458-45aa-ae75-0cd79d453047
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:24Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744"
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:24Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:24Z"
+    name: dns-default-t7pw9.18f20e9741eb6dbd
+    namespace: openshift-dns
+    resourceVersion: "25162"
+    uid: ddb9f7fe-3a22-4af4-b321-6f70df5ecb52
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:25Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-t7pw9
+    namespace: openshift-dns
+    resourceVersion: "25054"
+    uid: d4f3f248-6458-45aa-ae75-0cd79d453047
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:25Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744"
+    in 1.791s (1.791s including waiting). Image size: 307391111 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:25Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:25Z"
+    name: dns-default-t7pw9.18f20e97acafd31d
+    namespace: openshift-dns
+    resourceVersion: "25289"
+    uid: b0e6ee77-1e98-49ef-9286-497cacc9e14f
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:25Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-t7pw9
+    namespace: openshift-dns
+    resourceVersion: "25054"
+    uid: d4f3f248-6458-45aa-ae75-0cd79d453047
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:25Z"
+  message: 'Created container: dns'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:25Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:25Z"
+    name: dns-default-t7pw9.18f20e97b2498a5b
+    namespace: openshift-dns
+    resourceVersion: "25294"
+    uid: 2ba9a614-f32d-4383-8f76-11edd246df53
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:25Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns}
+    kind: Pod
+    name: dns-default-t7pw9
+    namespace: openshift-dns
+    resourceVersion: "25054"
+    uid: d4f3f248-6458-45aa-ae75-0cd79d453047
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:25Z"
+  message: Started container dns
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:25Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:25Z"
+    name: dns-default-t7pw9.18f20e97b2ba3591
+    namespace: openshift-dns
+    resourceVersion: "25298"
+    uid: 56f0bdeb-a80d-40dd-8ff5-5ad64c22a272
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:25Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-t7pw9
+    namespace: openshift-dns
+    resourceVersion: "25054"
+    uid: d4f3f248-6458-45aa-ae75-0cd79d453047
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:25Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:25Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:25Z"
+    name: dns-default-t7pw9.18f20e97b2c800c6
+    namespace: openshift-dns
+    resourceVersion: "25299"
+    uid: 633bd054-2fa9-4cb1-9cf3-ec5ceb8d6449
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:26Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-t7pw9
+    namespace: openshift-dns
+    resourceVersion: "25054"
+    uid: d4f3f248-6458-45aa-ae75-0cd79d453047
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:26Z"
+  message: 'Created container: kube-rbac-proxy'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:26Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:26Z"
+    name: dns-default-t7pw9.18f20e97b9a6c43e
+    namespace: openshift-dns
+    resourceVersion: "25302"
+    uid: 5872945c-fd0f-41d5-a670-8cb39e849868
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:26Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: dns-default-t7pw9
+    namespace: openshift-dns
+    resourceVersion: "25054"
+    uid: d4f3f248-6458-45aa-ae75-0cd79d453047
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:26Z"
+  message: Started container kube-rbac-proxy
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:26Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:26Z"
+    name: dns-default-t7pw9.18f20e97ba075d94
+    namespace: openshift-dns
+    resourceVersion: "25303"
+    uid: d3cc7180-81e6-4003-836c-d1ba4fa93d43
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: dns-default
+    namespace: openshift-dns
+    resourceVersion: "7796"
+    uid: 853ae4d9-fc77-434d-9601-263f2bf0f651
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: 'Created pod: dns-default-sfvmb'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: dns-default.18f20dc378d8ef20
+    namespace: openshift-dns
+    resourceVersion: "7801"
+    uid: 85a7ecd8-e4a8-477f-8c32-6a992d178a36
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: dns-default
+    namespace: openshift-dns
+    resourceVersion: "7796"
+    uid: 853ae4d9-fc77-434d-9601-263f2bf0f651
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: 'Created pod: dns-default-5svvk'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: dns-default.18f20dc379b0bd30
+    namespace: openshift-dns
+    resourceVersion: "7813"
+    uid: 00c414a1-529c-4e33-bcee-087a34b07aa0
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: dns-default
+    namespace: openshift-dns
+    resourceVersion: "7796"
+    uid: 853ae4d9-fc77-434d-9601-263f2bf0f651
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: 'Created pod: dns-default-8fwq8'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: dns-default.18f20dc379b426ea
+    namespace: openshift-dns
+    resourceVersion: "7818"
+    uid: ad859850-bbf7-45b0-8fd8-82087068ac6a
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:22Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: dns-default
+    namespace: openshift-dns
+    resourceVersion: "9788"
+    uid: 853ae4d9-fc77-434d-9601-263f2bf0f651
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:22Z"
+  message: 'Created pod: dns-default-llq57'
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:38:22Z"
+    name: dns-default.18f20e19234061f9
+    namespace: openshift-dns
+    resourceVersion: "15303"
+    uid: 4dcaf21b-ebda-4379-9de7-ae6e2d0b7586
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:16Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Service
+    name: dns-default
+    namespace: openshift-dns
+    resourceVersion: "24584"
+    uid: 350fa13d-bb93-4a3f-b188-5052b7d5a73d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:33Z"
+  message: 'Topology Aware Hints has been enabled, addressType: IPv4'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:33Z"
+    name: dns-default.18f20e956b5432c7
+    namespace: openshift-dns
+    resourceVersion: "25827"
+    uid: fc133471-188b-4381-b097-0296ec4387d3
+  reason: TopologyAwareHintsEnabled
+  reportingComponent: endpoint-slice-controller
+  reportingInstance: ""
+  source:
+    component: endpoint-slice-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:16Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: dns-default
+    namespace: openshift-dns
+    resourceVersion: "15933"
+    uid: 853ae4d9-fc77-434d-9601-263f2bf0f651
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:16Z"
+  message: 'Created pod: dns-default-7j4vg'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:16Z"
+    name: dns-default.18f20e957757c089
+    namespace: openshift-dns
+    resourceVersion: "24593"
+    uid: 1aabe876-cd8a-4b7a-bb6e-42bb4565588f
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 6
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Service
+    name: dns-default
+    namespace: openshift-dns
+    resourceVersion: "24584"
+    uid: 350fa13d-bb93-4a3f-b188-5052b7d5a73d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:27Z"
+  message: 'Unable to allocate minimum required endpoints to each zone without exceeding
+    overload threshold (4 endpoints, 2 zones), addressType: IPv4'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:27Z"
+    name: dns-default.18f20e9715256695
+    namespace: openshift-dns
+    resourceVersion: "25323"
+    uid: 86592088-d86c-448e-85f2-980c9897e448
+  reason: TopologyAwareHintsDisabled
+  reportingComponent: endpoint-slice-controller
+  reportingInstance: ""
+  source:
+    component: endpoint-slice-controller
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: dns-default
+    namespace: openshift-dns
+    resourceVersion: "24595"
+    uid: 853ae4d9-fc77-434d-9601-263f2bf0f651
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:23Z"
+  message: 'Created pod: dns-default-t7pw9'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: dns-default.18f20e9717947ea1
+    namespace: openshift-dns
+    resourceVersion: "25050"
+    uid: 6e55cd77-4f7c-47a0-b6da-26dae9118732
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:48:23Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Service
+    name: dns-default
+    namespace: openshift-dns
+    resourceVersion: "24584"
+    uid: 350fa13d-bb93-4a3f-b188-5052b7d5a73d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:48:23Z"
+  message: 'Topology Aware Hints has been enabled, addressType: IPv4'
+  metadata:
+    creationTimestamp: "2026-12-17T13:48:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:48:23Z"
+    name: dns-default.18f20ea50a21e965
+    namespace: openshift-dns
+    resourceVersion: "26874"
+    uid: e0c860ba-594c-407e-9828-44be0cbacec3
+  reason: TopologyAwareHintsEnabled
+  reportingComponent: endpoint-slice-controller
+  reportingInstance: ""
+  source:
+    component: endpoint-slice-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:51:57Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Service
+    name: dns-default
+    namespace: openshift-dns
+    resourceVersion: "24584"
+    uid: 350fa13d-bb93-4a3f-b188-5052b7d5a73d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:51:57Z"
+  message: 'Topology Aware Hints has been enabled, addressType: IPv4'
+  metadata:
+    creationTimestamp: "2026-12-17T13:51:58Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:51:58Z"
+    name: dns-default.18f20ed7086f1355
+    namespace: openshift-dns
+    resourceVersion: "28527"
+    uid: 2147edae-e4b3-4a05-a3a3-95ea364a6857
+  reason: TopologyAwareHintsEnabled
+  reportingComponent: endpoint-slice-controller
+  reportingInstance: ""
+  source:
+    component: endpoint-slice-controller
+  type: Normal
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:46:25.696328Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: node-resolver-7lp6r
+    namespace: openshift-dns
+    resourceVersion: "21651"
+    uid: 876e4810-8085-4f12-87b8-a64861906e06
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-dns/node-resolver-7lp6r to ip-10-0-1-34.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:25Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:46:25Z"
+    name: node-resolver-7lp6r.18f20e89a9ccf2c7
+    namespace: openshift-dns
+    resourceVersion: "21673"
+    uid: 83cdf770-7d1c-487a-b354-5ba849a0ec2f
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-44-181
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:26Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: node-resolver-7lp6r
+    namespace: openshift-dns
+    resourceVersion: "21663"
+    uid: 876e4810-8085-4f12-87b8-a64861906e06
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:26Z"
+  message: 'MountVolume.SetUp failed for volume "kube-api-access-svlvg" : failed to
+    sync configmap cache: timed out waiting for the condition'
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:33Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:46:33Z"
+    name: node-resolver-7lp6r.18f20e89ec0f057e
+    namespace: openshift-dns
+    resourceVersion: "22587"
+    uid: 4108ca05-abff-48f6-bfe4-9b278236c8f6
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:27Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-7lp6r
+    namespace: openshift-dns
+    resourceVersion: "21663"
+    uid: 876e4810-8085-4f12-87b8-a64861906e06
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:27Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2"
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:33Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:46:33Z"
+    name: node-resolver-7lp6r.18f20e8a1e14e499
+    namespace: openshift-dns
+    resourceVersion: "22627"
+    uid: e8e82330-128e-4ea6-afd7-35c577b11718
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:52Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-7lp6r
+    namespace: openshift-dns
+    resourceVersion: "21663"
+    uid: 876e4810-8085-4f12-87b8-a64861906e06
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:52Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2"
+    in 24.392s (24.392s including waiting). Image size: 335819230 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:46:52Z"
+    name: node-resolver-7lp6r.18f20e8fcc01bd2c
+    namespace: openshift-dns
+    resourceVersion: "23856"
+    uid: 17ad9898-98cd-4051-b74a-86d7c5d01a6f
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:54Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-7lp6r
+    namespace: openshift-dns
+    resourceVersion: "21663"
+    uid: 876e4810-8085-4f12-87b8-a64861906e06
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:54Z"
+  message: 'Created container: dns-node-resolver'
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:54Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:46:54Z"
+    name: node-resolver-7lp6r.18f20e90744e696e
+    namespace: openshift-dns
+    resourceVersion: "23963"
+    uid: ed71f354-bd67-4f09-8e69-b925d7b62d7b
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:54Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-7lp6r
+    namespace: openshift-dns
+    resourceVersion: "21663"
+    uid: 876e4810-8085-4f12-87b8-a64861906e06
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:54Z"
+  message: Started container dns-node-resolver
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:54Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:46:54Z"
+    name: node-resolver-7lp6r.18f20e9075e99336
+    namespace: openshift-dns
+    resourceVersion: "23965"
+    uid: 9f7e0628-0873-4bb3-a47c-a09039f177bc
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-1-34.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-1-34.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: node-resolver-84twm
+    namespace: openshift-dns
+    resourceVersion: "7922"
+    uid: aae9d12a-68d5-4475-b874-a6964ccddf71
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: Successfully assigned openshift-dns/node-resolver-84twm to ip-10-0-3-90.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: node-resolver-84twm.18f20dc397f8c31a
+    namespace: openshift-dns
+    resourceVersion: "7947"
+    uid: 2d39d17c-1e30-454f-90d8-7cd679e65b60
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-84twm
+    namespace: openshift-dns
+    resourceVersion: "7929"
+    uid: aae9d12a-68d5-4475-b874-a6964ccddf71
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: node-resolver-84twm.18f20dc3abc6aa23
+    namespace: openshift-dns
+    resourceVersion: "8033"
+    uid: 480df692-fc7f-4395-bbe1-fb6f402ca7ed
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-84twm
+    namespace: openshift-dns
+    resourceVersion: "7929"
+    uid: aae9d12a-68d5-4475-b874-a6964ccddf71
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: 'Created container: dns-node-resolver'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: node-resolver-84twm.18f20dc3b2ddf767
+    namespace: openshift-dns
+    resourceVersion: "8070"
+    uid: 2ceebe1d-804e-4b6b-95bd-618386dfc694
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-84twm
+    namespace: openshift-dns
+    resourceVersion: "7929"
+    uid: aae9d12a-68d5-4475-b874-a6964ccddf71
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: Started container dns-node-resolver
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: node-resolver-84twm.18f20dc3b373bc70
+    namespace: openshift-dns
+    resourceVersion: "8074"
+    uid: 095937d2-50e5-4c94-9572-5d03cf6ede2c
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: node-resolver-bbz4k
+    namespace: openshift-dns
+    resourceVersion: "7921"
+    uid: 38c3ecb5-7f0a-4717-ae7d-72572e09112c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: Successfully assigned openshift-dns/node-resolver-bbz4k to ip-10-0-44-181.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: node-resolver-bbz4k.18f20dc397f5bd60
+    namespace: openshift-dns
+    resourceVersion: "7936"
+    uid: 7f6da2cc-5a14-47d3-b679-a58afd821b95
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-bbz4k
+    namespace: openshift-dns
+    resourceVersion: "7928"
+    uid: 38c3ecb5-7f0a-4717-ae7d-72572e09112c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: node-resolver-bbz4k.18f20dc3ab70fdfa
+    namespace: openshift-dns
+    resourceVersion: "8038"
+    uid: 0c947e86-66b9-4ed1-a68d-0a973713ff8d
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-bbz4k
+    namespace: openshift-dns
+    resourceVersion: "7928"
+    uid: 38c3ecb5-7f0a-4717-ae7d-72572e09112c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: 'Created container: dns-node-resolver'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: node-resolver-bbz4k.18f20dc3b287bdd1
+    namespace: openshift-dns
+    resourceVersion: "8068"
+    uid: db99713a-b7ea-4ca4-8ff7-2317f752d7ea
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-bbz4k
+    namespace: openshift-dns
+    resourceVersion: "7928"
+    uid: 38c3ecb5-7f0a-4717-ae7d-72572e09112c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: Started container dns-node-resolver
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: node-resolver-bbz4k.18f20dc3b4607765
+    namespace: openshift-dns
+    resourceVersion: "8079"
+    uid: 692fabdd-8f0a-45a2-9804-183aa80353c4
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:46:23.997238Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: node-resolver-bs8bp
+    namespace: openshift-dns
+    resourceVersion: "21493"
+    uid: 3f9355d0-3252-438f-a308-3d4db08c0a5d
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-dns/node-resolver-bs8bp to ip-10-0-123-247.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:24Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:46:24Z"
+    name: node-resolver-bs8bp.18f20e894486e3a5
+    namespace: openshift-dns
+    resourceVersion: "21509"
+    uid: 1d89b4b6-1aa8-46c3-b925-b7ec4f692566
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-44-181
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:25Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-bs8bp
+    namespace: openshift-dns
+    resourceVersion: "21501"
+    uid: 3f9355d0-3252-438f-a308-3d4db08c0a5d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:25Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2"
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:26Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:46:26Z"
+    name: node-resolver-bs8bp.18f20e899fe66b1e
+    namespace: openshift-dns
+    resourceVersion: "21722"
+    uid: 228fbd08-d3b7-466a-a925-64d135230a49
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:37Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-bs8bp
+    namespace: openshift-dns
+    resourceVersion: "21501"
+    uid: 3f9355d0-3252-438f-a308-3d4db08c0a5d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:37Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2"
+    in 11.603s (11.603s including waiting). Image size: 335819230 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:37Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:46:37Z"
+    name: node-resolver-bs8bp.18f20e8c53893503
+    namespace: openshift-dns
+    resourceVersion: "23095"
+    uid: 4775b0e7-7f7c-45ce-b4ee-1fd6224e315c
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:37Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-bs8bp
+    namespace: openshift-dns
+    resourceVersion: "21501"
+    uid: 3f9355d0-3252-438f-a308-3d4db08c0a5d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:41Z"
+  message: 'Error: services have not yet been read at least once, cannot construct
+    envvars'
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:37Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:46:41Z"
+    name: node-resolver-bs8bp.18f20e8c538a0f06
+    namespace: openshift-dns
+    resourceVersion: "23281"
+    uid: 6ade601c-a085-4616-b693-299739d0379d
+  reason: Failed
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:41Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-bs8bp
+    namespace: openshift-dns
+    resourceVersion: "21501"
+    uid: 3f9355d0-3252-438f-a308-3d4db08c0a5d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:55Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:41Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:46:55Z"
+    name: node-resolver-bs8bp.18f20e8d3c2b366f
+    namespace: openshift-dns
+    resourceVersion: "24007"
+    uid: 8678c8a1-bf63-45a4-94fe-aa1e92bb79a9
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:55Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-bs8bp
+    namespace: openshift-dns
+    resourceVersion: "21501"
+    uid: 3f9355d0-3252-438f-a308-3d4db08c0a5d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:55Z"
+  message: 'Created container: dns-node-resolver'
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:55Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:46:55Z"
+    name: node-resolver-bs8bp.18f20e909aea8a34
+    namespace: openshift-dns
+    resourceVersion: "24012"
+    uid: 05e1be4c-1464-4957-9bd1-30c0e7193628
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:55Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-bs8bp
+    namespace: openshift-dns
+    resourceVersion: "21501"
+    uid: 3f9355d0-3252-438f-a308-3d4db08c0a5d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:55Z"
+  message: Started container dns-node-resolver
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:55Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:46:55Z"
+    name: node-resolver-bs8bp.18f20e909bad1b1c
+    namespace: openshift-dns
+    resourceVersion: "24014"
+    uid: 89545026-1cbb-4eac-b784-3b041044822c
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-123-247.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-123-247.us-west-1.compute.internal
+  type: Normal
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:37:39.060509Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: node-resolver-mkff2
+    namespace: openshift-dns
+    resourceVersion: "14501"
+    uid: f996d29a-a0c8-4c08-8126-c7eda485bc13
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-dns/node-resolver-mkff2 to ip-10-0-36-117.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:37:39Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:37:39Z"
+    name: node-resolver-mkff2.18f20e0f0bdbfb02
+    namespace: openshift-dns
+    resourceVersion: "14508"
+    uid: 38a324cb-666f-42a7-83cf-a5a2c44c1caa
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-44-181
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:37:39Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: node-resolver-mkff2
+    namespace: openshift-dns
+    resourceVersion: "14501"
+    uid: f996d29a-a0c8-4c08-8126-c7eda485bc13
+  kind: Event
+  lastTimestamp: "2026-12-17T13:37:39Z"
+  message: 'running Bind plugin "DefaultBinder": Operation cannot be fulfilled on
+    pods/binding "node-resolver-mkff2": pod node-resolver-mkff2 is already assigned
+    to node "ip-10-0-36-117.us-west-1.compute.internal"'
+  metadata:
+    creationTimestamp: "2026-12-17T13:37:39Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:37:39Z"
+    name: node-resolver-mkff2.18f20e0f0c7f3ef8
+    namespace: openshift-dns
+    resourceVersion: "14515"
+    uid: 9fb82ed3-dcda-4216-b9ef-9b4953f01c7b
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:37:40Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-mkff2
+    namespace: openshift-dns
+    resourceVersion: "14514"
+    uid: f996d29a-a0c8-4c08-8126-c7eda485bc13
+  kind: Event
+  lastTimestamp: "2026-12-17T13:37:40Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2"
+  metadata:
+    creationTimestamp: "2026-12-17T13:37:40Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:37:40Z"
+    name: node-resolver-mkff2.18f20e0f73771d11
+    namespace: openshift-dns
+    resourceVersion: "14589"
+    uid: c429f48e-a92f-4fc4-9625-d3babe0fb435
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:06Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-mkff2
+    namespace: openshift-dns
+    resourceVersion: "14514"
+    uid: f996d29a-a0c8-4c08-8126-c7eda485bc13
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:06Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2"
+    in 25.47s (25.47s including waiting). Image size: 335819230 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:06Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:38:06Z"
+    name: node-resolver-mkff2.18f20e15619bfea2
+    namespace: openshift-dns
+    resourceVersion: "14993"
+    uid: 53d4cd37-4134-417a-a849-8728ad99558d
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:07Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-mkff2
+    namespace: openshift-dns
+    resourceVersion: "14514"
+    uid: f996d29a-a0c8-4c08-8126-c7eda485bc13
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:07Z"
+  message: 'Created container: dns-node-resolver'
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:07Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:38:07Z"
+    name: node-resolver-mkff2.18f20e15b03899f6
+    namespace: openshift-dns
+    resourceVersion: "15020"
+    uid: 184f040b-c7c9-4961-bc2a-6ec375660cbe
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:38:07Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-mkff2
+    namespace: openshift-dns
+    resourceVersion: "14514"
+    uid: f996d29a-a0c8-4c08-8126-c7eda485bc13
+  kind: Event
+  lastTimestamp: "2026-12-17T13:38:07Z"
+  message: Started container dns-node-resolver
+  metadata:
+    creationTimestamp: "2026-12-17T13:38:07Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:38:07Z"
+    name: node-resolver-mkff2.18f20e15b36eeb04
+    namespace: openshift-dns
+    resourceVersion: "15023"
+    uid: 4f0bcab2-e586-47ab-94c4-467639e3dc14
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-36-117.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-36-117.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: node-resolver-rcc8c
+    namespace: openshift-dns
+    resourceVersion: "7918"
+    uid: 00dd9453-5e3d-43fb-8cf3-d62bde33026d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: Successfully assigned openshift-dns/node-resolver-rcc8c to ip-10-0-96-3.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: node-resolver-rcc8c.18f20dc39730cf6e
+    namespace: openshift-dns
+    resourceVersion: "7924"
+    uid: fb7eaf39-3dac-4851-923e-3d8c5095c8ed
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-rcc8c
+    namespace: openshift-dns
+    resourceVersion: "7919"
+    uid: 00dd9453-5e3d-43fb-8cf3-d62bde33026d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: node-resolver-rcc8c.18f20dc3b0816a55
+    namespace: openshift-dns
+    resourceVersion: "8059"
+    uid: 6b699256-e355-4b86-a9a3-fde41e2056a7
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-rcc8c
+    namespace: openshift-dns
+    resourceVersion: "7919"
+    uid: 00dd9453-5e3d-43fb-8cf3-d62bde33026d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: 'Created container: dns-node-resolver'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: node-resolver-rcc8c.18f20dc3c4444111
+    namespace: openshift-dns
+    resourceVersion: "8140"
+    uid: 8aa1292e-0c0c-470d-a675-d196ecb02f76
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{dns-node-resolver}
+    kind: Pod
+    name: node-resolver-rcc8c
+    namespace: openshift-dns
+    resourceVersion: "7919"
+    uid: 00dd9453-5e3d-43fb-8cf3-d62bde33026d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: Started container dns-node-resolver
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: node-resolver-rcc8c.18f20dc3c6a5d050
+    namespace: openshift-dns
+    resourceVersion: "8145"
+    uid: 7392f9b2-c44d-4414-b7c6-feb945c39f52
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: node-resolver
+    namespace: openshift-dns
+    resourceVersion: "7914"
+    uid: ff8613ca-141f-4631-a7be-a04a9fe39cd6
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: 'Created pod: node-resolver-rcc8c'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: node-resolver.18f20dc396b85b97
+    namespace: openshift-dns
+    resourceVersion: "7920"
+    uid: 28a10c93-771d-492e-85a7-37f7a3e1eeb0
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: node-resolver
+    namespace: openshift-dns
+    resourceVersion: "7914"
+    uid: ff8613ca-141f-4631-a7be-a04a9fe39cd6
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: 'Created pod: node-resolver-bbz4k'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: node-resolver.18f20dc39737066f
+    namespace: openshift-dns
+    resourceVersion: "7926"
+    uid: 42b38d95-1817-44d6-939d-9c51fe014b7e
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: node-resolver
+    namespace: openshift-dns
+    resourceVersion: "7914"
+    uid: ff8613ca-141f-4631-a7be-a04a9fe39cd6
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: 'Created pod: node-resolver-84twm'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: node-resolver.18f20dc3973a7047
+    namespace: openshift-dns
+    resourceVersion: "7935"
+    uid: 1f476ef1-727e-49e1-800f-7ff96fad4ad2
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:37:39Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: node-resolver
+    namespace: openshift-dns
+    resourceVersion: "8235"
+    uid: ff8613ca-141f-4631-a7be-a04a9fe39cd6
+  kind: Event
+  lastTimestamp: "2026-12-17T13:37:39Z"
+  message: 'Created pod: node-resolver-mkff2'
+  metadata:
+    creationTimestamp: "2026-12-17T13:37:39Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:37:39Z"
+    name: node-resolver.18f20e0f0b61761e
+    namespace: openshift-dns
+    resourceVersion: "14509"
+    uid: 29fdb65f-f394-4378-9a25-f8424c760b1c
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:23Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: node-resolver
+    namespace: openshift-dns
+    resourceVersion: "15052"
+    uid: ff8613ca-141f-4631-a7be-a04a9fe39cd6
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:23Z"
+  message: 'Created pod: node-resolver-bs8bp'
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:24Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:24Z"
+    name: node-resolver.18f20e894427d79a
+    namespace: openshift-dns
+    resourceVersion: "21512"
+    uid: bbe1862d-7280-44f5-9b82-fa89098a076f
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:25Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: node-resolver
+    namespace: openshift-dns
+    resourceVersion: "21507"
+    uid: ff8613ca-141f-4631-a7be-a04a9fe39cd6
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:25Z"
+  message: 'Created pod: node-resolver-7lp6r'
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:25Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:46:25Z"
+    name: node-resolver.18f20e89a6526c11
+    namespace: openshift-dns
+    resourceVersion: "21675"
+    uid: b1f9071c-e68c-489e-a842-1342d77f0f05
+  reason: SuccessfulCreate
+  reportingComponent: daemonset-controller
+  reportingInstance: ""
+  source:
+    component: daemonset-controller
+  type: Normal
+kind: EventList
+metadata:
+  resourceVersion: "42202"

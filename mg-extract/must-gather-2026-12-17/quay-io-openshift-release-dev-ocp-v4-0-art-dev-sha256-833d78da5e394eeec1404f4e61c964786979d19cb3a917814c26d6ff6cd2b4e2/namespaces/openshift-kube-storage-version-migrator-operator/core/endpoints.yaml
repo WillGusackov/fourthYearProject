@@ -1,0 +1,48 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:33:39Z"
+    creationTimestamp: "2026-12-17T13:28:58Z"
+    labels:
+      app: kube-storage-version-migrator-operator
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:33:39Z"
+    name: metrics
+    namespace: openshift-kube-storage-version-migrator-operator
+    resourceVersion: "10577"
+    uid: 8902b78b-740b-4954-ac5e-b74292c3ce18
+  subsets:
+  - addresses:
+    - ip: 10.128.0.12
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: kube-storage-version-migrator-operator-c869c95cb-dbr9w
+        namespace: openshift-kube-storage-version-migrator-operator
+        uid: 1edabef5-5873-46fb-9935-ffacbc83cca1
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42295"

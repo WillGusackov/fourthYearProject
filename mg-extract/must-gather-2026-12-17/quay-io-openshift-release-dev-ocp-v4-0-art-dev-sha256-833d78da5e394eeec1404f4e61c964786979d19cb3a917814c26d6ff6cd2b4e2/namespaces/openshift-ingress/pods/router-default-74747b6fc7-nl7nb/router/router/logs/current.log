@@ -1,0 +1,92 @@
+2026-12-17T13:43:59.973962443Z I1217 13:43:59.973833       1 template.go:561] "msg"="starting router" "logger"="router" "version"="majorFromGit: \nminorFromGit: \ncommitFromGit: 22531cf0bb2435e73437be73c244913de4844812\nversionFromGit: 4.0.0-622-g22531cf0\ngitTreeState: clean\nbuildDate: 2026-11-04T15:09:01Z\n"
+2026-12-17T13:43:59.974470297Z I1217 13:43:59.974435       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:43:59.974470297Z I1217 13:43:59.974453       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:43:59.974470297Z I1217 13:43:59.974461       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:43:59.974470297Z I1217 13:43:59.974466       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:43:59.974495777Z I1217 13:43:59.974471       1 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:43:59.976153031Z I1217 13:43:59.976123       1 metrics.go:156] "msg"="router health and metrics port listening on HTTP and HTTPS" "address"="0.0.0.0:1936" "logger"="metrics"
+2026-12-17T13:43:59.982096835Z I1217 13:43:59.981208       1 router.go:214] "msg"="creating a new template router" "logger"="template" "writeDir"="/var/lib/haproxy"
+2026-12-17T13:43:59.982096835Z I1217 13:43:59.981248       1 router.go:298] "msg"="router will coalesce reloads within an interval of each other" "interval"="5s" "logger"="template"
+2026-12-17T13:43:59.982096835Z I1217 13:43:59.981653       1 router.go:368] "msg"="watching for changes" "logger"="template" "path"="/etc/pki/tls/private"
+2026-12-17T13:43:59.982096835Z I1217 13:43:59.981871       1 router.go:283] "msg"="router is including routes in all namespaces" "logger"="router"
+2026-12-17T13:43:59.987050095Z E1217 13:43:59.987018       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Route: the server could not find the requested resource (get routes.route.openshift.io)" logger="UnhandledError" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124" type="*v1.Route"
+2026-12-17T13:43:59.988976165Z I1217 13:43:59.988943       1 reflector.go:436] "Caches populated" type="*v1.EndpointSlice" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124"
+2026-12-17T13:43:59.989340895Z I1217 13:43:59.989305       1 reflector.go:436] "Caches populated" type="*v1.Service" reflector="github.com/openshift/router/pkg/router/template/service_lookup.go:33"
+2026-12-17T13:44:01.566812752Z E1217 13:44:01.566775       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Route: the server could not find the requested resource (get routes.route.openshift.io)" logger="UnhandledError" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124" type="*v1.Route"
+2026-12-17T13:44:01.770458483Z I1217 13:44:01.770416       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:01.770458483Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:01.770458483Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:02.769976902Z I1217 13:44:02.769939       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:02.769976902Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:02.769976902Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:03.429988571Z E1217 13:44:03.429943       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Route: the server could not find the requested resource (get routes.route.openshift.io)" logger="UnhandledError" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124" type="*v1.Route"
+2026-12-17T13:44:03.770090665Z I1217 13:44:03.770058       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:03.770090665Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:03.770090665Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:04.770096184Z I1217 13:44:04.770062       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:04.770096184Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:04.770096184Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:05.769903048Z I1217 13:44:05.769866       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:05.769903048Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:05.769903048Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:06.770092162Z I1217 13:44:06.770046       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:06.770092162Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:06.770092162Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:07.273604434Z E1217 13:44:07.273520       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Route: the server could not find the requested resource (get routes.route.openshift.io)" logger="UnhandledError" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124" type="*v1.Route"
+2026-12-17T13:44:07.769491515Z I1217 13:44:07.769435       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:07.769491515Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:07.769491515Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:08.770119421Z I1217 13:44:08.770070       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:08.770119421Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:08.770119421Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:09.769392682Z I1217 13:44:09.769354       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:09.769392682Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:09.769392682Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:10.769217435Z I1217 13:44:10.769169       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:10.769217435Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:10.769217435Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:11.769259266Z I1217 13:44:11.769226       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:11.769259266Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:11.769259266Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:12.769472971Z I1217 13:44:12.769437       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:12.769472971Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:12.769472971Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:13.769346418Z I1217 13:44:13.769306       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:13.769346418Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:13.769346418Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:14.769265335Z I1217 13:44:14.769204       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:44:14.769265335Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:44:14.769265335Z [-]has-synced failed: Router not synced
+2026-12-17T13:44:15.224075531Z I1217 13:44:15.224011       1 reflector.go:436] "Caches populated" type="*v1.Route" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124"
+2026-12-17T13:44:15.285404516Z E1217 13:44:15.285364       1 haproxy.go:418] "Unhandled Error" err="can't scrape HAProxy: dial unix /var/lib/haproxy/run/haproxy.sock: connect: no such file or directory" logger="UnhandledError"
+2026-12-17T13:44:15.313666606Z I1217 13:44:15.313627       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:44:52.384245536Z I1217 13:44:52.384213       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:44:57.386938914Z I1217 13:44:57.386891       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:46:24.678823059Z I1217 13:46:24.678762       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:46:46.582314699Z I1217 13:46:46.582271       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:46:52.888281436Z I1217 13:46:52.888237       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:47:20.810186524Z I1217 13:47:20.810142       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:47:25.812787950Z I1217 13:47:25.812736       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:47:30.813614612Z I1217 13:47:30.813537       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:47:42.520891166Z I1217 13:47:42.520833       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:47:47.519351311Z I1217 13:47:47.519306       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:47:52.523421104Z I1217 13:47:52.523380       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:48:23.380863413Z I1217 13:48:23.380811       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:50:35.658180850Z I1217 13:50:35.658122       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:50:56.340826734Z I1217 13:50:56.340779       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:52:36.244090659Z I1217 13:52:36.244045       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:53:08.050787033Z I1217 13:53:08.050744       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:53:13.046458858Z I1217 13:53:13.046417       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:53:39.618965302Z I1217 13:53:39.618917       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:53:48.350186498Z I1217 13:53:48.350137       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:53:53.888965500Z I1217 13:53:53.888913       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:54:06.763959655Z I1217 13:54:06.763915       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:54:17.684872855Z I1217 13:54:17.684830       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:54:22.685857535Z I1217 13:54:22.685809       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:54:43.173647481Z I1217 13:54:43.173605       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T14:37:16.527824525Z I1217 14:37:16.527776       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T14:37:21.561218664Z I1217 14:37:21.561152       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T14:37:27.013796643Z I1217 14:37:27.013755       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T14:37:31.995776683Z I1217 14:37:31.995733       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T14:38:22.210634056Z I1217 14:38:22.209615       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T14:38:27.194892417Z I1217 14:38:27.194853       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"

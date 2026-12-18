@@ -1,0 +1,37 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    olm.operatorframework.io/feature-set: experimental
+  creationTimestamp: "2026-12-17T13:32:00Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/name: catalogd
+    app.kubernetes.io/part-of: olm
+  managedFields:
+  - apiVersion: networking.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:olm.operatorframework.io/feature-set: {}
+        f:labels:
+          .: {}
+          f:app.kubernetes.io/name: {}
+          f:app.kubernetes.io/part-of: {}
+      f:spec:
+        f:policyTypes: {}
+    manager: cluster-olm-operator
+    operation: Update
+    time: "2026-12-17T13:32:00Z"
+  name: catalogd-default-deny-all-traffic
+  namespace: openshift-catalogd
+  resourceVersion: "6720"
+  uid: 44151724-9b60-47de-9b47-b297a4b67968
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress

@@ -1,0 +1,932 @@
+2026-12-17T13:43:06.594015392Z I1217 13:43:06.502548       1 cmd.go:98] &{<nil> true {false} installer true map[cert-configmaps:0xc0009a9ea0 cert-dir:0xc0009ea140 cert-secrets:0xc0009a9e00 configmaps:0xc0009a99a0 namespace:0xc0009a97c0 optional-cert-configmaps:0xc0009ea0a0 pod:0xc0009a9860 pod-manifest-dir:0xc0009a9c20 resource-dir:0xc0009a9b80 revision:0xc0009a9720 secrets:0xc0009a9900 v:0xc0009a8960] [0xc0009a8960 0xc0009a9720 0xc0009a97c0 0xc0009a9860 0xc0009a9b80 0xc0009a9c20 0xc0009a99a0 0xc0009a9900 0xc0009ea140 0xc0009a9ea0 0xc0009ea0a0 0xc0009a9e00] [] map[cert-configmaps:0xc0009a9ea0 cert-dir:0xc0009ea140 cert-secrets:0xc0009a9e00 configmaps:0xc0009a99a0 help:0xc0009fd400 kubeconfig:0xc0009a9680 log-flush-frequency:0xc0009a88c0 namespace:0xc0009a97c0 optional-cert-configmaps:0xc0009ea0a0 optional-cert-secrets:0xc0009ea000 optional-configmaps:0xc0009a9ae0 optional-secrets:0xc0009a9a40 pod:0xc0009a9860 pod-manifest-dir:0xc0009a9c20 pod-manifests-lock-file:0xc0009a9d60 resource-dir:0xc0009a9b80 revision:0xc0009a9720 secrets:0xc0009a9900 timeout-duration:0xc0009a9cc0 v:0xc0009a8960 vmodule:0xc0009a8a00] [0xc0009a9680 0xc0009a9720 0xc0009a97c0 0xc0009a9860 0xc0009a9900 0xc0009a99a0 0xc0009a9a40 0xc0009a9ae0 0xc0009a9b80 0xc0009a9c20 0xc0009a9cc0 0xc0009a9d60 0xc0009a9e00 0xc0009a9ea0 0xc0009ea000 0xc0009ea0a0 0xc0009ea140 0xc0009a88c0 0xc0009a8960 0xc0009a8a00 0xc0009fd400] [0xc0009a9ea0 0xc0009ea140 0xc0009a9e00 0xc0009a99a0 0xc0009fd400 0xc0009a9680 0xc0009a88c0 0xc0009a97c0 0xc0009ea0a0 0xc0009ea000 0xc0009a9ae0 0xc0009a9a40 0xc0009a9860 0xc0009a9c20 0xc0009a9d60 0xc0009a9b80 0xc0009a9720 0xc0009a9900 0xc0009a9cc0 0xc0009a8960 0xc0009a8a00] map[104:0xc0009fd400 118:0xc0009a8960] [] -1 0 0xc000983d70 true <nil> []}
+2026-12-17T13:43:06.594015392Z I1217 13:43:06.502681       1 cmd.go:99] (*installerpod.InstallOptions)(0xc000177040)({
+2026-12-17T13:43:06.594015392Z  KubeConfig: (string) "",
+2026-12-17T13:43:06.594015392Z  KubeClient: (kubernetes.Interface) <nil>,
+2026-12-17T13:43:06.594015392Z  Revision: (string) (len=1) "7",
+2026-12-17T13:43:06.594015392Z  NodeName: (string) "",
+2026-12-17T13:43:06.594015392Z  Namespace: (string) (len=14) "openshift-etcd",
+2026-12-17T13:43:06.594015392Z  Clock: (clock.RealClock) {
+2026-12-17T13:43:06.594015392Z  },
+2026-12-17T13:43:06.594015392Z  PodConfigMapNamePrefix: (string) (len=8) "etcd-pod",
+2026-12-17T13:43:06.594015392Z  SecretNamePrefixes: ([]string) (len=1 cap=1) {
+2026-12-17T13:43:06.594015392Z   (string) (len=14) "etcd-all-certs"
+2026-12-17T13:43:06.594015392Z  },
+2026-12-17T13:43:06.594015392Z  OptionalSecretNamePrefixes: ([]string) <nil>,
+2026-12-17T13:43:06.594015392Z  ConfigMapNamePrefixes: ([]string) (len=3 cap=4) {
+2026-12-17T13:43:06.594015392Z   (string) (len=8) "etcd-pod",
+2026-12-17T13:43:06.594015392Z   (string) (len=14) "etcd-endpoints",
+2026-12-17T13:43:06.594015392Z   (string) (len=16) "etcd-all-bundles"
+2026-12-17T13:43:06.594015392Z  },
+2026-12-17T13:43:06.594015392Z  OptionalConfigMapNamePrefixes: ([]string) <nil>,
+2026-12-17T13:43:06.594015392Z  CertSecretNames: ([]string) (len=1 cap=1) {
+2026-12-17T13:43:06.594015392Z   (string) (len=14) "etcd-all-certs"
+2026-12-17T13:43:06.594015392Z  },
+2026-12-17T13:43:06.594015392Z  OptionalCertSecretNamePrefixes: ([]string) <nil>,
+2026-12-17T13:43:06.594015392Z  CertConfigMapNamePrefixes: ([]string) (len=3 cap=4) {
+2026-12-17T13:43:06.594015392Z   (string) (len=16) "restore-etcd-pod",
+2026-12-17T13:43:06.594015392Z   (string) (len=12) "etcd-scripts",
+2026-12-17T13:43:06.594015392Z   (string) (len=16) "etcd-all-bundles"
+2026-12-17T13:43:06.594015392Z  },
+2026-12-17T13:43:06.594015392Z  OptionalCertConfigMapNamePrefixes: ([]string) (len=1 cap=1) {
+2026-12-17T13:43:06.594015392Z   (string) (len=17) "external-etcd-pod"
+2026-12-17T13:43:06.594015392Z  },
+2026-12-17T13:43:06.594015392Z  CertDir: (string) (len=47) "/etc/kubernetes/static-pod-resources/etcd-certs",
+2026-12-17T13:43:06.594015392Z  ResourceDir: (string) (len=36) "/etc/kubernetes/static-pod-resources",
+2026-12-17T13:43:06.594015392Z  PodManifestDir: (string) (len=25) "/etc/kubernetes/manifests",
+2026-12-17T13:43:06.594015392Z  Timeout: (time.Duration) 2m0s,
+2026-12-17T13:43:06.594015392Z  StaticPodManifestsLockFile: (string) "",
+2026-12-17T13:43:06.594015392Z  PodMutationFns: ([]installerpod.PodMutationFunc) <nil>,
+2026-12-17T13:43:06.594015392Z  KubeletVersion: (string) ""
+2026-12-17T13:43:06.594015392Z })
+2026-12-17T13:43:06.594015392Z I1217 13:43:06.502974       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:43:06.594015392Z I1217 13:43:06.502986       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:43:06.594015392Z I1217 13:43:06.502991       1 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:43:06.594015392Z I1217 13:43:06.502994       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:43:06.594015392Z I1217 13:43:06.502998       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:43:06.594627958Z I1217 13:43:06.594585       1 cmd.go:427] Getting controller reference for node ip-10-0-96-3.us-west-1.compute.internal
+2026-12-17T13:43:06.605473870Z I1217 13:43:06.605427       1 cmd.go:440] Waiting for installer revisions to settle for node ip-10-0-96-3.us-west-1.compute.internal
+2026-12-17T13:43:06.609423607Z I1217 13:43:06.609387       1 cmd.go:532] Waiting additional period after revisions have settled for node ip-10-0-96-3.us-west-1.compute.internal
+2026-12-17T13:43:36.609554686Z I1217 13:43:36.609489       1 cmd.go:538] Getting installer pods for node ip-10-0-96-3.us-west-1.compute.internal
+2026-12-17T13:43:36.614652635Z I1217 13:43:36.614618       1 cmd.go:556] Latest installer revision for node ip-10-0-96-3.us-west-1.compute.internal is: 7
+2026-12-17T13:43:36.614652635Z I1217 13:43:36.614637       1 cmd.go:445] Querying kubelet version for node ip-10-0-96-3.us-west-1.compute.internal
+2026-12-17T13:43:36.617576038Z I1217 13:43:36.617553       1 cmd.go:458] Got kubelet version 1.34.9 on target node ip-10-0-96-3.us-west-1.compute.internal
+2026-12-17T13:43:36.617616950Z I1217 13:43:36.617571       1 cmd.go:307] Creating target resource directory "/etc/kubernetes/static-pod-resources/etcd-pod-7" ...
+2026-12-17T13:43:36.617703622Z I1217 13:43:36.617678       1 cmd.go:226] Pruning staging directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer" ...
+2026-12-17T13:43:36.617723402Z I1217 13:43:36.617704       1 cmd.go:234] Getting secrets ...
+2026-12-17T13:43:36.620644856Z I1217 13:43:36.620613       1 copy.go:32] Got secret openshift-etcd/etcd-all-certs-7
+2026-12-17T13:43:36.620728378Z I1217 13:43:36.620710       1 cmd.go:247] Getting config maps ...
+2026-12-17T13:43:36.623346464Z I1217 13:43:36.623326       1 copy.go:60] Got configMap openshift-etcd/etcd-all-bundles-7
+2026-12-17T13:43:36.625373026Z I1217 13:43:36.625343       1 copy.go:60] Got configMap openshift-etcd/etcd-endpoints-7
+2026-12-17T13:43:36.628323610Z I1217 13:43:36.628294       1 copy.go:60] Got configMap openshift-etcd/etcd-pod-7
+2026-12-17T13:43:36.628437623Z I1217 13:43:36.628414       1 sync.go:49] Ensuring target directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/secrets/etcd-all-certs" exists ...
+2026-12-17T13:43:36.628573416Z I1217 13:43:36.628544       1 sync.go:54] Creating staging directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs" ...
+2026-12-17T13:43:36.628739720Z I1217 13:43:36.628710       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-peer-ip-10-0-44-181.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.628841153Z I1217 13:43:36.628814       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-96-3.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.628920065Z I1217 13:43:36.628895       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-serving-ip-10-0-96-3.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.629067479Z I1217 13:43:36.629037       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-serving-ip-10-0-96-3.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.629145761Z I1217 13:43:36.629118       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-serving-ip-10-0-44-181.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.629221033Z I1217 13:43:36.629197       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-serving-ip-10-0-44-181.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.629297565Z I1217 13:43:36.629274       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-44-181.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.629364186Z I1217 13:43:36.629343       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.629450429Z I1217 13:43:36.629420       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-peer-ip-10-0-3-90.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.629533551Z I1217 13:43:36.629504       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-3-90.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.629612102Z I1217 13:43:36.629585       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-96-3.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.629689664Z I1217 13:43:36.629664       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-peer-ip-10-0-44-181.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.629765826Z I1217 13:43:36.629739       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.629842948Z I1217 13:43:36.629816       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-peer-ip-10-0-3-90.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.629919860Z I1217 13:43:36.629893       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-44-181.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.630010503Z I1217 13:43:36.629988       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-serving-ip-10-0-3-90.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.630077734Z I1217 13:43:36.630057       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-3-90.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.630183887Z I1217 13:43:36.630164       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs/etcd-serving-ip-10-0-3-90.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.630250969Z I1217 13:43:36.630228       1 sync.go:83] Atomically swapping staging directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/secrets/etcd-all-certs" with target directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/secrets/etcd-all-certs" ...
+2026-12-17T13:43:36.630311580Z I1217 13:43:36.630293       1 sync.go:49] Ensuring target directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/configmaps/etcd-all-bundles" exists ...
+2026-12-17T13:43:36.630446024Z I1217 13:43:36.630415       1 sync.go:54] Creating staging directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-all-bundles" ...
+2026-12-17T13:43:36.630530806Z I1217 13:43:36.630513       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-all-bundles/server-ca-bundle.crt" ...
+2026-12-17T13:43:36.630603058Z I1217 13:43:36.630586       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-all-bundles/metrics-ca-bundle.crt" ...
+2026-12-17T13:43:36.630671719Z I1217 13:43:36.630653       1 sync.go:83] Atomically swapping staging directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-all-bundles" with target directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/configmaps/etcd-all-bundles" ...
+2026-12-17T13:43:36.630736671Z I1217 13:43:36.630709       1 sync.go:49] Ensuring target directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/configmaps/etcd-endpoints" exists ...
+2026-12-17T13:43:36.630808523Z I1217 13:43:36.630785       1 sync.go:54] Creating staging directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-endpoints" ...
+2026-12-17T13:43:36.630869084Z I1217 13:43:36.630852       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-endpoints/86086bf6da668542" ...
+2026-12-17T13:43:36.630975787Z I1217 13:43:36.630952       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-endpoints/a56e47bd39987d20" ...
+2026-12-17T13:43:36.631045819Z I1217 13:43:36.631027       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-endpoints/cfeab6b11b480185" ...
+2026-12-17T13:43:36.631110151Z I1217 13:43:36.631095       1 sync.go:83] Atomically swapping staging directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-endpoints" with target directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/configmaps/etcd-endpoints" ...
+2026-12-17T13:43:36.631197043Z I1217 13:43:36.631176       1 sync.go:49] Ensuring target directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/configmaps/etcd-pod" exists ...
+2026-12-17T13:43:36.631273395Z I1217 13:43:36.631243       1 sync.go:54] Creating staging directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-pod" ...
+2026-12-17T13:43:36.631333246Z I1217 13:43:36.631312       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-pod/forceRedeploymentReason" ...
+2026-12-17T13:43:36.631394928Z I1217 13:43:36.631366       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-pod/pod.yaml" ...
+2026-12-17T13:43:36.631500390Z I1217 13:43:36.631467       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-pod/version" ...
+2026-12-17T13:43:36.631860079Z I1217 13:43:36.631834       1 sync.go:83] Atomically swapping staging directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/staging/installer/configmaps/etcd-pod" with target directory "/etc/kubernetes/static-pod-resources/etcd-pod-7/configmaps/etcd-pod" ...
+2026-12-17T13:43:36.631965032Z I1217 13:43:36.631895       1 cmd.go:226] Pruning staging directory "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer" ...
+2026-12-17T13:43:36.632091135Z I1217 13:43:36.632050       1 cmd.go:234] Getting secrets ...
+2026-12-17T13:43:36.635395899Z I1217 13:43:36.635368       1 copy.go:32] Got secret openshift-etcd/etcd-all-certs
+2026-12-17T13:43:36.635478451Z I1217 13:43:36.635458       1 cmd.go:247] Getting config maps ...
+2026-12-17T13:43:36.637961333Z I1217 13:43:36.637942       1 copy.go:60] Got configMap openshift-etcd/etcd-all-bundles
+2026-12-17T13:43:36.640673992Z I1217 13:43:36.640628       1 copy.go:60] Got configMap openshift-etcd/etcd-scripts
+2026-12-17T13:43:36.643270418Z I1217 13:43:36.643248       1 copy.go:60] Got configMap openshift-etcd/restore-etcd-pod
+2026-12-17T13:43:36.814146484Z I1217 13:43:36.814032       1 copy.go:52] Failed to get config map openshift-etcd/external-etcd-pod: configmaps "external-etcd-pod" not found
+2026-12-17T13:43:36.814146484Z I1217 13:43:36.814074       1 sync.go:49] Ensuring target directory "/etc/kubernetes/static-pod-resources/etcd-certs/secrets/etcd-all-certs" exists ...
+2026-12-17T13:43:36.814146484Z I1217 13:43:36.814117       1 sync.go:54] Creating staging directory "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs" ...
+2026-12-17T13:43:36.814349509Z I1217 13:43:36.814312       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-peer-ip-10-0-3-90.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.814465282Z I1217 13:43:36.814426       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-44-181.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.814536614Z I1217 13:43:36.814512       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-serving-ip-10-0-96-3.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.814784380Z I1217 13:43:36.814763       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-serving-ip-10-0-44-181.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.815106318Z I1217 13:43:36.815087       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-44-181.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.815232371Z I1217 13:43:36.815209       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.815372105Z I1217 13:43:36.815343       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-3-90.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.815441467Z I1217 13:43:36.815420       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-serving-ip-10-0-96-3.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.815514249Z I1217 13:43:36.815496       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-peer-ip-10-0-44-181.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.815642702Z I1217 13:43:36.815613       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-3-90.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.815713474Z I1217 13:43:36.815690       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-96-3.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.815785816Z I1217 13:43:36.815762       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-serving-ip-10-0-3-90.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.815856617Z I1217 13:43:36.815833       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-peer-ip-10-0-3-90.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.815959110Z I1217 13:43:36.815914       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-96-3.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.816051132Z I1217 13:43:36.816023       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.816126764Z I1217 13:43:36.816105       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-serving-ip-10-0-3-90.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.816211846Z I1217 13:43:36.816191       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-peer-ip-10-0-44-181.us-west-1.compute.internal.key" ...
+2026-12-17T13:43:36.816291338Z I1217 13:43:36.816270       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs/etcd-serving-ip-10-0-44-181.us-west-1.compute.internal.crt" ...
+2026-12-17T13:43:36.816371350Z I1217 13:43:36.816349       1 sync.go:83] Atomically swapping staging directory "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/secrets/etcd-all-certs" with target directory "/etc/kubernetes/static-pod-resources/etcd-certs/secrets/etcd-all-certs" ...
+2026-12-17T13:43:36.816776661Z I1217 13:43:36.816742       1 sync.go:49] Ensuring target directory "/etc/kubernetes/static-pod-resources/etcd-certs/configmaps/etcd-all-bundles" exists ...
+2026-12-17T13:43:36.816797401Z I1217 13:43:36.816766       1 sync.go:54] Creating staging directory "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/etcd-all-bundles" ...
+2026-12-17T13:43:36.816917344Z I1217 13:43:36.816893       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/etcd-all-bundles/metrics-ca-bundle.crt" ...
+2026-12-17T13:43:36.817133199Z I1217 13:43:36.817109       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/etcd-all-bundles/server-ca-bundle.crt" ...
+2026-12-17T13:43:36.817200511Z I1217 13:43:36.817183       1 sync.go:83] Atomically swapping staging directory "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/etcd-all-bundles" with target directory "/etc/kubernetes/static-pod-resources/etcd-certs/configmaps/etcd-all-bundles" ...
+2026-12-17T13:43:36.817343725Z I1217 13:43:36.817319       1 sync.go:49] Ensuring target directory "/etc/kubernetes/static-pod-resources/etcd-certs/configmaps/etcd-scripts" exists ...
+2026-12-17T13:43:36.817343725Z I1217 13:43:36.817335       1 sync.go:54] Creating staging directory "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/etcd-scripts" ...
+2026-12-17T13:43:36.817421837Z I1217 13:43:36.817396       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/etcd-scripts/etcd.env" ...
+2026-12-17T13:43:36.817496949Z I1217 13:43:36.817474       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/etcd-scripts/quorum-restore.sh" ...
+2026-12-17T13:43:36.817570211Z I1217 13:43:36.817551       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/etcd-scripts/cluster-backup.sh" ...
+2026-12-17T13:43:36.817725805Z I1217 13:43:36.817689       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/etcd-scripts/cluster-restore.sh" ...
+2026-12-17T13:43:36.817783006Z I1217 13:43:36.817763       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/etcd-scripts/disable-etcd.sh" ...
+2026-12-17T13:43:36.817855898Z I1217 13:43:36.817837       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/etcd-scripts/etcd-common-tools" ...
+2026-12-17T13:43:36.818321210Z I1217 13:43:36.818296       1 sync.go:83] Atomically swapping staging directory "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/etcd-scripts" with target directory "/etc/kubernetes/static-pod-resources/etcd-certs/configmaps/etcd-scripts" ...
+2026-12-17T13:43:36.818483944Z I1217 13:43:36.818462       1 sync.go:49] Ensuring target directory "/etc/kubernetes/static-pod-resources/etcd-certs/configmaps/restore-etcd-pod" exists ...
+2026-12-17T13:43:36.818501684Z I1217 13:43:36.818483       1 sync.go:54] Creating staging directory "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/restore-etcd-pod" ...
+2026-12-17T13:43:36.818555095Z I1217 13:43:36.818537       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/restore-etcd-pod/pod.yaml" ...
+2026-12-17T13:43:36.818696269Z I1217 13:43:36.818675       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/restore-etcd-pod/quorum-restore-pod.yaml" ...
+2026-12-17T13:43:36.819003977Z I1217 13:43:36.818983       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/restore-etcd-pod/version" ...
+2026-12-17T13:43:36.819077299Z I1217 13:43:36.819061       1 sync.go:76] Writing file "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/restore-etcd-pod/forceRedeploymentReason" ...
+2026-12-17T13:43:36.819139770Z I1217 13:43:36.819124       1 sync.go:83] Atomically swapping staging directory "/etc/kubernetes/static-pod-resources/etcd-certs/staging/installer/configmaps/restore-etcd-pod" with target directory "/etc/kubernetes/static-pod-resources/etcd-certs/configmaps/restore-etcd-pod" ...
+2026-12-17T13:43:36.819844338Z I1217 13:43:36.819824       1 cmd.go:349] Getting pod configmaps/etcd-pod-7 -n openshift-etcd
+2026-12-17T13:43:37.014359607Z I1217 13:43:37.014313       1 cmd.go:365] Creating directory for static pod manifest "/etc/kubernetes/manifests" ...
+2026-12-17T13:43:37.014482541Z I1217 13:43:37.014449       1 cmd.go:393] Writing a pod under "etcd-pod.yaml" key 
+2026-12-17T13:43:37.014482541Z apiVersion: v1
+2026-12-17T13:43:37.014482541Z kind: Pod
+2026-12-17T13:43:37.014482541Z metadata:
+2026-12-17T13:43:37.014482541Z   name: etcd
+2026-12-17T13:43:37.014482541Z   namespace: openshift-etcd
+2026-12-17T13:43:37.014482541Z   annotations:
+2026-12-17T13:43:37.014482541Z     kubectl.kubernetes.io/default-container: etcd
+2026-12-17T13:43:37.014482541Z     target.workload.openshift.io/management: '{"effect": "PreferredDuringScheduling"}'
+2026-12-17T13:43:37.014482541Z   labels:
+2026-12-17T13:43:37.014482541Z     app: etcd
+2026-12-17T13:43:37.014482541Z     k8s-app: etcd
+2026-12-17T13:43:37.014482541Z     etcd: "true"
+2026-12-17T13:43:37.014482541Z     revision: "7"
+2026-12-17T13:43:37.014482541Z spec:
+2026-12-17T13:43:37.014482541Z   initContainers:
+2026-12-17T13:43:37.014482541Z     - name: setup
+2026-12-17T13:43:37.014482541Z       image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18
+2026-12-17T13:43:37.014482541Z       imagePullPolicy: IfNotPresent
+2026-12-17T13:43:37.014482541Z       terminationMessagePolicy: FallbackToLogsOnError
+2026-12-17T13:43:37.014482541Z       command:
+2026-12-17T13:43:37.014482541Z         - /bin/sh
+2026-12-17T13:43:37.014482541Z         - -c
+2026-12-17T13:43:37.014482541Z         - |
+2026-12-17T13:43:37.014482541Z           #!/bin/sh
+2026-12-17T13:43:37.014482541Z           echo -n "Fixing etcd log permissions."
+2026-12-17T13:43:37.014482541Z           mkdir -p /var/log/etcd  && chmod 0600 /var/log/etcd
+2026-12-17T13:43:37.014482541Z           echo -n "Fixing etcd auto backup permissions."
+2026-12-17T13:43:37.014482541Z           mkdir -p /var/lib/etcd-auto-backup  && chmod 0600 /var/lib/etcd-auto-backup
+2026-12-17T13:43:37.014482541Z       securityContext:
+2026-12-17T13:43:37.014482541Z         privileged: true
+2026-12-17T13:43:37.014482541Z         readOnlyRootFilesystem: true
+2026-12-17T13:43:37.014482541Z       resources:
+2026-12-17T13:43:37.014482541Z         requests:
+2026-12-17T13:43:37.014482541Z           memory: 50Mi
+2026-12-17T13:43:37.014482541Z           cpu: 5m
+2026-12-17T13:43:37.014482541Z       volumeMounts:
+2026-12-17T13:43:37.014482541Z         - mountPath: /var/log/etcd
+2026-12-17T13:43:37.014482541Z           name: log-dir
+2026-12-17T13:43:37.014482541Z         - mountPath: /var/lib/etcd-auto-backup
+2026-12-17T13:43:37.014482541Z           name: etcd-auto-backup-dir
+2026-12-17T13:43:37.014482541Z     - name: etcd-ensure-env-vars
+2026-12-17T13:43:37.014482541Z       image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18
+2026-12-17T13:43:37.014482541Z       imagePullPolicy: IfNotPresent
+2026-12-17T13:43:37.014482541Z       terminationMessagePolicy: FallbackToLogsOnError
+2026-12-17T13:43:37.014482541Z       command:
+2026-12-17T13:43:37.014482541Z         - /bin/sh
+2026-12-17T13:43:37.014482541Z         - -c
+2026-12-17T13:43:37.014482541Z         - |
+2026-12-17T13:43:37.014482541Z           #!/bin/sh
+2026-12-17T13:43:37.014482541Z           set -euo pipefail
+2026-12-17T13:43:37.014482541Z 
+2026-12-17T13:43:37.014482541Z           : "${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST?not set}"
+2026-12-17T13:43:37.014482541Z           : "${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME?not set}"
+2026-12-17T13:43:37.014482541Z           : "${NODE_ip_10_0_96_3_us_west_1_compute_internal_IP?not set}"
+2026-12-17T13:43:37.014482541Z 
+2026-12-17T13:43:37.014482541Z           # check for ipv4 addresses as well as ipv6 addresses with extra square brackets
+2026-12-17T13:43:37.014482541Z           if [[ "${NODE_ip_10_0_96_3_us_west_1_compute_internal_IP}" != "${NODE_IP}" && "${NODE_ip_10_0_96_3_us_west_1_compute_internal_IP}" != "[${NODE_IP}]" ]]; then
+2026-12-17T13:43:37.014482541Z             # echo the error message to stderr
+2026-12-17T13:43:37.014482541Z             echo "Expected node IP to be ${NODE_IP} got ${NODE_ip_10_0_96_3_us_west_1_compute_internal_IP}" >&2
+2026-12-17T13:43:37.014482541Z             exit 1
+2026-12-17T13:43:37.014482541Z           fi
+2026-12-17T13:43:37.014482541Z 
+2026-12-17T13:43:37.014482541Z           # check for ipv4 addresses as well as ipv6 addresses with extra square brackets
+2026-12-17T13:43:37.014482541Z           if [[ "${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST}" != "${NODE_IP}" && "${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST}" != "[${NODE_IP}]" ]]; then
+2026-12-17T13:43:37.014482541Z             # echo the error message to stderr
+2026-12-17T13:43:37.014482541Z             echo "Expected etcd url host to be ${NODE_IP} got ${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST}" >&2
+2026-12-17T13:43:37.014482541Z             exit 1
+2026-12-17T13:43:37.014482541Z           fi
+2026-12-17T13:43:37.014482541Z 
+2026-12-17T13:43:37.014482541Z       resources:
+2026-12-17T13:43:37.014482541Z         requests:
+2026-12-17T13:43:37.014482541Z           memory: 60Mi
+2026-12-17T13:43:37.014482541Z           cpu: 10m
+2026-12-17T13:43:37.014482541Z       securityContext:
+2026-12-17T13:43:37.014482541Z         privileged: true
+2026-12-17T13:43:37.014482541Z         readOnlyRootFilesystem: true
+2026-12-17T13:43:37.014482541Z       env:
+2026-12-17T13:43:37.014482541Z       - name: "ALL_ETCD_ENDPOINTS"
+2026-12-17T13:43:37.014482541Z         value: "https://10.0.128.66:2379,https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"
+2026-12-17T13:43:37.014482541Z       - name: "ETCDCTL_API"
+2026-12-17T13:43:37.014482541Z         value: "3"
+2026-12-17T13:43:37.014482541Z       - name: "ETCDCTL_CACERT"
+2026-12-17T13:43:37.014482541Z         value: "/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt"
+2026-12-17T13:43:37.014482541Z       - name: "ETCDCTL_CERT"
+2026-12-17T13:43:37.014482541Z         value: "/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt"
+2026-12-17T13:43:37.014482541Z       - name: "ETCDCTL_ENDPOINTS"
+2026-12-17T13:43:37.014482541Z         value: "https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"
+2026-12-17T13:43:37.014482541Z       - name: "ETCDCTL_KEY"
+2026-12-17T13:43:37.014482541Z         value: "/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_CIPHER_SUITES"
+2026-12-17T13:43:37.014482541Z         value: "TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_DATA_DIR"
+2026-12-17T13:43:37.014482541Z         value: "/var/lib/etcd"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_ELECTION_TIMEOUT"
+2026-12-17T13:43:37.014482541Z         value: "1000"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_ENABLE_PPROF"
+2026-12-17T13:43:37.014482541Z         value: "true"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_HEARTBEAT_INTERVAL"
+2026-12-17T13:43:37.014482541Z         value: "100"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_IMAGE"
+2026-12-17T13:43:37.014482541Z         value: "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_INITIAL_CLUSTER_STATE"
+2026-12-17T13:43:37.014482541Z         value: "existing"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_MAX_LEARNERS"
+2026-12-17T13:43:37.014482541Z         value: "3"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_QUOTA_BACKEND_BYTES"
+2026-12-17T13:43:37.014482541Z         value: "8589934592"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_SOCKET_REUSE_ADDRESS"
+2026-12-17T13:43:37.014482541Z         value: "true"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_TLS_MIN_VERSION"
+2026-12-17T13:43:37.014482541Z         value: "TLS1.2"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_WARNING_APPLY_DURATION"
+2026-12-17T13:43:37.014482541Z         value: "200ms"
+2026-12-17T13:43:37.014482541Z       - name: "ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL"
+2026-12-17T13:43:37.014482541Z         value: "5s"
+2026-12-17T13:43:37.014482541Z       - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014482541Z         value: "ip-10-0-3-90.us-west-1.compute.internal"
+2026-12-17T13:43:37.014482541Z       - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014482541Z         value: "10.0.3.90"
+2026-12-17T13:43:37.014482541Z       - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014482541Z         value: "10.0.3.90"
+2026-12-17T13:43:37.014482541Z       - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014482541Z         value: "ip-10-0-44-181.us-west-1.compute.internal"
+2026-12-17T13:43:37.014482541Z       - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014482541Z         value: "10.0.44.181"
+2026-12-17T13:43:37.014482541Z       - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014482541Z         value: "10.0.44.181"
+2026-12-17T13:43:37.014482541Z       - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014482541Z         value: "ip-10-0-96-3.us-west-1.compute.internal"
+2026-12-17T13:43:37.014482541Z       - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014482541Z         value: "10.0.96.3"
+2026-12-17T13:43:37.014482541Z       - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014482541Z         value: "10.0.96.3"
+2026-12-17T13:43:37.014482541Z       - name: NODE_IP
+2026-12-17T13:43:37.014482541Z         valueFrom:
+2026-12-17T13:43:37.014482541Z           fieldRef:
+2026-12-17T13:43:37.014482541Z             fieldPath: status.podIP
+2026-12-17T13:43:37.014482541Z     - name: etcd-resources-copy
+2026-12-17T13:43:37.014482541Z       image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18
+2026-12-17T13:43:37.014482541Z       imagePullPolicy: IfNotPresent
+2026-12-17T13:43:37.014482541Z       terminationMessagePolicy: FallbackToLogsOnError
+2026-12-17T13:43:37.014482541Z       command:
+2026-12-17T13:43:37.014482541Z         - /bin/sh
+2026-12-17T13:43:37.014482541Z         - -c
+2026-12-17T13:43:37.014482541Z         - |
+2026-12-17T13:43:37.014482541Z           #!/bin/sh
+2026-12-17T13:43:37.014482541Z           set -euo pipefail
+2026-12-17T13:43:37.014482541Z 
+2026-12-17T13:43:37.014482541Z           rm -f $(grep -l '^### Created by cluster-etcd-operator' /usr/local/bin/*)
+2026-12-17T13:43:37.014482541Z           cp -p /etc/kubernetes/static-pod-certs/configmaps/etcd-scripts/*.sh /usr/local/bin
+2026-12-17T13:43:37.014482541Z 
+2026-12-17T13:43:37.014482541Z       resources:
+2026-12-17T13:43:37.014482541Z         requests:
+2026-12-17T13:43:37.014482541Z           memory: 60Mi
+2026-12-17T13:43:37.014482541Z           cpu: 10m
+2026-12-17T13:43:37.014482541Z       securityContext:
+2026-12-17T13:43:37.014482541Z         privileged: true
+2026-12-17T13:43:37.014482541Z         readOnlyRootFilesystem: true
+2026-12-17T13:43:37.014482541Z       volumeMounts:
+2026-12-17T13:43:37.014482541Z         - mountPath: /etc/kubernetes/static-pod-resources
+2026-12-17T13:43:37.014482541Z           name: resource-dir
+2026-12-17T13:43:37.014482541Z         - mountPath: /etc/kubernetes/static-pod-certs
+2026-12-17T13:43:37.014482541Z           name: cert-dir
+2026-12-17T13:43:37.014482541Z         - mountPath: /usr/local/bin
+2026-12-17T13:43:37.014482541Z           name: usr-local-bin
+2026-12-17T13:43:37.014482541Z         - mountPath: /tmp
+2026-12-17T13:43:37.014482541Z           name: tmp-dir
+2026-12-17T13:43:37.014482541Z   containers:
+2026-12-17T13:43:37.014482541Z   # The etcdctl container should always be first. It is intended to be used
+2026-12-17T13:43:37.014482541Z   # to open a remote shell via `oc rsh` that is ready to run `etcdctl`.
+2026-12-17T13:43:37.014482541Z   - name: etcdctl
+2026-12-17T13:43:37.014482541Z     image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18
+2026-12-17T13:43:37.014482541Z     imagePullPolicy: IfNotPresent
+2026-12-17T13:43:37.014482541Z     terminationMessagePolicy: FallbackToLogsOnError
+2026-12-17T13:43:37.014482541Z     command:
+2026-12-17T13:43:37.014482541Z       - "/bin/bash"
+2026-12-17T13:43:37.014482541Z       - "-c"
+2026-12-17T13:43:37.014482541Z       - "trap TERM INT; sleep infinity & wait"
+2026-12-17T13:43:37.014482541Z     resources:
+2026-12-17T13:43:37.014482541Z       requests:
+2026-12-17T13:43:37.014482541Z         memory: 60Mi
+2026-12-17T13:43:37.014482541Z         cpu: 10m
+2026-12-17T13:43:37.014482541Z     volumeMounts:
+2026-12-17T13:43:37.014482541Z       - mountPath: /etc/kubernetes/manifests
+2026-12-17T13:43:37.014482541Z         name: static-pod-dir
+2026-12-17T13:43:37.014482541Z       - mountPath: /etc/kubernetes/static-pod-resources
+2026-12-17T13:43:37.014482541Z         name: resource-dir
+2026-12-17T13:43:37.014482541Z       - mountPath: /etc/kubernetes/static-pod-certs
+2026-12-17T13:43:37.014482541Z         name: cert-dir
+2026-12-17T13:43:37.014482541Z       - mountPath: /var/lib/etcd/
+2026-12-17T13:43:37.014482541Z         name: data-dir
+2026-12-17T13:43:37.014482541Z       - mountPath: /tmp
+2026-12-17T13:43:37.014482541Z         name: tmp-dir
+2026-12-17T13:43:37.014482541Z     securityContext:
+2026-12-17T13:43:37.014482541Z       readOnlyRootFilesystem: true
+2026-12-17T13:43:37.014482541Z     env:
+2026-12-17T13:43:37.014482541Z     - name: "ALL_ETCD_ENDPOINTS"
+2026-12-17T13:43:37.014482541Z       value: "https://10.0.128.66:2379,https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"
+2026-12-17T13:43:37.014581773Z     - name: "ETCDCTL_API"
+2026-12-17T13:43:37.014581773Z       value: "3"
+2026-12-17T13:43:37.014581773Z     - name: "ETCDCTL_CACERT"
+2026-12-17T13:43:37.014581773Z       value: "/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt"
+2026-12-17T13:43:37.014581773Z     - name: "ETCDCTL_CERT"
+2026-12-17T13:43:37.014581773Z       value: "/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt"
+2026-12-17T13:43:37.014581773Z     - name: "ETCDCTL_ENDPOINTS"
+2026-12-17T13:43:37.014581773Z       value: "https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"
+2026-12-17T13:43:37.014581773Z     - name: "ETCDCTL_KEY"
+2026-12-17T13:43:37.014581773Z       value: "/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_CIPHER_SUITES"
+2026-12-17T13:43:37.014581773Z       value: "TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_DATA_DIR"
+2026-12-17T13:43:37.014581773Z       value: "/var/lib/etcd"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_ELECTION_TIMEOUT"
+2026-12-17T13:43:37.014581773Z       value: "1000"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_ENABLE_PPROF"
+2026-12-17T13:43:37.014581773Z       value: "true"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_HEARTBEAT_INTERVAL"
+2026-12-17T13:43:37.014581773Z       value: "100"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_IMAGE"
+2026-12-17T13:43:37.014581773Z       value: "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_INITIAL_CLUSTER_STATE"
+2026-12-17T13:43:37.014581773Z       value: "existing"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_MAX_LEARNERS"
+2026-12-17T13:43:37.014581773Z       value: "3"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_QUOTA_BACKEND_BYTES"
+2026-12-17T13:43:37.014581773Z       value: "8589934592"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_SOCKET_REUSE_ADDRESS"
+2026-12-17T13:43:37.014581773Z       value: "true"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_TLS_MIN_VERSION"
+2026-12-17T13:43:37.014581773Z       value: "TLS1.2"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_WARNING_APPLY_DURATION"
+2026-12-17T13:43:37.014581773Z       value: "200ms"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL"
+2026-12-17T13:43:37.014581773Z       value: "5s"
+2026-12-17T13:43:37.014581773Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014581773Z       value: "ip-10-0-3-90.us-west-1.compute.internal"
+2026-12-17T13:43:37.014581773Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014581773Z       value: "10.0.3.90"
+2026-12-17T13:43:37.014581773Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014581773Z       value: "10.0.3.90"
+2026-12-17T13:43:37.014581773Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014581773Z       value: "ip-10-0-44-181.us-west-1.compute.internal"
+2026-12-17T13:43:37.014581773Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014581773Z       value: "10.0.44.181"
+2026-12-17T13:43:37.014581773Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014581773Z       value: "10.0.44.181"
+2026-12-17T13:43:37.014581773Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014581773Z       value: "ip-10-0-96-3.us-west-1.compute.internal"
+2026-12-17T13:43:37.014581773Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014581773Z       value: "10.0.96.3"
+2026-12-17T13:43:37.014581773Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014581773Z       value: "10.0.96.3"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_STATIC_POD_VERSION"
+2026-12-17T13:43:37.014581773Z       value: "7"
+2026-12-17T13:43:37.014581773Z 
+2026-12-17T13:43:37.014581773Z   - name: etcd
+2026-12-17T13:43:37.014581773Z     image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18
+2026-12-17T13:43:37.014581773Z     imagePullPolicy: IfNotPresent
+2026-12-17T13:43:37.014581773Z     terminationMessagePolicy: FallbackToLogsOnError
+2026-12-17T13:43:37.014581773Z     command:
+2026-12-17T13:43:37.014581773Z       - /bin/sh
+2026-12-17T13:43:37.014581773Z       - -c
+2026-12-17T13:43:37.014581773Z       - |
+2026-12-17T13:43:37.014581773Z         #!/bin/sh
+2026-12-17T13:43:37.014581773Z         set -euo pipefail
+2026-12-17T13:43:37.014581773Z 
+2026-12-17T13:43:37.014581773Z         etcdctl member list || true
+2026-12-17T13:43:37.014581773Z 
+2026-12-17T13:43:37.014581773Z         # this has a non-zero return code if the command is non-zero.  If you use an export first, it doesn't and you
+2026-12-17T13:43:37.014581773Z         # will succeed when you should fail.
+2026-12-17T13:43:37.014581773Z         ETCD_INITIAL_CLUSTER=$(discover-etcd-initial-cluster \
+2026-12-17T13:43:37.014581773Z           --cacert=/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt \
+2026-12-17T13:43:37.014581773Z           --cert=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt \
+2026-12-17T13:43:37.014581773Z           --key=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key \
+2026-12-17T13:43:37.014581773Z           --endpoints=${ALL_ETCD_ENDPOINTS} \
+2026-12-17T13:43:37.014581773Z           --data-dir=/var/lib/etcd \
+2026-12-17T13:43:37.014581773Z           --target-peer-url-host=${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST} \
+2026-12-17T13:43:37.014581773Z           --target-name=ip-10-0-96-3.us-west-1.compute.internal)
+2026-12-17T13:43:37.014581773Z         export ETCD_INITIAL_CLUSTER
+2026-12-17T13:43:37.014581773Z 
+2026-12-17T13:43:37.014581773Z         # we cannot use the "normal" port conflict initcontainer because when we upgrade, the existing static pod will never yield,
+2026-12-17T13:43:37.014581773Z         # so we do the detection in etcd container itself.
+2026-12-17T13:43:37.014581773Z         echo -n "Waiting for ports 2379, 2380 and 9978 to be released."
+2026-12-17T13:43:37.014581773Z         time while [ -n "$(ss -Htan '( sport = 2379 or sport = 2380 or sport = 9978 )')" ]; do
+2026-12-17T13:43:37.014581773Z           echo -n "."
+2026-12-17T13:43:37.014581773Z           sleep 1
+2026-12-17T13:43:37.014581773Z         done
+2026-12-17T13:43:37.014581773Z 
+2026-12-17T13:43:37.014581773Z         export ETCD_NAME=${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME}
+2026-12-17T13:43:37.014581773Z         env | grep ETCD | grep -v NODE
+2026-12-17T13:43:37.014581773Z 
+2026-12-17T13:43:37.014581773Z         set -x
+2026-12-17T13:43:37.014581773Z         # See https://etcd.io/docs/v3.4.0/tuning/ for why we use ionice
+2026-12-17T13:43:37.014581773Z         exec nice -n -19 ionice -c2 -n0 etcd \
+2026-12-17T13:43:37.014581773Z           --logger=zap \
+2026-12-17T13:43:37.014581773Z           --log-level=info \
+2026-12-17T13:43:37.014581773Z           --feature-gates=InitialCorruptCheck=true \
+2026-12-17T13:43:37.014581773Z           --initial-advertise-peer-urls=https://${NODE_ip_10_0_96_3_us_west_1_compute_internal_IP}:2380 \
+2026-12-17T13:43:37.014581773Z           --cert-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-ip-10-0-96-3.us-west-1.compute.internal.crt \
+2026-12-17T13:43:37.014581773Z           --key-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-ip-10-0-96-3.us-west-1.compute.internal.key \
+2026-12-17T13:43:37.014581773Z           --trusted-ca-file=/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt \
+2026-12-17T13:43:37.014581773Z           --client-cert-auth=true \
+2026-12-17T13:43:37.014581773Z           --peer-cert-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt \
+2026-12-17T13:43:37.014581773Z           --peer-key-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key \
+2026-12-17T13:43:37.014581773Z           --peer-trusted-ca-file=/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt \
+2026-12-17T13:43:37.014581773Z           --peer-client-cert-auth=true \
+2026-12-17T13:43:37.014581773Z           --advertise-client-urls=https://${NODE_ip_10_0_96_3_us_west_1_compute_internal_IP}:2379 \
+2026-12-17T13:43:37.014581773Z           --listen-client-urls=https://0.0.0.0:2379 \
+2026-12-17T13:43:37.014581773Z           --listen-peer-urls=https://0.0.0.0:2380 \
+2026-12-17T13:43:37.014581773Z           --metrics=extensive \
+2026-12-17T13:43:37.014581773Z           --listen-metrics-urls=https://0.0.0.0:9978 ||  mv /etc/kubernetes/etcd-backup-dir/etcd-member.yaml /etc/kubernetes/manifests
+2026-12-17T13:43:37.014581773Z     ports:
+2026-12-17T13:43:37.014581773Z     - containerPort: 2379
+2026-12-17T13:43:37.014581773Z       name: etcd
+2026-12-17T13:43:37.014581773Z       protocol: TCP
+2026-12-17T13:43:37.014581773Z     - containerPort: 2380
+2026-12-17T13:43:37.014581773Z       name: etcd-peer
+2026-12-17T13:43:37.014581773Z       protocol: TCP
+2026-12-17T13:43:37.014581773Z     - containerPort: 9978
+2026-12-17T13:43:37.014581773Z       name: etcd-metrics
+2026-12-17T13:43:37.014581773Z       protocol: TCP
+2026-12-17T13:43:37.014581773Z     env:
+2026-12-17T13:43:37.014581773Z     - name: "ALL_ETCD_ENDPOINTS"
+2026-12-17T13:43:37.014581773Z       value: "https://10.0.128.66:2379,https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"
+2026-12-17T13:43:37.014581773Z     - name: "ETCDCTL_API"
+2026-12-17T13:43:37.014581773Z       value: "3"
+2026-12-17T13:43:37.014581773Z     - name: "ETCDCTL_CACERT"
+2026-12-17T13:43:37.014581773Z       value: "/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt"
+2026-12-17T13:43:37.014581773Z     - name: "ETCDCTL_CERT"
+2026-12-17T13:43:37.014581773Z       value: "/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt"
+2026-12-17T13:43:37.014581773Z     - name: "ETCDCTL_ENDPOINTS"
+2026-12-17T13:43:37.014581773Z       value: "https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"
+2026-12-17T13:43:37.014581773Z     - name: "ETCDCTL_KEY"
+2026-12-17T13:43:37.014581773Z       value: "/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_CIPHER_SUITES"
+2026-12-17T13:43:37.014581773Z       value: "TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_DATA_DIR"
+2026-12-17T13:43:37.014581773Z       value: "/var/lib/etcd"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_ELECTION_TIMEOUT"
+2026-12-17T13:43:37.014581773Z       value: "1000"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_ENABLE_PPROF"
+2026-12-17T13:43:37.014581773Z       value: "true"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_HEARTBEAT_INTERVAL"
+2026-12-17T13:43:37.014581773Z       value: "100"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_IMAGE"
+2026-12-17T13:43:37.014581773Z       value: "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_INITIAL_CLUSTER_STATE"
+2026-12-17T13:43:37.014581773Z       value: "existing"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_MAX_LEARNERS"
+2026-12-17T13:43:37.014581773Z       value: "3"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_QUOTA_BACKEND_BYTES"
+2026-12-17T13:43:37.014581773Z       value: "8589934592"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_SOCKET_REUSE_ADDRESS"
+2026-12-17T13:43:37.014581773Z       value: "true"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_TLS_MIN_VERSION"
+2026-12-17T13:43:37.014581773Z       value: "TLS1.2"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_WARNING_APPLY_DURATION"
+2026-12-17T13:43:37.014581773Z       value: "200ms"
+2026-12-17T13:43:37.014581773Z     - name: "ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL"
+2026-12-17T13:43:37.014729037Z       value: "5s"
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014729037Z       value: "ip-10-0-3-90.us-west-1.compute.internal"
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014729037Z       value: "10.0.3.90"
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014729037Z       value: "10.0.3.90"
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014729037Z       value: "ip-10-0-44-181.us-west-1.compute.internal"
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014729037Z       value: "10.0.44.181"
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014729037Z       value: "10.0.44.181"
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014729037Z       value: "ip-10-0-96-3.us-west-1.compute.internal"
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014729037Z       value: "10.0.96.3"
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014729037Z       value: "10.0.96.3"
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_STATIC_POD_VERSION"
+2026-12-17T13:43:37.014729037Z       value: "7"
+2026-12-17T13:43:37.014729037Z     resources:
+2026-12-17T13:43:37.014729037Z       requests:
+2026-12-17T13:43:37.014729037Z         memory: 600Mi
+2026-12-17T13:43:37.014729037Z         cpu: 300m
+2026-12-17T13:43:37.014729037Z     readinessProbe:
+2026-12-17T13:43:37.014729037Z       httpGet:
+2026-12-17T13:43:37.014729037Z         port: 9980
+2026-12-17T13:43:37.014729037Z         path: readyz
+2026-12-17T13:43:37.014729037Z         scheme: HTTPS
+2026-12-17T13:43:37.014729037Z       timeoutSeconds: 30      
+2026-12-17T13:43:37.014729037Z       periodSeconds: 1
+2026-12-17T13:43:37.014729037Z       successThreshold: 1
+2026-12-17T13:43:37.014729037Z       failureThreshold: 3
+2026-12-17T13:43:37.014729037Z       initialDelaySeconds: 0
+2026-12-17T13:43:37.014729037Z     livenessProbe:
+2026-12-17T13:43:37.014729037Z       httpGet:
+2026-12-17T13:43:37.014729037Z         path: healthz
+2026-12-17T13:43:37.014729037Z         port: 9980
+2026-12-17T13:43:37.014729037Z         scheme: HTTPS
+2026-12-17T13:43:37.014729037Z       timeoutSeconds: 30
+2026-12-17T13:43:37.014729037Z       periodSeconds: 5
+2026-12-17T13:43:37.014729037Z       successThreshold: 1
+2026-12-17T13:43:37.014729037Z       failureThreshold: 20
+2026-12-17T13:43:37.014729037Z       initialDelaySeconds: 0
+2026-12-17T13:43:37.014729037Z     startupProbe:
+2026-12-17T13:43:37.014729037Z       httpGet:
+2026-12-17T13:43:37.014729037Z         port: 9980
+2026-12-17T13:43:37.014729037Z         path: readyz
+2026-12-17T13:43:37.014729037Z         scheme: HTTPS      
+2026-12-17T13:43:37.014729037Z       timeoutSeconds: 30
+2026-12-17T13:43:37.014729037Z       periodSeconds: 5
+2026-12-17T13:43:37.014729037Z       successThreshold: 1
+2026-12-17T13:43:37.014729037Z       failureThreshold: 30
+2026-12-17T13:43:37.014729037Z       initialDelaySeconds: 30
+2026-12-17T13:43:37.014729037Z     securityContext:
+2026-12-17T13:43:37.014729037Z       privileged: true
+2026-12-17T13:43:37.014729037Z       readOnlyRootFilesystem: true
+2026-12-17T13:43:37.014729037Z     volumeMounts:
+2026-12-17T13:43:37.014729037Z       - mountPath: /etc/kubernetes/manifests
+2026-12-17T13:43:37.014729037Z         name: static-pod-dir
+2026-12-17T13:43:37.014729037Z       - mountPath: /etc/kubernetes/static-pod-resources
+2026-12-17T13:43:37.014729037Z         name: resource-dir
+2026-12-17T13:43:37.014729037Z       - mountPath: /etc/kubernetes/static-pod-certs
+2026-12-17T13:43:37.014729037Z         name: cert-dir
+2026-12-17T13:43:37.014729037Z       - mountPath: /var/lib/etcd/
+2026-12-17T13:43:37.014729037Z         name: data-dir
+2026-12-17T13:43:37.014729037Z       - mountPath: /tmp
+2026-12-17T13:43:37.014729037Z         name: tmp-dir
+2026-12-17T13:43:37.014729037Z 
+2026-12-17T13:43:37.014729037Z   - name: etcd-metrics
+2026-12-17T13:43:37.014729037Z     image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18
+2026-12-17T13:43:37.014729037Z     imagePullPolicy: IfNotPresent
+2026-12-17T13:43:37.014729037Z     terminationMessagePolicy: FallbackToLogsOnError
+2026-12-17T13:43:37.014729037Z     command:
+2026-12-17T13:43:37.014729037Z       - /bin/sh
+2026-12-17T13:43:37.014729037Z       - -c
+2026-12-17T13:43:37.014729037Z       - |
+2026-12-17T13:43:37.014729037Z         #!/bin/sh
+2026-12-17T13:43:37.014729037Z         set -euo pipefail
+2026-12-17T13:43:37.014729037Z 
+2026-12-17T13:43:37.014729037Z         export ETCD_NAME=${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME}
+2026-12-17T13:43:37.014729037Z 
+2026-12-17T13:43:37.014729037Z         exec nice -n -18 etcd grpc-proxy start \
+2026-12-17T13:43:37.014729037Z           --endpoints https://${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST}:9978 \
+2026-12-17T13:43:37.014729037Z           --metrics-addr https://0.0.0.0:9979 \
+2026-12-17T13:43:37.014729037Z           --listen-addr 127.0.0.1:9977 \
+2026-12-17T13:43:37.014729037Z           --advertise-client-url ""  \
+2026-12-17T13:43:37.014729037Z           --key /etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key \
+2026-12-17T13:43:37.014729037Z           --key-file /etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-96-3.us-west-1.compute.internal.key \
+2026-12-17T13:43:37.014729037Z           --cert /etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt \
+2026-12-17T13:43:37.014729037Z           --cert-file /etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-96-3.us-west-1.compute.internal.crt \
+2026-12-17T13:43:37.014729037Z           --cacert /etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt \
+2026-12-17T13:43:37.014729037Z           --trusted-ca-file /etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/metrics-ca-bundle.crt \
+2026-12-17T13:43:37.014729037Z           --listen-cipher-suites TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 \
+2026-12-17T13:43:37.014729037Z           --tls-min-version $(ETCD_TLS_MIN_VERSION)
+2026-12-17T13:43:37.014729037Z     ports:
+2026-12-17T13:43:37.014729037Z     - containerPort: 9979
+2026-12-17T13:43:37.014729037Z       name: proxy-metrics
+2026-12-17T13:43:37.014729037Z       protocol: TCP
+2026-12-17T13:43:37.014729037Z     env:
+2026-12-17T13:43:37.014729037Z     - name: "ALL_ETCD_ENDPOINTS"
+2026-12-17T13:43:37.014729037Z       value: "https://10.0.128.66:2379,https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCDCTL_API"
+2026-12-17T13:43:37.014729037Z       value: "3"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCDCTL_CACERT"
+2026-12-17T13:43:37.014729037Z       value: "/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCDCTL_CERT"
+2026-12-17T13:43:37.014729037Z       value: "/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCDCTL_ENDPOINTS"
+2026-12-17T13:43:37.014729037Z       value: "https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCDCTL_KEY"
+2026-12-17T13:43:37.014729037Z       value: "/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_CIPHER_SUITES"
+2026-12-17T13:43:37.014729037Z       value: "TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_DATA_DIR"
+2026-12-17T13:43:37.014729037Z       value: "/var/lib/etcd"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_ELECTION_TIMEOUT"
+2026-12-17T13:43:37.014729037Z       value: "1000"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_ENABLE_PPROF"
+2026-12-17T13:43:37.014729037Z       value: "true"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_HEARTBEAT_INTERVAL"
+2026-12-17T13:43:37.014729037Z       value: "100"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_IMAGE"
+2026-12-17T13:43:37.014729037Z       value: "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_INITIAL_CLUSTER_STATE"
+2026-12-17T13:43:37.014729037Z       value: "existing"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_MAX_LEARNERS"
+2026-12-17T13:43:37.014729037Z       value: "3"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_QUOTA_BACKEND_BYTES"
+2026-12-17T13:43:37.014729037Z       value: "8589934592"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_SOCKET_REUSE_ADDRESS"
+2026-12-17T13:43:37.014729037Z       value: "true"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_TLS_MIN_VERSION"
+2026-12-17T13:43:37.014729037Z       value: "TLS1.2"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_WARNING_APPLY_DURATION"
+2026-12-17T13:43:37.014729037Z       value: "200ms"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL"
+2026-12-17T13:43:37.014729037Z       value: "5s"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014729037Z       value: "ip-10-0-3-90.us-west-1.compute.internal"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014729037Z       value: "10.0.3.90"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014729037Z       value: "10.0.3.90"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014729037Z       value: "ip-10-0-44-181.us-west-1.compute.internal"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014729037Z       value: "10.0.44.181"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014729037Z       value: "10.0.44.181"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014729037Z       value: "ip-10-0-96-3.us-west-1.compute.internal"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014729037Z       value: "10.0.96.3"
+2026-12-17T13:43:37.014729037Z     
+2026-12-17T13:43:37.014729037Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014729037Z       value: "10.0.96.3"
+2026-12-17T13:43:37.014729037Z     - name: "ETCD_STATIC_POD_VERSION"
+2026-12-17T13:43:37.014729037Z       value: "7"
+2026-12-17T13:43:37.014729037Z     resources:
+2026-12-17T13:43:37.014729037Z       requests:
+2026-12-17T13:43:37.014729037Z         memory: 200Mi
+2026-12-17T13:43:37.014729037Z         cpu: 40m
+2026-12-17T13:43:37.014729037Z     securityContext:
+2026-12-17T13:43:37.014729037Z       privileged: true
+2026-12-17T13:43:37.014729037Z       readOnlyRootFilesystem: true
+2026-12-17T13:43:37.014729037Z     volumeMounts:
+2026-12-17T13:43:37.014729037Z       - mountPath: /etc/kubernetes/static-pod-resources
+2026-12-17T13:43:37.014729037Z         name: resource-dir
+2026-12-17T13:43:37.014729037Z       - mountPath: /etc/kubernetes/static-pod-certs
+2026-12-17T13:43:37.014729037Z         name: cert-dir
+2026-12-17T13:43:37.014729037Z       - mountPath: /var/lib/etcd/
+2026-12-17T13:43:37.014729037Z         name: data-dir
+2026-12-17T13:43:37.014729037Z       - mountPath: /tmp
+2026-12-17T13:43:37.014729037Z         name: tmp-dir
+2026-12-17T13:43:37.014729037Z   - name: etcd-readyz
+2026-12-17T13:43:37.014729037Z     image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:33a4a981d76ddf9a9e84942ec13cac8d228fc9b4f00bc81d2cd56d2c0c540aac
+2026-12-17T13:43:37.014729037Z     imagePullPolicy: IfNotPresent
+2026-12-17T13:43:37.014729037Z     terminationMessagePolicy: FallbackToLogsOnError
+2026-12-17T13:43:37.014729037Z     command:
+2026-12-17T13:43:37.014729037Z       - /bin/sh
+2026-12-17T13:43:37.014729037Z       - -c
+2026-12-17T13:43:37.014729037Z       - |
+2026-12-17T13:43:37.014729037Z         #!/bin/sh
+2026-12-17T13:43:37.014729037Z         set -euo pipefail
+2026-12-17T13:43:37.014729037Z         
+2026-12-17T13:43:37.014729037Z         exec nice -n -18 cluster-etcd-operator readyz \
+2026-12-17T13:43:37.014729037Z           --target=https://localhost:2379 \
+2026-12-17T13:43:37.014729037Z           --listen-port=9980 \
+2026-12-17T13:43:37.014729037Z           --serving-cert-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-ip-10-0-96-3.us-west-1.compute.internal.crt \
+2026-12-17T13:43:37.014854351Z           --serving-key-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-ip-10-0-96-3.us-west-1.compute.internal.key \
+2026-12-17T13:43:37.014854351Z           --client-cert-file=$(ETCDCTL_CERT) \
+2026-12-17T13:43:37.014854351Z           --client-key-file=$(ETCDCTL_KEY) \
+2026-12-17T13:43:37.014854351Z           --client-cacert-file=$(ETCDCTL_CACERT) \
+2026-12-17T13:43:37.014854351Z           --listen-cipher-suites TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 \
+2026-12-17T13:43:37.014854351Z           --listen-tls-min-version=$(ETCD_TLS_MIN_VERSION)
+2026-12-17T13:43:37.014854351Z     securityContext:
+2026-12-17T13:43:37.014854351Z       privileged: true
+2026-12-17T13:43:37.014854351Z       readOnlyRootFilesystem: true
+2026-12-17T13:43:37.014854351Z     ports:
+2026-12-17T13:43:37.014854351Z     - containerPort: 9980
+2026-12-17T13:43:37.014854351Z       name: readyz
+2026-12-17T13:43:37.014854351Z       protocol: TCP
+2026-12-17T13:43:37.014854351Z     resources:
+2026-12-17T13:43:37.014854351Z       requests:
+2026-12-17T13:43:37.014854351Z         memory: 50Mi
+2026-12-17T13:43:37.014854351Z         cpu: 10m
+2026-12-17T13:43:37.014854351Z     env:
+2026-12-17T13:43:37.014854351Z     - name: "ALL_ETCD_ENDPOINTS"
+2026-12-17T13:43:37.014854351Z       value: "https://10.0.128.66:2379,https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"
+2026-12-17T13:43:37.014854351Z     - name: "ETCDCTL_API"
+2026-12-17T13:43:37.014854351Z       value: "3"
+2026-12-17T13:43:37.014854351Z     - name: "ETCDCTL_CACERT"
+2026-12-17T13:43:37.014854351Z       value: "/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt"
+2026-12-17T13:43:37.014854351Z     - name: "ETCDCTL_CERT"
+2026-12-17T13:43:37.014854351Z       value: "/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt"
+2026-12-17T13:43:37.014854351Z     - name: "ETCDCTL_ENDPOINTS"
+2026-12-17T13:43:37.014854351Z       value: "https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"
+2026-12-17T13:43:37.014854351Z     - name: "ETCDCTL_KEY"
+2026-12-17T13:43:37.014854351Z       value: "/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_CIPHER_SUITES"
+2026-12-17T13:43:37.014854351Z       value: "TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_DATA_DIR"
+2026-12-17T13:43:37.014854351Z       value: "/var/lib/etcd"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_ELECTION_TIMEOUT"
+2026-12-17T13:43:37.014854351Z       value: "1000"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_ENABLE_PPROF"
+2026-12-17T13:43:37.014854351Z       value: "true"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_HEARTBEAT_INTERVAL"
+2026-12-17T13:43:37.014854351Z       value: "100"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_IMAGE"
+2026-12-17T13:43:37.014854351Z       value: "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_INITIAL_CLUSTER_STATE"
+2026-12-17T13:43:37.014854351Z       value: "existing"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_MAX_LEARNERS"
+2026-12-17T13:43:37.014854351Z       value: "3"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_QUOTA_BACKEND_BYTES"
+2026-12-17T13:43:37.014854351Z       value: "8589934592"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_SOCKET_REUSE_ADDRESS"
+2026-12-17T13:43:37.014854351Z       value: "true"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_TLS_MIN_VERSION"
+2026-12-17T13:43:37.014854351Z       value: "TLS1.2"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_WARNING_APPLY_DURATION"
+2026-12-17T13:43:37.014854351Z       value: "200ms"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL"
+2026-12-17T13:43:37.014854351Z       value: "5s"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014854351Z       value: "ip-10-0-3-90.us-west-1.compute.internal"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014854351Z       value: "10.0.3.90"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014854351Z       value: "10.0.3.90"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014854351Z       value: "ip-10-0-44-181.us-west-1.compute.internal"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014854351Z       value: "10.0.44.181"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014854351Z       value: "10.0.44.181"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014854351Z       value: "ip-10-0-96-3.us-west-1.compute.internal"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014854351Z       value: "10.0.96.3"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014854351Z       value: "10.0.96.3"
+2026-12-17T13:43:37.014854351Z     volumeMounts:
+2026-12-17T13:43:37.014854351Z       - mountPath: /var/log/etcd/
+2026-12-17T13:43:37.014854351Z         name: log-dir
+2026-12-17T13:43:37.014854351Z       - mountPath: /etc/kubernetes/static-pod-certs
+2026-12-17T13:43:37.014854351Z         name: cert-dir
+2026-12-17T13:43:37.014854351Z       - mountPath: /tmp
+2026-12-17T13:43:37.014854351Z         name: tmp-dir
+2026-12-17T13:43:37.014854351Z   - name: etcd-rev
+2026-12-17T13:43:37.014854351Z     image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:33a4a981d76ddf9a9e84942ec13cac8d228fc9b4f00bc81d2cd56d2c0c540aac
+2026-12-17T13:43:37.014854351Z     imagePullPolicy: IfNotPresent
+2026-12-17T13:43:37.014854351Z     terminationMessagePolicy: FallbackToLogsOnError
+2026-12-17T13:43:37.014854351Z     command:
+2026-12-17T13:43:37.014854351Z       - /bin/sh
+2026-12-17T13:43:37.014854351Z       - -c
+2026-12-17T13:43:37.014854351Z       - |
+2026-12-17T13:43:37.014854351Z         #!/bin/sh
+2026-12-17T13:43:37.014854351Z         set -euo pipefail
+2026-12-17T13:43:37.014854351Z         
+2026-12-17T13:43:37.014854351Z         cluster-etcd-operator rev \
+2026-12-17T13:43:37.014854351Z           --endpoints=$(ALL_ETCD_ENDPOINTS) \
+2026-12-17T13:43:37.014854351Z           --client-cert-file=$(ETCDCTL_CERT) \
+2026-12-17T13:43:37.014854351Z           --client-key-file=$(ETCDCTL_KEY) \
+2026-12-17T13:43:37.014854351Z           --client-cacert-file=$(ETCDCTL_CACERT)
+2026-12-17T13:43:37.014854351Z     securityContext:
+2026-12-17T13:43:37.014854351Z       privileged: true
+2026-12-17T13:43:37.014854351Z       readOnlyRootFilesystem: true
+2026-12-17T13:43:37.014854351Z     resources:
+2026-12-17T13:43:37.014854351Z       requests:
+2026-12-17T13:43:37.014854351Z         memory: 50Mi
+2026-12-17T13:43:37.014854351Z         cpu: 10m
+2026-12-17T13:43:37.014854351Z     env:
+2026-12-17T13:43:37.014854351Z     - name: "ALL_ETCD_ENDPOINTS"
+2026-12-17T13:43:37.014854351Z       value: "https://10.0.128.66:2379,https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"
+2026-12-17T13:43:37.014854351Z     - name: "ETCDCTL_API"
+2026-12-17T13:43:37.014854351Z       value: "3"
+2026-12-17T13:43:37.014854351Z     - name: "ETCDCTL_CACERT"
+2026-12-17T13:43:37.014854351Z       value: "/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt"
+2026-12-17T13:43:37.014854351Z     - name: "ETCDCTL_CERT"
+2026-12-17T13:43:37.014854351Z       value: "/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt"
+2026-12-17T13:43:37.014854351Z     - name: "ETCDCTL_ENDPOINTS"
+2026-12-17T13:43:37.014854351Z       value: "https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"
+2026-12-17T13:43:37.014854351Z     - name: "ETCDCTL_KEY"
+2026-12-17T13:43:37.014854351Z       value: "/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_CIPHER_SUITES"
+2026-12-17T13:43:37.014854351Z       value: "TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_DATA_DIR"
+2026-12-17T13:43:37.014854351Z       value: "/var/lib/etcd"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_ELECTION_TIMEOUT"
+2026-12-17T13:43:37.014854351Z       value: "1000"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_ENABLE_PPROF"
+2026-12-17T13:43:37.014854351Z       value: "true"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_HEARTBEAT_INTERVAL"
+2026-12-17T13:43:37.014854351Z       value: "100"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_IMAGE"
+2026-12-17T13:43:37.014854351Z       value: "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_INITIAL_CLUSTER_STATE"
+2026-12-17T13:43:37.014854351Z       value: "existing"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_MAX_LEARNERS"
+2026-12-17T13:43:37.014854351Z       value: "3"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_QUOTA_BACKEND_BYTES"
+2026-12-17T13:43:37.014854351Z       value: "8589934592"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_SOCKET_REUSE_ADDRESS"
+2026-12-17T13:43:37.014854351Z       value: "true"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_TLS_MIN_VERSION"
+2026-12-17T13:43:37.014854351Z       value: "TLS1.2"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_WARNING_APPLY_DURATION"
+2026-12-17T13:43:37.014854351Z       value: "200ms"
+2026-12-17T13:43:37.014854351Z     - name: "ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL"
+2026-12-17T13:43:37.014854351Z       value: "5s"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014854351Z       value: "ip-10-0-3-90.us-west-1.compute.internal"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014854351Z       value: "10.0.3.90"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_3_90_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014854351Z       value: "10.0.3.90"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014854351Z       value: "ip-10-0-44-181.us-west-1.compute.internal"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014854351Z       value: "10.0.44.181"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_44_181_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014854351Z       value: "10.0.44.181"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME"
+2026-12-17T13:43:37.014854351Z       value: "ip-10-0-96-3.us-west-1.compute.internal"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST"
+2026-12-17T13:43:37.014854351Z       value: "10.0.96.3"
+2026-12-17T13:43:37.014854351Z     - name: "NODE_ip_10_0_96_3_us_west_1_compute_internal_IP"
+2026-12-17T13:43:37.014854351Z       value: "10.0.96.3"
+2026-12-17T13:43:37.014854351Z     volumeMounts:
+2026-12-17T13:43:37.014854351Z     - mountPath: /var/lib/etcd
+2026-12-17T13:43:37.014854351Z       name: data-dir
+2026-12-17T13:43:37.014854351Z     - mountPath: /etc/kubernetes/static-pod-certs
+2026-12-17T13:43:37.014854351Z       name: cert-dir
+2026-12-17T13:43:37.014854351Z     - mountPath: /tmp
+2026-12-17T13:43:37.014854351Z       name: tmp-dir
+2026-12-17T13:43:37.014854351Z   hostNetwork: true
+2026-12-17T13:43:37.014854351Z   priority: 2000001000
+2026-12-17T13:43:37.014854351Z   priorityClassName: system-node-critical
+2026-12-17T13:43:37.014854351Z   tolerations:
+2026-12-17T13:43:37.014854351Z   - operator: "Exists"
+2026-12-17T13:43:37.014854351Z   volumes:
+2026-12-17T13:43:37.014854351Z     - hostPath:
+2026-12-17T13:43:37.014854351Z         path: /etc/kubernetes/manifests
+2026-12-17T13:43:37.014854351Z       name: static-pod-dir
+2026-12-17T13:43:37.014854351Z     - hostPath:
+2026-12-17T13:43:37.014854351Z         path: /etc/kubernetes/static-pod-resources/etcd-pod-7
+2026-12-17T13:43:37.014854351Z       name: resource-dir
+2026-12-17T13:43:37.014854351Z     - hostPath:
+2026-12-17T13:43:37.014854351Z         path: /etc/kubernetes/static-pod-resources/etcd-certs
+2026-12-17T13:43:37.014994584Z       name: cert-dir
+2026-12-17T13:43:37.014994584Z     - hostPath:
+2026-12-17T13:43:37.014994584Z         path: /var/lib/etcd
+2026-12-17T13:43:37.014994584Z         type: ""
+2026-12-17T13:43:37.014994584Z       name: data-dir
+2026-12-17T13:43:37.014994584Z     - hostPath:
+2026-12-17T13:43:37.014994584Z         path: /usr/local/bin
+2026-12-17T13:43:37.014994584Z       name: usr-local-bin
+2026-12-17T13:43:37.014994584Z     - hostPath:
+2026-12-17T13:43:37.014994584Z         path: /var/log/etcd
+2026-12-17T13:43:37.014994584Z       name: log-dir
+2026-12-17T13:43:37.014994584Z     - hostPath:
+2026-12-17T13:43:37.014994584Z         path: /etc/kubernetes
+2026-12-17T13:43:37.014994584Z       name: config-dir
+2026-12-17T13:43:37.014994584Z     - hostPath:
+2026-12-17T13:43:37.014994584Z         path: /var/lib/etcd-auto-backup
+2026-12-17T13:43:37.014994584Z       name: etcd-auto-backup-dir
+2026-12-17T13:43:37.014994584Z     - emptyDir: {}
+2026-12-17T13:43:37.014994584Z       name: tmp-dir
+2026-12-17T13:43:37.023811867Z I1217 13:43:37.023778       1 cmd.go:624] Writing pod manifest "/etc/kubernetes/static-pod-resources/etcd-pod-7/etcd-pod.yaml" ...
+2026-12-17T13:43:37.024038463Z I1217 13:43:37.024019       1 cmd.go:631] Removed existing static pod manifest "/etc/kubernetes/manifests/etcd-pod.yaml" ...
+2026-12-17T13:43:37.024089525Z I1217 13:43:37.024059       1 cmd.go:635] Writing static pod manifest "/etc/kubernetes/manifests/etcd-pod.yaml" ...
+2026-12-17T13:43:37.024089525Z {"kind":"Pod","apiVersion":"v1","metadata":{"name":"etcd","namespace":"openshift-etcd","labels":{"app":"etcd","etcd":"true","k8s-app":"etcd","revision":"7"},"annotations":{"kubectl.kubernetes.io/default-container":"etcd","target.workload.openshift.io/management":"{\"effect\": \"PreferredDuringScheduling\"}"}},"spec":{"volumes":[{"name":"static-pod-dir","hostPath":{"path":"/etc/kubernetes/manifests"}},{"name":"resource-dir","hostPath":{"path":"/etc/kubernetes/static-pod-resources/etcd-pod-7"}},{"name":"cert-dir","hostPath":{"path":"/etc/kubernetes/static-pod-resources/etcd-certs"}},{"name":"data-dir","hostPath":{"path":"/var/lib/etcd","type":""}},{"name":"usr-local-bin","hostPath":{"path":"/usr/local/bin"}},{"name":"log-dir","hostPath":{"path":"/var/log/etcd"}},{"name":"config-dir","hostPath":{"path":"/etc/kubernetes"}},{"name":"etcd-auto-backup-dir","hostPath":{"path":"/var/lib/etcd-auto-backup"}},{"name":"tmp-dir","emptyDir":{}}],"initContainers":[{"name":"setup","image":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18","command":["/bin/sh","-c","#!/bin/sh\necho -n \"Fixing etcd log permissions.\"\nmkdir -p /var/log/etcd  \u0026\u0026 chmod 0600 /var/log/etcd\necho -n \"Fixing etcd auto backup permissions.\"\nmkdir -p /var/lib/etcd-auto-backup  \u0026\u0026 chmod 0600 /var/lib/etcd-auto-backup\n"],"resources":{"requests":{"cpu":"5m","memory":"50Mi"}},"volumeMounts":[{"name":"log-dir","mountPath":"/var/log/etcd"},{"name":"etcd-auto-backup-dir","mountPath":"/var/lib/etcd-auto-backup"}],"terminationMessagePolicy":"FallbackToLogsOnError","imagePullPolicy":"IfNotPresent","securityContext":{"privileged":true,"readOnlyRootFilesystem":true}},{"name":"etcd-ensure-env-vars","image":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18","command":["/bin/sh","-c","#!/bin/sh\nset -euo pipefail\n\n: \"${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST?not set}\"\n: \"${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME?not set}\"\n: \"${NODE_ip_10_0_96_3_us_west_1_compute_internal_IP?not set}\"\n\n# check for ipv4 addresses as well as ipv6 addresses with extra square brackets\nif [[ \"${NODE_ip_10_0_96_3_us_west_1_compute_internal_IP}\" != \"${NODE_IP}\" \u0026\u0026 \"${NODE_ip_10_0_96_3_us_west_1_compute_internal_IP}\" != \"[${NODE_IP}]\" ]]; then\n  # echo the error message to stderr\n  echo \"Expected node IP to be ${NODE_IP} got ${NODE_ip_10_0_96_3_us_west_1_compute_internal_IP}\" \u003e\u00262\n  exit 1\nfi\n\n# check for ipv4 addresses as well as ipv6 addresses with extra square brackets\nif [[ \"${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST}\" != \"${NODE_IP}\" \u0026\u0026 \"${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST}\" != \"[${NODE_IP}]\" ]]; then\n  # echo the error message to stderr\n  echo \"Expected etcd url host to be ${NODE_IP} got ${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST}\" \u003e\u00262\n  exit 1\nfi\n"],"env":[{"name":"ALL_ETCD_ENDPOINTS","value":"https://10.0.128.66:2379,https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"},{"name":"ETCDCTL_API","value":"3"},{"name":"ETCDCTL_CACERT","value":"/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt"},{"name":"ETCDCTL_CERT","value":"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt"},{"name":"ETCDCTL_ENDPOINTS","value":"https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"},{"name":"ETCDCTL_KEY","value":"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key"},{"name":"ETCD_CIPHER_SUITES","value":"TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"},{"name":"ETCD_DATA_DIR","value":"/var/lib/etcd"},{"name":"ETCD_ELECTION_TIMEOUT","value":"1000"},{"name":"ETCD_ENABLE_PPROF","value":"true"},{"name":"ETCD_HEARTBEAT_INTERVAL","value":"100"},{"name":"ETCD_IMAGE","value":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18"},{"name":"ETCD_INITIAL_CLUSTER_STATE","value":"existing"},{"name":"ETCD_MAX_LEARNERS","value":"3"},{"name":"ETCD_QUOTA_BACKEND_BYTES","value":"8589934592"},{"name":"ETCD_SOCKET_REUSE_ADDRESS","value":"true"},{"name":"ETCD_TLS_MIN_VERSION","value":"TLS1.2"},{"name":"ETCD_WARNING_APPLY_DURATION","value":"200ms"},{"name":"ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL","value":"5s"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-3-90.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.3.90"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_IP","value":"10.0.3.90"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-44-181.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.44.181"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_IP","value":"10.0.44.181"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-96-3.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.96.3"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_IP","value":"10.0.96.3"},{"name":"NODE_IP","valueFrom":{"fieldRef":{"fieldPath":"status.podIP"}}}],"resources":{"requests":{"cpu":"10m","memory":"60Mi"}},"terminationMessagePolicy":"FallbackToLogsOnError","imagePullPolicy":"IfNotPresent","securityContext":{"privileged":true,"readOnlyRootFilesystem":true}},{"name":"etcd-resources-copy","image":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18","command":["/bin/sh","-c","#!/bin/sh\nset -euo pipefail\n\nrm -f $(grep -l '^### Created by cluster-etcd-operator' /usr/local/bin/*)\ncp -p /etc/kubernetes/static-pod-certs/configmaps/etcd-scripts/*.sh /usr/local/bin\n"],"resources":{"requests":{"cpu":"10m","memory":"60Mi"}},"volumeMounts":[{"name":"resource-dir","mountPath":"/etc/kubernetes/static-pod-resources"},{"name":"cert-dir","mountPath":"/etc/kubernetes/static-pod-certs"},{"name":"usr-local-bin","mountPath":"/usr/local/bin"},{"name":"tmp-dir","mountPath":"/tmp"}],"terminationMessagePolicy":"FallbackToLogsOnError","imagePullPolicy":"IfNotPresent","securityContext":{"privileged":true,"readOnlyRootFilesystem":true}}],"containers":[{"name":"etcdctl","image":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18","command":["/bin/bash","-c","trap TERM INT; sleep infinity \u0026 wait"],"env":[{"name":"ALL_ETCD_ENDPOINTS","value":"https://10.0.128.66:2379,https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"},{"name":"ETCDCTL_API","value":"3"},{"name":"ETCDCTL_CACERT","value":"/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt"},{"name":"ETCDCTL_CERT","value":"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt"},{"name":"ETCDCTL_ENDPOINTS","value":"https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"},{"name":"ETCDCTL_KEY","value":"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key"},{"name":"ETCD_CIPHER_SUITES","value":"TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"},{"name":"ETCD_DATA_DIR","value":"/var/lib/etcd"},{"name":"ETCD_ELECTION_TIMEOUT","value":"1000"},{"name":"ETCD_ENABLE_PPROF","value":"true"},{"name":"ETCD_HEARTBEAT_INTERVAL","value":"100"},{"name":"ETCD_IMAGE","value":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18"},{"name":"ETCD_INITIAL_CLUSTER_STATE","value":"existing"},{"name":"ETCD_MAX_LEARNERS","value":"3"},{"name":"ETCD_QUOTA_BACKEND_BYTES","value":"8589934592"},{"name":"ETCD_SOCKET_REUSE_ADDRESS","value":"true"},{"name":"ETCD_TLS_MIN_VERSION","value":"TLS1.2"},{"name":"ETCD_WARNING_APPLY_DURATION","value":"200ms"},{"name":"ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL","value":"5s"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-3-90.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.3.90"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_IP","value":"10.0.3.90"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-44-181.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.44.181"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_IP","value":"10.0.44.181"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-96-3.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.96.3"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_IP","value":"10.0.96.3"},{"name":"ETCD_STATIC_POD_VERSION","value":"7"}],"resources":{"requests":{"cpu":"10m","memory":"60Mi"}},"volumeMounts":[{"name":"static-pod-dir","mountPath":"/etc/kubernetes/manifests"},{"name":"resource-dir","mountPath":"/etc/kubernetes/static-pod-resources"},{"name":"cert-dir","mountPath":"/etc/kubernetes/static-pod-certs"},{"name":"data-dir","mountPath":"/var/lib/etcd/"},{"name":"tmp-dir","mountPath":"/tmp"}],"terminationMessagePolicy":"FallbackToLogsOnError","imagePullPolicy":"IfNotPresent","securityContext":{"readOnlyRootFilesystem":true}},{"name":"etcd","image":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18","command":["/bin/sh","-c","#!/bin/sh\nset -euo pipefail\n\netcdctl member list || true\n\n# this has a non-zero return code if the command is non-zero.  If you use an export first, it doesn't and you\n# will succeed when you should fail.\nETCD_INITIAL_CLUSTER=$(discover-etcd-initial-cluster \\\n  --cacert=/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt \\\n  --cert=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt \\\n  --key=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key \\\n  --endpoints=${ALL_ETCD_ENDPOINTS} \\\n  --data-dir=/var/lib/etcd \\\n  --target-peer-url-host=${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST} \\\n  --target-name=ip-10-0-96-3.us-west-1.compute.internal)\nexport ETCD_INITIAL_CLUSTER\n\n# we cannot use the \"normal\" port conflict initcontainer because when we upgrade, the existing static pod will never yield,\n# so we do the detection in etcd container itself.\necho -n \"Waiting for ports 2379, 2380 and 9978 to be released.\"\ntime while [ -n \"$(ss -Htan '( sport = 2379 or sport = 2380 or sport = 9978 )')\" ]; do\n  echo -n \".\"\n  sleep 1\ndone\n\nexport ETCD_NAME=${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME}\nenv | grep ETCD | grep -v NODE\n\nset -x\n# See https://etcd.io/docs/v3.4.0/tuning/ for why we use ionice\nexec nice -n -19 ionice -c2 -n0 etcd \\\n  --logger=zap \\\n  --log-level=info \\\n  --feature-gates=InitialCorruptCheck=true \\\n  --initial-advertise-peer-urls=https://${NODE_ip_10_0_96_3_us_west_1_compute_internal_IP}:2380 \\\n  --cert-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-ip-10-0-96-3.us-west-1.compute.internal.crt \\\n  --key-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-ip-10-0-96-3.us-west-1.compute.internal.key \\\n  --trusted-ca-file=/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt \\\n  --client-cert-auth=true \\\n  --peer-cert-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt \\\n  --peer-key-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key \\\n  --peer-trusted-ca-file=/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt \\\n  --peer-client-cert-auth=true \\\n  --advertise-client-urls=https://${NODE_ip_10_0_96_3_us_west_1_compute_internal_IP}:2379 \\\n  --listen-client-urls=https://0.0.0.0:2379 \\\n  --listen-peer-urls=https://0.0.0.0:2380 \\\n  --metrics=extensive \\\n  --listen-metrics-urls=https://0.0.0.0:9978 ||  mv /etc/kubernetes/etcd-backup-dir/etcd-member.yaml /etc/kubernetes/manifests\n"],"ports":[{"name":"etcd","containerPort":2379,"protocol":"TCP"},{"name":"etcd-peer","containerPort":2380,"protocol":"TCP"},{"name":"etcd-metrics","containerPort":9978,"protocol":"TCP"}],"env":[{"name":"ALL_ETCD_ENDPOINTS","value":"https://10.0.128.66:2379,https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"},{"name":"ETCDCTL_API","value":"3"},{"name":"ETCDCTL_CACERT","value":"/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt"},{"name":"ETCDCTL_CERT","value":"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt"},{"name":"ETCDCTL_ENDPOINTS","value":"https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"},{"name":"ETCDCTL_KEY","value":"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key"},{"name":"ETCD_CIPHER_SUITES","value":"TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"},{"name":"ETCD_DATA_DIR","value":"/var/lib/etcd"},{"name":"ETCD_ELECTION_TIMEOUT","value":"1000"},{"name":"ETCD_ENABLE_PPROF","value":"true"},{"name":"ETCD_HEARTBEAT_INTERVAL","value":"100"},{"name":"ETCD_IMAGE","value":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18"},{"name":"ETCD_INITIAL_CLUSTER_STATE","value":"existing"},{"name":"ETCD_MAX_LEARNERS","value":"3"},{"name":"ETCD_QUOTA_BACKEND_BYTES","value":"8589934592"},{"name":"ETCD_SOCKET_REUSE_ADDRESS","value":"true"},{"name":"ETCD_TLS_MIN_VERSION","value":"TLS1.2"},{"name":"ETCD_WARNING_APPLY_DURATION","value":"200ms"},{"name":"ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL","value":"5s"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-3-90.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.3.90"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_IP","value":"10.0.3.90"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-44-181.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.44.181"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_IP","value":"10.0.44.181"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-96-3.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.96.3"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_IP","value":"10.0.96.3"},{"name":"ETCD_STATIC_POD_VERSION","value":"7"}],"resources":{"requests":{"cpu":"300m","memory":"600Mi"}},"volumeMounts":[{"name":"static-pod-dir","mountPath":"/etc/kubernetes/manifests"},{"name":"resource-dir","mountPath":"/etc/kubernetes/static-pod-resources"},{"name":"cert-dir","mountPath":"/etc/kubernetes/static-pod-certs"},{"name":"data-dir","mountPath":"/var/lib/etcd/"},{"name":"tmp-dir","mountPath":"/tmp"}],"livenessProbe":{"httpGet":{"path":"healthz","port":9980,"scheme":"HTTPS"},"timeoutSeconds":30,"periodSeconds":5,"successThreshold":1,"failureThreshold":20},"readinessProbe":{"httpGet":{"path":"readyz","port":9980,"scheme":"HTTPS"},"timeoutSeconds":30,"periodSeconds":1,"successThreshold":1,"failureThreshold":3},"startupProbe":{"httpGet":{"path":"readyz","port":9980,"scheme":"HTTPS"},"initialDelaySeconds":30,"timeoutSeconds":30,"periodSeconds":5,"successThreshold":1,"failureThreshold":30},"terminationMessagePolicy":"FallbackToLogsOnError","imagePullPolicy":"IfNotPresent","securityContext":{"privileged":true,"readOnlyRootFilesystem":true}},{"name":"etcd-metrics","image":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18","command":["/bin/sh","-c","#!/bin/sh\nset -euo pipefail\n\nexport ETCD_NAME=${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME}\n\nexec nice -n -18 etcd grpc-proxy start \\\n  --endpoints https://${NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST}:9978 \\\n  --metrics-addr https://0.0.0.0:9979 \\\n  --listen-addr 127.0.0.1:9977 \\\n  --advertise-client-url \"\"  \\\n  --key /etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key \\\n  --key-file /etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-96-3.us-west-1.compute.internal.key \\\n  --cert /etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt \\\n  --cert-file /etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-metrics-ip-10-0-96-3.us-west-1.compute.internal.crt \\\n  --cacert /etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt \\\n  --trusted-ca-file /etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/metrics-ca-bundle.crt \\\n  --listen-cipher-suites TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 \\\n  --tls-min-version $(ETCD_TLS_MIN_VERSION)\n"],"ports":[{"name":"proxy-metrics","containerPort":9979,"protocol":"TCP"}],"env":[{"name":"ALL_ETCD_ENDPOINTS","value":"https://10.0.128.66:2379,https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"},{"name":"ETCDCTL_API","value":"3"},{"name":"ETCDCTL_CACERT","value":"/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt"},{"name":"ETCDCTL_CERT","value":"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt"},{"name":"ETCDCTL_ENDPOINTS","value":"https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"},{"name":"ETCDCTL_KEY","value":"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key"},{"name":"ETCD_CIPHER_SUITES","value":"TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"},{"name":"ETCD_DATA_DIR","value":"/var/lib/etcd"},{"name":"ETCD_ELECTION_TIMEOUT","value":"1000"},{"name":"ETCD_ENABLE_PPROF","value":"true"},{"name":"ETCD_HEARTBEAT_INTERVAL","value":"100"},{"name":"ETCD_IMAGE","value":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18"},{"name":"ETCD_INITIAL_CLUSTER_STATE","value":"existing"},{"name":"ETCD_MAX_LEARNERS","value":"3"},{"name":"ETCD_QUOTA_BACKEND_BYTES","value":"8589934592"},{"name":"ETCD_SOCKET_REUSE_ADDRESS","value":"true"},{"name":"ETCD_TLS_MIN_VERSION","value":"TLS1.2"},{"name":"ETCD_WARNING_APPLY_DURATION","value":"200ms"},{"name":"ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL","value":"5s"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-3-90.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.3.90"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_IP","value":"10.0.3.90"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-44-181.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.44.181"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_IP","value":"10.0.44.181"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-96-3.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.96.3"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_IP","value":"10.0.96.3"},{"name":"ETCD_STATIC_POD_VERSION","value":"7"}],"resources":{"requests":{"cpu":"40m","memory":"200Mi"}},"volumeMounts":[{"name":"resource-dir","mountPath":"/etc/kubernetes/static-pod-resources"},{"name":"cert-dir","mountPath":"/etc/kubernetes/static-pod-certs"},{"name":"data-dir","mountPath":"/var/lib/etcd/"},{"name":"tmp-dir","mountPath":"/tmp"}],"terminationMessagePolicy":"FallbackToLogsOnError","imagePullPolicy":"IfNotPresent","securityContext":{"privileged":true,"readOnlyRootFilesystem":true}},{"name":"etcd-readyz","image":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:33a4a981d76ddf9a9e84942ec13cac8d228fc9b4f00bc81d2cd56d2c0c540aac","command":["/bin/sh","-c","#!/bin/sh\nset -euo pipefail\n\nexec nice -n -18 cluster-etcd-operator readyz \\\n  --target=https://localhost:2379 \\\n  --listen-port=9980 \\\n  --serving-cert-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-ip-10-0-96-3.us-west-1.compute.internal.crt \\\n  --serving-key-file=/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-ip-10-0-96-3.us-west-1.compute.internal.key \\\n  --client-cert-file=$(ETCDCTL_CERT) \\\n  --client-key-file=$(ETCDCTL_KEY) \\\n  --client-cacert-file=$(ETCDCTL_CACERT) \\\n  --listen-cipher-suites TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 \\\n  --listen-tls-min-version=$(ETCD_TLS_MIN_VERSION)\n"],"ports":[{"name":"readyz","containerPort":9980,"protocol":"TCP"}],"env":[{"name":"ALL_ETCD_ENDPOINTS","value":"https://10.0.128.66:2379,https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"},{"name":"ETCDCTL_API","value":"3"},{"name":"ETCDCTL_CACERT","value":"/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt"},{"name":"ETCDCTL_CERT","value":"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt"},{"name":"ETCDCTL_ENDPOINTS","value":"https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"},{"name":"ETCDCTL_KEY","value":"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key"},{"name":"ETCD_CIPHER_SUITES","value":"TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"},{"name":"ETCD_DATA_DIR","value":"/var/lib/etcd"},{"name":"ETCD_ELECTION_TIMEOUT","value":"1000"},{"name":"ETCD_ENABLE_PPROF","value":"true"},{"name":"ETCD_HEARTBEAT_INTERVAL","value":"100"},{"name":"ETCD_IMAGE","value":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18"},{"name":"ETCD_INITIAL_CLUSTER_STATE","value":"existing"},{"name":"ETCD_MAX_LEARNERS","value":"3"},{"name":"ETCD_QUOTA_BACKEND_BYTES","value":"8589934592"},{"name":"ETCD_SOCKET_REUSE_ADDRESS","value":"true"},{"name":"ETCD_TLS_MIN_VERSION","value":"TLS1.2"},{"name":"ETCD_WARNING_APPLY_DURATION","value":"200ms"},{"name":"ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL","value":"5s"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-3-90.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.3.90"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_IP","value":"10.0.3.90"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-44-181.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.44.181"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_IP","value":"10.0.44.181"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-96-3.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.96.3"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_IP","value":"10.0.96.3"}],"resources":{"requests":{"cpu":"10m","memory":"50Mi"}},"volumeMounts":[{"name":"log-dir","mountPath":"/var/log/etcd/"},{"name":"cert-dir","mountPath":"/etc/kubernetes/static-pod-certs"},{"name":"tmp-dir","mountPath":"/tmp"}],"terminationMessagePolicy":"FallbackToLogsOnError","imagePullPolicy":"IfNotPresent","securityContext":{"privileged":true,"readOnlyRootFilesystem":true}},{"name":"etcd-rev","image":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:33a4a981d76ddf9a9e84942ec13cac8d228fc9b4f00bc81d2cd56d2c0c540aac","command":["/bin/sh","-c","#!/bin/sh\nset -euo pipefail\n\ncluster-etcd-operator rev \\\n  --endpoints=$(ALL_ETCD_ENDPOINTS) \\\n  --client-cert-file=$(ETCDCTL_CERT) \\\n  --client-key-file=$(ETCDCTL_KEY) \\\n  --client-cacert-file=$(ETCDCTL_CACERT)\n"],"env":[{"name":"ALL_ETCD_ENDPOINTS","value":"https://10.0.128.66:2379,https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"},{"name":"ETCDCTL_API","value":"3"},{"name":"ETCDCTL_CACERT","value":"/etc/kubernetes/static-pod-certs/configmaps/etcd-all-bundles/server-ca-bundle.crt"},{"name":"ETCDCTL_CERT","value":"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.crt"},{"name":"ETCDCTL_ENDPOINTS","value":"https://10.0.3.90:2379,https://10.0.44.181:2379,https://10.0.96.3:2379"},{"name":"ETCDCTL_KEY","value":"/etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-ip-10-0-96-3.us-west-1.compute.internal.key"},{"name":"ETCD_CIPHER_SUITES","value":"TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"},{"name":"ETCD_DATA_DIR","value":"/var/lib/etcd"},{"name":"ETCD_ELECTION_TIMEOUT","value":"1000"},{"name":"ETCD_ENABLE_PPROF","value":"true"},{"name":"ETCD_HEARTBEAT_INTERVAL","value":"100"},{"name":"ETCD_IMAGE","value":"quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b0a557d9ff91d1cead96655db879962d2d49ab1ad3b93262ae5c54f94203ce18"},{"name":"ETCD_INITIAL_CLUSTER_STATE","value":"existing"},{"name":"ETCD_MAX_LEARNERS","value":"3"},{"name":"ETCD_QUOTA_BACKEND_BYTES","value":"8589934592"},{"name":"ETCD_SOCKET_REUSE_ADDRESS","value":"true"},{"name":"ETCD_TLS_MIN_VERSION","value":"TLS1.2"},{"name":"ETCD_WARNING_APPLY_DURATION","value":"200ms"},{"name":"ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL","value":"5s"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-3-90.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.3.90"},{"name":"NODE_ip_10_0_3_90_us_west_1_compute_internal_IP","value":"10.0.3.90"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-44-181.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.44.181"},{"name":"NODE_ip_10_0_44_181_us_west_1_compute_internal_IP","value":"10.0.44.181"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_NAME","value":"ip-10-0-96-3.us-west-1.compute.internal"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_ETCD_URL_HOST","value":"10.0.96.3"},{"name":"NODE_ip_10_0_96_3_us_west_1_compute_internal_IP","value":"10.0.96.3"}],"resources":{"requests":{"cpu":"10m","memory":"50Mi"}},"volumeMounts":[{"name":"data-dir","mountPath":"/var/lib/etcd"},{"name":"cert-dir","mountPath":"/etc/kubernetes/static-pod-certs"},{"name":"tmp-dir","mountPath":"/tmp"}],"terminationMessagePolicy":"FallbackToLogsOnError","imagePullPolicy":"IfNotPresent","securityContext":{"privileged":true,"readOnlyRootFilesystem":true}}],"hostNetwork":true,"tolerations":[{"operator":"Exists"}],"priorityClassName":"system-node-critical","priority":2000001000},"status":{}}

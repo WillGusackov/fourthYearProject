@@ -1,0 +1,285 @@
+INFO_DISCLOSURE|CVE-2026-86308|moderate|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+AUTH_BYPASS|CVE-2026-18922|critical|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+COMMAND_INJECTION|CVE-2026-19843|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+AUTH_BYPASS|CVE-2026-76578|critical|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+CODE_INJECTION|CVE-2026-79678|important|\$\{.*\}|#\{.*\}|\{\{.*\}\}|__import__|eval\(
+COMMAND_INJECTION|CVE-2026-84256|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+PATH_TRAVERSAL|CVE-2026-81830|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+PATH_TRAVERSAL|CVE-2026-78043|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+XXE|CVE-2026-86144|moderate|<!ENTITY|<!DOCTYPE|SYSTEM|file://|php://filter
+REQUEST_SMUGGLING|CVE-2026-18540|low|Transfer-Encoding:\s*chunked|Content-Length:.*Content-Length:|Transfer-Encoding:\s*.*,
+RESOURCE_EXHAUSTION|CVE-2026-84890|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+TLS_TRUST|CVE-2026-84961|important|BEGIN CERTIFICATE|self.signed|CN=localhost|MD5with[A-Z]+|SHA1with[A-Z]+|TLS_RSA_WITH_RC4|TLS_RSA_WITH_NULL
+REQUEST_SMUGGLING|CVE-2026-85008|low|Transfer-Encoding:\s*chunked|Content-Length:.*Content-Length:|Transfer-Encoding:\s*.*,
+CORS_ORIGIN|CVE-2026-85152|important|Access-Control-Allow-Origin:\s*\*|Access-Control-Allow-Credentials:\s*true|Origin:\s*null|Sec-WebSocket-Origin:
+FILTER_BYPASS|CVE-2026-84504|important|%25[0-9a-fA-F]{2}|%c0%a[ef]|%uff0e|\.\.%2f|\.\.%5c
+SSRF|CVE-2026-71198|important|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+SSRF|CVE-2026-71197|moderate|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+SSRF|CVE-2026-71196|important|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+TLS_TRUST|CVE-2026-85525|important|BEGIN CERTIFICATE|self.signed|CN=localhost|MD5with[A-Z]+|SHA1with[A-Z]+|TLS_RSA_WITH_RC4|TLS_RSA_WITH_NULL
+RESOURCE_EXHAUSTION|CVE-2026-77465|low|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+MASS_ASSIGNMENT|CVE-2026-63376|low|__proto__|constructor\.prototype|isAdmin\s*[=:]|is_staff\s*[=:]|__VIEWSTATE
+MASS_ASSIGNMENT|CVE-2026-85063|moderate|__proto__|constructor\.prototype|isAdmin\s*[=:]|is_staff\s*[=:]|__VIEWSTATE
+INTEGRITY_CHECK|CVE-2026-84185|moderate|http://\S+\.rpm|http://\S+\.deb|http://\S+\.jar|http://\S+\.sh\b|BEGIN PGP SIGNATURE
+ALGORITHMIC_DOS|CVE-2026-85062|moderate|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+PATH_TRAVERSAL|CVE-2026-85396|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+RESOURCE_EXHAUSTION|CVE-2026-85393|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+SSRF|CVE-2026-85242|moderate|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+XSS|CVE-2026-56128|moderate|<script|javascript:|onerror=|onload=
+RESOURCE_EXHAUSTION|CVE-2026-71224|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-71219|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+DELIMITER_INJECTION|CVE-2026-84292|important|%00|\\x00|%2500|%0b
+RESOURCE_EXHAUSTION|CVE-2026-84382|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+CLEARTEXT_CREDS|CVE-2026-84381|important|Authorization:\s*Basic\s|password=|passwd=|^USER\s|^PASS\s|AUTH\s+LOGIN
+REQUEST_SMUGGLING|CVE-2026-84380|moderate|Transfer-Encoding:\s*chunked|Content-Length:.*Content-Length:|Transfer-Encoding:\s*.*,
+CRLF_INJECTION|CVE-2026-84379|moderate|%0d%0a|%0a%0d|\r\n\r\n|%0d|%0a
+RESOURCE_EXHAUSTION|CVE-2026-84378|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+SSRF|CVE-2026-84377|moderate|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+INFO_DISCLOSURE|CVE-2026-84649|important|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+DESERIALIZATION|CVE-2026-84646|moderate|rO0AB|aced0005|H4sI|\$\{jndi:
+MASS_ASSIGNMENT|CVE-2026-84647|important|__proto__|constructor\.prototype|isAdmin\s*[=:]|is_staff\s*[=:]|__VIEWSTATE
+COMMAND_INJECTION|CVE-2026-84837|moderate|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+COMMAND_INJECTION|CVE-2026-84838|moderate|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+AUTH_BYPASS|CVE-2026-76594|important|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+DESERIALIZATION|CVE-2026-76595|critical|rO0AB|aced0005|H4sI|\$\{jndi:
+AUTH_BYPASS|CVE-2026-12704|moderate|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+RESOURCE_EXHAUSTION|CVE-2026-19475|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-78408|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+CORS_ORIGIN|CVE-2026-84355|moderate|Access-Control-Allow-Origin:\s*\*|Access-Control-Allow-Credentials:\s*true|Origin:\s*null|Sec-WebSocket-Origin:
+EXPOSED_ENDPOINT|CVE-2026-84323|moderate|/\.git/|/\.env|/actuator/|/debug/pprof|Index of /
+CORS_ORIGIN|CVE-2026-84328|moderate|Access-Control-Allow-Origin:\s*\*|Access-Control-Allow-Credentials:\s*true|Origin:\s*null|Sec-WebSocket-Origin:
+CORS_ORIGIN|CVE-2026-84357|important|Access-Control-Allow-Origin:\s*\*|Access-Control-Allow-Credentials:\s*true|Origin:\s*null|Sec-WebSocket-Origin:
+CORS_ORIGIN|CVE-2026-84359|moderate|Access-Control-Allow-Origin:\s*\*|Access-Control-Allow-Credentials:\s*true|Origin:\s*null|Sec-WebSocket-Origin:
+PATH_TRAVERSAL|CVE-2026-84373|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+XSS|CVE-2026-84371|moderate|<script|javascript:|onerror=|onload=
+MASS_ASSIGNMENT|CVE-2026-84368|low|__proto__|constructor\.prototype|isAdmin\s*[=:]|is_staff\s*[=:]|__VIEWSTATE
+COMMAND_INJECTION|CVE-2026-84361|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+RESOURCE_EXHAUSTION|CVE-2026-84311|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-84310|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+CODE_INJECTION|CVE-2026-84202|important|\$\{.*\}|#\{.*\}|\{\{.*\}\}|__import__|eval\(
+ALGORITHMIC_DOS|CVE-2026-83619|important|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+RESOURCE_EXHAUSTION|CVE-2026-70409|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+XML_INJECTION|CVE-2026-83618|important|<!\[CDATA\[|<\?xml|&#x?[0-9a-f]+;
+XML_INJECTION|CVE-2026-83616|important|<!\[CDATA\[|<\?xml|&#x?[0-9a-f]+;
+RESOURCE_EXHAUSTION|CVE-2026-74835|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-83615|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+REQUEST_SMUGGLING|CVE-2026-73812|important|Transfer-Encoding:\s*chunked|Content-Length:.*Content-Length:|Transfer-Encoding:\s*.*,
+ALGORITHMIC_DOS|CVE-2026-83614|important|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+RESOURCE_EXHAUSTION|CVE-2026-83613|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+FILTER_BYPASS|CVE-2026-83612|important|%25[0-9a-fA-F]{2}|%c0%a[ef]|%uff0e|\.\.%2f|\.\.%5c
+XML_INJECTION|CVE-2026-83610|moderate|<!\[CDATA\[|<\?xml|&#x?[0-9a-f]+;
+XML_INJECTION|CVE-2026-83608|important|<!\[CDATA\[|<\?xml|&#x?[0-9a-f]+;
+XSS|CVE-2026-83607|important|<script|javascript:|onerror=|onload=
+ALGORITHMIC_DOS|CVE-2026-83606|important|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+XSS|CVE-2026-83605|important|<script|javascript:|onerror=|onload=
+COMMAND_INJECTION|CVE-2026-84233|moderate|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+INFO_DISCLOSURE|CVE-2026-84127|moderate|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+DESERIALIZATION|CVE-2026-19032|moderate|rO0AB|aced0005|H4sI|\$\{jndi:
+INFO_DISCLOSURE|CVE-2026-11873|moderate|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+LOG4SHELL|CVE-2026-84218|important|\$\{jndi:|jndi:ldap://|jndi:rmi://|jndi:dns://
+XSS|CVE-2026-84232|moderate|<script|javascript:|onerror=|onload=
+PATH_TRAVERSAL|CVE-2026-82393|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+PATH_TRAVERSAL|CVE-2026-82392|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+ALGORITHMIC_DOS|CVE-2026-49329|important|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+OPEN_REDIRECT|CVE-2026-83589|important|url=https?://|redirect=https?://|next=//|%2f%2f
+AUTH_BYPASS|CVE-2026-75762|important|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+AUTH_BYPASS|CVE-2026-77849|important|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+INFO_DISCLOSURE|CVE-2026-80220|important|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+RESOURCE_EXHAUSTION|CVE-2026-76763|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+CODE_INJECTION|CVE-2026-12894|important|\$\{.*\}|#\{.*\}|\{\{.*\}\}|__import__|eval\(
+CRLF_INJECTION|CVE-2026-82853|moderate|%0d%0a|%0a%0d|\r\n\r\n|%0d|%0a
+CRLF_INJECTION|CVE-2026-82661|moderate|%0d%0a|%0a%0d|\r\n\r\n|%0d|%0a
+TLS_TRUST|CVE-2026-82662|moderate|BEGIN CERTIFICATE|self.signed|CN=localhost|MD5with[A-Z]+|SHA1with[A-Z]+|TLS_RSA_WITH_RC4|TLS_RSA_WITH_NULL
+MASS_ASSIGNMENT|CVE-2026-82660|moderate|__proto__|constructor\.prototype|isAdmin\s*[=:]|is_staff\s*[=:]|__VIEWSTATE
+ALGORITHMIC_DOS|CVE-2024-58379|moderate|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+SSRF|CVE-2026-82659|important|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+XXE|CVE-2026-17615|important|<!ENTITY|<!DOCTYPE|SYSTEM|file://|php://filter
+SSRF|CVE-2026-82556|moderate|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+RESOURCE_EXHAUSTION|CVE-2026-82562|low|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+CLEARTEXT_CREDS|CVE-2026-55857|moderate|Authorization:\s*Basic\s|password=|passwd=|^USER\s|^PASS\s|AUTH\s+LOGIN
+TLS_TRUST|CVE-2026-55856|moderate|BEGIN CERTIFICATE|self.signed|CN=localhost|MD5with[A-Z]+|SHA1with[A-Z]+|TLS_RSA_WITH_RC4|TLS_RSA_WITH_NULL
+ALGORITHMIC_DOS|CVE-2026-55520|moderate|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+AUTH_BYPASS|CVE-2026-82265|important|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+CORS_ORIGIN|CVE-2026-56854|critical|Access-Control-Allow-Origin:\s*\*|Access-Control-Allow-Credentials:\s*true|Origin:\s*null|Sec-WebSocket-Origin:
+CRLF_INJECTION|CVE-2026-15603|moderate|%0d%0a|%0a%0d|\r\n\r\n|%0d|%0a
+RESOURCE_EXHAUSTION|CVE-2026-73209|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+AUTH_BYPASS|CVE-2026-73208|important|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+RESOURCE_EXHAUSTION|CVE-2026-52687|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-52681|low|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+DELIMITER_INJECTION|CVE-2026-42395|moderate|%00|\\x00|%2500|%0b
+RESOURCE_EXHAUSTION|CVE-2026-42391|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+CORS_ORIGIN|CVE-2026-42008|moderate|Access-Control-Allow-Origin:\s*\*|Access-Control-Allow-Credentials:\s*true|Origin:\s*null|Sec-WebSocket-Origin:
+AUTH_BYPASS|CVE-2026-40205|moderate|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+SQL_INJECTION|CVE-2026-40018|important|union.*select|or.*1.*=.*1|exec\(|\bor\b.*=.*\bor\b
+RESOURCE_EXHAUSTION|CVE-2026-40017|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-40014|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-33607|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+COMMAND_INJECTION|CVE-2026-33606|moderate|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+CRLF_INJECTION|CVE-2026-33604|moderate|%0d%0a|%0a%0d|\r\n\r\n|%0d|%0a
+RESOURCE_EXHAUSTION|CVE-2026-27852|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-80594|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+INFO_DISCLOSURE|CVE-2026-80602|moderate|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+INFO_DISCLOSURE|CVE-2026-80607|low|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+INFO_DISCLOSURE|CVE-2026-80708|moderate|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+RESOURCE_EXHAUSTION|CVE-2026-37237|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+REQUEST_SMUGGLING|CVE-2026-37236|moderate|Transfer-Encoding:\s*chunked|Content-Length:.*Content-Length:|Transfer-Encoding:\s*.*,
+FORMAT_STRING|CVE-2026-18374|moderate|%n|%hn|(%[sxp]){4,}|%[0-9]{3,}[dxs]
+FILTER_BYPASS|CVE-2026-59277|low|%25[0-9a-fA-F]{2}|%c0%a[ef]|%uff0e|\.\.%2f|\.\.%5c
+TLS_TRUST|CVE-2026-59272|moderate|BEGIN CERTIFICATE|self.signed|CN=localhost|MD5with[A-Z]+|SHA1with[A-Z]+|TLS_RSA_WITH_RC4|TLS_RSA_WITH_NULL
+PATH_TRAVERSAL|CVE-2026-81726|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+ALGORITHMIC_DOS|CVE-2026-81725|moderate|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+RESOURCE_EXHAUSTION|CVE-2026-81724|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+XXE|CVE-2026-81723|moderate|<!ENTITY|<!DOCTYPE|SYSTEM|file://|php://filter
+RESOURCE_EXHAUSTION|CVE-2026-81722|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+SSRF|CVE-2026-81092|moderate|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+RESOURCE_EXHAUSTION|CVE-2026-80212|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-47891|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-81624|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-47863|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-47857|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+COMMAND_INJECTION|CVE-2026-65646|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+RESOURCE_EXHAUSTION|CVE-2026-79921|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+XSS|CVE-2026-73546|important|<script|javascript:|onerror=|onload=
+PATH_TRAVERSAL|CVE-2026-73551|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+REQUEST_SMUGGLING|CVE-2026-73548|important|Transfer-Encoding:\s*chunked|Content-Length:.*Content-Length:|Transfer-Encoding:\s*.*,
+RESOURCE_EXHAUSTION|CVE-2026-73550|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+ALGORITHMIC_DOS|CVE-2026-80206|moderate|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+ALGORITHMIC_DOS|CVE-2026-80205|important|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+RESOURCE_EXHAUSTION|CVE-2026-80179|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-80554|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+CORS_ORIGIN|CVE-2026-74736|moderate|Access-Control-Allow-Origin:\s*\*|Access-Control-Allow-Credentials:\s*true|Origin:\s*null|Sec-WebSocket-Origin:
+CLEARTEXT_CREDS|CVE-2025-61164|important|Authorization:\s*Basic\s|password=|passwd=|^USER\s|^PASS\s|AUTH\s+LOGIN
+CORS_ORIGIN|CVE-2025-61163|moderate|Access-Control-Allow-Origin:\s*\*|Access-Control-Allow-Credentials:\s*true|Origin:\s*null|Sec-WebSocket-Origin:
+INFO_DISCLOSURE|CVE-2026-80158|moderate|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+PATH_TRAVERSAL|CVE-2026-57171|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+CODE_INJECTION|CVE-2026-57170|important|\$\{.*\}|#\{.*\}|\{\{.*\}\}|__import__|eval\(
+CODE_INJECTION|CVE-2026-54757|important|\$\{.*\}|#\{.*\}|\{\{.*\}\}|__import__|eval\(
+EXPOSED_ENDPOINT|CVE-2026-16645|important|/\.git/|/\.env|/actuator/|/debug/pprof|Index of /
+RESOURCE_EXHAUSTION|CVE-2026-68763|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+AUTH_BYPASS|CVE-2026-68569|important|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+AUTH_BYPASS|CVE-2026-65905|moderate|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+REQUEST_SMUGGLING|CVE-2026-65637|moderate|Transfer-Encoding:\s*chunked|Content-Length:.*Content-Length:|Transfer-Encoding:\s*.*,
+PATH_TRAVERSAL|CVE-2026-32637|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+CORS_ORIGIN|CVE-2026-79144|moderate|Access-Control-Allow-Origin:\s*\*|Access-Control-Allow-Credentials:\s*true|Origin:\s*null|Sec-WebSocket-Origin:
+SSRF|CVE-2026-19913|important|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+INFO_DISCLOSURE|CVE-2026-55553|important|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+RESOURCE_EXHAUSTION|CVE-2026-63075|low|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+PATH_TRAVERSAL|CVE-2026-79781|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+CLEARTEXT_CREDS|CVE-2026-79779|moderate|Authorization:\s*Basic\s|password=|passwd=|^USER\s|^PASS\s|AUTH\s+LOGIN
+INFO_DISCLOSURE|CVE-2026-79780|moderate|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+INFO_DISCLOSURE|CVE-2026-79777|low|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+AUTH_BYPASS|CVE-2026-79776|important|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+ALGORITHMIC_DOS|CVE-2026-79770|important|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+RESOURCE_EXHAUSTION|CVE-2026-79771|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+PATH_TRAVERSAL|CVE-2026-79676|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+COMMAND_INJECTION|CVE-2026-79675|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+PATH_TRAVERSAL|CVE-2026-79674|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+SSRF|CVE-2026-79717|moderate|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+RESOURCE_EXHAUSTION|CVE-2026-78684|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+SSRF|CVE-2026-78682|important|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+COMMAND_INJECTION|CVE-2026-78676|critical|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+ALGORITHMIC_DOS|CVE-2026-54874|low|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+FORMAT_STRING|CVE-2026-63073|low|%n|%hn|(%[sxp]){4,}|%[0-9]{3,}[dxs]
+RESOURCE_EXHAUSTION|CVE-2026-63074|low|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-76098|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+SSRF|CVE-2026-77310|moderate|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+AUTH_BYPASS|CVE-2026-66908|important|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+SSRF|CVE-2026-71366|important|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+PATH_TRAVERSAL|CVE-2026-71364|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+SQL_INJECTION|CVE-2026-76848|important|union.*select|or.*1.*=.*1|exec\(|\bor\b.*=.*\bor\b
+PATH_TRAVERSAL|CVE-2026-76844|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+XSS|CVE-2026-10618|moderate|<script|javascript:|onerror=|onload=
+SSRF|CVE-2026-10582|important|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+INJECTION|CVE-2026-76172|important|%00|\$\{|`.*`|\x27.*--
+SSRF|CVE-2026-75975|important|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+DELIMITER_INJECTION|CVE-2026-75899|important|%00|\\x00|%2500|%0b
+REQUEST_SMUGGLING|CVE-2026-75931|important|Transfer-Encoding:\s*chunked|Content-Length:.*Content-Length:|Transfer-Encoding:\s*.*,
+TLS_TRUST|CVE-2026-78323|moderate|BEGIN CERTIFICATE|self.signed|CN=localhost|MD5with[A-Z]+|SHA1with[A-Z]+|TLS_RSA_WITH_RC4|TLS_RSA_WITH_NULL
+CODE_INJECTION|CVE-2026-78367|moderate|\$\{.*\}|#\{.*\}|\{\{.*\}\}|__import__|eval\(
+COMMAND_INJECTION|CVE-2026-52490|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+PATH_TRAVERSAL|CVE-2026-70626|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+RESOURCE_EXHAUSTION|CVE-2026-66393|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+PATH_TRAVERSAL|CVE-2026-65915|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+PATH_TRAVERSAL|CVE-2026-63312|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+SSRF|CVE-2026-63311|moderate|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+INTEGRITY_CHECK|CVE-2026-63310|important|http://\S+\.rpm|http://\S+\.deb|http://\S+\.jar|http://\S+\.sh\b|BEGIN PGP SIGNATURE
+PATH_TRAVERSAL|CVE-2026-62385|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+PATH_TRAVERSAL|CVE-2026-62384|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+PATH_TRAVERSAL|CVE-2026-62383|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+PATH_TRAVERSAL|CVE-2026-71514|low|\.\./|\.\.\\|%2e%2e|/etc/passwd
+DESERIALIZATION|CVE-2026-71513|important|rO0AB|aced0005|H4sI|\$\{jndi:
+CRLF_INJECTION|CVE-2026-62380|moderate|%0d%0a|%0a%0d|\r\n\r\n|%0d|%0a
+TLS_TRUST|CVE-2026-62243|important|BEGIN CERTIFICATE|self.signed|CN=localhost|MD5with[A-Z]+|SHA1with[A-Z]+|TLS_RSA_WITH_RC4|TLS_RSA_WITH_NULL
+COMMAND_INJECTION|CVE-2026-16658|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+INFO_DISCLOSURE|CVE-2026-74673|moderate|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+RESOURCE_EXHAUSTION|CVE-2026-74663|low|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-74713|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-74623|low|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-74708|low|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+AUTH_BYPASS|CVE-2026-48050|important|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+PATH_TRAVERSAL|CVE-2026-44517|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+CODE_INJECTION|CVE-2026-66786|moderate|\$\{.*\}|#\{.*\}|\{\{.*\}\}|__import__|eval\(
+COMMAND_INJECTION|CVE-2026-62867|critical|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+INTEGRITY_CHECK|CVE-2026-48769|critical|http://\S+\.rpm|http://\S+\.deb|http://\S+\.jar|http://\S+\.sh\b|BEGIN PGP SIGNATURE
+COMMAND_INJECTION|CVE-2026-48755|critical|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+PATH_TRAVERSAL|CVE-2026-48753|critical|\.\./|\.\.\\|%2e%2e|/etc/passwd
+CRLF_INJECTION|CVE-2026-59296|moderate|%0d%0a|%0a%0d|\r\n\r\n|%0d|%0a
+CRLF_INJECTION|CVE-2026-74866|moderate|%0d%0a|%0a%0d|\r\n\r\n|%0d|%0a
+ALGORITHMIC_DOS|CVE-2026-77680|moderate|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+COMMAND_INJECTION|CVE-2026-79992|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+SSRF|CVE-2026-77648|low|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+SSRF|CVE-2026-72848|important|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+ALGORITHMIC_DOS|CVE-2026-72818|important|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+XSS|CVE-2026-77643|moderate|<script|javascript:|onerror=|onload=
+PATH_TRAVERSAL|CVE-2026-76018|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+RESOURCE_EXHAUSTION|CVE-2026-43678|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+INFO_DISCLOSURE|CVE-2026-53586|moderate|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+TLS_TRUST|CVE-2026-53583|moderate|BEGIN CERTIFICATE|self.signed|CN=localhost|MD5with[A-Z]+|SHA1with[A-Z]+|TLS_RSA_WITH_RC4|TLS_RSA_WITH_NULL
+RESOURCE_EXHAUSTION|CVE-2026-53585|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+PATH_TRAVERSAL|CVE-2026-53584|low|\.\./|\.\.\\|%2e%2e|/etc/passwd
+REQUEST_SMUGGLING|CVE-2026-63385|important|Transfer-Encoding:\s*chunked|Content-Length:.*Content-Length:|Transfer-Encoding:\s*.*,
+REQUEST_SMUGGLING|CVE-2026-63379|moderate|Transfer-Encoding:\s*chunked|Content-Length:.*Content-Length:|Transfer-Encoding:\s*.*,
+REQUEST_SMUGGLING|CVE-2026-63382|important|Transfer-Encoding:\s*chunked|Content-Length:.*Content-Length:|Transfer-Encoding:\s*.*,
+RESOURCE_EXHAUSTION|CVE-2026-63495|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+EXPOSED_ENDPOINT|CVE-2026-66787|important|/\.git/|/\.env|/actuator/|/debug/pprof|Index of /
+OPEN_REDIRECT|CVE-2026-54770|important|url=https?://|redirect=https?://|next=//|%2f%2f
+DESERIALIZATION|CVE-2026-15679|important|rO0AB|aced0005|H4sI|\$\{jndi:
+PATH_TRAVERSAL|CVE-2026-71492|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+ALGORITHMIC_DOS|CVE-2026-75140|important|[A-Za-z0-9]{2000,}|[\(\[\{]{50,}|(%[0-9a-fA-F]{2}){500,}
+DELIMITER_INJECTION|CVE-2026-49825|important|%00|\\x00|%2500|%0b
+COMMAND_INJECTION|CVE-2026-61898|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+PATH_TRAVERSAL|CVE-2026-77176|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+RESOURCE_EXHAUSTION|CVE-2026-73198|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-73197|important|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+RESOURCE_EXHAUSTION|CVE-2026-73196|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+INFO_DISCLOSURE|CVE-2026-64713|moderate|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+INTEGRITY_CHECK|CVE-2026-68554|moderate|http://\S+\.rpm|http://\S+\.deb|http://\S+\.jar|http://\S+\.sh\b|BEGIN PGP SIGNATURE
+FORMAT_STRING|CVE-2026-68553|important|%n|%hn|(%[sxp]){4,}|%[0-9]{3,}[dxs]
+PATH_TRAVERSAL|CVE-2026-75593|moderate|\.\./|\.\.\\|%2e%2e|/etc/passwd
+AUTH_BYPASS|CVE-2026-61711|moderate|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+RESOURCE_EXHAUSTION|CVE-2026-61712|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+INTEGRITY_CHECK|CVE-2026-76139|important|http://\S+\.rpm|http://\S+\.deb|http://\S+\.jar|http://\S+\.sh\b|BEGIN PGP SIGNATURE
+INTEGRITY_CHECK|CVE-2026-54330|important|http://\S+\.rpm|http://\S+\.deb|http://\S+\.jar|http://\S+\.sh\b|BEGIN PGP SIGNATURE
+TLS_TRUST|CVE-2026-39944|important|BEGIN CERTIFICATE|self.signed|CN=localhost|MD5with[A-Z]+|SHA1with[A-Z]+|TLS_RSA_WITH_RC4|TLS_RSA_WITH_NULL
+CODE_INJECTION|CVE-2026-18874|moderate|\$\{.*\}|#\{.*\}|\{\{.*\}\}|__import__|eval\(
+COMMAND_INJECTION|CVE-2026-76233|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+COMMAND_INJECTION|CVE-2026-76231|moderate|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+COMMAND_INJECTION|CVE-2026-76228|moderate|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+COMMAND_INJECTION|CVE-2026-76229|moderate|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+PATH_TRAVERSAL|CVE-2026-76222|important|\.\./|\.\.\\|%2e%2e|/etc/passwd
+COMMAND_INJECTION|CVE-2026-76221|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+COMMAND_INJECTION|CVE-2026-76220|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+COMMAND_INJECTION|CVE-2026-76219|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+CODE_INJECTION|CVE-2026-76218|important|\$\{.*\}|#\{.*\}|\{\{.*\}\}|__import__|eval\(
+COMMAND_INJECTION|CVE-2026-76217|moderate|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+COMMAND_INJECTION|CVE-2024-58376|important|;\s*cat\s|;\s*nc\s|\|\s*sh|`.*`|\$\(.*\)
+INFO_DISCLOSURE|CVE-2020-37267|important|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{10,}|Traceback \(most recent|Exception in thread|AKIA[0-9A-Z]{16}|api[_-]?key\s*[=:]
+SSRF|CVE-2026-66794|important|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+CODE_INJECTION|CVE-2026-43961|important|\$\{.*\}|#\{.*\}|\{\{.*\}\}|__import__|eval\(
+RESOURCE_EXHAUSTION|CVE-2026-71079|moderate|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+CORS_ORIGIN|CVE-2026-76041|important|Access-Control-Allow-Origin:\s*\*|Access-Control-Allow-Credentials:\s*true|Origin:\s*null|Sec-WebSocket-Origin:
+XSS|CVE-2026-49452|moderate|<script|javascript:|onerror=|onload=
+SSRF|CVE-2026-71365|important|169\.254\.169\.254|localhost|127\.0\.0\.1|metadata
+RESOURCE_EXHAUSTION|CVE-2026-74982|low|Content-Length:\s*[0-9]{9,}|^[0-9a-fA-F]{7,}\r?$|Range:\s*bytes=([0-9]+-[0-9]*,){50,}
+AUTH_BYPASS|CVE-2026-74979|low|X-Original-URL:|X-Rewrite-URL:|X-Forwarded-For:\s*127\.0\.0\.1|X-Forwarded-For:\s*localhost|Authorization:\s*Bearer\s*$|admin:admin
+INTEGRITY_CHECK|CVE-2026-74975|low|http://\S+\.rpm|http://\S+\.deb|http://\S+\.jar|http://\S+\.sh\b|BEGIN PGP SIGNATURE

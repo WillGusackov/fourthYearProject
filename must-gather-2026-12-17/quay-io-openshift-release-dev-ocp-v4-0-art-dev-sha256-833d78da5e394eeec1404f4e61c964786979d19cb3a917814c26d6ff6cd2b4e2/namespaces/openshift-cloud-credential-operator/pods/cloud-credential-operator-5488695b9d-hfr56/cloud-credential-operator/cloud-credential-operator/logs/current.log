@@ -1,0 +1,210 @@
+2026-12-17T13:32:14.508473731Z time="2026-12-17T13:32:14Z" level=info msg="setting up client for manager"
+2026-12-17T13:32:14.510973566Z time="2026-12-17T13:32:14Z" level=info msg="generated leader election ID" id=b1b59cda-7078-41c6-8df0-c3b279114af4
+2026-12-17T13:32:14.510973566Z I1217 13:32:14.510766       1 leaderelection.go:257] attempting to acquire leader lease openshift-cloud-credential-operator/cloud-credential-operator-leader...
+2026-12-17T13:32:14.574567060Z time="2026-12-17T13:32:14Z" level=info msg="current leader: e66442f1-a9ac-4eef-b001-ce5f8c588263"
+2026-12-17T13:45:59.105291948Z time="2026-12-17T13:45:59Z" level=info msg="became leader" id=b1b59cda-7078-41c6-8df0-c3b279114af4
+2026-12-17T13:45:59.105628217Z I1217 13:45:59.105600       1 leaderelection.go:271] successfully acquired lease openshift-cloud-credential-operator/cloud-credential-operator-leader
+2026-12-17T13:45:59.107483657Z time="2026-12-17T13:45:59Z" level=info msg="checking prerequisites"
+2026-12-17T13:45:59.110393575Z time="2026-12-17T13:45:59Z" level=info msg="setting up scheme"
+2026-12-17T13:45:59.188695411Z time="2026-12-17T13:45:59Z" level=info msg="filtering the set of secrets we watch"
+2026-12-17T13:45:59.188783243Z time="2026-12-17T13:45:59Z" level=info msg="adding label selector cloudcredential.openshift.io/credentials-request=true to cache options for Secrets"
+2026-12-17T13:45:59.188814444Z time="2026-12-17T13:45:59Z" level=info msg="setting up managers"
+2026-12-17T13:45:59.198230716Z time="2026-12-17T13:45:59Z" level=info msg="setting up field selector for root credential Secret" selector="metadata.namespace=kube-system,metadata.name=aws-creds"
+2026-12-17T13:45:59.203569459Z time="2026-12-17T13:45:59Z" level=info msg="registering components"
+2026-12-17T13:45:59.203569459Z time="2026-12-17T13:45:59Z" level=info msg="setting up scheme"
+2026-12-17T13:45:59.203912568Z time="2026-12-17T13:45:59Z" level=info msg="setting up scheme"
+2026-12-17T13:45:59.204002910Z time="2026-12-17T13:45:59Z" level=info msg="setting up controllers"
+2026-12-17T13:45:59.204296108Z time="2026-12-17T13:45:59Z" level=info msg="setting up scheme"
+2026-12-17T13:45:59.217118292Z time="2026-12-17T13:45:59Z" level=info msg="Setting up secret annotator. Platform Type is AWS"
+2026-12-17T13:45:59.217566903Z time="2026-12-17T13:45:59Z" level=info msg="setting up scheme"
+2026-12-17T13:45:59.226213195Z time="2026-12-17T13:45:59Z" level=info msg="setting up pod identity controller" controller=pod-identity platform=AWS
+2026-12-17T13:45:59.248069160Z time="2026-12-17T13:45:59Z" level=info msg="setting up scheme"
+2026-12-17T13:45:59.257925944Z time="2026-12-17T13:45:59Z" level=info msg="setting up scheme"
+2026-12-17T13:45:59.267082609Z time="2026-12-17T13:45:59Z" level=info msg="initializing AWS actuator"
+2026-12-17T13:45:59.267125260Z time="2026-12-17T13:45:59Z" level=info msg="starting the managers"
+2026-12-17T13:45:59.268082356Z time="2026-12-17T13:45:59Z" level=info msg="started metrics calculator goroutine" controller=metrics
+2026-12-17T13:45:59.268112386Z time="2026-12-17T13:45:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T13:45:59.371083723Z time="2026-12-17T13:45:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T13:45:59.371225237Z time="2026-12-17T13:45:59Z" level=info msg="reconcile complete" controller=metrics elapsed=103.08562ms
+2026-12-17T13:45:59.371456123Z time="2026-12-17T13:45:59Z" level=info msg="validating cloud cred secret" controller=secretannotator
+2026-12-17T13:45:59.374353720Z time="2026-12-17T13:45:59Z" level=info msg="observed admin cloud credential secret event" namespace=kube-system secret=aws-creds
+2026-12-17T13:45:59.374353720Z time="2026-12-17T13:45:59Z" level=info msg="requeueing all CredentialsRequests"
+2026-12-17T13:45:59.374353720Z time="2026-12-17T13:45:59Z" level=info msg="requeueing all CredentialsRequests"
+2026-12-17T13:45:59.377012211Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cloud-network-config-controller/cloud-credentials namespace=openshift-cloud-network-config-controller
+2026-12-17T13:45:59.377012211Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cloud-network-config-controller/cloud-credentials namespace=openshift-cloud-network-config-controller
+2026-12-17T13:45:59.377012211Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cloud-network-config-controller/cloud-credentials namespace=openshift-cloud-network-config-controller
+2026-12-17T13:45:59.377289739Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-machine-api/ibmcloud-credentials namespace=openshift-machine-api
+2026-12-17T13:45:59.377289739Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-machine-api/powervs-credentials namespace=openshift-machine-api
+2026-12-17T13:45:59.377289739Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-machine-api/gcp-cloud-credentials namespace=openshift-machine-api
+2026-12-17T13:45:59.377289739Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-machine-api/nutanix-credentials namespace=openshift-machine-api
+2026-12-17T13:45:59.377289739Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-machine-api/vsphere-cloud-credentials namespace=openshift-machine-api
+2026-12-17T13:45:59.377289739Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-machine-api/azure-cloud-credentials namespace=openshift-machine-api
+2026-12-17T13:45:59.377314949Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-machine-api/openstack-cloud-credentials namespace=openshift-machine-api
+2026-12-17T13:45:59.378987004Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cloud-controller-manager/gcp-ccm-cloud-credentials namespace=openshift-cloud-controller-manager
+2026-12-17T13:45:59.378987004Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cloud-controller-manager/openstack-cloud-credentials namespace=openshift-cloud-controller-manager
+2026-12-17T13:45:59.378987004Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cloud-controller-manager/nutanix-credentials namespace=openshift-cloud-controller-manager
+2026-12-17T13:45:59.378987004Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cloud-controller-manager/vsphere-cloud-credentials namespace=openshift-cloud-controller-manager
+2026-12-17T13:45:59.378987004Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cloud-controller-manager/azure-cloud-credentials namespace=openshift-cloud-controller-manager
+2026-12-17T13:45:59.378987004Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cloud-controller-manager/ibm-cloud-credentials namespace=openshift-cloud-controller-manager
+2026-12-17T13:45:59.378987004Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cloud-controller-manager/ibm-cloud-credentials namespace=openshift-cloud-controller-manager
+2026-12-17T13:45:59.378987004Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-ingress-operator/cloud-credentials namespace=openshift-ingress-operator
+2026-12-17T13:45:59.378987004Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-ingress-operator/cloud-credentials namespace=openshift-ingress-operator
+2026-12-17T13:45:59.385264732Z I1217 13:45:59.385185       1 event.go:377] Event(v1.ObjectReference{Kind:"deployment", Namespace:"openshift-cloud-credential-operator", Name:"cloud-credential-operator", UID:"", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'ServiceAccountCreated' Created ServiceAccount/pod-identity-webhook -n openshift-cloud-credential-operator because it was missing
+2026-12-17T13:45:59.387720288Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-image-registry/installer-cloud-credentials namespace=openshift-image-registry
+2026-12-17T13:45:59.387720288Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-image-registry/installer-cloud-credentials namespace=openshift-image-registry
+2026-12-17T13:45:59.387720288Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-image-registry/installer-cloud-credentials namespace=openshift-image-registry
+2026-12-17T13:45:59.387720288Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-image-registry/installer-cloud-credentials namespace=openshift-image-registry
+2026-12-17T13:45:59.387720288Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-image-registry/installer-cloud-credentials namespace=openshift-image-registry
+2026-12-17T13:45:59.388135629Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-network-operator/installer-cloud-credentials namespace=openshift-network-operator
+2026-12-17T13:45:59.388430917Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cloud-credential-operator/cloud-credential-operator-gcp-ro-creds namespace=openshift-cloud-credential-operator
+2026-12-17T13:45:59.394393547Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cluster-storage-operator/vsphere-cloud-credentials namespace=openshift-cluster-storage-operator
+2026-12-17T13:45:59.395631700Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cluster-csi-drivers/ibm-cloud-credentials namespace=openshift-cluster-csi-drivers
+2026-12-17T13:45:59.395680121Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cluster-csi-drivers/vmware-vsphere-cloud-credentials namespace=openshift-cluster-csi-drivers
+2026-12-17T13:45:59.395715432Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cluster-csi-drivers/gcp-pd-cloud-credentials namespace=openshift-cluster-csi-drivers
+2026-12-17T13:45:59.395750443Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cluster-csi-drivers/azure-file-credentials namespace=openshift-cluster-csi-drivers
+2026-12-17T13:45:59.395784314Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cluster-csi-drivers/ibm-powervs-cloud-credentials namespace=openshift-cluster-csi-drivers
+2026-12-17T13:45:59.395821525Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cluster-csi-drivers/manila-cloud-credentials namespace=openshift-cluster-csi-drivers
+2026-12-17T13:45:59.395924768Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cluster-csi-drivers/azure-disk-credentials namespace=openshift-cluster-csi-drivers
+2026-12-17T13:45:59.395924768Z time="2026-12-17T13:45:59Z" level=info msg="found credentials request for namespace" cr=openshift-cluster-csi-drivers/openstack-cloud-credentials namespace=openshift-cluster-csi-drivers
+2026-12-17T13:45:59.401651921Z I1217 13:45:59.401610       1 event.go:377] Event(v1.ObjectReference{Kind:"deployment", Namespace:"openshift-cloud-credential-operator", Name:"cloud-credential-operator", UID:"", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'ClusterRoleCreated' Created ClusterRole.rbac.authorization.k8s.io/pod-identity-webhook because it was missing
+2026-12-17T13:45:59.410603101Z I1217 13:45:59.410548       1 event.go:377] Event(v1.ObjectReference{Kind:"deployment", Namespace:"openshift-cloud-credential-operator", Name:"cloud-credential-operator", UID:"", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'RoleCreated' Created Role.rbac.authorization.k8s.io/pod-identity-webhook -n openshift-cloud-credential-operator because it was missing
+2026-12-17T13:45:59.419962801Z I1217 13:45:59.419879       1 event.go:377] Event(v1.ObjectReference{Kind:"deployment", Namespace:"openshift-cloud-credential-operator", Name:"cloud-credential-operator", UID:"", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'ClusterRoleBindingCreated' Created ClusterRoleBinding.rbac.authorization.k8s.io/pod-identity-webhook because it was missing
+2026-12-17T13:45:59.477379348Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/aws-ebs-csi-driver-operator
+2026-12-17T13:45:59.477535832Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-machine-api-nutanix
+2026-12-17T13:45:59.481157709Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-machine-api-vsphere
+2026-12-17T13:45:59.481245131Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-openstack-cloud-controller-manager
+2026-12-17T13:45:59.481390485Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-vmware-vsphere-csi-driver-operator
+2026-12-17T13:45:59.481469077Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-gcp-pd-csi-driver-operator
+2026-12-17T13:45:59.481629752Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-machine-api-azure
+2026-12-17T13:45:59.481798006Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/cloud-credential-operator-gcp-ro-creds
+2026-12-17T13:45:59.481959270Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-ingress-azure
+2026-12-17T13:45:59.482116245Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-machine-api-openstack
+2026-12-17T13:45:59.482297530Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-nutanix-cloud-controller-manager
+2026-12-17T13:45:59.482417963Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/azure-file-csi-driver-operator
+2026-12-17T13:45:59.482530336Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/ibm-powervs-block-csi-driver-operator
+2026-12-17T13:45:59.482627038Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/manila-csi-driver-operator
+2026-12-17T13:45:59.482713821Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-machine-api-aws
+2026-12-17T13:45:59.482827594Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-machine-api-ibmcloud
+2026-12-17T13:45:59.482990748Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-image-registry
+2026-12-17T13:45:59.483059160Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-machine-api-powervs
+2026-12-17T13:45:59.483238255Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-network
+2026-12-17T13:45:59.483982115Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-vsphere-cloud-controller-manager
+2026-12-17T13:45:59.484097538Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/azure-disk-csi-driver-operator
+2026-12-17T13:45:59.484202530Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-ingress
+2026-12-17T13:45:59.484283283Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-cloud-network-config-controller-aws
+2026-12-17T13:45:59.484372625Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-cloud-network-config-controller-azure
+2026-12-17T13:45:59.484473078Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-image-registry-ibmcos-powervs
+2026-12-17T13:45:59.484593361Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-image-registry-openstack
+2026-12-17T13:45:59.484672123Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/cloud-credential-operator-iam-ro
+2026-12-17T13:45:59.484759225Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-ingress-gcp
+2026-12-17T13:45:59.484847978Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-machine-api-gcp
+2026-12-17T13:45:59.484979851Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openstack-cinder-csi-driver-operator
+2026-12-17T13:45:59.485082364Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-azure-cloud-controller-manager
+2026-12-17T13:45:59.485215418Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-cloud-network-config-controller-gcp
+2026-12-17T13:45:59.485327181Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-ibm-cloud-controller-manager
+2026-12-17T13:45:59.485419273Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-powervs-cloud-controller-manager
+2026-12-17T13:45:59.485520216Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-vsphere-problem-detector
+2026-12-17T13:45:59.485610328Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-image-registry-ibmcos
+2026-12-17T13:45:59.485741542Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/manila-csi-drivers
+2026-12-17T13:45:59.485836394Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-cloud-network-config-controller-openstack
+2026-12-17T13:45:59.485926387Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-gcp-ccm
+2026-12-17T13:45:59.486051630Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-image-registry-gcs
+2026-12-17T13:45:59.486220424Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/ibm-vpc-block-csi-driver-operator
+2026-12-17T13:45:59.486302917Z time="2026-12-17T13:45:59Z" level=info msg="syncing credentials request" controller=credreq cr=openshift-cloud-credential-operator/openshift-image-registry-azure
+2026-12-17T13:45:59.573200753Z time="2026-12-17T13:45:59Z" level=info msg="Cluster has not successfully completed an installation/upgrade yet"
+2026-12-17T13:45:59.573870831Z time="2026-12-17T13:45:59Z" level=info msg="version has changed, updating progressing condition lastTransitionTime" controller=status new="[{operator 4.21.42}]" old="[{operator }]"
+2026-12-17T13:45:59.585819631Z time="2026-12-17T13:45:59Z" level=info msg="clusteroperator status updated" controller=status
+2026-12-17T13:45:59.585819631Z time="2026-12-17T13:45:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T13:45:59.585819631Z time="2026-12-17T13:45:59Z" level=info msg="Cluster has not successfully completed an installation/upgrade yet"
+2026-12-17T13:45:59.585819631Z time="2026-12-17T13:45:59Z" level=info msg="version has changed, updating progressing condition lastTransitionTime" controller=status new="[{operator 4.21.42}]" old="[{operator }]"
+2026-12-17T13:45:59.591565944Z time="2026-12-17T13:45:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T13:45:59.592297514Z time="2026-12-17T13:45:59Z" level=info msg="Cluster has not successfully completed an installation/upgrade yet"
+2026-12-17T13:45:59.596804035Z time="2026-12-17T13:45:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T13:45:59.597019920Z time="2026-12-17T13:45:59Z" level=info msg="Cluster has not successfully completed an installation/upgrade yet"
+2026-12-17T13:45:59.811983495Z time="2026-12-17T13:45:59Z" level=info msg="Verified cloud creds can be used for minting new creds" controller=secretannotator
+2026-12-17T13:46:00.444085706Z I1217 13:46:00.444034       1 event.go:377] Event(v1.ObjectReference{Kind:"deployment", Namespace:"openshift-cloud-credential-operator", Name:"cloud-credential-operator", UID:"", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'RoleBindingCreated' Created RoleBinding.rbac.authorization.k8s.io/pod-identity-webhook -n openshift-cloud-credential-operator because it was missing
+2026-12-17T13:46:00.463073794Z I1217 13:46:00.462998       1 event.go:377] Event(v1.ObjectReference{Kind:"deployment", Namespace:"openshift-cloud-credential-operator", Name:"cloud-credential-operator", UID:"", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'ServiceCreated' Created Service/pod-identity-webhook -n openshift-cloud-credential-operator because it was missing
+2026-12-17T13:46:00.463169707Z time="2026-12-17T13:46:00Z" level=info msg="*v1.ServiceAccount reconciled successfully" controller=pod-identity platform=AWS
+2026-12-17T13:46:00.463169707Z time="2026-12-17T13:46:00Z" level=info msg="*v1.ClusterRole reconciled successfully" controller=pod-identity platform=AWS
+2026-12-17T13:46:00.463204518Z time="2026-12-17T13:46:00Z" level=info msg="*v1.Role reconciled successfully" controller=pod-identity platform=AWS
+2026-12-17T13:46:00.463204518Z time="2026-12-17T13:46:00Z" level=info msg="*v1.ClusterRoleBinding reconciled successfully" controller=pod-identity platform=AWS
+2026-12-17T13:46:00.463204518Z time="2026-12-17T13:46:00Z" level=info msg="*v1.RoleBinding reconciled successfully" controller=pod-identity platform=AWS
+2026-12-17T13:46:00.463204518Z time="2026-12-17T13:46:00Z" level=info msg="*v1.Service reconciled successfully" controller=pod-identity platform=AWS
+2026-12-17T13:46:00.516301779Z I1217 13:46:00.516242       1 warnings.go:110] "Warning: spec.template.spec.nodeSelector[node-role.kubernetes.io/master]: use \"node-role.kubernetes.io/control-plane\" instead"
+2026-12-17T13:46:00.521957001Z time="2026-12-17T13:46:00Z" level=info msg="Deployment reconciled successfully" controller=pod-identity platform=AWS
+2026-12-17T13:46:00.524448807Z I1217 13:46:00.524415       1 event.go:377] Event(v1.ObjectReference{Kind:"deployment", Namespace:"openshift-cloud-credential-operator", Name:"cloud-credential-operator", UID:"", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'DeploymentCreated' Created Deployment.apps/pod-identity-webhook -n openshift-cloud-credential-operator because it was missing
+2026-12-17T13:46:00.563501823Z time="2026-12-17T13:46:00Z" level=info msg="MutatingWebhookConfiguration reconciled successfully" controller=pod-identity platform=AWS
+2026-12-17T13:46:00.567129280Z I1217 13:46:00.567087       1 event.go:377] Event(v1.ObjectReference{Kind:"deployment", Namespace:"openshift-cloud-credential-operator", Name:"cloud-credential-operator", UID:"", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'MutatingWebhookConfigurationCreated' Created MutatingWebhookConfiguration.admissionregistration.k8s.io/pod-identity-webhook because it was missing
+2026-12-17T13:46:00.591247596Z time="2026-12-17T13:46:00Z" level=info msg="PodDisruptionBudget reconciled successfully" controller=pod-identity platform=AWS
+2026-12-17T13:46:00.595673724Z I1217 13:46:00.591842       1 event.go:377] Event(v1.ObjectReference{Kind:"deployment", Namespace:"openshift-cloud-credential-operator", Name:"cloud-credential-operator", UID:"", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'PodDisruptionBudgetCreated' Created PodDisruptionBudget.policy/pod-identity-webhook -n openshift-cloud-credential-operator because it was missing
+2026-12-17T13:46:04.375500288Z time="2026-12-17T13:46:04Z" level=info msg="MutatingWebhookConfiguration reconciled successfully" controller=pod-identity platform=AWS
+2026-12-17T13:46:04.375564920Z I1217 13:46:04.375485       1 event.go:377] Event(v1.ObjectReference{Kind:"deployment", Namespace:"openshift-cloud-credential-operator", Name:"cloud-credential-operator", UID:"", APIVersion:"", ResourceVersion:"", FieldPath:""}): type: 'Normal' reason: 'MutatingWebhookConfigurationUpdated' Updated MutatingWebhookConfiguration.admissionregistration.k8s.io/pod-identity-webhook because it changed
+2026-12-17T13:47:59.371615830Z time="2026-12-17T13:47:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T13:47:59.373336485Z time="2026-12-17T13:47:59Z" level=info msg="reconcile complete" controller=metrics elapsed=1.797437ms
+2026-12-17T13:49:59.374144077Z time="2026-12-17T13:49:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T13:49:59.374779244Z time="2026-12-17T13:49:59Z" level=info msg="reconcile complete" controller=metrics elapsed="697.889µs"
+2026-12-17T13:50:59.598303247Z time="2026-12-17T13:50:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T13:50:59.598598345Z time="2026-12-17T13:50:59Z" level=info msg="Cluster has not successfully completed an installation/upgrade yet"
+2026-12-17T13:51:59.376117401Z time="2026-12-17T13:51:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T13:51:59.377144166Z time="2026-12-17T13:51:59Z" level=info msg="reconcile complete" controller=metrics elapsed=1.085697ms
+2026-12-17T13:53:59.378248454Z time="2026-12-17T13:53:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T13:53:59.378877750Z time="2026-12-17T13:53:59Z" level=info msg="reconcile complete" controller=metrics elapsed="697.819µs"
+2026-12-17T13:55:59.379280428Z time="2026-12-17T13:55:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T13:55:59.379944446Z time="2026-12-17T13:55:59Z" level=info msg="reconcile complete" controller=metrics elapsed="737.51µs"
+2026-12-17T13:55:59.599626076Z time="2026-12-17T13:55:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T13:55:59.599869823Z time="2026-12-17T13:55:59Z" level=info msg="Cluster has not successfully completed an installation/upgrade yet"
+2026-12-17T13:57:59.386514070Z time="2026-12-17T13:57:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T13:57:59.388467021Z time="2026-12-17T13:57:59Z" level=info msg="reconcile complete" controller=metrics elapsed="936.315µs"
+2026-12-17T13:59:59.388726872Z time="2026-12-17T13:59:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T13:59:59.389400120Z time="2026-12-17T13:59:59Z" level=info msg="reconcile complete" controller=metrics elapsed="734.87µs"
+2026-12-17T14:00:59.601627343Z time="2026-12-17T14:00:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T14:01:59.389525509Z time="2026-12-17T14:01:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:01:59.390244928Z time="2026-12-17T14:01:59Z" level=info msg="reconcile complete" controller=metrics elapsed="798.121µs"
+2026-12-17T14:03:59.391088479Z time="2026-12-17T14:03:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:03:59.391842599Z time="2026-12-17T14:03:59Z" level=info msg="reconcile complete" controller=metrics elapsed="814.041µs"
+2026-12-17T14:05:59.392332033Z time="2026-12-17T14:05:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:05:59.392869047Z time="2026-12-17T14:05:59Z" level=info msg="reconcile complete" controller=metrics elapsed="612.656µs"
+2026-12-17T14:05:59.703699817Z time="2026-12-17T14:05:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T14:07:59.393679578Z time="2026-12-17T14:07:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:07:59.394406028Z time="2026-12-17T14:07:59Z" level=info msg="reconcile complete" controller=metrics elapsed="789.7µs"
+2026-12-17T14:09:59.395588473Z time="2026-12-17T14:09:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:09:59.397105722Z time="2026-12-17T14:09:59Z" level=info msg="reconcile complete" controller=metrics elapsed=1.607321ms
+2026-12-17T14:10:59.705464491Z time="2026-12-17T14:10:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T14:11:59.397816044Z time="2026-12-17T14:11:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:11:59.398429080Z time="2026-12-17T14:11:59Z" level=info msg="reconcile complete" controller=metrics elapsed="666.137µs"
+2026-12-17T14:13:59.399450431Z time="2026-12-17T14:13:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:13:59.400136529Z time="2026-12-17T14:13:59Z" level=info msg="reconcile complete" controller=metrics elapsed="731.359µs"
+2026-12-17T14:15:59.400798900Z time="2026-12-17T14:15:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:15:59.401437496Z time="2026-12-17T14:15:59Z" level=info msg="reconcile complete" controller=metrics elapsed="698.668µs"
+2026-12-17T14:15:59.707286169Z time="2026-12-17T14:15:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T14:17:59.402209415Z time="2026-12-17T14:17:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:17:59.402803401Z time="2026-12-17T14:17:59Z" level=info msg="reconcile complete" controller=metrics elapsed="654.187µs"
+2026-12-17T14:19:59.403415592Z time="2026-12-17T14:19:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:19:59.404101100Z time="2026-12-17T14:19:59Z" level=info msg="reconcile complete" controller=metrics elapsed="762.44µs"
+2026-12-17T14:20:59.709464619Z time="2026-12-17T14:20:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T14:21:59.405137894Z time="2026-12-17T14:21:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:21:59.405836352Z time="2026-12-17T14:21:59Z" level=info msg="reconcile complete" controller=metrics elapsed="743.679µs"
+2026-12-17T14:23:59.406230096Z time="2026-12-17T14:23:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:23:59.406860963Z time="2026-12-17T14:23:59Z" level=info msg="reconcile complete" controller=metrics elapsed="678.148µs"
+2026-12-17T14:25:59.407482110Z time="2026-12-17T14:25:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:25:59.408308162Z time="2026-12-17T14:25:59Z" level=info msg="reconcile complete" controller=metrics elapsed="908.454µs"
+2026-12-17T14:25:59.710722952Z time="2026-12-17T14:25:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T14:27:59.408748033Z time="2026-12-17T14:27:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:27:59.409649907Z time="2026-12-17T14:27:59Z" level=info msg="reconcile complete" controller=metrics elapsed="946.295µs"
+2026-12-17T14:29:59.410177342Z time="2026-12-17T14:29:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:29:59.410760217Z time="2026-12-17T14:29:59Z" level=info msg="reconcile complete" controller=metrics elapsed="642.527µs"
+2026-12-17T14:30:59.712540094Z time="2026-12-17T14:30:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T14:31:59.410860215Z time="2026-12-17T14:31:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:31:59.411581763Z time="2026-12-17T14:31:59Z" level=info msg="reconcile complete" controller=metrics elapsed="784.3µs"
+2026-12-17T14:33:59.412313780Z time="2026-12-17T14:33:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:33:59.413034719Z time="2026-12-17T14:33:59Z" level=info msg="reconcile complete" controller=metrics elapsed="788.051µs"
+2026-12-17T14:35:59.413586988Z time="2026-12-17T14:35:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:35:59.414256625Z time="2026-12-17T14:35:59Z" level=info msg="reconcile complete" controller=metrics elapsed="730.789µs"
+2026-12-17T14:35:59.713648962Z time="2026-12-17T14:35:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T14:37:59.414923396Z time="2026-12-17T14:37:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:37:59.415892031Z time="2026-12-17T14:37:59Z" level=info msg="reconcile complete" controller=metrics elapsed=1.021877ms
+2026-12-17T14:39:59.416377697Z time="2026-12-17T14:39:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:39:59.416935352Z time="2026-12-17T14:39:59Z" level=info msg="reconcile complete" controller=metrics elapsed="614.116µs"
+2026-12-17T14:40:59.715059518Z time="2026-12-17T14:40:59Z" level=info msg="reconciling clusteroperator status"
+2026-12-17T14:41:59.417840838Z time="2026-12-17T14:41:59Z" level=info msg="calculating metrics for all CredentialsRequests" controller=metrics
+2026-12-17T14:41:59.418514806Z time="2026-12-17T14:41:59Z" level=info msg="reconcile complete" controller=metrics elapsed="725.309µs"

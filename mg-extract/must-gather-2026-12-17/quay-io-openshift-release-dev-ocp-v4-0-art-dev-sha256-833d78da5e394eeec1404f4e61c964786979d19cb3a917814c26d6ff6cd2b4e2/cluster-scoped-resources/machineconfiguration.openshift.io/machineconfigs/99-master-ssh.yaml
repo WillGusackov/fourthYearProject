@@ -1,0 +1,52 @@
+---
+apiVersion: machineconfiguration.openshift.io/v1
+kind: MachineConfig
+metadata:
+  creationTimestamp: "2026-12-17T13:29:18Z"
+  generation: 1
+  labels:
+    machineconfiguration.openshift.io/role: master
+  managedFields:
+  - apiVersion: machineconfiguration.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          .: {}
+          f:machineconfiguration.openshift.io/role: {}
+      f:spec:
+        .: {}
+        f:baseOSExtensionsContainerImage: {}
+        f:config:
+          .: {}
+          f:ignition:
+            .: {}
+            f:version: {}
+          f:passwd:
+            .: {}
+            f:users: {}
+        f:fips: {}
+        f:kernelArguments: {}
+        f:kernelType: {}
+        f:osImageURL: {}
+    manager: cluster-bootstrap
+    operation: Update
+    time: "2026-12-17T13:29:18Z"
+  name: 99-master-ssh
+  resourceVersion: "2653"
+  uid: 53ded519-f896-466b-99f0-1427d592ce10
+spec:
+  baseOSExtensionsContainerImage: ""
+  config:
+    ignition:
+      version: 3.2.0
+    passwd:
+      users:
+      - name: core
+        sshAuthorizedKeys:
+        - |
+          ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCqddP2vmCtD4W61KSFEVB9MiOXV97leP/WTLfWP8v6gqgsef5pO9kSZACtsNY9Fn4TY3O8y4Gc1l31mSdalTRAlTy2GlUt0GlTwQp5D951fCb/bFcudqxX1i64XRl2Z0Mbwq1cZhHT35PR8ZGJ07y7oDp5D1a+7bc/ojsHd/Na761xbKXfY3IstCq6Ib4qpDpzU8tvqyR5s/t9F9Grh5qEVhKNwSMko1I6k3AUWy7qanZ33uRFZ7JenOeQvB6alWI5vhYtH/G9y7HBvTkpLKhL7geOqXNYFfT51riPhDa8m8cVD2/ukWZZmB+nqk2k1tmaP+yhFYFk6mQrsBgs81SASJMz8Y64MPs+uClVUWHD8IkCyQWcJKjoGZzZYn1oKSxVX/IoWDwADOFK+POn3xoSahup3ChXEhyUfD/epu0KY6hJpRHBnniytR292Hz6qktSJtrAWX+EmcWgMgwGSV/jTP27xrBhDXJKYjlDjlb9YSqGCNVBCe3+9A6Uo4y2oN3EZqUqsN+lhB9j5Od4R9r9ISDDS8aeWSbQeIsBuQ3cJyoXWBcBjuSMlEU0pbuW5WNFelw+ABIADW7deNPRssGQRoxYDMhWJQw2UyLy6Lk6ZIW9kS6mzfV3FOpZ1pdkOaaJENJ70qslbdv8G9dtSex/h3pFDyC6/v1ebCY8Ncfgxw==
+  fips: false
+  kernelArguments: null
+  kernelType: ""
+  osImageURL: ""

@@ -1,0 +1,62 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:53:11Z"
+    creationTimestamp: "2026-12-17T13:31:54Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      prometheus: kube-controller-manager
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:prometheus: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:53:11Z"
+    name: kube-controller-manager
+    namespace: openshift-kube-controller-manager
+    resourceVersion: "29311"
+    uid: 0f40f26d-8ecd-4bdf-a767-5a260f67d6a5
+  subsets:
+  - addresses:
+    - ip: 10.0.3.90
+      nodeName: ip-10-0-3-90.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: kube-controller-manager-ip-10-0-3-90.us-west-1.compute.internal
+        namespace: openshift-kube-controller-manager
+        uid: 7fa263b9-18b4-4446-924c-9389792f74f2
+    - ip: 10.0.44.181
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: kube-controller-manager-ip-10-0-44-181.us-west-1.compute.internal
+        namespace: openshift-kube-controller-manager
+        uid: c28a9a89-b345-4300-82ee-ec7baf1f3df2
+    - ip: 10.0.96.3
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: kube-controller-manager-ip-10-0-96-3.us-west-1.compute.internal
+        namespace: openshift-kube-controller-manager
+        uid: c895eefa-59b2-4fad-82ed-2be2ecccc869
+    ports:
+    - name: https
+      port: 10257
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42282"

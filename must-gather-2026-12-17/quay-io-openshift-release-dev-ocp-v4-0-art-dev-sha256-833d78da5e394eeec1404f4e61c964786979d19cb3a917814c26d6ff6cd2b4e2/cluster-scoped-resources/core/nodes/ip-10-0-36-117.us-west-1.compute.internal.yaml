@@ -1,0 +1,394 @@
+---
+apiVersion: v1
+kind: Node
+metadata:
+  annotations:
+    cloud.network.openshift.io/egress-ipconfig: '[{"interface":"eni-0d161b8595e65432f","ifaddr":{"ipv4":"10.0.0.0/18"},"capacity":{"ipv4":14,"ipv6":15}}]'
+    csi.volume.kubernetes.io/nodeid: '{"ebs.csi.aws.com":"i-00323035932b9f376"}'
+    k8s.ovn.org/host-cidrs: '["10.0.36.117/18"]'
+    k8s.ovn.org/l3-gateway-config: '{"default":{"mode":"shared","bridge-id":"br-ex","interface-id":"br-ex_ip-10-0-36-117.us-west-1.compute.internal","mac-address":"02:37:b4:a7:b9:4b","ip-addresses":["10.0.36.117/18"],"ip-address":"10.0.36.117/18","next-hops":["10.0.0.1"],"next-hop":"10.0.0.1","node-port-enable":"true","vlan-id":"0"}}'
+    k8s.ovn.org/layer2-topology-version: "2.0"
+    k8s.ovn.org/node-chassis-id: 95bd26f4-bf77-4dcd-ae22-13317f895075
+    k8s.ovn.org/node-encap-ips: '["10.0.36.117"]'
+    k8s.ovn.org/node-id: "5"
+    k8s.ovn.org/node-masquerade-subnet: '{"ipv4":"169.254.0.0/17","ipv6":"fd69::/112"}'
+    k8s.ovn.org/node-primary-ifaddr: '{"ipv4":"10.0.36.117/18"}'
+    k8s.ovn.org/node-subnets: '{"default":["10.131.0.0/23"]}'
+    k8s.ovn.org/node-transit-switch-port-ifaddr: '{"ipv4":"100.88.0.5/16"}'
+    machine.openshift.io/machine: openshift-machine-api/ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a-hxxzr
+    machineconfiguration.openshift.io/controlPlaneTopology: HighlyAvailable
+    machineconfiguration.openshift.io/currentConfig: rendered-worker-40811068f026fd829762e9ca1155eee9
+    machineconfiguration.openshift.io/desiredConfig: rendered-worker-40811068f026fd829762e9ca1155eee9
+    machineconfiguration.openshift.io/desiredDrain: uncordon-rendered-worker-40811068f026fd829762e9ca1155eee9
+    machineconfiguration.openshift.io/lastAppliedDrain: uncordon-rendered-worker-40811068f026fd829762e9ca1155eee9
+    machineconfiguration.openshift.io/lastObservedServerCAAnnotation: "false"
+    machineconfiguration.openshift.io/lastSyncedControllerConfigResourceVersion: "36969"
+    machineconfiguration.openshift.io/reason: ""
+    machineconfiguration.openshift.io/state: Done
+    volumes.kubernetes.io/controller-managed-attach-detach: "true"
+  creationTimestamp: "2026-12-17T13:37:38Z"
+  labels:
+    beta.kubernetes.io/arch: amd64
+    beta.kubernetes.io/instance-type: m6a.xlarge
+    beta.kubernetes.io/os: linux
+    failure-domain.beta.kubernetes.io/region: us-west-1
+    failure-domain.beta.kubernetes.io/zone: us-west-1a
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: ip-10-0-36-117.us-west-1.compute.internal
+    kubernetes.io/os: linux
+    machine.openshift.io/interruptible-instance: ""
+    node-role.kubernetes.io/worker: ""
+    node.kubernetes.io/instance-type: m6a.xlarge
+    node.openshift.io/os_id: rhel
+    topology.ebs.csi.aws.com/zone: us-west-1a
+    topology.k8s.aws/zone-id: usw1-az1
+    topology.kubernetes.io/region: us-west-1
+    topology.kubernetes.io/zone: us-west-1a
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          f:beta.kubernetes.io/instance-type: {}
+          f:failure-domain.beta.kubernetes.io/region: {}
+          f:failure-domain.beta.kubernetes.io/zone: {}
+          f:node.kubernetes.io/instance-type: {}
+          f:topology.k8s.aws/zone-id: {}
+          f:topology.kubernetes.io/region: {}
+          f:topology.kubernetes.io/zone: {}
+      f:status:
+        f:addresses:
+          k:{"type":"InternalDNS"}:
+            .: {}
+            f:address: {}
+            f:type: {}
+    manager: ancient-changes
+    operation: Update
+    time: "2026-12-17T13:37:38Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:k8s.ovn.org/node-id: {}
+          f:k8s.ovn.org/node-subnets: {}
+          f:k8s.ovn.org/node-transit-switch-port-ifaddr: {}
+    manager: ip-10-0-96-3
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:37:38Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:volumes.kubernetes.io/controller-managed-attach-detach: {}
+        f:labels:
+          .: {}
+          f:beta.kubernetes.io/arch: {}
+          f:beta.kubernetes.io/os: {}
+          f:kubernetes.io/arch: {}
+          f:kubernetes.io/hostname: {}
+          f:kubernetes.io/os: {}
+          f:node-role.kubernetes.io/worker: {}
+          f:node.openshift.io/os_id: {}
+      f:spec:
+        f:providerID: {}
+    manager: kubelet
+    operation: Update
+    time: "2026-12-17T13:37:38Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:machine.openshift.io/machine: {}
+        f:labels:
+          f:machine.openshift.io/interruptible-instance: {}
+    manager: nodelink-controller
+    operation: Update
+    time: "2026-12-17T13:37:38Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:cloud.network.openshift.io/egress-ipconfig: {}
+    manager: cloud-network-config-controller
+    operation: Update
+    time: "2026-12-17T13:37:39Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:k8s.ovn.org/host-cidrs: {}
+          f:k8s.ovn.org/l3-gateway-config: {}
+          f:k8s.ovn.org/layer2-topology-version: {}
+          f:k8s.ovn.org/node-chassis-id: {}
+          f:k8s.ovn.org/node-encap-ips: {}
+          f:k8s.ovn.org/node-masquerade-subnet: {}
+          f:k8s.ovn.org/node-primary-ifaddr: {}
+    manager: ip-10-0-36-117
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:38:18Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:machineconfiguration.openshift.io/controlPlaneTopology: {}
+          f:machineconfiguration.openshift.io/lastAppliedDrain: {}
+    manager: machine-config-controller
+    operation: Update
+    time: "2026-12-17T13:38:28Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:machineconfiguration.openshift.io/currentConfig: {}
+          f:machineconfiguration.openshift.io/desiredConfig: {}
+          f:machineconfiguration.openshift.io/desiredDrain: {}
+          f:machineconfiguration.openshift.io/lastObservedServerCAAnnotation: {}
+          f:machineconfiguration.openshift.io/lastSyncedControllerConfigResourceVersion: {}
+          f:machineconfiguration.openshift.io/reason: {}
+          f:machineconfiguration.openshift.io/state: {}
+    manager: machine-config-daemon
+    operation: Update
+    time: "2026-12-17T14:22:39Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:csi.volume.kubernetes.io/nodeid: {}
+        f:labels:
+          f:topology.ebs.csi.aws.com/zone: {}
+      f:status:
+        f:conditions:
+          k:{"type":"DiskPressure"}:
+            f:lastHeartbeatTime: {}
+          k:{"type":"MemoryPressure"}:
+            f:lastHeartbeatTime: {}
+          k:{"type":"PIDPressure"}:
+            f:lastHeartbeatTime: {}
+          k:{"type":"Ready"}:
+            f:lastHeartbeatTime: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+        f:images: {}
+        f:runtimeHandlers: {}
+    manager: kubelet
+    operation: Update
+    subresource: status
+    time: "2026-12-17T14:42:04Z"
+  name: ip-10-0-36-117.us-west-1.compute.internal
+  resourceVersion: "42183"
+  uid: dd88ac88-90f2-4c9c-a8fa-134b9a6c5216
+spec:
+  providerID: aws:///us-west-1a/i-00323035932b9f376
+status:
+  addresses:
+  - address: 10.0.36.117
+    type: InternalIP
+  - address: ip-10-0-36-117.us-west-1.compute.internal
+    type: InternalDNS
+  - address: ip-10-0-36-117.us-west-1.compute.internal
+    type: Hostname
+  allocatable:
+    cpu: 3500m
+    ephemeral-storage: "114345831029"
+    hugepages-1Gi: "0"
+    hugepages-2Mi: "0"
+    memory: 14859420Ki
+    pods: "250"
+  capacity:
+    cpu: "4"
+    ephemeral-storage: 125238252Ki
+    hugepages-1Gi: "0"
+    hugepages-2Mi: "0"
+    memory: 16010396Ki
+    pods: "250"
+  conditions:
+  - lastHeartbeatTime: "2026-12-17T14:42:04Z"
+    lastTransitionTime: "2026-12-17T13:37:38Z"
+    message: kubelet has sufficient memory available
+    reason: KubeletHasSufficientMemory
+    status: "False"
+    type: MemoryPressure
+  - lastHeartbeatTime: "2026-12-17T14:42:04Z"
+    lastTransitionTime: "2026-12-17T13:37:38Z"
+    message: kubelet has no disk pressure
+    reason: KubeletHasNoDiskPressure
+    status: "False"
+    type: DiskPressure
+  - lastHeartbeatTime: "2026-12-17T14:42:04Z"
+    lastTransitionTime: "2026-12-17T13:37:38Z"
+    message: kubelet has sufficient PID available
+    reason: KubeletHasSufficientPID
+    status: "False"
+    type: PIDPressure
+  - lastHeartbeatTime: "2026-12-17T14:42:04Z"
+    lastTransitionTime: "2026-12-17T13:38:22Z"
+    message: kubelet is posting ready status
+    reason: KubeletReady
+    status: "True"
+    type: Ready
+  daemonEndpoints:
+    kubeletEndpoint:
+      Port: 10250
+  features:
+    supplementalGroupsPolicy: true
+  images:
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551
+    sizeBytes: 1175593854
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:88310b686a349f16a3342c21a8c234e95cb91e5f629b0ed362593b497c0a4f76
+    sizeBytes: 1172529338
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9d7b931f37beb61f32e603a5229152212255e2d0320cde4cb475fb63df65213e
+    sizeBytes: 866128462
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7508893d82be1ba0013d0921c71ac981a0b236f4cdaa99ac9c40a5152591672e
+    sizeBytes: 574368880
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9bf570d66c8311a0b111f2e34a1591c9bd6edeff11be59f64fc9863e1a8eda66
+    sizeBytes: 569881208
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8424e6fa63d1d866ed6b1ecfcc15f6b7b91e15803d24969f096f40789a7ed8df
+    sizeBytes: 527433492
+  - names:
+    - quay.io/openshift-logging/promtail@sha256:37c4c781fb99ad787118c4ebebc1d81ac6415ba62c4d5965e3852e5721509909
+    - quay.io/openshift-logging/promtail@sha256:f0e53a97d686fdab3ae1a4b43176dd0105ce53887b0faba528f3497f7765d26f
+    - quay.io/openshift-logging/promtail:v2.9.8
+    sizeBytes: 478481622
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f59d8d58e1a713dea1cf893862c52493b2c30d418fa0fbd1ee10c3513cad2662
+    sizeBytes: 445595319
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:35058f4a40259a3b3b320fb9165504f5110e2acee9bd2ae96b3502fe9e92d3f2
+    sizeBytes: 377222478
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e6e84487e6ab3de56fcf39977c5c3ba164c5a8ac48fec8d415167e93c9fe7fe4
+    sizeBytes: 376007465
+  - names:
+    - registry.redhat.io/discovery/discovery-ui-rhel9@sha256:c2bcf2bc79fb91991aa59be6cf438337605b44765fdbffc5484339112dc6cc43
+    - registry.redhat.io/discovery/discovery-ui-rhel9@sha256:def96951197558d6c5d1784a7971b0e37b44025c60d9b59fe6797085e39c382a
+    - registry.redhat.io/discovery/discovery-ui-rhel9:1788206196
+    sizeBytes: 341789039
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:db151ad3ce1081456a0bb572952fa5b29ac57a25137f7d22218d5fbf517563fd
+    sizeBytes: 338370914
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2
+    sizeBytes: 335819230
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:46cbc217a98ff9204857cf4261011a0ab983bacb2be6d45c5c6480ddc6bdee99
+    sizeBytes: 333058345
+  - names:
+    - registry.redhat.io/rhacm2/subctl-rhel9@sha256:724f6d4e6d2229e37b42263773f8f9b16c520a25a4d3119ef0a5c554ae184935
+    - registry.redhat.io/rhacm2/subctl-rhel9@sha256:d5ff003a3893554a20712a9aebda49be7a6e83594ecc5fd8bb898567734c86b8
+    - registry.redhat.io/rhacm2/subctl-rhel9:1788105072
+    sizeBytes: 327334628
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5
+    sizeBytes: 314259427
+  - names:
+    - registry.access.redhat.com/ubi9/httpd-24@sha256:5de196bc5728afdb52ffbf4cce319c181e9977791b4a2cb7b1f8cd7beef40f75
+    - registry.access.redhat.com/ubi9/httpd-24@sha256:9a0f4ceabf4fc34b6fe14981cefa64ae2be2805320ad0f820fc9b75e9a5c2d85
+    - registry.access.redhat.com/ubi9/httpd-24:latest
+    sizeBytes: 309689315
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f6c3034432f7eb22a5dd51e1ff74fbecdbccca01e9612ae540cce26f4201744
+    sizeBytes: 307391111
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:462d148fc4f429a36f638ee293d4aaa581dac9a64c924f81159784d11d0ef6ed
+    sizeBytes: 306092304
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a3317d515f1bb903b5f8dc2edcbb96fb81a362de492dc4bf7588b12f8b2c15de
+    sizeBytes: 302219702
+  - names:
+    - registry.redhat.io/openshift4/ose-oauth-proxy-rhel9@sha256:ecdcee3b48b1aaa83ade9ad70736b04eef5375b5d878d7af97026468de482c9c
+    - registry.redhat.io/openshift4/ose-oauth-proxy-rhel9@sha256:fcb2771afed7b767a51b7d00de49671afc2e1bb72b27ba2d37acc99d83effda1
+    - registry.redhat.io/openshift4/ose-oauth-proxy-rhel9:latest
+    sizeBytes: 290892823
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7cbd4d8588bd26c124fa4a363e57859fc0ae38506c1946ea44b21bbc50dee66
+    sizeBytes: 271118285
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869
+    sizeBytes: 267327710
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7c19d867554caf98193506f9ae1b2d23ba1a1f740281c515bcf75bacad6ee62d
+    sizeBytes: 241482278
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6093ddd62894cf5f07af20002338f36c97e0bc1d86ee75274a7ae83a8fa3b4dd
+    sizeBytes: 240003883
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:264126322aa0124e65de0d5acfd675f4f6fcb86258caff73c8ebe71dd4d47a16
+    sizeBytes: 237941816
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:24267fdb1e3b0ef48af5d461afd0566c89d22116b7bb7cf13e84d6f22aa54495
+    sizeBytes: 237262713
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d26714b9d04152fbb7682e316aa50c1d4a3986366e1aa323b4f30efad86f8700
+    sizeBytes: 224614070
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:61a2da29d945437c269e1f3eaa8129776fcdb1debac53da0699fde48b2fb080b
+    sizeBytes: 224352456
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7a83f0ab3465ef1068170866d671f6de4e6818f118c7aa9012e7befad8fb60d
+    sizeBytes: 214143780
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:10b187dd67585be93057b7ddf882d9b97a064d2a6563febdc3d58a7051fd8d22
+    sizeBytes: 211854261
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:46bd711e21f5067eb62bb37c3c454eae979e7df915413e71f449a67562c7d2e9
+    sizeBytes: 207407398
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9747a389a0498908f12c5818378a936deb46dea60fcc2d06d058f30927183fc5
+    sizeBytes: 204621465
+  - names:
+    - quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:73d48a3880914c433d6f6f8d7c8ebdb6c7e6b5eb9b6cd361270571d7050ac596
+    sizeBytes: 195483767
+  - names:
+    - registry.access.redhat.com/ubi9/ubi-minimal@sha256:008b61b0de0625f634772628dffce051a20de5eeb00c71f316bf8824c5e7c3c9
+    - registry.access.redhat.com/ubi9/ubi-minimal@sha256:47b58c9be571650bbf7007cd1a8249889cf72c0bfc2b01e62256284911d9d986
+    - registry.access.redhat.com/ubi9/ubi-minimal:latest
+    sizeBytes: 108681883
+  - names:
+    - quay.io/observatorium/token-refresher@sha256:83a4cb1a9386381d76f523ea77c1d680f47f23dbb947dad2a386043afc5b20ef
+    - quay.io/observatorium/token-refresher@sha256:ae35c907b5414386f103de27590d827aee43191e3f197224a8405ab8dd641925
+    - quay.io/observatorium/token-refresher:latest
+    sizeBytes: 10826885
+  nodeInfo:
+    architecture: amd64
+    bootID: 31ec0eff-c8c1-4637-9efb-35b967c1f116
+    containerRuntimeVersion: cri-o://1.34.15-9.rhaos4.21.git0903fe5.el9
+    kernelVersion: 5.14.0-570.154.1.el9_6.x86_64
+    kubeProxyVersion: ""
+    kubeletVersion: v1.34.9
+    machineID: ec2548c08f3c1bebec43ada965c11b91
+    operatingSystem: linux
+    osImage: Red Hat Enterprise Linux CoreOS 9.6.20261104-0 (Plow)
+    systemUUID: ec2548c0-8f3c-1beb-ec43-ada965c11b91
+  runtimeHandlers:
+  - features:
+      recursiveReadOnlyMounts: true
+      userNamespaces: true
+    name: crun
+  - features:
+      recursiveReadOnlyMounts: true
+      userNamespaces: true
+    name: ""
+  - features:
+      recursiveReadOnlyMounts: true
+      userNamespaces: true
+    name: runc

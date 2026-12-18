@@ -1,0 +1,261 @@
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  annotations:
+    openshift.io/display-name: .NET Runtime
+    openshift.io/image.dockerRepositoryCheck: "2026-12-17T13:46:40Z"
+    samples.operator.openshift.io/version: 4.21.42
+  creationTimestamp: "2026-12-17T13:46:34Z"
+  generation: 2
+  labels:
+    samples.operator.openshift.io/managed: "true"
+  managedFields:
+  - apiVersion: image.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/display-name: {}
+          f:samples.operator.openshift.io/version: {}
+        f:labels:
+          .: {}
+          f:samples.operator.openshift.io/managed: {}
+      f:spec:
+        f:tags:
+          .: {}
+          k:{"name":"8.0"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:supports: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"8.0-ubi8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:supports: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"9.0"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:supports: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"9.0-ubi8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:supports: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"latest"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:supports: {}
+              f:tags: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+    manager: cluster-samples-operator
+    operation: Update
+    time: "2026-12-17T13:46:34Z"
+  name: dotnet-runtime
+  namespace: openshift
+  resourceVersion: "23272"
+  uid: c1d92652-5f31-457f-a594-3d4519fe4b52
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+  - annotations:
+      description: Run .NET 8.0 applications on UBI 8. For more information about
+        using this image, including OpenShift considerations, see https://github.com/redhat-developer/s2i-dotnetcore/tree/main/8.0/runtime/README.md.
+      iconClass: icon-dotnet
+      openshift.io/display-name: .NET 8.0 Runtime (UBI 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      supports: dotnet-runtime,dotnet-runtime:8.0
+      tags: dotnet-runtime,hidden
+      version: "8.0"
+    from:
+      kind: DockerImage
+      name: registry.access.redhat.com/ubi8/dotnet-80-runtime:8.0
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: "8.0"
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Run .NET 8.0 applications on UBI 8. For more information about
+        using this image, including OpenShift considerations, see https://github.com/redhat-developer/s2i-dotnetcore/tree/main/8.0/runtime/README.md.
+      iconClass: icon-dotnet
+      openshift.io/display-name: .NET 8.0 Runtime (UBI 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      supports: dotnet-runtime,dotnet-runtime:8.0
+      tags: dotnet-runtime
+      version: "8.0"
+    from:
+      kind: DockerImage
+      name: registry.access.redhat.com/ubi8/dotnet-80-runtime:8.0
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 8.0-ubi8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Run .NET 9.0 applications on UBI 8. For more information about
+        using this image, including OpenShift considerations, see https://github.com/redhat-developer/s2i-dotnetcore/tree/main/9.0/runtime/README.md.
+      iconClass: icon-dotnet
+      openshift.io/display-name: .NET 9.0 Runtime (UBI 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      supports: dotnet-runtime,dotnet-runtime:9.0
+      tags: dotnet-runtime,hidden
+      version: "9.0"
+    from:
+      kind: DockerImage
+      name: registry.access.redhat.com/ubi8/dotnet-90-runtime:9.0
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: "9.0"
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Run .NET 9.0 applications on UBI 8. For more information about
+        using this image, including OpenShift considerations, see https://github.com/redhat-developer/s2i-dotnetcore/tree/main/9.0/runtime/README.md.
+      iconClass: icon-dotnet
+      openshift.io/display-name: .NET 9.0 Runtime (UBI 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      supports: dotnet-runtime,dotnet-runtime:9.0
+      tags: dotnet-runtime
+      version: "9.0"
+    from:
+      kind: DockerImage
+      name: registry.access.redhat.com/ubi8/dotnet-90-runtime:9.0
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 9.0-ubi8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: |-
+        Run .NET applications. For more information about using this image, including OpenShift considerations, see https://github.com/redhat-developer/s2i-dotnetcore/tree/main/9.0/runtime/README.md.
+
+        WARNING: By selecting this tag, your application will automatically update to use the latest version of .NET available on OpenShift, including major version updates.
+      iconClass: icon-dotnet
+      openshift.io/display-name: .NET Runtime (Latest)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      supports: dotnet-runtime
+      tags: dotnet-runtime,hidden
+    from:
+      kind: ImageStreamTag
+      name: 9.0-ubi8
+    generation: 1
+    importPolicy:
+      importMode: Legacy
+    name: latest
+    referencePolicy:
+      type: Local
+status:
+  dockerImageRepository: image-registry.openshift-image-registry.svc:5000/openshift/dotnet-runtime
+  tags:
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.access.redhat.com/ubi8/dotnet-80-runtime@sha256:9ebdff8062f2058ebb0aa4cc2be51aec1154a0c862901586bd4928ff6739ab27
+      generation: 2
+      image: sha256:9ebdff8062f2058ebb0aa4cc2be51aec1154a0c862901586bd4928ff6739ab27
+    tag: "8.0"
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.access.redhat.com/ubi8/dotnet-80-runtime@sha256:9ebdff8062f2058ebb0aa4cc2be51aec1154a0c862901586bd4928ff6739ab27
+      generation: 2
+      image: sha256:9ebdff8062f2058ebb0aa4cc2be51aec1154a0c862901586bd4928ff6739ab27
+    tag: 8.0-ubi8
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.access.redhat.com/ubi8/dotnet-90-runtime@sha256:bb847ddd3cf598c408b333ead27c9ee92247443429dbf17f468ba351e13bbcfb
+      generation: 2
+      image: sha256:bb847ddd3cf598c408b333ead27c9ee92247443429dbf17f468ba351e13bbcfb
+    tag: "9.0"
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.access.redhat.com/ubi8/dotnet-90-runtime@sha256:bb847ddd3cf598c408b333ead27c9ee92247443429dbf17f468ba351e13bbcfb
+      generation: 2
+      image: sha256:bb847ddd3cf598c408b333ead27c9ee92247443429dbf17f468ba351e13bbcfb
+    tag: 9.0-ubi8
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.access.redhat.com/ubi8/dotnet-90-runtime@sha256:bb847ddd3cf598c408b333ead27c9ee92247443429dbf17f468ba351e13bbcfb
+      generation: 2
+      image: sha256:bb847ddd3cf598c408b333ead27c9ee92247443429dbf17f468ba351e13bbcfb
+    tag: latest

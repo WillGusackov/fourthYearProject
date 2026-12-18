@@ -1,0 +1,172 @@
+2026-12-17T13:46:55.121172447Z ++ [[ -f /env/_global ]]
+2026-12-17T13:46:55.121272138Z ++ K8S_NODE=ip-10-0-1-34.us-west-1.compute.internal
+2026-12-17T13:46:55.121272138Z ++ [[ -n ip-10-0-1-34.us-west-1.compute.internal ]]
+2026-12-17T13:46:55.121272138Z ++ [[ -f /env/ip-10-0-1-34.us-west-1.compute.internal ]]
+2026-12-17T13:46:55.121272138Z ++ northd_pidfile=/var/run/ovn/ovn-northd.pid
+2026-12-17T13:46:55.121272138Z ++ controller_pidfile=/var/run/ovn/ovn-controller.pid
+2026-12-17T13:46:55.121272138Z ++ controller_logfile=/var/log/ovn/acl-audit-log.log
+2026-12-17T13:46:55.121272138Z ++ vswitch_dbsock=/var/run/openvswitch/db.sock
+2026-12-17T13:46:55.121272138Z ++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid
+2026-12-17T13:46:55.121272138Z ++ nbdb_sock=/var/run/ovn/ovnnb_db.sock
+2026-12-17T13:46:55.121286669Z ++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl
+2026-12-17T13:46:55.121286669Z ++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid
+2026-12-17T13:46:55.121286669Z ++ sbdb_sock=/var/run/ovn/ovnsb_db.sock
+2026-12-17T13:46:55.121297859Z ++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl
+2026-12-17T13:46:55.122361010Z + start-ovn-controller info
+2026-12-17T13:46:55.122361010Z + local log_level=info
+2026-12-17T13:46:55.122395421Z + [[ 1 -ne 1 ]]
+2026-12-17T13:46:55.122678337Z ++ date -Iseconds
+2026-12-17T13:46:55.124886391Z + echo '2026-12-17T13:46:55+00:00 - starting ovn-controller'
+2026-12-17T13:46:55.124908202Z 2026-12-17T13:46:55+00:00 - starting ovn-controller
+2026-12-17T13:46:55.124950392Z + exec ovn-controller unix:/var/run/openvswitch/db.sock -vfile:off --no-chdir --pidfile=/var/run/ovn/ovn-controller.pid --syslog-method=null --log-file=/var/log/ovn/acl-audit-log.log -vFACILITY:local0 -vconsole:info -vconsole:acl_log:off '-vPATTERN:console:%D{%Y-%m-%dT%H:%M:%S.###Z}|%05N|%c%T|%p|%m' -vsyslog:acl_log:info -vfile:acl_log:info
+2026-12-17T13:46:55.287776666Z 2026-12-17T13:46:55Z|00001|vlog|INFO|opened log file /var/log/ovn/acl-audit-log.log
+2026-12-17T13:46:55.289257496Z 2026-12-17T13:46:55.289Z|00002|reconnect|INFO|unix:/var/run/openvswitch/db.sock: connecting...
+2026-12-17T13:46:55.289257496Z 2026-12-17T13:46:55.289Z|00003|reconnect|INFO|unix:/var/run/openvswitch/db.sock: connected
+2026-12-17T13:46:55.291334208Z 2026-12-17T13:46:55.291Z|00004|main|INFO|OVN internal version is : [26.03.4-57.el9fdp-21.8.0-82.14]
+2026-12-17T13:46:55.291334208Z 2026-12-17T13:46:55.291Z|00005|main|INFO|OVS IDL reconnected, force recompute.
+2026-12-17T13:46:55.291359098Z 2026-12-17T13:46:55.291Z|00006|reconnect|INFO|invalid:: connecting...
+2026-12-17T13:46:55.291359098Z 2026-12-17T13:46:55.291Z|00007|reconnect|INFO|invalid:: connection attempt failed (Address family not supported by protocol)
+2026-12-17T13:46:55.291359098Z 2026-12-17T13:46:55.291Z|00008|main|INFO|OVNSB IDL reconnected, force recompute.
+2026-12-17T13:46:55.342458566Z 2026-12-17T13:46:55.342Z|00009|main|INFO|Setting flow table prefixes: ip_src, ip_dst, ipv6_src, ipv6_dst.
+2026-12-17T13:46:55.342458566Z 2026-12-17T13:46:55.342Z|00010|ovn_util|INFO|statctrl: connecting to switch: "unix:/var/run/openvswitch/br-int.mgmt"
+2026-12-17T13:46:55.342458566Z 2026-12-17T13:46:55.342Z|00011|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: connecting...
+2026-12-17T13:46:55.342533777Z 2026-12-17T13:46:55.342Z|00012|rconn|WARN|unix:/var/run/openvswitch/br-int.mgmt: connection failed (No such file or directory)
+2026-12-17T13:46:55.342533777Z 2026-12-17T13:46:55.342Z|00013|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: waiting 1 seconds before reconnect
+2026-12-17T13:46:55.342553908Z 2026-12-17T13:46:55.342Z|00014|ovn_util|INFO|pinctrl: connecting to switch: "unix:/var/run/openvswitch/br-int.mgmt"
+2026-12-17T13:46:55.342553908Z 2026-12-17T13:46:55.342Z|00015|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: connecting...
+2026-12-17T13:46:55.342592548Z 2026-12-17T13:46:55.342Z|00016|rconn|WARN|unix:/var/run/openvswitch/br-int.mgmt: connection failed (No such file or directory)
+2026-12-17T13:46:55.342592548Z 2026-12-17T13:46:55.342Z|00017|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: waiting 1 seconds before reconnect
+2026-12-17T13:46:56.292326603Z 2026-12-17T13:46:56.292Z|00018|reconnect|INFO|invalid:: connecting...
+2026-12-17T13:46:56.292326603Z 2026-12-17T13:46:56.292Z|00019|reconnect|INFO|invalid:: connection attempt failed (Address family not supported by protocol)
+2026-12-17T13:46:56.292326603Z 2026-12-17T13:46:56.292Z|00020|reconnect|INFO|invalid:: waiting 2 seconds before reconnect
+2026-12-17T13:46:56.343253413Z 2026-12-17T13:46:56.343Z|00001|rconn(ovn_pinctrl0)|INFO|unix:/var/run/openvswitch/br-int.mgmt: connecting...
+2026-12-17T13:46:56.343340905Z 2026-12-17T13:46:56.343Z|00001|rconn(ovn_statctrl3)|INFO|unix:/var/run/openvswitch/br-int.mgmt: connecting...
+2026-12-17T13:46:56.346071072Z 2026-12-17T13:46:56.346Z|00002|rconn(ovn_statctrl3)|INFO|unix:/var/run/openvswitch/br-int.mgmt: connected
+2026-12-17T13:46:56.346279526Z 2026-12-17T13:46:56.346Z|00002|rconn(ovn_pinctrl0)|INFO|unix:/var/run/openvswitch/br-int.mgmt: connected
+2026-12-17T13:46:58.294495840Z 2026-12-17T13:46:58.294Z|00021|reconnect|INFO|invalid:: connecting...
+2026-12-17T13:46:58.294495840Z 2026-12-17T13:46:58.294Z|00022|reconnect|INFO|invalid:: connection attempt failed (Address family not supported by protocol)
+2026-12-17T13:46:58.294495840Z 2026-12-17T13:46:58.294Z|00023|reconnect|INFO|invalid:: waiting 4 seconds before reconnect
+2026-12-17T13:47:02.298676909Z 2026-12-17T13:47:02.298Z|00024|reconnect|INFO|invalid:: connecting...
+2026-12-17T13:47:02.298676909Z 2026-12-17T13:47:02.298Z|00025|reconnect|INFO|invalid:: connection attempt failed (Address family not supported by protocol)
+2026-12-17T13:47:02.298676909Z 2026-12-17T13:47:02.298Z|00026|reconnect|INFO|invalid:: continuing to reconnect in the background but suppressing further logging
+2026-12-17T13:47:10.303143059Z 2026-12-17T13:47:10.303Z|00027|memory|INFO|13508 kB peak resident set size after 15.0 seconds
+2026-12-17T13:47:10.303194851Z 2026-12-17T13:47:10.303Z|00028|memory|INFO|idl-cells-Open_vSwitch:243
+2026-12-17T13:47:15.739863246Z 2026-12-17T13:47:15.738Z|00029|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connecting...
+2026-12-17T13:47:15.739909547Z 2026-12-17T13:47:15.739Z|00030|reconnect|INFO|unix:/var/run/ovn/ovnsb_db.sock: connected
+2026-12-17T13:47:15.742887999Z 2026-12-17T13:47:15.742Z|00031|chassis|INFO|Need to specify an encap type and ip
+2026-12-17T13:47:15.742887999Z 2026-12-17T13:47:15.742Z|00032|ovn_util|INFO|features: connecting to switch: "unix:/var/run/openvswitch/br-int.mgmt"
+2026-12-17T13:47:15.742887999Z 2026-12-17T13:47:15.742Z|00033|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: connecting...
+2026-12-17T13:47:15.743376509Z 2026-12-17T13:47:15.743Z|00034|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: connected
+2026-12-17T13:47:15.744962911Z 2026-12-17T13:47:15.744Z|00035|features|INFO|OVS Feature: meter_support, state: supported
+2026-12-17T13:47:15.744962911Z 2026-12-17T13:47:15.744Z|00036|features|INFO|OVS Feature: group_support, state: supported
+2026-12-17T13:47:15.744983802Z 2026-12-17T13:47:15.744Z|00037|features|INFO|OVS Feature: sample_action_with_registers, state: supported
+2026-12-17T13:47:15.744983802Z 2026-12-17T13:47:15.744Z|00038|features|INFO|OVS Feature: ct_zero_snat, state: supported
+2026-12-17T13:47:15.745034483Z 2026-12-17T13:47:15.745Z|00039|features|INFO|OVS Feature: ct_flush, state: supported
+2026-12-17T13:47:15.745034483Z 2026-12-17T13:47:15.745Z|00040|features|INFO|OVS Feature: dp_hash_l4_sym_support, state: supported
+2026-12-17T13:47:15.745051943Z 2026-12-17T13:47:15.745Z|00041|main|INFO|OVS feature set changed, force recompute.
+2026-12-17T13:47:15.745051943Z 2026-12-17T13:47:15.745Z|00042|ovn_util|INFO|ofctrl: connecting to switch: "unix:/var/run/openvswitch/br-int.mgmt"
+2026-12-17T13:47:15.745051943Z 2026-12-17T13:47:15.745Z|00043|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: connecting...
+2026-12-17T13:47:15.745684526Z 2026-12-17T13:47:15.745Z|00044|chassis|INFO|Need to specify an encap type and ip
+2026-12-17T13:47:15.745684526Z 2026-12-17T13:47:15.745Z|00045|chassis|INFO|Need to specify an encap type and ip
+2026-12-17T13:47:15.745684526Z 2026-12-17T13:47:15.745Z|00046|chassis|INFO|Need to specify an encap type and ip
+2026-12-17T13:47:15.745728377Z 2026-12-17T13:47:15.745Z|00047|chassis|INFO|Need to specify an encap type and ip
+2026-12-17T13:47:15.778070505Z 2026-12-17T13:47:15.778Z|00048|features|INFO|OVS Feature: ct_label_flush, state: supported
+2026-12-17T13:47:15.778125906Z 2026-12-17T13:47:15.778Z|00049|main|INFO|OVS feature set changed, force recompute.
+2026-12-17T13:47:15.778161516Z 2026-12-17T13:47:15.778Z|00050|rconn|INFO|unix:/var/run/openvswitch/br-int.mgmt: connected
+2026-12-17T13:47:15.778172007Z 2026-12-17T13:47:15.778Z|00051|main|INFO|OVS OpenFlow connection reconnected,force recompute.
+2026-12-17T13:47:18.987498677Z 2026-12-17T13:47:18.987Z|00052|binding|INFO|Claiming lport cr-stor-ip-10-0-1-34.us-west-1.compute.internal for this chassis.
+2026-12-17T13:47:18.987555878Z 2026-12-17T13:47:18.987Z|00053|binding|INFO|cr-stor-ip-10-0-1-34.us-west-1.compute.internal: Claiming router
+2026-12-17T13:47:18.987607879Z 2026-12-17T13:47:18.987Z|00054|binding|INFO|Claiming lport jtor-GR_ip-10-0-1-34.us-west-1.compute.internal for this chassis.
+2026-12-17T13:47:18.987630340Z 2026-12-17T13:47:18.987Z|00055|binding|INFO|jtor-GR_ip-10-0-1-34.us-west-1.compute.internal: Claiming router
+2026-12-17T13:47:18.987664080Z 2026-12-17T13:47:18.987Z|00056|binding|INFO|Claiming lport rtoe-GR_ip-10-0-1-34.us-west-1.compute.internal for this chassis.
+2026-12-17T13:47:18.987686621Z 2026-12-17T13:47:18.987Z|00057|binding|INFO|rtoe-GR_ip-10-0-1-34.us-west-1.compute.internal: Claiming 02:37:94:fa:95:0d 10.0.1.34/18
+2026-12-17T13:47:18.987722311Z 2026-12-17T13:47:18.987Z|00058|binding|INFO|Claiming lport cr-rtos-ip-10-0-1-34.us-west-1.compute.internal for this chassis.
+2026-12-17T13:47:18.987750652Z 2026-12-17T13:47:18.987Z|00059|binding|INFO|cr-rtos-ip-10-0-1-34.us-west-1.compute.internal: Claiming 0a:58:0a:81:02:01 10.129.2.1/23
+2026-12-17T13:47:18.987793913Z 2026-12-17T13:47:18.987Z|00060|binding|INFO|Claiming lport etor-GR_ip-10-0-1-34.us-west-1.compute.internal for this chassis.
+2026-12-17T13:47:18.987819293Z 2026-12-17T13:47:18.987Z|00061|binding|INFO|etor-GR_ip-10-0-1-34.us-west-1.compute.internal: Claiming 02:37:94:fa:95:0d
+2026-12-17T13:47:18.987852474Z 2026-12-17T13:47:18.987Z|00062|binding|INFO|Claiming lport rtoj-GR_ip-10-0-1-34.us-west-1.compute.internal for this chassis.
+2026-12-17T13:47:18.987875735Z 2026-12-17T13:47:18.987Z|00063|binding|INFO|rtoj-GR_ip-10-0-1-34.us-west-1.compute.internal: Claiming 0a:58:64:40:00:07 100.64.0.7/16
+2026-12-17T13:47:19.027722457Z 2026-12-17T13:47:19.025Z|00064|binding|INFO|Setting lport cr-stor-ip-10-0-1-34.us-west-1.compute.internal up in Southbound
+2026-12-17T13:47:19.027722457Z 2026-12-17T13:47:19.026Z|00065|binding|INFO|Setting lport jtor-GR_ip-10-0-1-34.us-west-1.compute.internal up in Southbound
+2026-12-17T13:47:19.027722457Z 2026-12-17T13:47:19.026Z|00066|binding|INFO|Setting lport rtoe-GR_ip-10-0-1-34.us-west-1.compute.internal up in Southbound
+2026-12-17T13:47:19.027722457Z 2026-12-17T13:47:19.026Z|00067|binding|INFO|Setting lport etor-GR_ip-10-0-1-34.us-west-1.compute.internal up in Southbound
+2026-12-17T13:47:19.027722457Z 2026-12-17T13:47:19.026Z|00068|binding|INFO|Setting lport cr-rtos-ip-10-0-1-34.us-west-1.compute.internal up in Southbound
+2026-12-17T13:47:19.027722457Z 2026-12-17T13:47:19.026Z|00069|binding|INFO|Setting lport rtoj-GR_ip-10-0-1-34.us-west-1.compute.internal up in Southbound
+2026-12-17T13:47:19.625665612Z 2026-12-17T13:47:19.625Z|00070|binding|INFO|Claiming lport k8s-ip-10-0-1-34.us-west-1.compute.internal for this chassis.
+2026-12-17T13:47:19.625717433Z 2026-12-17T13:47:19.625Z|00071|binding|INFO|k8s-ip-10-0-1-34.us-west-1.compute.internal: Claiming 0a:58:0a:81:02:02 10.129.2.2
+2026-12-17T13:47:19.638749842Z 2026-12-17T13:47:19.638Z|00072|binding|INFO|Setting lport k8s-ip-10-0-1-34.us-west-1.compute.internal ovn-installed in OVS
+2026-12-17T13:47:19.638749842Z 2026-12-17T13:47:19.638Z|00073|binding|INFO|Setting lport k8s-ip-10-0-1-34.us-west-1.compute.internal up in Southbound
+2026-12-17T13:47:20.512319094Z 2026-12-17T13:47:20.512Z|00074|memory|INFO|peak resident set size grew 73% in last 10.2 seconds, from 13508 kB to 23364 kB
+2026-12-17T13:47:20.512319094Z 2026-12-17T13:47:20.512Z|00075|memory|INFO|idl-cells-OVN_Southbound:13412 idl-cells-Open_vSwitch:699 if_status_mgr_ifaces_state_usage-KB:1 if_status_mgr_ifaces_usage-KB:2 lflow-cache-entries-cache-expr:232 lflow-cache-entries-cache-matches:671 lflow-cache-size-KB:1019 local_datapath_usage-KB:2 ofctrl_desired_flow_usage-KB:671 ofctrl_installed_flow_usage-KB:472 ofctrl_sb_flow_ref_usage-KB:223
+2026-12-17T13:47:23.799655282Z 2026-12-17T13:47:23.799Z|00076|binding|INFO|Claiming lport openshift-dns_dns-default-t7pw9 for this chassis.
+2026-12-17T13:47:23.799655282Z 2026-12-17T13:47:23.799Z|00077|binding|INFO|openshift-dns_dns-default-t7pw9: Claiming 0a:58:0a:81:02:06 10.129.2.6
+2026-12-17T13:47:23.811298852Z 2026-12-17T13:47:23.811Z|00078|binding|INFO|Setting lport openshift-dns_dns-default-t7pw9 ovn-installed in OVS
+2026-12-17T13:47:23.811298852Z 2026-12-17T13:47:23.811Z|00079|binding|INFO|Setting lport openshift-dns_dns-default-t7pw9 up in Southbound
+2026-12-17T13:47:23.898323538Z 2026-12-17T13:47:23.898Z|00080|binding|INFO|Claiming lport openshift-insights_insights-runtime-extractor-mqcfh for this chassis.
+2026-12-17T13:47:23.898323538Z 2026-12-17T13:47:23.898Z|00081|binding|INFO|openshift-insights_insights-runtime-extractor-mqcfh: Claiming 0a:58:0a:81:02:07 10.129.2.7
+2026-12-17T13:47:23.908449627Z 2026-12-17T13:47:23.908Z|00082|binding|INFO|Setting lport openshift-insights_insights-runtime-extractor-mqcfh ovn-installed in OVS
+2026-12-17T13:47:23.908449627Z 2026-12-17T13:47:23.908Z|00083|binding|INFO|Setting lport openshift-insights_insights-runtime-extractor-mqcfh up in Southbound
+2026-12-17T13:47:23.952218869Z 2026-12-17T13:47:23.952Z|00084|binding|INFO|Claiming lport openshift-image-registry_image-registry-5ddb65876f-4dlqb for this chassis.
+2026-12-17T13:47:23.952462305Z 2026-12-17T13:47:23.952Z|00085|binding|INFO|openshift-image-registry_image-registry-5ddb65876f-4dlqb: Claiming 0a:58:0a:81:02:08 10.129.2.8
+2026-12-17T13:47:23.962420730Z 2026-12-17T13:47:23.962Z|00086|binding|INFO|Setting lport openshift-image-registry_image-registry-5ddb65876f-4dlqb ovn-installed in OVS
+2026-12-17T13:47:23.962474751Z 2026-12-17T13:47:23.962Z|00087|binding|INFO|Setting lport openshift-image-registry_image-registry-5ddb65876f-4dlqb up in Southbound
+2026-12-17T13:47:29.954941363Z 2026-12-17T13:47:29.954Z|00088|binding|INFO|Claiming lport openshift-multus_network-metrics-daemon-lnmj9 for this chassis.
+2026-12-17T13:47:29.954941363Z 2026-12-17T13:47:29.954Z|00089|binding|INFO|openshift-multus_network-metrics-daemon-lnmj9: Claiming 0a:58:0a:81:02:05 10.129.2.5
+2026-12-17T13:47:29.986475013Z 2026-12-17T13:47:29.986Z|00090|binding|INFO|Setting lport openshift-multus_network-metrics-daemon-lnmj9 ovn-installed in OVS
+2026-12-17T13:47:29.986475013Z 2026-12-17T13:47:29.986Z|00091|binding|INFO|Setting lport openshift-multus_network-metrics-daemon-lnmj9 up in Southbound
+2026-12-17T13:47:30.261421393Z 2026-12-17T13:47:30.261Z|00092|binding|INFO|Claiming lport openshift-network-diagnostics_network-check-target-c4jn8 for this chassis.
+2026-12-17T13:47:30.261421393Z 2026-12-17T13:47:30.261Z|00093|binding|INFO|openshift-network-diagnostics_network-check-target-c4jn8: Claiming 0a:58:0a:81:02:04 10.129.2.4
+2026-12-17T13:47:30.291561764Z 2026-12-17T13:47:30.291Z|00094|binding|INFO|Setting lport openshift-network-diagnostics_network-check-target-c4jn8 ovn-installed in OVS
+2026-12-17T13:47:30.291561764Z 2026-12-17T13:47:30.291Z|00095|binding|INFO|Setting lport openshift-network-diagnostics_network-check-target-c4jn8 up in Southbound
+2026-12-17T13:47:30.844511115Z 2026-12-17T13:47:30.844Z|00096|binding|INFO|Claiming lport openshift-e2e-loki_loki-promtail-fnhcd for this chassis.
+2026-12-17T13:47:30.844511115Z 2026-12-17T13:47:30.844Z|00097|binding|INFO|openshift-e2e-loki_loki-promtail-fnhcd: Claiming 0a:58:0a:81:02:03 10.129.2.3
+2026-12-17T13:47:30.873985933Z 2026-12-17T13:47:30.873Z|00098|binding|INFO|Setting lport openshift-e2e-loki_loki-promtail-fnhcd ovn-installed in OVS
+2026-12-17T13:47:30.873985933Z 2026-12-17T13:47:30.873Z|00099|binding|INFO|Setting lport openshift-e2e-loki_loki-promtail-fnhcd up in Southbound
+2026-12-17T13:47:31.323672455Z 2026-12-17T13:47:31.323Z|00100|binding|INFO|Claiming lport openshift-monitoring_kube-state-metrics-55bb8b68fc-22w4j for this chassis.
+2026-12-17T13:47:31.323672455Z 2026-12-17T13:47:31.323Z|00101|binding|INFO|openshift-monitoring_kube-state-metrics-55bb8b68fc-22w4j: Claiming 0a:58:0a:81:02:0a 10.129.2.10
+2026-12-17T13:47:31.358459332Z 2026-12-17T13:47:31.358Z|00102|binding|INFO|Setting lport openshift-monitoring_kube-state-metrics-55bb8b68fc-22w4j ovn-installed in OVS
+2026-12-17T13:47:31.358459332Z 2026-12-17T13:47:31.358Z|00103|binding|INFO|Setting lport openshift-monitoring_kube-state-metrics-55bb8b68fc-22w4j up in Southbound
+2026-12-17T13:47:32.158890756Z 2026-12-17T13:47:32.158Z|00104|binding|INFO|Claiming lport openshift-monitoring_alertmanager-main-1 for this chassis.
+2026-12-17T13:47:32.158890756Z 2026-12-17T13:47:32.158Z|00105|binding|INFO|openshift-monitoring_alertmanager-main-1: Claiming 0a:58:0a:81:02:0b 10.129.2.11
+2026-12-17T13:47:32.200621726Z 2026-12-17T13:47:32.200Z|00106|binding|INFO|Setting lport openshift-monitoring_alertmanager-main-1 ovn-installed in OVS
+2026-12-17T13:47:32.200621726Z 2026-12-17T13:47:32.200Z|00107|binding|INFO|Setting lport openshift-monitoring_alertmanager-main-1 up in Southbound
+2026-12-17T13:47:32.340501070Z 2026-12-17T13:47:32.340Z|00108|binding|INFO|Claiming lport openshift-monitoring_openshift-state-metrics-7ff9d687d9-xmcgk for this chassis.
+2026-12-17T13:47:32.340501070Z 2026-12-17T13:47:32.340Z|00109|binding|INFO|openshift-monitoring_openshift-state-metrics-7ff9d687d9-xmcgk: Claiming 0a:58:0a:81:02:09 10.129.2.9
+2026-12-17T13:47:32.381752411Z 2026-12-17T13:47:32.381Z|00110|binding|INFO|Setting lport openshift-monitoring_openshift-state-metrics-7ff9d687d9-xmcgk ovn-installed in OVS
+2026-12-17T13:47:32.381752411Z 2026-12-17T13:47:32.381Z|00111|binding|INFO|Setting lport openshift-monitoring_openshift-state-metrics-7ff9d687d9-xmcgk up in Southbound
+2026-12-17T13:47:39.630636143Z 2026-12-17T13:47:39.630Z|00112|binding|INFO|Claiming lport openshift-monitoring_metrics-server-5ddf96f89b-6jj4g for this chassis.
+2026-12-17T13:47:39.630694725Z 2026-12-17T13:47:39.630Z|00113|binding|INFO|openshift-monitoring_metrics-server-5ddf96f89b-6jj4g: Claiming 0a:58:0a:81:02:0d 10.129.2.13
+2026-12-17T13:47:39.665223686Z 2026-12-17T13:47:39.665Z|00114|binding|INFO|Setting lport openshift-monitoring_metrics-server-5ddf96f89b-6jj4g ovn-installed in OVS
+2026-12-17T13:47:39.665223686Z 2026-12-17T13:47:39.665Z|00115|binding|INFO|Setting lport openshift-monitoring_metrics-server-5ddf96f89b-6jj4g up in Southbound
+2026-12-17T13:47:40.071330920Z 2026-12-17T13:47:40.071Z|00116|binding|INFO|Claiming lport openshift-monitoring_monitoring-plugin-5b69bbd4b5-xgp9n for this chassis.
+2026-12-17T13:47:40.071330920Z 2026-12-17T13:47:40.071Z|00117|binding|INFO|openshift-monitoring_monitoring-plugin-5b69bbd4b5-xgp9n: Claiming 0a:58:0a:81:02:0c 10.129.2.12
+2026-12-17T13:47:40.108371934Z 2026-12-17T13:47:40.108Z|00118|binding|INFO|Setting lport openshift-monitoring_monitoring-plugin-5b69bbd4b5-xgp9n ovn-installed in OVS
+2026-12-17T13:47:40.108371934Z 2026-12-17T13:47:40.108Z|00119|binding|INFO|Setting lport openshift-monitoring_monitoring-plugin-5b69bbd4b5-xgp9n up in Southbound
+2026-12-17T13:47:40.126061778Z 2026-12-17T13:47:40.126Z|00120|binding|INFO|Claiming lport openshift-ingress-canary_ingress-canary-n5bnk for this chassis.
+2026-12-17T13:47:40.126061778Z 2026-12-17T13:47:40.126Z|00121|binding|INFO|openshift-ingress-canary_ingress-canary-n5bnk: Claiming 0a:58:0a:81:02:0e 10.129.2.14
+2026-12-17T13:47:40.163296046Z 2026-12-17T13:47:40.163Z|00122|binding|INFO|Setting lport openshift-ingress-canary_ingress-canary-n5bnk ovn-installed in OVS
+2026-12-17T13:47:40.163355557Z 2026-12-17T13:47:40.163Z|00123|binding|INFO|Setting lport openshift-ingress-canary_ingress-canary-n5bnk up in Southbound
+2026-12-17T13:49:28.747607287Z 2026-12-17T13:49:28.747Z|00124|memory_trim|INFO|Detected inactivity (last active 30007 ms ago): trimming memory
+2026-12-17T13:50:11.165451071Z 2026-12-17T13:50:11.165Z|00125|memory_trim|INFO|Detected inactivity (last active 30004 ms ago): trimming memory
+2026-12-17T13:51:40.897000593Z 2026-12-17T13:51:40.896Z|00126|memory_trim|INFO|Detected inactivity (last active 30024 ms ago): trimming memory
+2026-12-17T13:52:36.961982922Z 2026-12-17T13:52:36.961Z|00127|binding|INFO|Releasing lport openshift-monitoring_alertmanager-main-1 from this chassis (sb_readonly=0)
+2026-12-17T13:52:36.961982922Z 2026-12-17T13:52:36.961Z|00128|binding|INFO|Setting lport openshift-monitoring_alertmanager-main-1 down in Southbound
+2026-12-17T13:52:37.927238328Z 2026-12-17T13:52:37.926Z|00129|binding|INFO|Claiming lport openshift-monitoring_alertmanager-main-1 for this chassis.
+2026-12-17T13:52:37.927238328Z 2026-12-17T13:52:37.926Z|00130|binding|INFO|openshift-monitoring_alertmanager-main-1: Claiming 0a:58:0a:81:02:0f 10.129.2.15
+2026-12-17T13:52:37.962348531Z 2026-12-17T13:52:37.962Z|00131|binding|INFO|Setting lport openshift-monitoring_alertmanager-main-1 ovn-installed in OVS
+2026-12-17T13:52:37.962348531Z 2026-12-17T13:52:37.962Z|00132|binding|INFO|Setting lport openshift-monitoring_alertmanager-main-1 up in Southbound
+2026-12-17T13:52:53.546637328Z 2026-12-17T13:52:53.546Z|00133|binding|INFO|Claiming lport openshift-monitoring_prometheus-k8s-1 for this chassis.
+2026-12-17T13:52:53.546696760Z 2026-12-17T13:52:53.546Z|00134|binding|INFO|openshift-monitoring_prometheus-k8s-1: Claiming 0a:58:0a:81:02:10 10.129.2.16
+2026-12-17T13:52:53.580305132Z 2026-12-17T13:52:53.580Z|00135|binding|INFO|Setting lport openshift-monitoring_prometheus-k8s-1 ovn-installed in OVS
+2026-12-17T13:52:53.580386864Z 2026-12-17T13:52:53.580Z|00136|binding|INFO|Setting lport openshift-monitoring_prometheus-k8s-1 up in Southbound
+2026-12-17T13:55:13.140669836Z 2026-12-17T13:55:13.140Z|00137|memory_trim|INFO|Detected inactivity (last active 30001 ms ago): trimming memory
+2026-12-17T13:56:12.893840543Z 2026-12-17T13:56:12.893Z|00138|memory_trim|INFO|Detected inactivity (last active 30001 ms ago): trimming memory
+2026-12-17T13:58:47.512627975Z 2026-12-17T13:58:47.512Z|00139|memory_trim|INFO|Detected inactivity (last active 30002 ms ago): trimming memory
+2026-12-17T14:37:56.993714962Z 2026-12-17T14:37:56.993Z|00140|memory_trim|INFO|Detected inactivity (last active 30011 ms ago): trimming memory
+2026-12-17T14:38:54.201986621Z 2026-12-17T14:38:54.201Z|00141|memory_trim|INFO|Detected inactivity (last active 30007 ms ago): trimming memory
+2026-12-17T14:41:54.531181135Z 2026-12-17T14:41:54.530Z|00142|binding|INFO|Claiming lport openshift-must-gather-qc6df_perf-node-gather-daemonset-t7psh for this chassis.
+2026-12-17T14:41:54.531181135Z 2026-12-17T14:41:54.530Z|00143|binding|INFO|openshift-must-gather-qc6df_perf-node-gather-daemonset-t7psh: Claiming 0a:58:0a:81:02:11 10.129.2.17
+2026-12-17T14:41:54.567622164Z 2026-12-17T14:41:54.567Z|00144|binding|INFO|Setting lport openshift-must-gather-qc6df_perf-node-gather-daemonset-t7psh ovn-installed in OVS
+2026-12-17T14:41:54.567708856Z 2026-12-17T14:41:54.567Z|00145|binding|INFO|Setting lport openshift-must-gather-qc6df_perf-node-gather-daemonset-t7psh up in Southbound
+2026-12-17T14:42:12.466660761Z 2026-12-17T14:42:12.466Z|00146|binding|INFO|Removing iface d4524d5a1d91267 ovn-installed in OVS
+2026-12-17T14:42:12.466936817Z 2026-12-17T14:42:12.466Z|00147|binding|INFO|Removing lport openshift-must-gather-qc6df_perf-node-gather-daemonset-t7psh ovn-installed in OVS

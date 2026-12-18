@@ -1,0 +1,612 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.128.0.7/23"],"mac_address":"0a:58:0a:80:00:07","gateway_ips":["10.128.0.1"],"routes":[{"dest":"10.128.0.0/14","nextHop":"10.128.0.1"},{"dest":"172.30.0.0/16","nextHop":"10.128.0.1"},{"dest":"169.254.0.5/32","nextHop":"10.128.0.1"},{"dest":"100.64.0.0/16","nextHop":"10.128.0.1"}],"ip_address":"10.128.0.7/23","gateway_ip":"10.128.0.1","role":"primary"}}'
+    k8s.v1.cni.cncf.io/network-status: |-
+      [{
+          "name": "ovn-kubernetes",
+          "interface": "eth0",
+          "ips": [
+              "10.128.0.7"
+          ],
+          "mac": "0a:58:0a:80:00:07",
+          "default": true,
+          "dns": {}
+      }]
+    openshift.io/required-scc: restricted-v2
+    openshift.io/scc: restricted-v2
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    security.openshift.io/validated-scc-subject-type: user
+  creationTimestamp: "2026-12-17T13:28:55Z"
+  generateName: cluster-olm-operator-668bdb57c-
+  generation: 1
+  labels:
+    name: cluster-olm-operator
+    pod-template-hash: 668bdb57c
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/required-scc: {}
+          f:target.workload.openshift.io/management: {}
+        f:generateName: {}
+        f:labels:
+          .: {}
+          f:name: {}
+          f:pod-template-hash: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"dfa4c9d6-0c6a-48c6-9d59-0608645f2d4d"}: {}
+      f:spec:
+        f:containers:
+          k:{"name":"cluster-olm-operator"}:
+            .: {}
+            f:args: {}
+            f:command: {}
+            f:env:
+              .: {}
+              k:{"name":"CATALOGD_IMAGE"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"KUBE_RBAC_PROXY_IMAGE"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"OPERATOR_CONTROLLER_IMAGE"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"OPERATOR_IMAGE_VERSION"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"OPERATOR_NAME"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"RELEASE_VERSION"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:ports:
+              .: {}
+              k:{"containerPort":8443,"protocol":"TCP"}:
+                .: {}
+                f:containerPort: {}
+                f:name: {}
+                f:protocol: {}
+            f:resources:
+              .: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:securityContext:
+              .: {}
+              f:allowPrivilegeEscalation: {}
+              f:capabilities:
+                .: {}
+                f:drop: {}
+              f:readOnlyRootFilesystem: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/operand-assets"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/tmp"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/var/run/secrets/serving-cert"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+        f:dnsPolicy: {}
+        f:enableServiceLinks: {}
+        f:initContainers:
+          .: {}
+          k:{"name":"copy-catalogd-manifests"}:
+            .: {}
+            f:args: {}
+            f:command: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources: {}
+            f:securityContext:
+              .: {}
+              f:readOnlyRootFilesystem: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/operand-assets"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+          k:{"name":"copy-operator-controller-manifests"}:
+            .: {}
+            f:args: {}
+            f:command: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources: {}
+            f:securityContext:
+              .: {}
+              f:readOnlyRootFilesystem: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/operand-assets"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+        f:nodeSelector: {}
+        f:priorityClassName: {}
+        f:restartPolicy: {}
+        f:schedulerName: {}
+        f:securityContext:
+          .: {}
+          f:runAsNonRoot: {}
+          f:seccompProfile:
+            .: {}
+            f:type: {}
+        f:serviceAccount: {}
+        f:serviceAccountName: {}
+        f:terminationGracePeriodSeconds: {}
+        f:tolerations: {}
+        f:volumes:
+          .: {}
+          k:{"name":"cluster-olm-operator-serving-cert"}:
+            .: {}
+            f:name: {}
+            f:secret:
+              .: {}
+              f:defaultMode: {}
+              f:optional: {}
+              f:secretName: {}
+          k:{"name":"operand-assets"}:
+            .: {}
+            f:emptyDir: {}
+            f:name: {}
+          k:{"name":"tmp"}:
+            .: {}
+            f:emptyDir: {}
+            f:name: {}
+    manager: kube-controller-manager
+    operation: Update
+    time: "2026-12-17T13:28:55Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          .: {}
+          k:{"type":"PodScheduled"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: kube-scheduler
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:28:55Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:k8s.ovn.org/pod-networks: {}
+    manager: ip-10-0-96-3
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:31:27Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:k8s.v1.cni.cncf.io/network-status: {}
+    manager: multus-daemon
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:31:28Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ContainersReady"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Initialized"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodReadyToStartContainers"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodScheduled"}:
+            f:observedGeneration: {}
+          k:{"type":"Ready"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:observedGeneration: {}
+            f:status: {}
+            f:type: {}
+        f:containerStatuses: {}
+        f:hostIP: {}
+        f:hostIPs: {}
+        f:initContainerStatuses: {}
+        f:observedGeneration: {}
+        f:phase: {}
+        f:podIP: {}
+        f:podIPs:
+          .: {}
+          k:{"ip":"10.128.0.7"}:
+            .: {}
+            f:ip: {}
+        f:startTime: {}
+    manager: kubelet
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:32:00Z"
+  name: cluster-olm-operator-668bdb57c-7vhrb
+  namespace: openshift-cluster-olm-operator
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ReplicaSet
+    name: cluster-olm-operator-668bdb57c
+    uid: dfa4c9d6-0c6a-48c6-9d59-0608645f2d4d
+  resourceVersion: "6678"
+  uid: 88ddbffb-9fdb-4104-8705-b8bb93458525
+spec:
+  containers:
+  - args:
+    - start
+    command:
+    - /cluster-olm-operator
+    env:
+    - name: OPERATOR_NAME
+      value: cluster-olm-operator
+    - name: OPERATOR_IMAGE_VERSION
+      value: 4.21.42
+    - name: RELEASE_VERSION
+      value: 4.21.42
+    - name: KUBE_RBAC_PROXY_IMAGE
+      value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869
+    - name: CATALOGD_IMAGE
+      value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:dc20f6605e5b2d1c4f8335544a4412b8214764d98a84902624e33ba0167c5e25
+    - name: OPERATOR_CONTROLLER_IMAGE
+      value: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f4743319e5e47f58b0fb109807b16b382fa824aff32e7508860fccb482135a3b
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8f91764109ec484e76e2af65dcde6310dc0dce6a81f022f166fe2b283b9cd00f
+    imagePullPolicy: IfNotPresent
+    name: cluster-olm-operator
+    ports:
+    - containerPort: 8443
+      name: metrics
+      protocol: TCP
+    resources:
+      requests:
+        cpu: 10m
+        memory: 20Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsUser: 1000360000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /var/run/secrets/serving-cert
+      name: cluster-olm-operator-serving-cert
+    - mountPath: /operand-assets
+      name: operand-assets
+    - mountPath: /tmp
+      name: tmp
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-c865b
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  initContainers:
+  - args:
+    - -c
+    - /cp-manifests /operand-assets
+    command:
+    - /bin/sh
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:dc20f6605e5b2d1c4f8335544a4412b8214764d98a84902624e33ba0167c5e25
+    imagePullPolicy: IfNotPresent
+    name: copy-catalogd-manifests
+    resources: {}
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsUser: 1000360000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /operand-assets
+      name: operand-assets
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-c865b
+      readOnly: true
+  - args:
+    - -c
+    - /cp-manifests /operand-assets
+    command:
+    - /bin/sh
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f4743319e5e47f58b0fb109807b16b382fa824aff32e7508860fccb482135a3b
+    imagePullPolicy: IfNotPresent
+    name: copy-operator-controller-manifests
+    resources: {}
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsUser: 1000360000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /operand-assets
+      name: operand-assets
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-c865b
+      readOnly: true
+  nodeName: ip-10-0-96-3.us-west-1.compute.internal
+  nodeSelector:
+    kubernetes.io/os: linux
+    node-role.kubernetes.io/master: ""
+  preemptionPolicy: PreemptLowerPriority
+  priority: 2000000000
+  priorityClassName: system-cluster-critical
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext:
+    fsGroup: 1000360000
+    runAsNonRoot: true
+    seLinuxOptions:
+      level: s0:c19,c9
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccount: cluster-olm-operator
+  serviceAccountName: cluster-olm-operator
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoSchedule
+    key: node-role.kubernetes.io/master
+    operator: Exists
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 120
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 120
+  - effect: NoSchedule
+    key: node.kubernetes.io/memory-pressure
+    operator: Exists
+  volumes:
+  - name: cluster-olm-operator-serving-cert
+    secret:
+      defaultMode: 420
+      optional: true
+      secretName: cluster-olm-operator-serving-cert
+  - emptyDir: {}
+    name: operand-assets
+  - emptyDir: {}
+    name: tmp
+  - name: kube-api-access-c865b
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+      - configMap:
+          items:
+          - key: service-ca.crt
+            path: service-ca.crt
+          name: openshift-service-ca.crt
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:31:43Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:31:53Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:32:00Z"
+    observedGeneration: 1
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:32:00Z"
+    observedGeneration: 1
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:31:27Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 10m
+      memory: 20Mi
+    containerID: cri-o://483027cea050f0efbdd1d480e17ca07eeec1e1b68bf101a79e905bc4abad6b77
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8f91764109ec484e76e2af65dcde6310dc0dce6a81f022f166fe2b283b9cd00f
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8f91764109ec484e76e2af65dcde6310dc0dce6a81f022f166fe2b283b9cd00f
+    lastState:
+      terminated:
+        containerID: cri-o://94922bf9d10073716c1cd5f642f4c555e771ac1985624e09162547eb525272c4
+        exitCode: 255
+        finishedAt: "2026-12-17T13:31:58Z"
+        message: |
+          W1217 13:31:57.984785       1 cmd.go:257] Using insecure, self-signed certificates
+          Validity period of the certificate for "cluster-olm-operator-signer@1797514317" is unset, resetting to 43800h0m0s!
+          I1217 13:31:58.573807       1 leaderelection.go:121] The leader election gives 4 retries and allows for 30s of clock skew. The kube-apiserver downtime tolerance is 78s. Worst non-graceful lease acquisition is 2m43s. Worst graceful lease acquisition is {26s}.
+          I1217 13:31:58.574354       1 observer_polling.go:159] Starting file observer
+          I1217 13:31:58.574511       1 observer_polling.go:120] Observed file "/var/run/secrets/serving-cert/tls.crt" has been modified (old="", new="9cafebde23dd7cf4727e19277bed504eccc4f1d20abccd4cfd1effec763f6178")
+          W1217 13:31:58.574534       1 builder.go:160] Restart triggered because of file /var/run/secrets/serving-cert/tls.crt was modified
+          I1217 13:31:58.574821       1 observer_polling.go:120] Observed file "/var/run/secrets/serving-cert/tls.key" has been modified (old="", new="6e8992e0fee0ec349024e7455f9cf37cb6c1d055c8084650e5f2965685835f5a")
+          W1217 13:31:58.575091       1 builder.go:272] unable to get owner reference (falling back to namespace): client rate limiter Wait returned an error: context canceled
+          I1217 13:31:58.575331       1 builder.go:304] cluster-olm-operator version 4.21.0-202611041433.p2.gab9cccb.assembly.stream.el9-ab9cccb-ab9cccbdd1bf065ec0e8afde2f9b960a6e3fcb0d
+          F1217 13:31:58.778880       1 cmd.go:182] failed checking apiserver connectivity: client rate limiter Wait returned an error: context canceled
+        reason: Error
+        startedAt: "2026-12-17T13:31:57Z"
+    name: cluster-olm-operator
+    ready: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 20Mi
+    restartCount: 1
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-17T13:31:59Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        - 1000360000
+        uid: 1000360000
+    volumeMounts:
+    - mountPath: /var/run/secrets/serving-cert
+      name: cluster-olm-operator-serving-cert
+    - mountPath: /operand-assets
+      name: operand-assets
+    - mountPath: /tmp
+      name: tmp
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-c865b
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 10.0.96.3
+  hostIPs:
+  - ip: 10.0.96.3
+  initContainerStatuses:
+  - containerID: cri-o://332518b3a77ab88405424a814633b1e0b8408326b44a77927e60f06c765b3af4
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:dc20f6605e5b2d1c4f8335544a4412b8214764d98a84902624e33ba0167c5e25
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:dc20f6605e5b2d1c4f8335544a4412b8214764d98a84902624e33ba0167c5e25
+    lastState: {}
+    name: copy-catalogd-manifests
+    ready: true
+    resources: {}
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: cri-o://332518b3a77ab88405424a814633b1e0b8408326b44a77927e60f06c765b3af4
+        exitCode: 0
+        finishedAt: "2026-12-17T13:31:43Z"
+        reason: Completed
+        startedAt: "2026-12-17T13:31:43Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        - 1000360000
+        uid: 1000360000
+    volumeMounts:
+    - mountPath: /operand-assets
+      name: operand-assets
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-c865b
+      readOnly: true
+      recursiveReadOnly: Disabled
+  - containerID: cri-o://de6f4bcf691a1da9ad5885b852388dd45205887323aeb1012e850f126a132a87
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f4743319e5e47f58b0fb109807b16b382fa824aff32e7508860fccb482135a3b
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f4743319e5e47f58b0fb109807b16b382fa824aff32e7508860fccb482135a3b
+    lastState: {}
+    name: copy-operator-controller-manifests
+    ready: true
+    resources: {}
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: cri-o://de6f4bcf691a1da9ad5885b852388dd45205887323aeb1012e850f126a132a87
+        exitCode: 0
+        finishedAt: "2026-12-17T13:31:53Z"
+        reason: Completed
+        startedAt: "2026-12-17T13:31:52Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        - 1000360000
+        uid: 1000360000
+    volumeMounts:
+    - mountPath: /operand-assets
+      name: operand-assets
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-c865b
+      readOnly: true
+      recursiveReadOnly: Disabled
+  observedGeneration: 1
+  phase: Running
+  podIP: 10.128.0.7
+  podIPs:
+  - ip: 10.128.0.7
+  qosClass: Burstable
+  startTime: "2026-12-17T13:31:27Z"

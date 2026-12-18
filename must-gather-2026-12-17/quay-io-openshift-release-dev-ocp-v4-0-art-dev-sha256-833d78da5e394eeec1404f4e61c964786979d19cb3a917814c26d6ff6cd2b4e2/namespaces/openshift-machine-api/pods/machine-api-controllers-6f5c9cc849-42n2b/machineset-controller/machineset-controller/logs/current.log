@@ -1,0 +1,176 @@
+2026-12-17T13:34:01.162697829Z I1217 13:34:01.162563       1 leaderelection.go:121] The leader election gives 4 retries and allows for 30s of clock skew. The kube-apiserver downtime tolerance is 78s. Worst non-graceful lease acquisition is 2m43s. Worst graceful lease acquisition is {26s}.
+2026-12-17T13:34:01.162989416Z 2026/12/17 13:34:01 Watching cluster-api objects only in namespace "openshift-machine-api" for reconciliation.
+2026-12-17T13:34:01.163017876Z 2026/12/17 13:34:01 Registering Components.
+2026-12-17T13:34:01.163224871Z I1217 13:34:01.163200       1 leaderelection.go:121] The leader election gives 4 retries and allows for 13s of clock skew. The kube-apiserver downtime tolerance is 78s. Worst non-graceful lease acquisition is 2m26s. Worst graceful lease acquisition is {26s}.
+2026-12-17T13:34:01.163458786Z I1217 13:34:01.163437       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:34:01.163500187Z I1217 13:34:01.163487       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:34:01.163532488Z I1217 13:34:01.163520       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:34:01.163561998Z I1217 13:34:01.163550       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:34:01.163591319Z I1217 13:34:01.163580       1 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:34:01.166465676Z I1217 13:34:01.166443       1 main.go:174] Initializing feature gates: AllAlpha=true|false (ALPHA - default=false), AllBeta=true|false (BETA - default=false), MachineAPIMigration=true|false (ALPHA - default=false), VSphereHostVMGroupZonal=true|false (ALPHA - default=false)
+2026-12-17T13:34:01.166525277Z W1217 13:34:01.166509       1 feature_gate.go:352] Setting GA feature gate VSphereMultiDisk=true. It will be removed in a future release.
+2026-12-17T13:34:01.166624009Z I1217 13:34:01.166549       1 feature_gate.go:385] feature gates: {map[MachineAPIMigration:false VSphereHostVMGroupZonal:false VSphereMultiDisk:true]}
+2026-12-17T13:34:01.166666310Z I1217 13:34:01.166650       1 main.go:180] Warnings setting feature gates from flags: [Ignoring unknown FeatureGate "AWSDedicatedHosts" Ignoring unknown FeatureGate "AzureWorkloadIdentity"]
+2026-12-17T13:34:01.166703691Z I1217 13:34:01.166691       1 main.go:183] FeatureGateMachineAPIMigration initialised: false
+2026-12-17T13:34:01.197099330Z I1217 13:34:01.195967       1 server.go:183] "Registering webhook" logger="controller-runtime.webhook" path="/mutate-machine-openshift-io-v1beta1-machine"
+2026-12-17T13:34:01.197099330Z I1217 13:34:01.196020       1 server.go:183] "Registering webhook" logger="controller-runtime.webhook" path="/validate-machine-openshift-io-v1beta1-machine"
+2026-12-17T13:34:01.197099330Z I1217 13:34:01.196056       1 server.go:183] "Registering webhook" logger="controller-runtime.webhook" path="/mutate-machine-openshift-io-v1beta1-machineset"
+2026-12-17T13:34:01.197099330Z I1217 13:34:01.196108       1 server.go:183] "Registering webhook" logger="controller-runtime.webhook" path="/validate-machine-openshift-io-v1beta1-machineset"
+2026-12-17T13:34:01.197099330Z 2026/12/17 13:34:01 Registering Components.
+2026-12-17T13:34:01.197099330Z 2026/12/17 13:34:01 Starting the Cmd.
+2026-12-17T13:34:01.197099330Z I1217 13:34:01.196352       1 server.go:208] "Starting metrics server" logger="controller-runtime.metrics"
+2026-12-17T13:34:01.197099330Z I1217 13:34:01.196521       1 server.go:247] "Serving metrics server" logger="controller-runtime.metrics" bindAddress=":8082" secure=false
+2026-12-17T13:34:01.197099330Z I1217 13:34:01.196595       1 server.go:83] "starting server" name="health probe" addr="[::]:9441"
+2026-12-17T13:34:01.197099330Z I1217 13:34:01.196647       1 server.go:191] "Starting webhook server" logger="controller-runtime.webhook"
+2026-12-17T13:34:01.197099330Z I1217 13:34:01.197035       1 certwatcher.go:214] "Updated current TLS certificate" logger="controller-runtime.certwatcher" cert="/etc/machine-api-operator/tls/tls.crt" key="/etc/machine-api-operator/tls/tls.key"
+2026-12-17T13:34:01.197233793Z I1217 13:34:01.197159       1 server.go:242] "Serving webhook server" logger="controller-runtime.webhook" host="" port=8443
+2026-12-17T13:34:01.197311435Z I1217 13:34:01.197292       1 certwatcher.go:136] "Starting certificate poll+watcher" logger="controller-runtime.certwatcher" cert="/etc/machine-api-operator/tls/tls.crt" key="/etc/machine-api-operator/tls/tls.key" interval="10s"
+2026-12-17T13:34:01.197402547Z I1217 13:34:01.197389       1 leaderelection.go:257] attempting to acquire leader lease openshift-machine-api/cluster-api-provider-machineset-leader...
+2026-12-17T13:34:01.211977452Z I1217 13:34:01.211954       1 leaderelection.go:271] successfully acquired lease openshift-machine-api/cluster-api-provider-machineset-leader
+2026-12-17T13:34:01.212273149Z I1217 13:34:01.212254       1 recorder.go:104] "machine-api-controllers-6f5c9cc849-42n2b_7b262a91-9571-44ea-a954-a6e8026dc78a became leader" logger="events" type="Normal" object={"kind":"Lease","namespace":"openshift-machine-api","name":"cluster-api-provider-machineset-leader","uid":"2c3be2c0-4a49-4fc2-81b6-09b94c2272bf","apiVersion":"coordination.k8s.io/v1","resourceVersion":"11587"} reason="LeaderElection"
+2026-12-17T13:34:01.212492204Z I1217 13:34:01.212476       1 controller.go:353] "Starting EventSource" controller="machineset_controller" source="kind source: *v1beta1.Machine"
+2026-12-17T13:34:01.214000159Z I1217 13:34:01.213051       1 controller.go:353] "Starting EventSource" controller="machineset_controller" source="kind source: *v1beta1.MachineSet"
+2026-12-17T13:34:01.214160362Z I1217 13:34:01.214133       1 controller.go:353] "Starting EventSource" controller="machineset_controller" source="kind source: *v1beta1.Machine"
+2026-12-17T13:34:01.234587482Z I1217 13:34:01.234543       1 reflector.go:358] "Starting reflector" logger="controller-runtime.cache" type="*v1beta1.Machine" resyncPeriod="9m8.614925227s" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:34:01.234902750Z I1217 13:34:01.234886       1 reflector.go:404] "Listing and watching" logger="controller-runtime.cache" type="*v1beta1.Machine" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:34:01.236808094Z I1217 13:34:01.234838       1 reflector.go:358] "Starting reflector" logger="controller-runtime.cache" type="*v1beta1.MachineSet" resyncPeriod="9m1.202403465s" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:34:01.236872925Z I1217 13:34:01.236851       1 reflector.go:404] "Listing and watching" logger="controller-runtime.cache" type="*v1beta1.MachineSet" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:34:01.238712207Z I1217 13:34:01.238693       1 reflector.go:436] "Caches populated" logger="controller-runtime.cache" type="*v1beta1.Machine" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:34:01.239650139Z I1217 13:34:01.239632       1 reflector.go:436] "Caches populated" logger="controller-runtime.cache" type="*v1beta1.MachineSet" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:34:01.336148619Z I1217 13:34:01.335434       1 controller.go:286] "Starting Controller" controller="machineset_controller"
+2026-12-17T13:34:01.336148619Z I1217 13:34:01.335462       1 controller.go:289] "Starting workers" controller="machineset_controller" worker count=1
+2026-12-17T13:34:01.336148619Z I1217 13:34:01.335656       1 controller.go:361] Too few replicas for machine.openshift.io/v1beta1, Kind=MachineSet openshift-machine-api/ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a, need 2, creating 2
+2026-12-17T13:34:01.336148619Z I1217 13:34:01.335678       1 controller.go:367] Creating machine 1 of 2, ( spec.replicas(2) > currentMachineCount(0) )
+2026-12-17T13:34:01.347496790Z I1217 13:34:01.347467       1 controller.go:367] Creating machine 2 of 2, ( spec.replicas(2) > currentMachineCount(0) )
+2026-12-17T13:34:01.369388793Z I1217 13:34:01.369347       1 controller.go:361] Too few replicas for machine.openshift.io/v1beta1, Kind=MachineSet openshift-machine-api/ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1c, need 1, creating 1
+2026-12-17T13:34:01.369440134Z I1217 13:34:01.369429       1 controller.go:367] Creating machine 1 of 1, ( spec.replicas(1) > currentMachineCount(0) )
+2026-12-17T13:37:38.649123560Z I1217 13:37:38.649078       1 reflector.go:358] "Starting reflector" logger="controller-runtime.cache" type="*v1.Node" resyncPeriod="9m1.824230119s" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:37:38.649123560Z I1217 13:37:38.649105       1 reflector.go:404] "Listing and watching" logger="controller-runtime.cache" type="*v1.Node" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:37:38.654736329Z I1217 13:37:38.654353       1 reflector.go:436] "Caches populated" logger="controller-runtime.cache" type="*v1.Node" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:47:16.155135597Z I1217 13:47:16.154277       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1c
+2026-12-17T13:47:16.166216543Z I1217 13:47:16.164536       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:47:16.170159994Z I1217 13:47:16.167990       1 reflector.go:358] "Starting reflector" logger="controller-runtime.cache" type="*v1.Secret" resyncPeriod="9m35.59016364s" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:47:16.170159994Z I1217 13:47:16.168012       1 reflector.go:404] "Listing and watching" logger="controller-runtime.cache" type="*v1.Secret" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:47:16.182101921Z I1217 13:47:16.181181       1 reflector.go:436] "Caches populated" logger="controller-runtime.cache" type="*v1.Secret" reflector="sigs.k8s.io/controller-runtime/pkg/cache/internal/informers.go:114"
+2026-12-17T13:47:23.318184036Z I1217 13:47:23.318133       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+2026-12-17T13:47:23.318289819Z I1217 13:47:23.318274       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:52:35.231411541Z I1217 13:52:35.231355       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+2026-12-17T13:52:35.231469093Z I1217 13:52:35.231409       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:52:35.244819427Z I1217 13:52:35.244777       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1c
+2026-12-17T13:52:35.244819427Z I1217 13:52:35.244812       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:57:56.763103623Z I1217 13:57:56.762993       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+2026-12-17T13:57:56.763103623Z I1217 13:57:56.763056       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:57:56.771428843Z I1217 13:57:56.771402       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1c
+2026-12-17T13:57:56.771713300Z I1217 13:57:56.771572       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:57:57.059107877Z I1217 13:57:57.059044       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T13:57:57.059170579Z I1217 13:57:57.059154       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T13:57:57.064270225Z I1217 13:57:57.064239       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runx7pmp
+2026-12-17T13:57:57.064270225Z I1217 13:57:57.064265       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:57:57.070581520Z I1217 13:57:57.070553       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T13:57:57.070581520Z I1217 13:57:57.070566       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T13:57:57.072124495Z I1217 13:57:57.072094       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-run8qbw9
+2026-12-17T13:57:57.072124495Z I1217 13:57:57.072109       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:57:57.079199177Z I1217 13:57:57.079173       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T13:57:57.079199177Z I1217 13:57:57.079187       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T13:57:57.081036689Z I1217 13:57:57.081012       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runlx4mz
+2026-12-17T13:57:57.081036689Z I1217 13:57:57.081023       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:57:57.100388052Z I1217 13:57:57.100355       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T13:57:57.100388052Z I1217 13:57:57.100369       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T13:57:57.102136352Z I1217 13:57:57.102109       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runwqsjx
+2026-12-17T13:57:57.102136352Z I1217 13:57:57.102120       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:57:57.107800252Z I1217 13:57:57.107774       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T13:57:57.107800252Z I1217 13:57:57.107789       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T13:57:57.109413939Z I1217 13:57:57.109384       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runnctpd
+2026-12-17T13:57:57.109413939Z I1217 13:57:57.109395       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:57:57.115111979Z I1217 13:57:57.115083       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T13:57:57.115111979Z I1217 13:57:57.115095       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T13:57:57.116647094Z I1217 13:57:57.116613       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runj8qnm
+2026-12-17T13:57:57.116647094Z I1217 13:57:57.116626       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:57:57.318547035Z I1217 13:57:57.318497       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T13:57:57.318547035Z I1217 13:57:57.318517       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T13:57:57.320360497Z I1217 13:57:57.320328       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runr8czv
+2026-12-17T13:57:57.320360497Z I1217 13:57:57.320343       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:57:57.325886073Z I1217 13:57:57.325855       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T13:57:57.325886073Z I1217 13:57:57.325869       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T13:57:57.327536101Z I1217 13:57:57.327502       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runkr6jw
+2026-12-17T13:57:57.327536101Z I1217 13:57:57.327516       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T13:57:57.333373915Z I1217 13:57:57.333347       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T13:57:57.333373915Z I1217 13:57:57.333360       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T13:57:57.335050193Z I1217 13:57:57.335028       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-run8nst2
+2026-12-17T13:57:57.335130705Z I1217 13:57:57.335117       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:06:57.920948549Z I1217 14:06:57.920905       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+2026-12-17T14:06:57.920991670Z I1217 14:06:57.920951       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:06:57.929817392Z I1217 14:06:57.929774       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1c
+2026-12-17T14:06:57.929849133Z I1217 14:06:57.929813       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:15:59.079104759Z I1217 14:15:59.079029       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1c
+2026-12-17T14:15:59.079150210Z I1217 14:15:59.079123       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:15:59.087773447Z I1217 14:15:59.087743       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+2026-12-17T14:15:59.087804688Z I1217 14:15:59.087771       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:25:00.234997076Z I1217 14:25:00.234950       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+2026-12-17T14:25:00.235039147Z I1217 14:25:00.234996       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:25:00.243111053Z I1217 14:25:00.243083       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1c
+2026-12-17T14:25:00.243139253Z I1217 14:25:00.243115       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:27:59.122800337Z I1217 14:27:59.122743       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:27:59.122800337Z I1217 14:27:59.122764       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:27:59.127086485Z I1217 14:27:59.127052       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runm9rbs
+2026-12-17T14:27:59.127122626Z I1217 14:27:59.127085       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:27:59.133686476Z I1217 14:27:59.133653       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:27:59.133686476Z I1217 14:27:59.133671       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:27:59.135492908Z I1217 14:27:59.135450       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runczssg
+2026-12-17T14:27:59.135492908Z I1217 14:27:59.135463       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:27:59.142737163Z I1217 14:27:59.142715       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:27:59.142737163Z I1217 14:27:59.142727       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:27:59.144480353Z I1217 14:27:59.144445       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runvg9mj
+2026-12-17T14:27:59.144480353Z I1217 14:27:59.144460       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:28:49.244104618Z I1217 14:28:49.244025       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:28:49.244104618Z I1217 14:28:49.244043       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:28:49.246149434Z I1217 14:28:49.246112       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runnd4dd
+2026-12-17T14:28:49.246149434Z I1217 14:28:49.246127       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:28:49.252114649Z I1217 14:28:49.252084       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:28:49.252114649Z I1217 14:28:49.252098       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:28:49.254007831Z I1217 14:28:49.253967       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-run55dsc
+2026-12-17T14:28:49.254007831Z I1217 14:28:49.253981       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:28:49.260003807Z I1217 14:28:49.259979       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:28:49.260003807Z I1217 14:28:49.259993       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:28:49.261613454Z I1217 14:28:49.261587       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runfj2nk
+2026-12-17T14:28:49.261613454Z I1217 14:28:49.261599       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:29:53.781272465Z I1217 14:29:53.781223       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:29:53.781272465Z I1217 14:29:53.781250       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:29:53.783707461Z I1217 14:29:53.783670       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-rund4m5n
+2026-12-17T14:29:53.783707461Z I1217 14:29:53.783690       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:29:53.790810214Z I1217 14:29:53.790781       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:29:53.790810214Z I1217 14:29:53.790797       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:29:53.792671667Z I1217 14:29:53.792648       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runhxjdl
+2026-12-17T14:29:53.792671667Z I1217 14:29:53.792659       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:29:53.799028993Z I1217 14:29:53.799004       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:29:53.799109805Z I1217 14:29:53.799094       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:29:53.801158162Z I1217 14:29:53.801132       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-run9wxm6
+2026-12-17T14:29:53.801158162Z I1217 14:29:53.801145       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:29:53.821183203Z I1217 14:29:53.821148       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:29:53.821183203Z I1217 14:29:53.821162       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:29:53.822780119Z I1217 14:29:53.822754       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-run884j2
+2026-12-17T14:29:53.822780119Z I1217 14:29:53.822767       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:29:53.828601743Z I1217 14:29:53.828576       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:29:53.828601743Z I1217 14:29:53.828589       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:29:53.830242721Z I1217 14:29:53.830214       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runbznnq
+2026-12-17T14:29:53.830242721Z I1217 14:29:53.830227       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:29:53.837236162Z I1217 14:29:53.837208       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:29:53.837236162Z I1217 14:29:53.837220       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:29:53.838952831Z I1217 14:29:53.838929       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runsksfj
+2026-12-17T14:29:53.838952831Z I1217 14:29:53.838943       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:33:11.663418609Z I1217 14:33:11.663368       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:33:11.663418609Z I1217 14:33:11.663389       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:33:11.667541993Z I1217 14:33:11.667506       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runwqrp9
+2026-12-17T14:33:11.667541993Z I1217 14:33:11.667523       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:33:11.674761238Z I1217 14:33:11.674734       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:33:11.674761238Z I1217 14:33:11.674748       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:33:11.676352044Z I1217 14:33:11.676318       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runc8cvp
+2026-12-17T14:33:11.676352044Z I1217 14:33:11.676331       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:33:11.682394452Z I1217 14:33:11.682368       1 machine_webhook.go:576] Mutate webhook called for Machine: 
+2026-12-17T14:33:11.682394452Z I1217 14:33:11.682382       1 machine_webhook.go:602] Defaulting AWS providerSpec
+2026-12-17T14:33:11.683961288Z I1217 14:33:11.683929       1 machine_webhook.go:520] Validate webhook called for Machine: tmp-machine-dry-runpcx4r
+2026-12-17T14:33:11.683961288Z I1217 14:33:11.683942       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:34:01.391946962Z I1217 14:34:01.391906       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+2026-12-17T14:34:01.391992212Z I1217 14:34:01.391975       1 machine_webhook.go:676] Validating AWS providerSpec
+2026-12-17T14:34:01.400307302Z I1217 14:34:01.400275       1 machineset_webhook.go:120] Validate webhook called for MachineSet: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1c
+2026-12-17T14:34:01.400336182Z I1217 14:34:01.400310       1 machine_webhook.go:676] Validating AWS providerSpec

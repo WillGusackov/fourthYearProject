@@ -1,0 +1,124 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:38:29Z"
+    creationTimestamp: "2026-12-17T13:30:42Z"
+    labels:
+      app: network-check-source
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:service.kubernetes.io/headless: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:38:29Z"
+    name: network-check-source
+    namespace: openshift-network-diagnostics
+    resourceVersion: "15584"
+    uid: 23b54b3f-daf4-43d1-9661-4245c2a5bd59
+  subsets:
+  - addresses:
+    - ip: 10.131.0.11
+      nodeName: ip-10-0-36-117.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-check-source-6957cc6d45-7t4kn
+        namespace: openshift-network-diagnostics
+        uid: 63f87c84-3fd4-48b0-8214-5a089ff59a75
+    ports:
+    - name: check-endpoints
+      port: 17698
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:30:43Z"
+    creationTimestamp: "2026-12-17T13:30:43Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:48:23Z"
+    name: network-check-target
+    namespace: openshift-network-diagnostics
+    resourceVersion: "26862"
+    uid: 248e86e6-20bf-4044-8f08-3fdf83b055dd
+  subsets:
+  - addresses:
+    - ip: 10.128.0.4
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-check-target-nj8dk
+        namespace: openshift-network-diagnostics
+        uid: 17f4dee2-836f-424a-a06e-d63a0863b5b5
+    - ip: 10.128.2.4
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-check-target-74cc7
+        namespace: openshift-network-diagnostics
+        uid: d58a1283-f5ab-4873-9be5-85e6960038df
+    - ip: 10.129.0.4
+      nodeName: ip-10-0-3-90.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-check-target-mgz9t
+        namespace: openshift-network-diagnostics
+        uid: bfc684a0-e1b5-46e2-9a84-959916be2d66
+    - ip: 10.129.2.4
+      nodeName: ip-10-0-1-34.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-check-target-c4jn8
+        namespace: openshift-network-diagnostics
+        uid: f535662e-9fc4-4883-baf5-62768dc93534
+    - ip: 10.130.0.3
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-check-target-x29g2
+        namespace: openshift-network-diagnostics
+        uid: c8c2420d-1a87-4a0f-b1a4-7219f56fa7cd
+    - ip: 10.131.0.3
+      nodeName: ip-10-0-36-117.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: network-check-target-cl48b
+        namespace: openshift-network-diagnostics
+        uid: 396d521c-b294-49b8-bc85-301b57d29ac9
+    ports:
+    - port: 8080
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42332"

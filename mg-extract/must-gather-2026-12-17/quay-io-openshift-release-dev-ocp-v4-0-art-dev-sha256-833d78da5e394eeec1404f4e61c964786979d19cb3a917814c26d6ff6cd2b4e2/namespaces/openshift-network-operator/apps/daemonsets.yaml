@@ -1,0 +1,215 @@
+---
+apiVersion: apps/v1
+items:
+- apiVersion: apps/v1
+  kind: DaemonSet
+  metadata:
+    annotations:
+      deprecated.daemonset.template.generation: "1"
+      kubernetes.io/description: |
+        This daemon set runs the iptables-alerter on each node
+      networkoperator.openshift.io/non-critical: ""
+      release.openshift.io/version: 4.21.42
+    creationTimestamp: "2026-12-17T13:30:47Z"
+    generation: 1
+    labels:
+      networkoperator.openshift.io/generates-operator-status: stand-alone
+    managedFields:
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:kubernetes.io/description: {}
+            f:networkoperator.openshift.io/non-critical: {}
+            f:release.openshift.io/version: {}
+          f:labels:
+            f:networkoperator.openshift.io/generates-operator-status: {}
+          f:ownerReferences:
+            k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+        f:spec:
+          f:selector: {}
+          f:template:
+            f:metadata:
+              f:annotations:
+                f:cluster-autoscaler.kubernetes.io/enable-ds-eviction: {}
+                f:target.workload.openshift.io/management: {}
+              f:labels:
+                f:app: {}
+                f:component: {}
+                f:openshift.io/component: {}
+                f:type: {}
+            f:spec:
+              f:containers:
+                k:{"name":"iptables-alerter"}:
+                  .: {}
+                  f:command: {}
+                  f:env:
+                    k:{"name":"ALERTER_POD_NAME"}:
+                      .: {}
+                      f:name: {}
+                      f:valueFrom:
+                        f:fieldRef: {}
+                    k:{"name":"CONTAINER_RUNTIME_ENDPOINT"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                  f:image: {}
+                  f:name: {}
+                  f:resources:
+                    f:limits:
+                      f:cpu: {}
+                    f:requests:
+                      f:cpu: {}
+                      f:memory: {}
+                  f:securityContext:
+                    f:privileged: {}
+                  f:terminationMessagePolicy: {}
+                  f:volumeMounts:
+                    k:{"mountPath":"/host"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:mountPropagation: {}
+                      f:name: {}
+                      f:readOnly: {}
+                    k:{"mountPath":"/iptables-alerter"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+              f:hostNetwork: {}
+              f:hostPID: {}
+              f:nodeSelector: {}
+              f:priorityClassName: {}
+              f:serviceAccountName: {}
+              f:terminationGracePeriodSeconds: {}
+              f:tolerations: {}
+              f:volumes:
+                k:{"name":"host-slash"}:
+                  .: {}
+                  f:hostPath:
+                    f:path: {}
+                  f:name: {}
+                k:{"name":"iptables-alerter-script"}:
+                  .: {}
+                  f:configMap:
+                    f:defaultMode: {}
+                    f:name: {}
+                  f:name: {}
+          f:updateStrategy:
+            f:rollingUpdate:
+              f:maxUnavailable: {}
+            f:type: {}
+      manager: cluster-network-operator/operconfig
+      operation: Apply
+      time: "2026-12-17T13:30:47Z"
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:currentNumberScheduled: {}
+          f:desiredNumberScheduled: {}
+          f:numberAvailable: {}
+          f:numberReady: {}
+          f:observedGeneration: {}
+          f:updatedNumberScheduled: {}
+      manager: kube-controller-manager
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:46:55Z"
+    name: iptables-alerter
+    namespace: openshift-network-operator
+    ownerReferences:
+    - apiVersion: operator.openshift.io/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Network
+      name: cluster
+      uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+    resourceVersion: "24035"
+    uid: e33d532d-a9ce-40d2-b18b-30d015e7d72b
+  spec:
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: iptables-alerter
+    template:
+      metadata:
+        annotations:
+          cluster-autoscaler.kubernetes.io/enable-ds-eviction: "false"
+          target.workload.openshift.io/management: '{"effect": "PreferredDuringScheduling"}'
+        labels:
+          app: iptables-alerter
+          component: network
+          openshift.io/component: network
+          type: infra
+      spec:
+        containers:
+        - command:
+          - /iptables-alerter/iptables-alerter.sh
+          env:
+          - name: CONTAINER_RUNTIME_ENDPOINT
+            value: unix:///run/crio/crio.sock
+          - name: ALERTER_POD_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.name
+          image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6e73a1f50352145d76ac9e088cb15e748d3387b3d02f28b4e21faea46c80c7f2
+          imagePullPolicy: IfNotPresent
+          name: iptables-alerter
+          resources:
+            limits:
+              cpu: 10m
+            requests:
+              cpu: 10m
+              memory: 65Mi
+          securityContext:
+            privileged: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: FallbackToLogsOnError
+          volumeMounts:
+          - mountPath: /iptables-alerter
+            name: iptables-alerter-script
+          - mountPath: /host
+            mountPropagation: HostToContainer
+            name: host-slash
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        hostNetwork: true
+        hostPID: true
+        nodeSelector:
+          kubernetes.io/os: linux
+        priorityClassName: openshift-user-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: iptables-alerter
+        serviceAccountName: iptables-alerter
+        terminationGracePeriodSeconds: 10
+        tolerations:
+        - operator: Exists
+        volumes:
+        - configMap:
+            defaultMode: 484
+            name: iptables-alerter-script
+          name: iptables-alerter-script
+        - hostPath:
+            path: /
+            type: ""
+          name: host-slash
+    updateStrategy:
+      rollingUpdate:
+        maxSurge: 0
+        maxUnavailable: 10%
+      type: RollingUpdate
+  status:
+    currentNumberScheduled: 6
+    desiredNumberScheduled: 6
+    numberAvailable: 6
+    numberMisscheduled: 0
+    numberReady: 6
+    observedGeneration: 1
+    updatedNumberScheduled: 6
+kind: DaemonSetList
+metadata:
+  resourceVersion: "42343"

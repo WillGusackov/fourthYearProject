@@ -1,0 +1,388 @@
+2026-12-17T13:41:13.970462262Z I1217 13:41:13.970136       1 template.go:561] "msg"="starting router" "logger"="router" "version"="majorFromGit: \nminorFromGit: \ncommitFromGit: 22531cf0bb2435e73437be73c244913de4844812\nversionFromGit: 4.0.0-622-g22531cf0\ngitTreeState: clean\nbuildDate: 2026-11-04T15:09:01Z\n"
+2026-12-17T13:41:13.970807081Z I1217 13:41:13.970782       1 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:41:13.970850593Z I1217 13:41:13.970831       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:41:13.970888754Z I1217 13:41:13.970876       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:41:13.970928944Z I1217 13:41:13.970916       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:41:13.970965385Z I1217 13:41:13.970943       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:41:13.972828374Z I1217 13:41:13.972808       1 metrics.go:156] "msg"="router health and metrics port listening on HTTP and HTTPS" "address"="0.0.0.0:1936" "logger"="metrics"
+2026-12-17T13:41:13.977797824Z I1217 13:41:13.977771       1 router.go:214] "msg"="creating a new template router" "logger"="template" "writeDir"="/var/lib/haproxy"
+2026-12-17T13:41:13.977870376Z I1217 13:41:13.977820       1 router.go:298] "msg"="router will coalesce reloads within an interval of each other" "interval"="5s" "logger"="template"
+2026-12-17T13:41:13.978278736Z I1217 13:41:13.978256       1 router.go:368] "msg"="watching for changes" "logger"="template" "path"="/etc/pki/tls/private"
+2026-12-17T13:41:13.978389199Z I1217 13:41:13.978373       1 router.go:283] "msg"="router is including routes in all namespaces" "logger"="router"
+2026-12-17T13:41:13.981326226Z E1217 13:41:13.981307       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Route: the server could not find the requested resource (get routes.route.openshift.io)" logger="UnhandledError" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124" type="*v1.Route"
+2026-12-17T13:41:13.984696504Z I1217 13:41:13.984674       1 reflector.go:436] "Caches populated" type="*v1.Service" reflector="github.com/openshift/router/pkg/router/template/service_lookup.go:33"
+2026-12-17T13:41:13.985497005Z I1217 13:41:13.985457       1 reflector.go:436] "Caches populated" type="*v1.EndpointSlice" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124"
+2026-12-17T13:41:14.771242685Z I1217 13:41:14.771201       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:14.771242685Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:14.771242685Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:14.982100207Z E1217 13:41:14.982050       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Route: the server could not find the requested resource (get routes.route.openshift.io)" logger="UnhandledError" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124" type="*v1.Route"
+2026-12-17T13:41:15.769919941Z I1217 13:41:15.769879       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:15.769919941Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:15.769919941Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:16.769527651Z I1217 13:41:16.769476       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:16.769527651Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:16.769527651Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:17.526723208Z E1217 13:41:17.526660       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Route: the server could not find the requested resource (get routes.route.openshift.io)" logger="UnhandledError" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124" type="*v1.Route"
+2026-12-17T13:41:17.770085007Z I1217 13:41:17.770049       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:17.770085007Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:17.770085007Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:18.769256776Z I1217 13:41:18.769210       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:18.769256776Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:18.769256776Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:19.769307873Z I1217 13:41:19.769271       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:19.769307873Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:19.769307873Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:20.769891522Z I1217 13:41:20.769847       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:20.769891522Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:20.769891522Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:21.769392132Z I1217 13:41:21.769352       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:21.769392132Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:21.769392132Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:22.486395746Z E1217 13:41:22.486335       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Route: the server could not find the requested resource (get routes.route.openshift.io)" logger="UnhandledError" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124" type="*v1.Route"
+2026-12-17T13:41:22.769880219Z I1217 13:41:22.769845       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:22.769880219Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:22.769880219Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:23.769377430Z I1217 13:41:23.769338       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:23.769377430Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:23.769377430Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:24.769637312Z I1217 13:41:24.769596       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:24.769637312Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:24.769637312Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:25.770070777Z I1217 13:41:25.770019       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:25.770070777Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:25.770070777Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:26.769611149Z I1217 13:41:26.769571       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:26.769611149Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:26.769611149Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:27.769646495Z I1217 13:41:27.769608       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:27.769646495Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:27.769646495Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:28.770029599Z I1217 13:41:28.769990       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:28.770029599Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:28.770029599Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:29.769636423Z I1217 13:41:29.769593       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:29.769636423Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:29.769636423Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:30.769865644Z I1217 13:41:30.769822       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:30.769865644Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:30.769865644Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:31.749798584Z E1217 13:41:31.749738       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Route: the server could not find the requested resource (get routes.route.openshift.io)" logger="UnhandledError" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124" type="*v1.Route"
+2026-12-17T13:41:31.769960532Z I1217 13:41:31.769936       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:31.769960532Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:31.769960532Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:32.769178075Z I1217 13:41:32.769141       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:32.769178075Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:32.769178075Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:33.770305229Z I1217 13:41:33.770252       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:33.770305229Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:33.770305229Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:34.769209641Z I1217 13:41:34.769166       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:34.769209641Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:34.769209641Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:35.769999310Z I1217 13:41:35.769963       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:35.769999310Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:35.769999310Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:36.769848985Z I1217 13:41:36.769807       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:36.769848985Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:36.769848985Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:37.769317709Z I1217 13:41:37.769269       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:37.769317709Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:37.769317709Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:38.770086749Z I1217 13:41:38.770048       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:38.770086749Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:38.770086749Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:39.770329453Z I1217 13:41:39.770298       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:39.770329453Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:39.770329453Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:40.769933763Z I1217 13:41:40.769888       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:40.769933763Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:40.769933763Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:41.769126649Z I1217 13:41:41.769089       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:41.769126649Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:41.769126649Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:42.769160898Z I1217 13:41:42.769125       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:42.769160898Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:42.769160898Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:43.769307001Z I1217 13:41:43.769273       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:43.769307001Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:43.769307001Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:44.769843933Z I1217 13:41:44.769779       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:44.769843933Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:44.769843933Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:45.769338951Z I1217 13:41:45.769296       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:45.769338951Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:45.769338951Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:46.770066957Z I1217 13:41:46.770035       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:46.770066957Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:46.770066957Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:47.769938891Z I1217 13:41:47.769870       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:47.769938891Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:47.769938891Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:48.769129771Z I1217 13:41:48.769090       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:48.769129771Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:48.769129771Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:49.770096053Z I1217 13:41:49.770057       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:49.770096053Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:49.770096053Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:50.769450911Z I1217 13:41:50.769416       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:50.769450911Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:50.769450911Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:51.071918379Z E1217 13:41:51.071866       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Route: the server could not find the requested resource (get routes.route.openshift.io)" logger="UnhandledError" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124" type="*v1.Route"
+2026-12-17T13:41:51.769088017Z I1217 13:41:51.769039       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:51.769088017Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:51.769088017Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:52.769466442Z I1217 13:41:52.769420       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:52.769466442Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:52.769466442Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:53.769320323Z I1217 13:41:53.769267       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:53.769320323Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:53.769320323Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:54.769478022Z I1217 13:41:54.769439       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:54.769478022Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:54.769478022Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:55.769154048Z I1217 13:41:55.769115       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:55.769154048Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:55.769154048Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:56.769955075Z I1217 13:41:56.769893       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:56.769955075Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:56.769955075Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:57.769738184Z I1217 13:41:57.769681       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:57.769738184Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:57.769738184Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:58.770213282Z I1217 13:41:58.770163       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:58.770213282Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:58.770213282Z [-]has-synced failed: Router not synced
+2026-12-17T13:41:59.769973410Z I1217 13:41:59.769933       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:41:59.769973410Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:41:59.769973410Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:00.769712889Z I1217 13:42:00.769678       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:00.769712889Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:00.769712889Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:01.769257922Z I1217 13:42:01.769223       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:01.769257922Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:01.769257922Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:02.769671568Z I1217 13:42:02.769637       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:02.769671568Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:02.769671568Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:03.769775345Z I1217 13:42:03.769741       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:03.769775345Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:03.769775345Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:04.769411419Z I1217 13:42:04.769379       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:04.769411419Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:04.769411419Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:05.769730884Z I1217 13:42:05.769687       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:05.769730884Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:05.769730884Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:06.769247217Z I1217 13:42:06.769194       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:06.769247217Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:06.769247217Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:07.769311136Z I1217 13:42:07.769269       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:07.769311136Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:07.769311136Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:08.769538931Z I1217 13:42:08.769497       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:08.769538931Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:08.769538931Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:09.769188462Z I1217 13:42:09.769139       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:09.769188462Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:09.769188462Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:10.769492319Z I1217 13:42:10.769458       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:10.769492319Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:10.769492319Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:11.769645292Z I1217 13:42:11.769602       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:11.769645292Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:11.769645292Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:12.769223860Z I1217 13:42:12.769168       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:12.769223860Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:12.769223860Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:13.770054729Z I1217 13:42:13.770011       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:13.770054729Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:13.770054729Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:14.770019638Z I1217 13:42:14.769976       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:14.770019638Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:14.770019638Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:15.769688388Z I1217 13:42:15.769647       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:15.769688388Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:15.769688388Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:16.769971505Z I1217 13:42:16.769934       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:16.769971505Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:16.769971505Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:17.769171284Z I1217 13:42:17.769129       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:17.769171284Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:17.769171284Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:18.769809621Z I1217 13:42:18.769773       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:18.769809621Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:18.769809621Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:19.769079930Z I1217 13:42:19.769043       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:19.769079930Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:19.769079930Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:20.468295658Z E1217 13:42:20.468251       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Route: the server could not find the requested resource (get routes.route.openshift.io)" logger="UnhandledError" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124" type="*v1.Route"
+2026-12-17T13:42:20.769230565Z I1217 13:42:20.769194       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:20.769230565Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:20.769230565Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:21.769984333Z I1217 13:42:21.769944       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:21.769984333Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:21.769984333Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:22.770001793Z I1217 13:42:22.769940       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:22.770001793Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:22.770001793Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:23.769104242Z I1217 13:42:23.769048       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:23.769104242Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:23.769104242Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:24.769965754Z I1217 13:42:24.769924       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:24.769965754Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:24.769965754Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:25.769967652Z I1217 13:42:25.769931       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:25.769967652Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:25.769967652Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:26.769388235Z I1217 13:42:26.769354       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:26.769388235Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:26.769388235Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:27.769804294Z I1217 13:42:27.769763       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:27.769804294Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:27.769804294Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:28.769184436Z I1217 13:42:28.769148       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:28.769184436Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:28.769184436Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:29.769674697Z I1217 13:42:29.769629       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:29.769674697Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:29.769674697Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:30.769746788Z I1217 13:42:30.769703       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:30.769746788Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:30.769746788Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:31.769539979Z I1217 13:42:31.769476       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:31.769539979Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:31.769539979Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:32.769647889Z I1217 13:42:32.769605       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:32.769647889Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:32.769647889Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:33.769805461Z I1217 13:42:33.769771       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:33.769805461Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:33.769805461Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:34.769346218Z I1217 13:42:34.769304       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:34.769346218Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:34.769346218Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:35.769179712Z I1217 13:42:35.769145       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:35.769179712Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:35.769179712Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:36.769473607Z I1217 13:42:36.769440       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:36.769473607Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:36.769473607Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:37.769239650Z I1217 13:42:37.769200       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:37.769239650Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:37.769239650Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:38.769748460Z I1217 13:42:38.769702       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:38.769748460Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:38.769748460Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:39.769173803Z I1217 13:42:39.769139       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:39.769173803Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:39.769173803Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:40.770033712Z I1217 13:42:40.769980       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:40.770033712Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:40.770033712Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:41.769712592Z I1217 13:42:41.769676       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:41.769712592Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:41.769712592Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:42.769222718Z I1217 13:42:42.769184       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:42.769222718Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:42.769222718Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:43.770039729Z I1217 13:42:43.769994       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:43.770039729Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:43.770039729Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:44.769247395Z I1217 13:42:44.769201       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:44.769247395Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:44.769247395Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:45.769315585Z I1217 13:42:45.769268       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:45.769315585Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:45.769315585Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:46.769760194Z I1217 13:42:46.769727       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:46.769760194Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:46.769760194Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:47.769722831Z I1217 13:42:47.769693       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:47.769722831Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:47.769722831Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:48.769970586Z I1217 13:42:48.769927       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:48.769970586Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:48.769970586Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:49.769708138Z I1217 13:42:49.769673       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:49.769708138Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:49.769708138Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:50.769995984Z I1217 13:42:50.769946       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:50.769995984Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:50.769995984Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:51.770031433Z I1217 13:42:51.769990       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:51.770031433Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:51.770031433Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:52.769803475Z I1217 13:42:52.769764       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:52.769803475Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:52.769803475Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:53.769203627Z I1217 13:42:53.769165       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:53.769203627Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:53.769203627Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:54.769545525Z I1217 13:42:54.769508       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:54.769545525Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:54.769545525Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:55.769284692Z I1217 13:42:55.769243       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:55.769284692Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:55.769284692Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:56.769081575Z I1217 13:42:56.769045       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:56.769081575Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:56.769081575Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:57.769548727Z I1217 13:42:57.769512       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:57.769548727Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:57.769548727Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:58.769999429Z I1217 13:42:58.769966       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:58.769999429Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:58.769999429Z [-]has-synced failed: Router not synced
+2026-12-17T13:42:59.769637758Z I1217 13:42:59.769596       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:42:59.769637758Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:42:59.769637758Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:00.769734280Z I1217 13:43:00.769691       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:00.769734280Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:00.769734280Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:01.769416200Z I1217 13:43:01.769385       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:01.769416200Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:01.769416200Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:02.770099488Z I1217 13:43:02.770057       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:02.770099488Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:02.770099488Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:03.769881071Z I1217 13:43:03.769846       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:03.769881071Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:03.769881071Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:04.770069155Z I1217 13:43:04.770034       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:04.770069155Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:04.770069155Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:05.769437728Z I1217 13:43:05.769400       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:05.769437728Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:05.769437728Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:06.769225782Z I1217 13:43:06.769183       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:06.769225782Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:06.769225782Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:07.637711481Z E1217 13:43:07.637662       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Route: the server could not find the requested resource (get routes.route.openshift.io)" logger="UnhandledError" reflector="github.com/openshift/router/pkg/router/controller/factory/factory.go:124" type="*v1.Route"
+2026-12-17T13:43:07.769652602Z I1217 13:43:07.769612       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:07.769652602Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:07.769652602Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:08.769491127Z I1217 13:43:08.769454       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:08.769491127Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:08.769491127Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:09.769773303Z I1217 13:43:09.769734       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:09.769773303Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:09.769773303Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:10.769185757Z I1217 13:43:10.769148       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:10.769185757Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:10.769185757Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:11.769725354Z I1217 13:43:11.769688       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:11.769725354Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:11.769725354Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:12.769432473Z I1217 13:43:12.769391       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:12.769432473Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:12.769432473Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:13.770154558Z I1217 13:43:13.770105       1 healthz.go:311] backend-proxy-http,has-synced check failed: healthz
+2026-12-17T13:43:13.770154558Z [-]backend-proxy-http failed: dial tcp [::1]:80: connect: connection refused
+2026-12-17T13:43:13.770154558Z [-]has-synced failed: Router not synced
+2026-12-17T13:43:13.773822461Z E1217 13:43:13.773793       1 factory.go:130] "Unhandled Error" err="failed to sync cache for *v1.Route shared informer" logger="UnhandledError"
+2026-12-17T13:43:13.775092373Z I1217 13:43:13.775062       1 template.go:844] "msg"="Shutdown requested, waiting 45s for new connections to cease" "logger"="router"
+2026-12-17T13:43:13.776774875Z E1217 13:43:13.776746       1 haproxy.go:418] "Unhandled Error" err="can't scrape HAProxy: dial unix /var/lib/haproxy/run/haproxy.sock: connect: no such file or directory" logger="UnhandledError"
+2026-12-17T13:43:13.806174167Z I1217 13:43:13.806132       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Checking http://localhost:80 using PROXY protocol ...\n - Health check ok : 0 retry attempt(s).\n"
+2026-12-17T13:43:58.777343180Z I1217 13:43:58.777299       1 template.go:846] "msg"="Instructing the template router to terminate" "logger"="router"
+2026-12-17T13:43:58.785693617Z I1217 13:43:58.785661       1 router.go:665] "msg"="router reloaded" "logger"="template" "output"=" - Shutting down\n"
+2026-12-17T13:43:58.785693617Z I1217 13:43:58.785687       1 template.go:850] "msg"="Shutdown complete, exiting" "logger"="router"

@@ -1,0 +1,650 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    kubectl.kubernetes.io/default-container: kube-scheduler
+    kubernetes.io/config.hash: 36bafe0846cb615bb58ec84221425fd1
+    kubernetes.io/config.mirror: 36bafe0846cb615bb58ec84221425fd1
+    kubernetes.io/config.seen: "2026-12-17T13:49:27.320373977Z"
+    kubernetes.io/config.source: file
+    target.workload.openshift.io/management: '{"effect": "PreferredDuringScheduling"}'
+  creationTimestamp: "2026-12-17T13:49:41Z"
+  generation: 1
+  labels:
+    app: openshift-kube-scheduler
+    revision: "5"
+    scheduler: "true"
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:kubectl.kubernetes.io/default-container: {}
+          f:kubernetes.io/config.hash: {}
+          f:kubernetes.io/config.mirror: {}
+          f:kubernetes.io/config.seen: {}
+          f:kubernetes.io/config.source: {}
+          f:target.workload.openshift.io/management: {}
+        f:labels:
+          .: {}
+          f:app: {}
+          f:revision: {}
+          f:scheduler: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"433ca764-6d27-4de2-b5b7-5c046cc22398"}: {}
+      f:spec:
+        f:containers:
+          k:{"name":"kube-scheduler"}:
+            .: {}
+            f:args: {}
+            f:command: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:livenessProbe:
+              .: {}
+              f:failureThreshold: {}
+              f:httpGet:
+                .: {}
+                f:path: {}
+                f:port: {}
+                f:scheme: {}
+              f:initialDelaySeconds: {}
+              f:periodSeconds: {}
+              f:successThreshold: {}
+              f:timeoutSeconds: {}
+            f:name: {}
+            f:ports:
+              .: {}
+              k:{"containerPort":10259,"protocol":"TCP"}:
+                .: {}
+                f:containerPort: {}
+                f:hostPort: {}
+                f:protocol: {}
+            f:readinessProbe:
+              .: {}
+              f:failureThreshold: {}
+              f:httpGet:
+                .: {}
+                f:path: {}
+                f:port: {}
+                f:scheme: {}
+              f:initialDelaySeconds: {}
+              f:periodSeconds: {}
+              f:successThreshold: {}
+              f:timeoutSeconds: {}
+            f:resources:
+              .: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:securityContext:
+              .: {}
+              f:readOnlyRootFilesystem: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/etc/kubernetes/static-pod-certs"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/etc/kubernetes/static-pod-resources"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/tmp"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/var/run/kubernetes"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+          k:{"name":"kube-scheduler-cert-syncer"}:
+            .: {}
+            f:args: {}
+            f:command: {}
+            f:env:
+              .: {}
+              k:{"name":"POD_NAME"}:
+                .: {}
+                f:name: {}
+                f:valueFrom:
+                  .: {}
+                  f:fieldRef: {}
+              k:{"name":"POD_NAMESPACE"}:
+                .: {}
+                f:name: {}
+                f:valueFrom:
+                  .: {}
+                  f:fieldRef: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources:
+              .: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:securityContext:
+              .: {}
+              f:readOnlyRootFilesystem: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/etc/kubernetes/static-pod-certs"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/etc/kubernetes/static-pod-resources"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/tmp"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+          k:{"name":"kube-scheduler-recovery-controller"}:
+            .: {}
+            f:args: {}
+            f:command: {}
+            f:env:
+              .: {}
+              k:{"name":"OPERATOR_IMAGE_VERSION"}:
+                .: {}
+                f:name: {}
+                f:value: {}
+              k:{"name":"POD_NAMESPACE"}:
+                .: {}
+                f:name: {}
+                f:valueFrom:
+                  .: {}
+                  f:fieldRef: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources:
+              .: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:securityContext:
+              .: {}
+              f:readOnlyRootFilesystem: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+            f:volumeMounts:
+              .: {}
+              k:{"mountPath":"/etc/kubernetes/static-pod-certs"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/etc/kubernetes/static-pod-resources"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+              k:{"mountPath":"/tmp"}:
+                .: {}
+                f:mountPath: {}
+                f:name: {}
+        f:dnsPolicy: {}
+        f:enableServiceLinks: {}
+        f:hostNetwork: {}
+        f:initContainers:
+          .: {}
+          k:{"name":"wait-for-host-port"}:
+            .: {}
+            f:args: {}
+            f:command: {}
+            f:image: {}
+            f:imagePullPolicy: {}
+            f:name: {}
+            f:resources:
+              .: {}
+              f:requests:
+                .: {}
+                f:cpu: {}
+                f:memory: {}
+            f:terminationMessagePath: {}
+            f:terminationMessagePolicy: {}
+        f:nodeName: {}
+        f:priority: {}
+        f:priorityClassName: {}
+        f:restartPolicy: {}
+        f:schedulerName: {}
+        f:securityContext: {}
+        f:terminationGracePeriodSeconds: {}
+        f:tolerations: {}
+        f:volumes:
+          .: {}
+          k:{"name":"cert-dir"}:
+            .: {}
+            f:hostPath:
+              .: {}
+              f:path: {}
+              f:type: {}
+            f:name: {}
+          k:{"name":"resource-dir"}:
+            .: {}
+            f:hostPath:
+              .: {}
+              f:path: {}
+              f:type: {}
+            f:name: {}
+          k:{"name":"tmp"}:
+            .: {}
+            f:emptyDir: {}
+            f:name: {}
+          k:{"name":"var-run-kubernetes"}:
+            .: {}
+            f:emptyDir: {}
+            f:name: {}
+    manager: kubelet
+    operation: Update
+    time: "2026-12-17T13:49:41Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          .: {}
+          k:{"type":"ContainersReady"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Initialized"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodReadyToStartContainers"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodScheduled"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"Ready"}:
+            .: {}
+            f:lastProbeTime: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+        f:containerStatuses: {}
+        f:hostIP: {}
+        f:hostIPs: {}
+        f:initContainerStatuses: {}
+        f:phase: {}
+        f:podIP: {}
+        f:podIPs:
+          .: {}
+          k:{"ip":"10.0.96.3"}:
+            .: {}
+            f:ip: {}
+        f:startTime: {}
+    manager: kubelet
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:50:34Z"
+  name: openshift-kube-scheduler-ip-10-0-96-3.us-west-1.compute.internal
+  namespace: openshift-kube-scheduler
+  ownerReferences:
+  - apiVersion: v1
+    controller: true
+    kind: Node
+    name: ip-10-0-96-3.us-west-1.compute.internal
+    uid: 433ca764-6d27-4de2-b5b7-5c046cc22398
+  resourceVersion: "27888"
+  uid: 4884faa2-b2b5-4922-8c75-2d8eae6117cd
+spec:
+  containers:
+  - args:
+    - --config=/etc/kubernetes/static-pod-resources/configmaps/config/config.yaml
+    - --cert-dir=/var/run/kubernetes
+    - --authentication-kubeconfig=/etc/kubernetes/static-pod-resources/configmaps/scheduler-kubeconfig/kubeconfig
+    - --authorization-kubeconfig=/etc/kubernetes/static-pod-resources/configmaps/scheduler-kubeconfig/kubeconfig
+    - --feature-gates=AWSClusterHostedDNS=false,AWSClusterHostedDNSInstall=false,AWSDedicatedHosts=false,AWSDualStackInstall=false,AWSServiceLBNetworkSecurityGroup=false,AdditionalRoutingCapabilities=true,AdminNetworkPolicy=true,AlibabaPlatform=true,AutomatedEtcdBackup=false,AzureClusterHostedDNSInstall=false,AzureDedicatedHosts=false,AzureDualStackInstall=false,AzureMultiDisk=false,AzureWorkloadIdentity=true,BootImageSkewEnforcement=false,BootcNodeManagement=false,BuildCSIVolumes=true,CBORServingAndStorage=false,CPMSMachineNamePrefix=true,CRDCompatibilityRequirementOperator=false,ClientsAllowCBOR=false,ClientsPreferCBOR=false,ClusterAPIInstall=false,ClusterAPIInstallIBMCloud=false,ClusterAPIMachineManagement=false,ClusterAPIMachineManagementVSphere=false,ClusterMonitoringConfig=false,ClusterVersionOperatorConfiguration=false,ConsolePluginContentSecurityPolicy=true,DNSNameResolver=false,DualReplica=false,DyanmicServiceEndpointIBMCloud=false,EtcdBackendQuota=false,EventTTL=true,EventedPLEG=false,Example=false,Example2=false,ExternalOIDC=true,ExternalOIDCWithUIDAndExtraClaimMappings=true,ExternalSnapshotMetadata=false,GCPClusterHostedDNS=false,GCPClusterHostedDNSInstall=true,GCPCustomAPIEndpoints=false,GCPCustomAPIEndpointsInstall=false,GCPDualStackInstall=false,GatewayAPI=true,GatewayAPIController=true,GatewayAPIWithoutOLM=true,HighlyAvailableArbiter=true,HyperShiftOnlyDynamicResourceAllocation=false,ImageModeStatusReporting=false,ImageStreamImportMode=true,ImageVolume=true,IngressControllerDynamicConfigurationManager=false,InsightsConfig=false,InsightsOnDemandDataGather=false,IrreconcilableMachineConfig=false,KMSEncryption=false,KMSEncryptionProvider=false,KMSv1=true,MachineAPIMigration=false,MachineAPIOperatorDisableMachineHealthCheckController=false,MachineConfigNodes=true,ManagedBootImages=true,ManagedBootImagesAWS=true,ManagedBootImagesAzure=true,ManagedBootImagesCPMS=false,ManagedBootImagesvSphere=true,MaxUnavailableStatefulSet=false,MetricsCollectionProfiles=true,MinimumKubeletVersion=false,MixedCPUsAllocation=false,MultiArchInstallAzure=false,MultiDiskSetup=false,MutableCSINodeAllocatableCount=false,MutatingAdmissionPolicy=false,NetworkDiagnosticsConfig=true,NetworkLiveMigration=true,NetworkSegmentation=true,NewOLM=true,NewOLMBoxCutterRuntime=false,NewOLMCatalogdAPIV1Metas=false,NewOLMOwnSingleNamespace=false,NewOLMPreflightPermissionChecks=false,NewOLMWebhookProviderOpenshiftServiceCA=true,NoRegistryClusterInstall=false,NutanixMultiSubnets=false,OSStreams=false,OVNObservability=false,OnPremDNSRecords=false,OpenShiftPodSecurityAdmission=false,PinnedImages=true,PreconfiguredUDNAddresses=true,ProcMountType=true,ProvisioningRequestAvailable=false,RouteAdvertisements=true,RouteExternalCertificate=true,SELinuxMount=false,ServiceAccountTokenNodeBinding=true,ShortCertRotation=false,SignatureStores=false,SigstoreImageVerification=true,SigstoreImageVerificationPKI=true,StoragePerformantSecurityPolicy=true,TranslateStreamCloseWebsocketRequests=false,UpgradeStatus=true,UserNamespacesPodSecurityStandards=true,UserNamespacesSupport=true,VSphereConfigurableMaxAllowedBlockVolumesPerNode=false,VSphereHostVMGroupZonal=false,VSphereMixedNodeEnv=false,VSphereMultiDisk=true,VSphereMultiNetworks=true,VSphereMultiVCenterDay2=false,VolumeAttributesClass=true,VolumeGroupSnapshot=false
+    - -v=2
+    - --tls-cert-file=/etc/kubernetes/static-pod-resources/secrets/serving-cert/tls.crt
+    - --tls-private-key-file=/etc/kubernetes/static-pod-resources/secrets/serving-cert/tls.key
+    - --tls-cipher-suites=TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+    - --tls-min-version=VersionTLS12
+    command:
+    - hyperkube
+    - kube-scheduler
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:42bfdf85c484cd9180ec8932e21a55efe536281f1d72a2314f857debba18ceba
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: healthz
+        port: 10259
+        scheme: HTTPS
+      initialDelaySeconds: 45
+      periodSeconds: 10
+      successThreshold: 1
+      timeoutSeconds: 1
+    name: kube-scheduler
+    ports:
+    - containerPort: 10259
+      hostPort: 10259
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: healthz
+        port: 10259
+        scheme: HTTPS
+      initialDelaySeconds: 45
+      periodSeconds: 10
+      successThreshold: 1
+      timeoutSeconds: 1
+    resources:
+      requests:
+        cpu: 15m
+        memory: 50Mi
+    securityContext:
+      readOnlyRootFilesystem: true
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /tmp
+      name: tmp
+    - mountPath: /etc/kubernetes/static-pod-resources
+      name: resource-dir
+    - mountPath: /etc/kubernetes/static-pod-certs
+      name: cert-dir
+    - mountPath: /var/run/kubernetes
+      name: var-run-kubernetes
+  - args:
+    - --kubeconfig=/etc/kubernetes/static-pod-resources/configmaps/kube-scheduler-cert-syncer-kubeconfig/kubeconfig
+    - --namespace=$(POD_NAMESPACE)
+    - --destination-dir=/etc/kubernetes/static-pod-certs
+    command:
+    - cluster-kube-scheduler-operator
+    - cert-syncer
+    env:
+    - name: POD_NAME
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: metadata.name
+    - name: POD_NAMESPACE
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: metadata.namespace
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0bc93e7bb4011f076639f3313ab45800293c162ff7ed96324ef9ae34f4ed6940
+    imagePullPolicy: IfNotPresent
+    name: kube-scheduler-cert-syncer
+    resources:
+      requests:
+        cpu: 5m
+        memory: 50Mi
+    securityContext:
+      readOnlyRootFilesystem: true
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /tmp
+      name: tmp
+    - mountPath: /etc/kubernetes/static-pod-resources
+      name: resource-dir
+    - mountPath: /etc/kubernetes/static-pod-certs
+      name: cert-dir
+  - args:
+    - |
+      timeout 3m /bin/bash -exuo pipefail -c 'while [ -n "$(ss -Htanop \( sport = 11443 \))" ]; do sleep 1; done'
+
+      exec cluster-kube-scheduler-operator cert-recovery-controller --kubeconfig=/etc/kubernetes/static-pod-resources/configmaps/kube-scheduler-cert-syncer-kubeconfig/kubeconfig  --namespace=${POD_NAMESPACE} --listen=0.0.0.0:11443 -v=2
+    command:
+    - /bin/bash
+    - -euxo
+    - pipefail
+    - -c
+    env:
+    - name: POD_NAMESPACE
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: metadata.namespace
+    - name: OPERATOR_IMAGE_VERSION
+      value: 4.21.42
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0bc93e7bb4011f076639f3313ab45800293c162ff7ed96324ef9ae34f4ed6940
+    imagePullPolicy: IfNotPresent
+    name: kube-scheduler-recovery-controller
+    resources:
+      requests:
+        cpu: 5m
+        memory: 50Mi
+    securityContext:
+      readOnlyRootFilesystem: true
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+    volumeMounts:
+    - mountPath: /tmp
+      name: tmp
+    - mountPath: /etc/kubernetes/static-pod-resources
+      name: resource-dir
+    - mountPath: /etc/kubernetes/static-pod-certs
+      name: cert-dir
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  hostNetwork: true
+  initContainers:
+  - args:
+    - |
+      echo -n "Waiting for port :10259 to be released."
+      while [ -n "$(ss -Htan '( sport = 10259 )')" ]; do
+        echo -n "."
+        sleep 1
+      done
+    command:
+    - /usr/bin/timeout
+    - "30"
+    - /bin/bash
+    - -c
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:42bfdf85c484cd9180ec8932e21a55efe536281f1d72a2314f857debba18ceba
+    imagePullPolicy: IfNotPresent
+    name: wait-for-host-port
+    resources:
+      requests:
+        cpu: 15m
+        memory: 50Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: FallbackToLogsOnError
+  nodeName: ip-10-0-96-3.us-west-1.compute.internal
+  preemptionPolicy: PreemptLowerPriority
+  priority: 2000001000
+  priorityClassName: system-node-critical
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - operator: Exists
+  volumes:
+  - emptyDir: {}
+    name: tmp
+  - hostPath:
+      path: /etc/kubernetes/static-pod-resources/kube-scheduler-pod-5
+      type: ""
+    name: resource-dir
+  - hostPath:
+      path: /etc/kubernetes/static-pod-resources/kube-scheduler-certs
+      type: ""
+    name: cert-dir
+  - emptyDir: {}
+    name: var-run-kubernetes
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:49:41Z"
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:49:41Z"
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:50:34Z"
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:50:34Z"
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-17T13:38:46Z"
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 15m
+      memory: 50Mi
+    containerID: cri-o://ae53125ef9d0873999ff8667cf78add98f6db2d04dc479b4cdb0fbf9230d0bc8
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:42bfdf85c484cd9180ec8932e21a55efe536281f1d72a2314f857debba18ceba
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:42bfdf85c484cd9180ec8932e21a55efe536281f1d72a2314f857debba18ceba
+    lastState: {}
+    name: kube-scheduler
+    ready: true
+    resources:
+      requests:
+        cpu: 15m
+        memory: 50Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-17T13:49:42Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /tmp
+      name: tmp
+    - mountPath: /etc/kubernetes/static-pod-resources
+      name: resource-dir
+    - mountPath: /etc/kubernetes/static-pod-certs
+      name: cert-dir
+    - mountPath: /var/run/kubernetes
+      name: var-run-kubernetes
+  - allocatedResources:
+      cpu: 5m
+      memory: 50Mi
+    containerID: cri-o://b8af802de503d734c7a04eec1d8bb5110cdaf118299fb69a0aab7ad789845bd4
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0bc93e7bb4011f076639f3313ab45800293c162ff7ed96324ef9ae34f4ed6940
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0bc93e7bb4011f076639f3313ab45800293c162ff7ed96324ef9ae34f4ed6940
+    lastState: {}
+    name: kube-scheduler-cert-syncer
+    ready: true
+    resources:
+      requests:
+        cpu: 5m
+        memory: 50Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-17T13:49:42Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /tmp
+      name: tmp
+    - mountPath: /etc/kubernetes/static-pod-resources
+      name: resource-dir
+    - mountPath: /etc/kubernetes/static-pod-certs
+      name: cert-dir
+  - allocatedResources:
+      cpu: 5m
+      memory: 50Mi
+    containerID: cri-o://5f4afe82d50c13240a689fb236aa8b9e83578f4b24b333c7f2c3027812f30fc2
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0bc93e7bb4011f076639f3313ab45800293c162ff7ed96324ef9ae34f4ed6940
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0bc93e7bb4011f076639f3313ab45800293c162ff7ed96324ef9ae34f4ed6940
+    lastState: {}
+    name: kube-scheduler-recovery-controller
+    ready: true
+    resources:
+      requests:
+        cpu: 5m
+        memory: 50Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-17T13:49:42Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /tmp
+      name: tmp
+    - mountPath: /etc/kubernetes/static-pod-resources
+      name: resource-dir
+    - mountPath: /etc/kubernetes/static-pod-certs
+      name: cert-dir
+  hostIP: 10.0.96.3
+  hostIPs:
+  - ip: 10.0.96.3
+  initContainerStatuses:
+  - allocatedResources:
+      cpu: 15m
+      memory: 50Mi
+    containerID: cri-o://86ef1894ec22b21aa894914afe6f4146a9f1711d11388b538985c6a1083f5985
+    image: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:42bfdf85c484cd9180ec8932e21a55efe536281f1d72a2314f857debba18ceba
+    imageID: quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:42bfdf85c484cd9180ec8932e21a55efe536281f1d72a2314f857debba18ceba
+    lastState: {}
+    name: wait-for-host-port
+    ready: true
+    resources:
+      requests:
+        cpu: 15m
+        memory: 50Mi
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: cri-o://86ef1894ec22b21aa894914afe6f4146a9f1711d11388b538985c6a1083f5985
+        exitCode: 0
+        finishedAt: "2026-12-17T13:49:41Z"
+        reason: Completed
+        startedAt: "2026-12-17T13:49:41Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+  phase: Running
+  podIP: 10.0.96.3
+  podIPs:
+  - ip: 10.0.96.3
+  qosClass: Burstable
+  startTime: "2026-12-17T13:38:46Z"

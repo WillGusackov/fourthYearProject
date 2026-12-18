@@ -1,0 +1,628 @@
+---
+apiVersion: networking.k8s.io/v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-12-17T13:33:40Z"
+    generation: 1
+    labels:
+      olm.catalogSource: certified-operators
+      olm.managed: "true"
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:olm.catalogSource: {}
+            f:olm.managed: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"721d4250-4bba-4df5-b34a-f6dbe62a72e9"}: {}
+        f:spec:
+          f:ingress: {}
+          f:podSelector: {}
+          f:policyTypes: {}
+      manager: catalog
+      operation: Update
+      time: "2026-12-17T13:33:40Z"
+    name: certified-operators-grpc-server
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: operators.coreos.com/v1alpha1
+      blockOwnerDeletion: false
+      controller: false
+      kind: CatalogSource
+      name: certified-operators
+      uid: 721d4250-4bba-4df5-b34a-f6dbe62a72e9
+    resourceVersion: "10687"
+    uid: babf9432-1012-4463-b64d-148f74434880
+  spec:
+    ingress:
+    - ports:
+      - port: 50051
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        olm.catalogSource: certified-operators
+        olm.managed: "true"
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-12-17T13:33:40Z"
+    generation: 1
+    labels:
+      olm.catalogSource: certified-operators
+      olm.managed: "true"
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:olm.catalogSource: {}
+            f:olm.managed: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"721d4250-4bba-4df5-b34a-f6dbe62a72e9"}: {}
+        f:spec:
+          f:egress: {}
+          f:podSelector: {}
+          f:policyTypes: {}
+      manager: catalog
+      operation: Update
+      time: "2026-12-17T13:33:40Z"
+    name: certified-operators-unpack-bundles
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: operators.coreos.com/v1alpha1
+      blockOwnerDeletion: false
+      controller: false
+      kind: CatalogSource
+      name: certified-operators
+      uid: 721d4250-4bba-4df5-b34a-f6dbe62a72e9
+    resourceVersion: "10694"
+    uid: 2869313c-f541-4b5c-9ede-335a5775367f
+  spec:
+    egress:
+    - {}
+    - ports:
+      - port: 53
+        protocol: TCP
+      - port: 53
+        protocol: UDP
+      - port: 5353
+        protocol: TCP
+      - port: 5353
+        protocol: UDP
+    podSelector:
+      matchExpressions:
+      - key: operatorframework.io/bundle-unpack-ref
+        operator: Exists
+      - key: olm.managed
+        operator: In
+        values:
+        - "true"
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-12-17T13:33:40Z"
+    generation: 1
+    labels:
+      olm.catalogSource: community-operators
+      olm.managed: "true"
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:olm.catalogSource: {}
+            f:olm.managed: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"477a9546-750c-4349-b6c1-2754fb9e87fd"}: {}
+        f:spec:
+          f:ingress: {}
+          f:podSelector: {}
+          f:policyTypes: {}
+      manager: catalog
+      operation: Update
+      time: "2026-12-17T13:33:40Z"
+    name: community-operators-grpc-server
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: operators.coreos.com/v1alpha1
+      blockOwnerDeletion: false
+      controller: false
+      kind: CatalogSource
+      name: community-operators
+      uid: 477a9546-750c-4349-b6c1-2754fb9e87fd
+    resourceVersion: "10688"
+    uid: 41d4fc17-a3a2-48ad-8d9f-b5387f5d174b
+  spec:
+    ingress:
+    - ports:
+      - port: 50051
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        olm.catalogSource: community-operators
+        olm.managed: "true"
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-12-17T13:33:40Z"
+    generation: 1
+    labels:
+      olm.catalogSource: community-operators
+      olm.managed: "true"
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:olm.catalogSource: {}
+            f:olm.managed: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"477a9546-750c-4349-b6c1-2754fb9e87fd"}: {}
+        f:spec:
+          f:egress: {}
+          f:podSelector: {}
+          f:policyTypes: {}
+      manager: catalog
+      operation: Update
+      time: "2026-12-17T13:33:40Z"
+    name: community-operators-unpack-bundles
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: operators.coreos.com/v1alpha1
+      blockOwnerDeletion: false
+      controller: false
+      kind: CatalogSource
+      name: community-operators
+      uid: 477a9546-750c-4349-b6c1-2754fb9e87fd
+    resourceVersion: "10693"
+    uid: 2c74dd76-ef0f-4330-967e-11899f955845
+  spec:
+    egress:
+    - {}
+    - ports:
+      - port: 53
+        protocol: TCP
+      - port: 53
+        protocol: UDP
+      - port: 5353
+        protocol: TCP
+      - port: 5353
+        protocol: UDP
+    podSelector:
+      matchExpressions:
+      - key: operatorframework.io/bundle-unpack-ref
+        operator: Exists
+      - key: olm.managed
+        operator: In
+        values:
+        - "true"
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      capability.openshift.io/name: marketplace
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-12-17T13:34:03Z"
+    generation: 1
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:capability.openshift.io/name: {}
+            f:include.release.openshift.io/hypershift: {}
+            f:include.release.openshift.io/ibm-cloud-managed: {}
+            f:include.release.openshift.io/self-managed-high-availability: {}
+            f:include.release.openshift.io/single-node-developer: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+        f:spec:
+          f:policyTypes: {}
+      manager: cluster-version-operator
+      operation: Update
+      time: "2026-12-17T13:34:03Z"
+    name: default-deny-all
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+    resourceVersion: "11715"
+    uid: 4dc47098-6f5a-4fd6-9cbe-c0be2b57e6e8
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      capability.openshift.io/name: marketplace
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-12-17T13:34:03Z"
+    generation: 1
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:capability.openshift.io/name: {}
+            f:include.release.openshift.io/hypershift: {}
+            f:include.release.openshift.io/ibm-cloud-managed: {}
+            f:include.release.openshift.io/self-managed-high-availability: {}
+            f:include.release.openshift.io/single-node-developer: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+        f:spec:
+          f:egress: {}
+          f:ingress: {}
+          f:podSelector: {}
+          f:policyTypes: {}
+      manager: cluster-version-operator
+      operation: Update
+      time: "2026-12-17T13:34:03Z"
+    name: marketplace-operator
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+    resourceVersion: "11759"
+    uid: bb4617b7-1019-48ef-a15a-020ac7eaf499
+  spec:
+    egress:
+    - {}
+    - ports:
+      - port: 53
+        protocol: TCP
+      - port: 53
+        protocol: UDP
+      - port: 5353
+        protocol: TCP
+      - port: 5353
+        protocol: UDP
+    ingress:
+    - ports:
+      - port: 8081
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        name: marketplace-operator
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-12-17T13:33:41Z"
+    generation: 1
+    labels:
+      olm.catalogSource: redhat-marketplace
+      olm.managed: "true"
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:olm.catalogSource: {}
+            f:olm.managed: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"6e895328-72c0-4afd-9477-3af82ef7049a"}: {}
+        f:spec:
+          f:ingress: {}
+          f:podSelector: {}
+          f:policyTypes: {}
+      manager: catalog
+      operation: Update
+      time: "2026-12-17T13:33:41Z"
+    name: redhat-marketplace-grpc-server
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: operators.coreos.com/v1alpha1
+      blockOwnerDeletion: false
+      controller: false
+      kind: CatalogSource
+      name: redhat-marketplace
+      uid: 6e895328-72c0-4afd-9477-3af82ef7049a
+    resourceVersion: "10980"
+    uid: 145fb306-2c04-4058-a3de-20dd52a4b520
+  spec:
+    ingress:
+    - ports:
+      - port: 50051
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        olm.catalogSource: redhat-marketplace
+        olm.managed: "true"
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-12-17T13:33:41Z"
+    generation: 1
+    labels:
+      olm.catalogSource: redhat-marketplace
+      olm.managed: "true"
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:olm.catalogSource: {}
+            f:olm.managed: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"6e895328-72c0-4afd-9477-3af82ef7049a"}: {}
+        f:spec:
+          f:egress: {}
+          f:podSelector: {}
+          f:policyTypes: {}
+      manager: catalog
+      operation: Update
+      time: "2026-12-17T13:33:41Z"
+    name: redhat-marketplace-unpack-bundles
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: operators.coreos.com/v1alpha1
+      blockOwnerDeletion: false
+      controller: false
+      kind: CatalogSource
+      name: redhat-marketplace
+      uid: 6e895328-72c0-4afd-9477-3af82ef7049a
+    resourceVersion: "10981"
+    uid: a09ba97e-4c4f-4c91-9198-93bb1d0c7b06
+  spec:
+    egress:
+    - {}
+    - ports:
+      - port: 53
+        protocol: TCP
+      - port: 53
+        protocol: UDP
+      - port: 5353
+        protocol: TCP
+      - port: 5353
+        protocol: UDP
+    podSelector:
+      matchExpressions:
+      - key: operatorframework.io/bundle-unpack-ref
+        operator: Exists
+      - key: olm.managed
+        operator: In
+        values:
+        - "true"
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-12-17T13:33:42Z"
+    generation: 1
+    labels:
+      olm.catalogSource: redhat-operators
+      olm.managed: "true"
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:olm.catalogSource: {}
+            f:olm.managed: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"ce62c027-2634-4f52-b813-9a528d4c99cd"}: {}
+        f:spec:
+          f:ingress: {}
+          f:podSelector: {}
+          f:policyTypes: {}
+      manager: catalog
+      operation: Update
+      time: "2026-12-17T13:33:42Z"
+    name: redhat-operators-grpc-server
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: operators.coreos.com/v1alpha1
+      blockOwnerDeletion: false
+      controller: false
+      kind: CatalogSource
+      name: redhat-operators
+      uid: ce62c027-2634-4f52-b813-9a528d4c99cd
+    resourceVersion: "11023"
+    uid: d6804e71-e998-444f-a79c-a508b060730a
+  spec:
+    ingress:
+    - ports:
+      - port: 50051
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        olm.catalogSource: redhat-operators
+        olm.managed: "true"
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-12-17T13:33:42Z"
+    generation: 1
+    labels:
+      olm.catalogSource: redhat-operators
+      olm.managed: "true"
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:olm.catalogSource: {}
+            f:olm.managed: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"ce62c027-2634-4f52-b813-9a528d4c99cd"}: {}
+        f:spec:
+          f:egress: {}
+          f:podSelector: {}
+          f:policyTypes: {}
+      manager: catalog
+      operation: Update
+      time: "2026-12-17T13:33:42Z"
+    name: redhat-operators-unpack-bundles
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: operators.coreos.com/v1alpha1
+      blockOwnerDeletion: false
+      controller: false
+      kind: CatalogSource
+      name: redhat-operators
+      uid: ce62c027-2634-4f52-b813-9a528d4c99cd
+    resourceVersion: "11025"
+    uid: ec9587da-3991-44f1-bae0-db0d4d3e6ad8
+  spec:
+    egress:
+    - {}
+    - ports:
+      - port: 53
+        protocol: TCP
+      - port: 53
+        protocol: UDP
+      - port: 5353
+        protocol: TCP
+      - port: 5353
+        protocol: UDP
+    podSelector:
+      matchExpressions:
+      - key: operatorframework.io/bundle-unpack-ref
+        operator: Exists
+      - key: olm.managed
+        operator: In
+        values:
+        - "true"
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      capability.openshift.io/name: marketplace
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-12-17T13:34:04Z"
+    generation: 1
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:capability.openshift.io/name: {}
+            f:include.release.openshift.io/hypershift: {}
+            f:include.release.openshift.io/ibm-cloud-managed: {}
+            f:include.release.openshift.io/self-managed-high-availability: {}
+            f:include.release.openshift.io/single-node-developer: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+        f:spec:
+          f:egress: {}
+          f:podSelector: {}
+          f:policyTypes: {}
+      manager: cluster-version-operator
+      operation: Update
+      time: "2026-12-17T13:34:04Z"
+    name: unpack-bundles
+    namespace: openshift-marketplace
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+    resourceVersion: "11781"
+    uid: b707e806-c9d7-40ce-b229-59893e2c95de
+  spec:
+    egress:
+    - {}
+    - ports:
+      - port: 53
+        protocol: TCP
+      - port: 53
+        protocol: UDP
+      - port: 5353
+        protocol: TCP
+      - port: 5353
+        protocol: UDP
+    podSelector:
+      matchExpressions:
+      - key: operatorframework.io/bundle-unpack-ref
+        operator: Exists
+      - key: olm.managed
+        operator: In
+        values:
+        - "true"
+    policyTypes:
+    - Ingress
+    - Egress
+kind: NetworkPolicyList
+metadata:
+  resourceVersion: "42315"

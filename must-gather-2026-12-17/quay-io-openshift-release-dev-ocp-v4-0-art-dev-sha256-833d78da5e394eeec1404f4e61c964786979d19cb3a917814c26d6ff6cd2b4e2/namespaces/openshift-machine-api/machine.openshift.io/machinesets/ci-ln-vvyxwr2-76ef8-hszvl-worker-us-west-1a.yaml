@@ -1,0 +1,193 @@
+---
+apiVersion: machine.openshift.io/v1beta1
+kind: MachineSet
+metadata:
+  annotations:
+    capacity.cluster-autoscaler.kubernetes.io/labels: kubernetes.io/arch=amd64
+    machine.openshift.io/GPU: "0"
+    machine.openshift.io/memoryMb: "16384"
+    machine.openshift.io/vCPU: "4"
+  creationTimestamp: "2026-12-17T13:29:14Z"
+  generation: 1
+  labels:
+    machine.openshift.io/cluster-api-cluster: ci-ln-vvyxwr2-76ef8-hszvl
+  managedFields:
+  - apiVersion: machine.openshift.io/v1beta1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          .: {}
+          f:machine.openshift.io/cluster-api-cluster: {}
+      f:spec:
+        .: {}
+        f:replicas: {}
+        f:selector: {}
+        f:template:
+          .: {}
+          f:metadata:
+            .: {}
+            f:labels:
+              .: {}
+              f:machine.openshift.io/cluster-api-cluster: {}
+              f:machine.openshift.io/cluster-api-machine-role: {}
+              f:machine.openshift.io/cluster-api-machine-type: {}
+              f:machine.openshift.io/cluster-api-machineset: {}
+          f:spec:
+            .: {}
+            f:lifecycleHooks: {}
+            f:metadata: {}
+            f:providerSpec:
+              .: {}
+              f:value:
+                .: {}
+                f:ami:
+                  .: {}
+                  f:id: {}
+                f:apiVersion: {}
+                f:blockDevices: {}
+                f:capacityReservationId: {}
+                f:credentialsSecret:
+                  .: {}
+                  f:name: {}
+                f:deviceIndex: {}
+                f:iamInstanceProfile:
+                  .: {}
+                  f:id: {}
+                f:instanceType: {}
+                f:kind: {}
+                f:metadata: {}
+                f:metadataServiceOptions: {}
+                f:placement:
+                  .: {}
+                  f:availabilityZone: {}
+                  f:region: {}
+                f:securityGroups: {}
+                f:spotMarketOptions:
+                  .: {}
+                  f:maxPrice: {}
+                f:subnet:
+                  .: {}
+                  f:filters: {}
+                f:tags: {}
+                f:userDataSecret:
+                  .: {}
+                  f:name: {}
+    manager: cluster-bootstrap
+    operation: Update
+    time: "2026-12-17T13:29:14Z"
+  - apiVersion: machine.openshift.io/v1beta1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status: {}
+    manager: cluster-bootstrap
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:29:14Z"
+  - apiVersion: machine.openshift.io/v1beta1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:capacity.cluster-autoscaler.kubernetes.io/labels: {}
+          f:machine.openshift.io/GPU: {}
+          f:machine.openshift.io/memoryMb: {}
+          f:machine.openshift.io/vCPU: {}
+    manager: machine-controller-manager
+    operation: Update
+    time: "2026-12-17T13:34:34Z"
+  - apiVersion: machine.openshift.io/v1beta1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:availableReplicas: {}
+        f:fullyLabeledReplicas: {}
+        f:labelSelector: {}
+        f:observedGeneration: {}
+        f:readyReplicas: {}
+        f:replicas: {}
+    manager: machineset-controller
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:47:23Z"
+  name: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+  namespace: openshift-machine-api
+  resourceVersion: "25042"
+  uid: 7294532e-427d-4dff-b947-d504adbf1700
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      machine.openshift.io/cluster-api-cluster: ci-ln-vvyxwr2-76ef8-hszvl
+      machine.openshift.io/cluster-api-machineset: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+  template:
+    metadata:
+      labels:
+        machine.openshift.io/cluster-api-cluster: ci-ln-vvyxwr2-76ef8-hszvl
+        machine.openshift.io/cluster-api-machine-role: worker
+        machine.openshift.io/cluster-api-machine-type: worker
+        machine.openshift.io/cluster-api-machineset: ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+    spec:
+      lifecycleHooks: {}
+      metadata: {}
+      providerSpec:
+        value:
+          ami:
+            id: ami-09f72239ee85165c7
+          apiVersion: machine.openshift.io/v1beta1
+          blockDevices:
+          - ebs:
+              encrypted: true
+              iops: 0
+              kmsKey:
+                arn: ""
+              volumeSize: 120
+              volumeType: gp3
+          capacityReservationId: ""
+          credentialsSecret:
+            name: aws-cloud-credentials
+          deviceIndex: 0
+          iamInstanceProfile:
+            id: ci-ln-vvyxwr2-76ef8-hszvl-worker-profile
+          instanceType: m6a.xlarge
+          kind: AWSMachineProviderConfig
+          metadata: {}
+          metadataServiceOptions: {}
+          placement:
+            availabilityZone: us-west-1a
+            region: us-west-1
+          securityGroups:
+          - filters:
+            - name: tag:Name
+              values:
+              - ci-ln-vvyxwr2-76ef8-hszvl-node
+          - filters:
+            - name: tag:Name
+              values:
+              - ci-ln-vvyxwr2-76ef8-hszvl-lb
+          spotMarketOptions:
+            maxPrice: ""
+          subnet:
+            filters:
+            - name: tag:Name
+              values:
+              - ci-ln-vvyxwr2-76ef8-hszvl-subnet-private-us-west-1a
+          tags:
+          - name: kubernetes.io/cluster/ci-ln-vvyxwr2-76ef8-hszvl
+            value: owned
+          - name: ci-nat-replace
+            value: "true"
+          - name: clusterName
+            value: ci-ln-vvyxwr2-76ef8
+          - name: expirationDate
+            value: 2026-12-17T21:11+00:00
+          userDataSecret:
+            name: worker-user-data
+status:
+  availableReplicas: 2
+  fullyLabeledReplicas: 2
+  labelSelector: machine.openshift.io/cluster-api-cluster=ci-ln-vvyxwr2-76ef8-hszvl,machine.openshift.io/cluster-api-machineset=ci-ln-vvyxwr2-76ef8-hszvl-worker-us-west-1a
+  observedGeneration: 1
+  readyReplicas: 2
+  replicas: 2

@@ -1,0 +1,48 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:43:47Z"
+    creationTimestamp: "2026-12-17T13:28:51Z"
+    labels:
+      app: authentication-operator
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:43:47Z"
+    name: metrics
+    namespace: openshift-authentication-operator
+    resourceVersion: "20096"
+    uid: 092a1d22-fee4-4155-9f59-be8ebbf15719
+  subsets:
+  - addresses:
+    - ip: 10.128.0.24
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: authentication-operator-5b4c467c95-tjmlc
+        namespace: openshift-authentication-operator
+        uid: a56131ad-2446-48ee-8a0c-e4dfb6b6ef20
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42048"

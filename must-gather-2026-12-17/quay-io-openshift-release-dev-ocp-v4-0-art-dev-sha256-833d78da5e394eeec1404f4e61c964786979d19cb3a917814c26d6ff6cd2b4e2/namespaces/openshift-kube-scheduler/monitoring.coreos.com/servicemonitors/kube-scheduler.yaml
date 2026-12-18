@@ -1,0 +1,65 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  annotations:
+    exclude.release.openshift.io/internal-openshift-hosted: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+    include.release.openshift.io/single-node-developer: "true"
+  creationTimestamp: "2026-12-17T13:29:07Z"
+  generation: 1
+  labels:
+    k8s-app: kube-scheduler
+  managedFields:
+  - apiVersion: monitoring.coreos.com/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:exclude.release.openshift.io/internal-openshift-hosted: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:include.release.openshift.io/single-node-developer: {}
+        f:labels:
+          .: {}
+          f:k8s-app: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec:
+        .: {}
+        f:endpoints: {}
+        f:scrapeClass: {}
+        f:selector: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:29:07Z"
+  name: kube-scheduler
+  namespace: openshift-kube-scheduler
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    controller: true
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "2154"
+  uid: ae0d7708-1c6b-4f3b-9a84-6171f6a47dee
+spec:
+  endpoints:
+  - interval: 30s
+    path: /metrics
+    port: https
+    scheme: https
+    tlsConfig:
+      serverName: scheduler.openshift-kube-scheduler.svc
+  - honorLabels: true
+    interval: 30s
+    path: /metrics/resources
+    port: https
+    scheme: https
+    tlsConfig:
+      serverName: scheduler.openshift-kube-scheduler.svc
+  scrapeClass: tls-client-certificate-auth
+  selector:
+    matchLabels:
+      prometheus: kube-scheduler

@@ -1,0 +1,17 @@
+2026-12-17T13:47:55.730838110Z + timeout 3m /bin/bash -exuo pipefail -c 'while [ -n "$(ss -Htanop \( sport = 11443 \))" ]; do sleep 1; done'
+2026-12-17T13:47:55.734519894Z ++ ss -Htanop '(' sport = 11443 ')'
+2026-12-17T13:47:55.744400891Z + '[' -n '' ']'
+2026-12-17T13:47:55.744880342Z + exec cluster-kube-scheduler-operator cert-recovery-controller --kubeconfig=/etc/kubernetes/static-pod-resources/configmaps/kube-scheduler-cert-syncer-kubeconfig/kubeconfig --namespace=openshift-kube-scheduler --listen=0.0.0.0:11443 -v=2
+2026-12-17T13:47:55.791864686Z W1217 13:47:55.791785       1 cmd.go:257] Using insecure, self-signed certificates
+2026-12-17T13:47:55.791951178Z I1217 13:47:55.791933       1 crypto.go:594] Generating new CA for cert-recovery-controller-signer@1797515275 cert, and key in /tmp/serving-cert-395584288/serving-signer.crt, /tmp/serving-cert-395584288/serving-signer.key
+2026-12-17T13:47:55.791951178Z Validity period of the certificate for "cert-recovery-controller-signer@1797515275" is unset, resetting to 43800h0m0s!
+2026-12-17T13:47:56.369333822Z I1217 13:47:56.369287       1 leaderelection.go:121] The leader election gives 4 retries and allows for 30s of clock skew. The kube-apiserver downtime tolerance is 78s. Worst non-graceful lease acquisition is 2m43s. Worst graceful lease acquisition is {26s}.
+2026-12-17T13:47:56.369982146Z I1217 13:47:56.369946       1 observer_polling.go:159] Starting file observer
+2026-12-17T13:47:56.370191021Z I1217 13:47:56.370089       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:47:56.370256243Z I1217 13:47:56.370239       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:47:56.370303544Z I1217 13:47:56.370289       1 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:47:56.370356355Z I1217 13:47:56.370324       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:47:56.370356355Z I1217 13:47:56.370343       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:47:56.380247411Z I1217 13:47:56.380215       1 builder.go:304] cert-recovery-controller version v0.0.0-master+$Format:%H$-$Format:%H$
+2026-12-17T13:47:56.383197939Z I1217 13:47:56.383176       1 leaderelection.go:257] attempting to acquire leader lease openshift-kube-scheduler/cert-recovery-controller-lock...
+2026-12-17T13:54:06.236475135Z E1217 13:54:06.236387       1 leaderelection.go:448] error retrieving resource lock openshift-kube-scheduler/cert-recovery-controller-lock: Get "https://localhost:6443/apis/coordination.k8s.io/v1/namespaces/openshift-kube-scheduler/leases/cert-recovery-controller-lock?timeout=1m47s": dial tcp [::1]:6443: connect: connection refused

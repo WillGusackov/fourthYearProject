@@ -1,0 +1,67 @@
+---
+apiVersion: monitoring.coreos.com/v1
+items:
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    annotations:
+      include.release.openshift.io/hypershift: "true"
+      include.release.openshift.io/ibm-cloud-managed: "true"
+      include.release.openshift.io/self-managed-high-availability: "true"
+      include.release.openshift.io/single-node-developer: "true"
+    creationTimestamp: "2026-12-17T13:29:00Z"
+    generation: 1
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:include.release.openshift.io/hypershift: {}
+            f:include.release.openshift.io/ibm-cloud-managed: {}
+            f:include.release.openshift.io/self-managed-high-availability: {}
+            f:include.release.openshift.io/single-node-developer: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:jobLabel: {}
+          f:scrapeClass: {}
+          f:selector: {}
+      manager: cluster-version-operator
+      operation: Update
+      time: "2026-12-17T13:29:00Z"
+    name: kube-controller-manager-operator
+    namespace: openshift-kube-controller-manager-operator
+    ownerReferences:
+    - apiVersion: config.openshift.io/v1
+      controller: true
+      kind: ClusterVersion
+      name: version
+      uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+    resourceVersion: "1951"
+    uid: c935fe23-7bd0-4643-9147-c8dac01462aa
+  spec:
+    endpoints:
+    - interval: 30s
+      metricRelabelings:
+      - action: drop
+        regex: etcd_(debugging|disk|request|server).*
+        sourceLabels:
+        - __name__
+      port: https
+      scheme: https
+      tlsConfig:
+        serverName: metrics.openshift-kube-controller-manager-operator.svc
+    jobLabel: app
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        app: kube-controller-manager-operator
+kind: ServiceMonitorList
+metadata:
+  continue: ""
+  resourceVersion: "42284"

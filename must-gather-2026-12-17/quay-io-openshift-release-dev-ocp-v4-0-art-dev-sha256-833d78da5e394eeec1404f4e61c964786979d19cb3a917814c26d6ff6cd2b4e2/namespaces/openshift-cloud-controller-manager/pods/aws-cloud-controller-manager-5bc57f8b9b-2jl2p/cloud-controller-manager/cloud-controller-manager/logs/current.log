@@ -1,0 +1,20 @@
+2026-12-17T13:29:56.095049118Z I1217 13:29:56.094895       1 serving.go:386] Generated self-signed cert in-memory
+2026-12-17T13:29:56.095049118Z W1217 13:29:56.095005       1 client_config.go:667] Neither --kubeconfig nor --master was specified.  Using the inClusterConfig.  This might not work.
+2026-12-17T13:29:56.095281794Z I1217 13:29:56.095250       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:29:56.095281794Z I1217 13:29:56.095269       1 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:29:56.095281794Z I1217 13:29:56.095273       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:29:56.095281794Z I1217 13:29:56.095276       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:29:56.095296224Z I1217 13:29:56.095279       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:29:56.097902792Z I1217 13:29:56.097872       1 aws_sdk.go:213] "instance metadata identity" region="us-west-1" availability-zone="us-west-1c" instance-type="m6a.xlarge" architecture="x86_64" instance-id="i-01147c8a3bb4fedd8" private-ip="10.0.96.3" account-id="387344700001" image-id="ami-09f72239ee85165c7"
+2026-12-17T13:29:56.097923613Z I1217 13:29:56.097906       1 config.go:150] Loading region from metadata service
+2026-12-17T13:29:56.098497598Z I1217 13:29:56.098477       1 aws.go:574] Building AWS cloudprovider
+2026-12-17T13:29:56.100125951Z I1217 13:29:56.100102       1 aws_sdk.go:213] "instance metadata identity" region="us-west-1" availability-zone="us-west-1c" instance-type="m6a.xlarge" architecture="x86_64" instance-id="i-01147c8a3bb4fedd8" private-ip="10.0.96.3" account-id="387344700001" image-id="ami-09f72239ee85165c7"
+2026-12-17T13:29:56.100165021Z I1217 13:29:56.100153       1 config.go:150] Loading region from metadata service
+2026-12-17T13:29:56.201969814Z I1217 13:29:56.201891       1 batcher.go:146] Batch processing duration: 100.232891ms
+2026-12-17T13:29:56.202018215Z I1217 13:29:56.201972       1 batcher.go:187] Batch size for label describe_instance is 1
+2026-12-17T13:29:56.202018215Z I1217 13:29:56.201995       1 describe_instance_batch.go:89] Batched describe instances &{<nil> [] [i-01147c8a3bb4fedd8] <nil> <nil> {}}
+2026-12-17T13:29:56.418333201Z I1217 13:29:56.418286       1 tags.go:81] AWS cloud filtering on ClusterID: ci-ln-vvyxwr2-76ef8-hszvl
+2026-12-17T13:29:56.418333201Z I1217 13:29:56.418314       1 aws.go:660] The following IP families will be added to nodes: [ipv4]
+2026-12-17T13:29:56.418366672Z I1217 13:29:56.418346       1 controllermanager.go:160] Version: v0.0.0-master+$Format:%H$
+2026-12-17T13:29:56.418858195Z I1217 13:29:56.418839       1 leaderelection.go:257] attempting to acquire leader lease openshift-cloud-controller-manager/cloud-controller-manager...
+2026-12-17T13:45:46.665732681Z E1217 13:45:46.665676       1 leaderelection.go:448] error retrieving resource lock openshift-cloud-controller-manager/cloud-controller-manager: Get "https://api-int.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org:6443/apis/coordination.k8s.io/v1/namespaces/openshift-cloud-controller-manager/leases/cloud-controller-manager?timeout=53.5s": net/http: request canceled (Client.Timeout exceeded while awaiting headers)

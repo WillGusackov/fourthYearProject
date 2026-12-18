@@ -1,0 +1,6051 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:08Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-58ddc88596-lhwgk
+    namespace: openshift-controller-manager
+    resourceVersion: "7275"
+    uid: 49cf29e5-51f7-448c-b89d-bf674f8e164c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:08Z"
+  message: '0/3 nodes are available: 3 node(s) didn''t match pod anti-affinity rules.
+    no new claims to deallocate, preemption: 0/3 nodes are available: 3 node(s) didn''t
+    match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:08Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:32:08Z"
+    name: controller-manager-58ddc88596-lhwgk.18f20dc22699b4b3
+    namespace: openshift-controller-manager
+    resourceVersion: "7278"
+    uid: 03a9c950-53c8-45e1-847f-585e757d8c01
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:10Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-58ddc88596-lhwgk
+    namespace: openshift-controller-manager
+    resourceVersion: "7279"
+    uid: 49cf29e5-51f7-448c-b89d-bf674f8e164c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:10Z"
+  message: Successfully assigned openshift-controller-manager/controller-manager-58ddc88596-lhwgk
+    to ip-10-0-44-181.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:10Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:32:10Z"
+    name: controller-manager-58ddc88596-lhwgk.18f20dc27d450c8e
+    namespace: openshift-controller-manager
+    resourceVersion: "7346"
+    uid: ec3ed59d-e665-4b6a-ae5d-103e6141cb47
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 12
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:10Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-58ddc88596-lhwgk
+    namespace: openshift-controller-manager
+    resourceVersion: "7344"
+    uid: 49cf29e5-51f7-448c-b89d-bf674f8e164c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:40:24Z"
+  message: 'MountVolume.SetUp failed for volume "client-ca" : configmap "client-ca"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:10Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:40:24Z"
+    name: controller-manager-58ddc88596-lhwgk.18f20dc2867275b7
+    namespace: openshift-controller-manager
+    resourceVersion: "17041"
+    uid: 693df4fd-e580-4e18-8fd7-d57aa803774e
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:08Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-58ddc88596
+    namespace: openshift-controller-manager
+    resourceVersion: "7271"
+    uid: a38659e3-3088-4fac-a7df-601597339e13
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:08Z"
+  message: 'Created pod: controller-manager-58ddc88596-lhwgk'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:08Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:08Z"
+    name: controller-manager-58ddc88596.18f20dc226886236
+    namespace: openshift-controller-manager
+    resourceVersion: "7277"
+    uid: 5e435820-2d79-4f0a-ab25-95d06762d950
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:16Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-58ddc88596
+    namespace: openshift-controller-manager
+    resourceVersion: "18075"
+    uid: a38659e3-3088-4fac-a7df-601597339e13
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:16Z"
+  message: 'Deleted pod: controller-manager-58ddc88596-lhwgk'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:16Z"
+    name: controller-manager-58ddc88596.18f20e4f8f20b356
+    namespace: openshift-controller-manager
+    resourceVersion: "18081"
+    uid: 2141aad0-1e7b-41a4-8ed5-dfc6959a2dc3
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-f4tg4
+    namespace: openshift-controller-manager
+    resourceVersion: "5522"
+    uid: 10586948-9aeb-4956-ada9-c719bb121eb1
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:49Z"
+  message: Successfully assigned openshift-controller-manager/controller-manager-5b5b68dd6f-f4tg4
+    to ip-10-0-44-181.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:31:49Z"
+    name: controller-manager-5b5b68dd6f-f4tg4.18f20dbda262aeee
+    namespace: openshift-controller-manager
+    resourceVersion: "5535"
+    uid: fa24c6ac-d0e3-4e68-8d59-cc5efc804fef
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 6
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-f4tg4
+    namespace: openshift-controller-manager
+    resourceVersion: "5526"
+    uid: 10586948-9aeb-4956-ada9-c719bb121eb1
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:05Z"
+  message: 'MountVolume.SetUp failed for volume "client-ca" : configmap "client-ca"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:05Z"
+    name: controller-manager-5b5b68dd6f-f4tg4.18f20dbdb057ca89
+    namespace: openshift-controller-manager
+    resourceVersion: "7065"
+    uid: 27db55a9-6d91-40b3-a369-2347ddfd12c8
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-f4tg4
+    namespace: openshift-controller-manager
+    resourceVersion: "5526"
+    uid: 10586948-9aeb-4956-ada9-c719bb121eb1
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:50Z"
+  message: 'MountVolume.SetUp failed for volume "config" : configmap "config" not
+    found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:50Z"
+    name: controller-manager-5b5b68dd6f-f4tg4.18f20dbdb057cfb1
+    namespace: openshift-controller-manager
+    resourceVersion: "5646"
+    uid: e3d45df2-8fa3-4a2c-8bb2-e777d770a700
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-f4tg4
+    namespace: openshift-controller-manager
+    resourceVersion: "5526"
+    uid: 10586948-9aeb-4956-ada9-c719bb121eb1
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:50Z"
+  message: 'MountVolume.SetUp failed for volume "proxy-ca-bundles" : configmap "openshift-global-ca"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:50Z"
+    name: controller-manager-5b5b68dd6f-f4tg4.18f20dbdb058c7f0
+    namespace: openshift-controller-manager
+    resourceVersion: "5647"
+    uid: 1c3e8014-91d1-4823-9acf-36fd214294f2
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 5
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-f4tg4
+    namespace: openshift-controller-manager
+    resourceVersion: "5526"
+    uid: 10586948-9aeb-4956-ada9-c719bb121eb1
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:57Z"
+  message: 'MountVolume.SetUp failed for volume "serving-cert" : secret "serving-cert"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:57Z"
+    name: controller-manager-5b5b68dd6f-f4tg4.18f20dbdb05bef2f
+    namespace: openshift-controller-manager
+    resourceVersion: "6361"
+    uid: 858e3e95-0864-45ec-89fb-c688be43ed1b
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-srbr2
+    namespace: openshift-controller-manager
+    resourceVersion: "5521"
+    uid: 58c002ce-b156-44f0-9ad5-5bc8286200ae
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:49Z"
+  message: Successfully assigned openshift-controller-manager/controller-manager-5b5b68dd6f-srbr2
+    to ip-10-0-96-3.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:31:49Z"
+    name: controller-manager-5b5b68dd6f-srbr2.18f20dbda24f339e
+    namespace: openshift-controller-manager
+    resourceVersion: "5530"
+    uid: 1f482b8e-e962-49bc-8d0c-e17c3ec42cdb
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 4
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-srbr2
+    namespace: openshift-controller-manager
+    resourceVersion: "5527"
+    uid: 58c002ce-b156-44f0-9ad5-5bc8286200ae
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:53Z"
+  message: 'MountVolume.SetUp failed for volume "serving-cert" : secret "serving-cert"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:53Z"
+    name: controller-manager-5b5b68dd6f-srbr2.18f20dbdb3cc7f43
+    namespace: openshift-controller-manager
+    resourceVersion: "5990"
+    uid: 59efb170-ad44-43c0-a41f-a8a5ff53891e
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 4
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-srbr2
+    namespace: openshift-controller-manager
+    resourceVersion: "5527"
+    uid: 58c002ce-b156-44f0-9ad5-5bc8286200ae
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:53Z"
+  message: 'MountVolume.SetUp failed for volume "client-ca" : configmap "client-ca"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:53Z"
+    name: controller-manager-5b5b68dd6f-srbr2.18f20dbdb3d0d25c
+    namespace: openshift-controller-manager
+    resourceVersion: "5991"
+    uid: 063e7f25-ac75-49b2-82aa-1a2698653471
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-srbr2
+    namespace: openshift-controller-manager
+    resourceVersion: "5527"
+    uid: 58c002ce-b156-44f0-9ad5-5bc8286200ae
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:50Z"
+  message: 'MountVolume.SetUp failed for volume "proxy-ca-bundles" : configmap "openshift-global-ca"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:50Z"
+    name: controller-manager-5b5b68dd6f-srbr2.18f20dbdb3d17f9b
+    namespace: openshift-controller-manager
+    resourceVersion: "5651"
+    uid: fdc7a510-1655-4d89-bbc5-baed32ec71a0
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-srbr2
+    namespace: openshift-controller-manager
+    resourceVersion: "5527"
+    uid: 58c002ce-b156-44f0-9ad5-5bc8286200ae
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:50Z"
+  message: 'MountVolume.SetUp failed for volume "config" : configmap "config" not
+    found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:50Z"
+    name: controller-manager-5b5b68dd6f-srbr2.18f20dbdb3d2352d
+    namespace: openshift-controller-manager
+    resourceVersion: "5665"
+    uid: d50fbce6-fe17-4a23-8abb-33a28ef6e5f4
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-ztfsz
+    namespace: openshift-controller-manager
+    resourceVersion: "5518"
+    uid: 6dade6db-2f58-4d85-a804-8fe69475fd50
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:49Z"
+  message: Successfully assigned openshift-controller-manager/controller-manager-5b5b68dd6f-ztfsz
+    to ip-10-0-3-90.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:31:49Z"
+    name: controller-manager-5b5b68dd6f-ztfsz.18f20dbda18ae6b1
+    namespace: openshift-controller-manager
+    resourceVersion: "5523"
+    uid: 8e61de7a-8960-46aa-b049-fcd9bc1c59e4
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 3
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-ztfsz
+    namespace: openshift-controller-manager
+    resourceVersion: "5520"
+    uid: 6dade6db-2f58-4d85-a804-8fe69475fd50
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:51Z"
+  message: 'MountVolume.SetUp failed for volume "client-ca" : configmap "client-ca"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:51Z"
+    name: controller-manager-5b5b68dd6f-ztfsz.18f20dbdac1e0a44
+    namespace: openshift-controller-manager
+    resourceVersion: "5784"
+    uid: 4fc9d472-bdbd-4974-ad07-1e70273704b8
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 3
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-ztfsz
+    namespace: openshift-controller-manager
+    resourceVersion: "5520"
+    uid: 6dade6db-2f58-4d85-a804-8fe69475fd50
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:51Z"
+  message: 'MountVolume.SetUp failed for volume "serving-cert" : secret "serving-cert"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:51Z"
+    name: controller-manager-5b5b68dd6f-ztfsz.18f20dbdac1f8601
+    namespace: openshift-controller-manager
+    resourceVersion: "5785"
+    uid: 7d9740ad-230a-4a32-b54f-601a08b4772d
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-ztfsz
+    namespace: openshift-controller-manager
+    resourceVersion: "5520"
+    uid: 6dade6db-2f58-4d85-a804-8fe69475fd50
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:50Z"
+  message: 'MountVolume.SetUp failed for volume "config" : configmap "config" not
+    found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:50Z"
+    name: controller-manager-5b5b68dd6f-ztfsz.18f20dbdac208873
+    namespace: openshift-controller-manager
+    resourceVersion: "5637"
+    uid: 695e9284-3d1e-4d70-9ff3-e2b34dc714f1
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-5b5b68dd6f-ztfsz
+    namespace: openshift-controller-manager
+    resourceVersion: "5520"
+    uid: 6dade6db-2f58-4d85-a804-8fe69475fd50
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:50Z"
+  message: 'MountVolume.SetUp failed for volume "proxy-ca-bundles" : configmap "openshift-global-ca"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:50Z"
+    name: controller-manager-5b5b68dd6f-ztfsz.18f20dbdac2101a9
+    namespace: openshift-controller-manager
+    resourceVersion: "5641"
+    uid: 0101339d-2242-4583-b73d-82c1392c4351
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 6
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-5b5b68dd6f
+    namespace: openshift-controller-manager
+    resourceVersion: "5428"
+    uid: 470128f3-8918-47f0-9d0f-cab865b62e44
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:49Z"
+  message: 'Error creating: pods "controller-manager-5b5b68dd6f-" is forbidden: error
+    looking up service account openshift-controller-manager/openshift-controller-manager-sa:
+    serviceaccount "openshift-controller-manager-sa" not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:49Z"
+    name: controller-manager-5b5b68dd6f.18f20dbd8cea7db4
+    namespace: openshift-controller-manager
+    resourceVersion: "5469"
+    uid: 3a3a0561-cb6f-4390-a798-e405d9b79f6a
+  reason: FailedCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-5b5b68dd6f
+    namespace: openshift-controller-manager
+    resourceVersion: "5432"
+    uid: 470128f3-8918-47f0-9d0f-cab865b62e44
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:49Z"
+  message: 'Created pod: controller-manager-5b5b68dd6f-ztfsz'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:49Z"
+    name: controller-manager-5b5b68dd6f.18f20dbda13d2c45
+    namespace: openshift-controller-manager
+    resourceVersion: "5519"
+    uid: 8f991de5-50d1-4fb7-96f0-68869022d268
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-5b5b68dd6f
+    namespace: openshift-controller-manager
+    resourceVersion: "5432"
+    uid: 470128f3-8918-47f0-9d0f-cab865b62e44
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:49Z"
+  message: 'Created pod: controller-manager-5b5b68dd6f-f4tg4'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:49Z"
+    name: controller-manager-5b5b68dd6f.18f20dbda1c3a0ef
+    namespace: openshift-controller-manager
+    resourceVersion: "5524"
+    uid: 8a12b9c5-560d-4815-8444-c3da6eed780b
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-5b5b68dd6f
+    namespace: openshift-controller-manager
+    resourceVersion: "5432"
+    uid: 470128f3-8918-47f0-9d0f-cab865b62e44
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:49Z"
+  message: 'Created pod: controller-manager-5b5b68dd6f-srbr2'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:49Z"
+    name: controller-manager-5b5b68dd6f.18f20dbda1c843e8
+    namespace: openshift-controller-manager
+    resourceVersion: "5529"
+    uid: 086dd4f0-234f-48fd-ad28-59c7a8240026
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:50Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-5b5b68dd6f
+    namespace: openshift-controller-manager
+    resourceVersion: "5700"
+    uid: 470128f3-8918-47f0-9d0f-cab865b62e44
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:50Z"
+  message: 'Deleted pod: controller-manager-5b5b68dd6f-ztfsz'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:50Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:50Z"
+    name: controller-manager-5b5b68dd6f.18f20dbde9951c87
+    namespace: openshift-controller-manager
+    resourceVersion: "5707"
+    uid: a31979c1-8abd-4c9c-b62b-c983a57dd580
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:52Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-5b5b68dd6f
+    namespace: openshift-controller-manager
+    resourceVersion: "5895"
+    uid: 470128f3-8918-47f0-9d0f-cab865b62e44
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:52Z"
+  message: 'Deleted pod: controller-manager-5b5b68dd6f-srbr2'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:52Z"
+    name: controller-manager-5b5b68dd6f.18f20dbe548b2f27
+    namespace: openshift-controller-manager
+    resourceVersion: "5898"
+    uid: becf5f0d-c3c8-4dc8-bb23-c8ce38c748b6
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:08Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-5b5b68dd6f
+    namespace: openshift-controller-manager
+    resourceVersion: "7266"
+    uid: 470128f3-8918-47f0-9d0f-cab865b62e44
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:08Z"
+  message: 'Deleted pod: controller-manager-5b5b68dd6f-f4tg4'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:08Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:08Z"
+    name: controller-manager-5b5b68dd6f.18f20dc2256e8492
+    namespace: openshift-controller-manager
+    resourceVersion: "7269"
+    uid: 730850dd-cb0e-4c30-bf1f-ff481d749c6c
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- action: Scheduling
+  apiVersion: v1
+  eventTime: "2026-12-17T13:42:09.301517Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-9ltf2
+    namespace: openshift-controller-manager
+    resourceVersion: "17850"
+    uid: 5738b5e6-713b-4b97-91d7-a0e0486e998c
+  kind: Event
+  lastTimestamp: null
+  message: '0/4 nodes are available: 1 node(s) didn''t match Pod''s node affinity/selector,
+    3 node(s) didn''t match pod anti-affinity rules. no new claims to deallocate,
+    preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling,
+    3 node(s) didn''t match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:09Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:09Z"
+    name: controller-manager-68cd57859c-9ltf2.18f20e4df77a7de3
+    namespace: openshift-controller-manager
+    resourceVersion: "17856"
+    uid: 779b5768-ac18-4c47-a03d-3bdd9ba898d9
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-44-181
+  source: {}
+  type: Warning
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:09Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-9ltf2
+    namespace: openshift-controller-manager
+    resourceVersion: "17850"
+    uid: 5738b5e6-713b-4b97-91d7-a0e0486e998c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:10Z"
+  message: '0/4 nodes are available: 1 node(s) didn''t match Pod''s node affinity/selector,
+    3 node(s) didn''t match pod anti-affinity rules. no new claims to deallocate,
+    preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling,
+    3 node(s) didn''t match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:09Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:10Z"
+    name: controller-manager-68cd57859c-9ltf2.18f20e4df78b8712
+    namespace: openshift-controller-manager
+    resourceVersion: "17899"
+    uid: 47e9f3a4-d04f-4608-a3b4-91b2748b76ee
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- action: Scheduling
+  apiVersion: v1
+  eventTime: "2026-12-17T13:42:10.200973Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-9ltf2
+    namespace: openshift-controller-manager
+    resourceVersion: "17855"
+    uid: 5738b5e6-713b-4b97-91d7-a0e0486e998c
+  kind: Event
+  lastTimestamp: null
+  message: '0/4 nodes are available: 1 node(s) didn''t match Pod''s node affinity/selector,
+    3 node(s) didn''t match pod anti-affinity rules. no new claims to deallocate,
+    preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling,
+    3 node(s) didn''t match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:10Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:series:
+          .: {}
+          f:count: {}
+          f:lastObservedTime: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:10Z"
+    name: controller-manager-68cd57859c-9ltf2.18f20e4e2d171d99
+    namespace: openshift-controller-manager
+    resourceVersion: "17920"
+    uid: 4d1a0172-2600-49c7-a1e3-28da9eadb03d
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-44-181
+  series:
+    count: 2
+    lastObservedTime: "2026-12-17T13:42:10.712533Z"
+  source: {}
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:10Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-9ltf2
+    namespace: openshift-controller-manager
+    resourceVersion: "17855"
+    uid: 5738b5e6-713b-4b97-91d7-a0e0486e998c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:10Z"
+  message: Successfully assigned openshift-controller-manager/controller-manager-68cd57859c-9ltf2
+    to ip-10-0-96-3.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:10Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:10Z"
+    name: controller-manager-68cd57859c-9ltf2.18f20e4e4b55dfeb
+    namespace: openshift-controller-manager
+    resourceVersion: "17918"
+    uid: e17f0671-908e-4080-ac3f-c3e3f4457833
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:11Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-9ltf2
+    namespace: openshift-controller-manager
+    resourceVersion: "17934"
+    uid: 5738b5e6-713b-4b97-91d7-a0e0486e998c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:11Z"
+  message: Add eth0 [10.128.0.64/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:11Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:42:11Z"
+    name: controller-manager-68cd57859c-9ltf2.18f20e4e6f5dad9c
+    namespace: openshift-controller-manager
+    resourceVersion: "17950"
+    uid: 9ec10720-a6bc-493e-9d79-03ea02fffb4a
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:11Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-9ltf2
+    namespace: openshift-controller-manager
+    resourceVersion: "17916"
+    uid: 5738b5e6-713b-4b97-91d7-a0e0486e998c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:11Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:79fd0c4bc02abe078afb24274b68f61a7d20886b0d1bd7bbb1b932114b87b809"
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:11Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:11Z"
+    name: controller-manager-68cd57859c-9ltf2.18f20e4e716296d4
+    namespace: openshift-controller-manager
+    resourceVersion: "17952"
+    uid: da939e17-fa55-4f67-a5df-2f063d58702b
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-9ltf2
+    namespace: openshift-controller-manager
+    resourceVersion: "17916"
+    uid: 5738b5e6-713b-4b97-91d7-a0e0486e998c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:14Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:79fd0c4bc02abe078afb24274b68f61a7d20886b0d1bd7bbb1b932114b87b809"
+    in 3.574s (3.574s including waiting). Image size: 343513233 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:14Z"
+    name: controller-manager-68cd57859c-9ltf2.18f20e4f467315e0
+    namespace: openshift-controller-manager
+    resourceVersion: "18012"
+    uid: 0219f58e-d673-4d0f-8b33-cb11843f44ee
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-9ltf2
+    namespace: openshift-controller-manager
+    resourceVersion: "17916"
+    uid: 5738b5e6-713b-4b97-91d7-a0e0486e998c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:15Z"
+  message: 'Created container: controller-manager'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:15Z"
+    name: controller-manager-68cd57859c-9ltf2.18f20e4f4dc40fc1
+    namespace: openshift-controller-manager
+    resourceVersion: "18016"
+    uid: d611766c-4b38-4bbb-8b86-d8615f056e28
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-9ltf2
+    namespace: openshift-controller-manager
+    resourceVersion: "17916"
+    uid: 5738b5e6-713b-4b97-91d7-a0e0486e998c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:15Z"
+  message: Started container controller-manager
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:15Z"
+    name: controller-manager-68cd57859c-9ltf2.18f20e4f4e60d6be
+    namespace: openshift-controller-manager
+    resourceVersion: "18017"
+    uid: 99cef25b-a2e1-4a2f-bef1-efffafcdc5c2
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-9ltf2
+    namespace: openshift-controller-manager
+    resourceVersion: "17916"
+    uid: 5738b5e6-713b-4b97-91d7-a0e0486e998c
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:23Z"
+  message: Stopping container controller-manager
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: controller-manager-68cd57859c-9ltf2.18f20e97336695cd
+    namespace: openshift-controller-manager
+    resourceVersion: "25116"
+    uid: 1b0501a3-53be-445a-a8ef-034eb83386b9
+  reason: Killing
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- action: Scheduling
+  apiVersion: v1
+  eventTime: "2026-12-17T13:42:16.182016Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-m9sgl
+    namespace: openshift-controller-manager
+    resourceVersion: "18086"
+    uid: 11b24c02-0968-4c4c-bd1b-8db95958e5e2
+  kind: Event
+  lastTimestamp: null
+  message: '0/4 nodes are available: 1 node(s) didn''t match Pod''s node affinity/selector,
+    3 node(s) didn''t match pod anti-affinity rules. no new claims to deallocate,
+    preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling,
+    3 node(s) didn''t match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:16Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:16Z"
+    name: controller-manager-68cd57859c-m9sgl.18f20e4f919699b5
+    namespace: openshift-controller-manager
+    resourceVersion: "18089"
+    uid: 4c9be26e-1f05-4158-a163-e22422052acd
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-44-181
+  source: {}
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:16Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-m9sgl
+    namespace: openshift-controller-manager
+    resourceVersion: "18086"
+    uid: 11b24c02-0968-4c4c-bd1b-8db95958e5e2
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:16Z"
+  message: '0/4 nodes are available: 1 node(s) didn''t match Pod''s node affinity/selector,
+    3 node(s) didn''t match pod anti-affinity rules. no new claims to deallocate,
+    preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling,
+    3 node(s) didn''t match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:16Z"
+    name: controller-manager-68cd57859c-m9sgl.18f20e4f91a9d6f9
+    namespace: openshift-controller-manager
+    resourceVersion: "18092"
+    uid: 00260faf-ab5a-4a1c-a919-5078e7a96581
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:17Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-m9sgl
+    namespace: openshift-controller-manager
+    resourceVersion: "18090"
+    uid: 11b24c02-0968-4c4c-bd1b-8db95958e5e2
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:17Z"
+  message: Successfully assigned openshift-controller-manager/controller-manager-68cd57859c-m9sgl
+    to ip-10-0-44-181.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:17Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:17Z"
+    name: controller-manager-68cd57859c-m9sgl.18f20e4ffa2dd3b5
+    namespace: openshift-controller-manager
+    resourceVersion: "18144"
+    uid: 79e0ba5a-0dec-4204-be91-4194491b4dfd
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- action: Scheduling
+  apiVersion: v1
+  eventTime: "2026-12-17T13:42:17.940525Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-m9sgl
+    namespace: openshift-controller-manager
+    resourceVersion: "18090"
+    uid: 11b24c02-0968-4c4c-bd1b-8db95958e5e2
+  kind: Event
+  lastTimestamp: null
+  message: 'running Bind plugin "DefaultBinder": Operation cannot be fulfilled on
+    pods/binding "controller-manager-68cd57859c-m9sgl": pod controller-manager-68cd57859c-m9sgl
+    is already assigned to node "ip-10-0-44-181.us-west-1.compute.internal"'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:17Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:17Z"
+    name: controller-manager-68cd57859c-m9sgl.18f20e4ffa6763a9
+    namespace: openshift-controller-manager
+    resourceVersion: "18145"
+    uid: 8d4fc81d-cbb0-4581-94fa-70b35c6eedac
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-44-181
+  source: {}
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:17Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-m9sgl
+    namespace: openshift-controller-manager
+    resourceVersion: "18141"
+    uid: 11b24c02-0968-4c4c-bd1b-8db95958e5e2
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:17Z"
+  message: 'addLogicalPort failed for openshift-controller-manager/controller-manager-68cd57859c-m9sgl:
+    failed to update pod openshift-controller-manager/controller-manager-68cd57859c-m9sgl:
+    the server rejected our request due to an error in our request'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:17Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: ip-10-0-44-181
+      operation: Update
+      time: "2026-12-17T13:42:17Z"
+    name: controller-manager-68cd57859c-m9sgl.18f20e4ffc51b580
+    namespace: openshift-controller-manager
+    resourceVersion: "18151"
+    uid: f4e175f0-01cb-4bc7-a67b-c068482029c9
+  reason: ErrorUpdatingResource
+  reportingComponent: ovnk-controlplane
+  reportingInstance: ""
+  source:
+    component: ovnk-controlplane
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:18Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-m9sgl
+    namespace: openshift-controller-manager
+    resourceVersion: "18150"
+    uid: 11b24c02-0968-4c4c-bd1b-8db95958e5e2
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:18Z"
+  message: Add eth0 [10.130.0.51/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:18Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:42:18Z"
+    name: controller-manager-68cd57859c-m9sgl.18f20e501f876ac7
+    namespace: openshift-controller-manager
+    resourceVersion: "18154"
+    uid: 8cb7f123-6410-4d6b-86f7-bf64724fdefc
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:18Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-m9sgl
+    namespace: openshift-controller-manager
+    resourceVersion: "18141"
+    uid: 11b24c02-0968-4c4c-bd1b-8db95958e5e2
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:18Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:79fd0c4bc02abe078afb24274b68f61a7d20886b0d1bd7bbb1b932114b87b809"
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:18Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:18Z"
+    name: controller-manager-68cd57859c-m9sgl.18f20e5021357fa4
+    namespace: openshift-controller-manager
+    resourceVersion: "18156"
+    uid: 3e22d1ae-082d-41ce-b138-7a6f5f3b6678
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:21Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-m9sgl
+    namespace: openshift-controller-manager
+    resourceVersion: "18141"
+    uid: 11b24c02-0968-4c4c-bd1b-8db95958e5e2
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:21Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:79fd0c4bc02abe078afb24274b68f61a7d20886b0d1bd7bbb1b932114b87b809"
+    in 2.666s (2.666s including waiting). Image size: 343513233 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:21Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:21Z"
+    name: controller-manager-68cd57859c-m9sgl.18f20e50c01efd9e
+    namespace: openshift-controller-manager
+    resourceVersion: "18194"
+    uid: 8c45103d-7cb4-4f2f-af6b-9408d8324383
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:21Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-m9sgl
+    namespace: openshift-controller-manager
+    resourceVersion: "18141"
+    uid: 11b24c02-0968-4c4c-bd1b-8db95958e5e2
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:21Z"
+  message: 'Created container: controller-manager'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:21Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:21Z"
+    name: controller-manager-68cd57859c-m9sgl.18f20e50c60d68c2
+    namespace: openshift-controller-manager
+    resourceVersion: "18198"
+    uid: c67aa086-214f-434a-a132-d26e822e1934
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:21Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-m9sgl
+    namespace: openshift-controller-manager
+    resourceVersion: "18141"
+    uid: 11b24c02-0968-4c4c-bd1b-8db95958e5e2
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:21Z"
+  message: Started container controller-manager
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:21Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:21Z"
+    name: controller-manager-68cd57859c-m9sgl.18f20e50c6985e78
+    namespace: openshift-controller-manager
+    resourceVersion: "18202"
+    uid: 2bfc1eca-394e-498e-94cf-1736ebde201d
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:15Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-m9sgl
+    namespace: openshift-controller-manager
+    resourceVersion: "18141"
+    uid: 11b24c02-0968-4c4c-bd1b-8db95958e5e2
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:15Z"
+  message: Stopping container controller-manager
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:15Z"
+    name: controller-manager-68cd57859c-m9sgl.18f20e9528bdc966
+    namespace: openshift-controller-manager
+    resourceVersion: "24491"
+    uid: 98e52804-dae4-4727-b3a8-266924fa661c
+  reason: Killing
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:22Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-xsrz2
+    namespace: openshift-controller-manager
+    resourceVersion: "18278"
+    uid: 56528437-5ec7-4616-bd83-03865c6b5ba4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:22Z"
+  message: '0/4 nodes are available: 1 node(s) didn''t match Pod''s node affinity/selector,
+    3 node(s) didn''t match pod anti-affinity rules. no new claims to deallocate,
+    preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling,
+    3 node(s) didn''t match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:22Z"
+    name: controller-manager-68cd57859c-xsrz2.18f20e50ff9114e0
+    namespace: openshift-controller-manager
+    resourceVersion: "18284"
+    uid: b3926eca-f1b4-431f-8ace-5afc9c227ccb
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- action: Scheduling
+  apiVersion: v1
+  eventTime: "2026-12-17T13:42:22.322753Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-xsrz2
+    namespace: openshift-controller-manager
+    resourceVersion: "18278"
+    uid: 56528437-5ec7-4616-bd83-03865c6b5ba4
+  kind: Event
+  lastTimestamp: null
+  message: '0/4 nodes are available: 1 node(s) didn''t match Pod''s node affinity/selector,
+    3 node(s) didn''t match pod anti-affinity rules. no new claims to deallocate,
+    preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling,
+    3 node(s) didn''t match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:22Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:22Z"
+    name: controller-manager-68cd57859c-xsrz2.18f20e50ff9acf96
+    namespace: openshift-controller-manager
+    resourceVersion: "18280"
+    uid: 3d605869-d40e-494e-bf49-ae8628acebac
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-44-181
+  source: {}
+  type: Warning
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:42:22.695593Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-xsrz2
+    namespace: openshift-controller-manager
+    resourceVersion: "18281"
+    uid: 56528437-5ec7-4616-bd83-03865c6b5ba4
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-controller-manager/controller-manager-68cd57859c-xsrz2
+    to ip-10-0-3-90.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:22Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:22Z"
+    name: controller-manager-68cd57859c-xsrz2.18f20e5115d3f058
+    namespace: openshift-controller-manager
+    resourceVersion: "18297"
+    uid: 2e2d718b-26f2-4361-a112-377d96ffd362
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-44-181
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:22Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-xsrz2
+    namespace: openshift-controller-manager
+    resourceVersion: "18281"
+    uid: 56528437-5ec7-4616-bd83-03865c6b5ba4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:22Z"
+  message: 'running Bind plugin "DefaultBinder": Operation cannot be fulfilled on
+    pods/binding "controller-manager-68cd57859c-xsrz2": pod controller-manager-68cd57859c-xsrz2
+    is already assigned to node "ip-10-0-3-90.us-west-1.compute.internal"'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:22Z"
+    name: controller-manager-68cd57859c-xsrz2.18f20e511613565a
+    namespace: openshift-controller-manager
+    resourceVersion: "18298"
+    uid: 5fe0005b-8a71-4404-9451-2b45e51a6e33
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:23Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-68cd57859c-xsrz2
+    namespace: openshift-controller-manager
+    resourceVersion: "18301"
+    uid: 56528437-5ec7-4616-bd83-03865c6b5ba4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:23Z"
+  message: Add eth0 [10.129.0.46/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:42:23Z"
+    name: controller-manager-68cd57859c-xsrz2.18f20e51395cd8f7
+    namespace: openshift-controller-manager
+    resourceVersion: "18319"
+    uid: 973e345e-5b65-420d-a5ae-6f8fabdfb6de
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:23Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-xsrz2
+    namespace: openshift-controller-manager
+    resourceVersion: "18295"
+    uid: 56528437-5ec7-4616-bd83-03865c6b5ba4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:23Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:79fd0c4bc02abe078afb24274b68f61a7d20886b0d1bd7bbb1b932114b87b809"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:23Z"
+    name: controller-manager-68cd57859c-xsrz2.18f20e513acc8784
+    namespace: openshift-controller-manager
+    resourceVersion: "18321"
+    uid: cce963a9-ad3e-4118-9958-b6a7f5adbc52
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:23Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-xsrz2
+    namespace: openshift-controller-manager
+    resourceVersion: "18295"
+    uid: 56528437-5ec7-4616-bd83-03865c6b5ba4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:23Z"
+  message: 'Created container: controller-manager'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:23Z"
+    name: controller-manager-68cd57859c-xsrz2.18f20e513ebc4696
+    namespace: openshift-controller-manager
+    resourceVersion: "18322"
+    uid: 1cbefae7-685e-480e-a655-0330a51cb62f
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:23Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-xsrz2
+    namespace: openshift-controller-manager
+    resourceVersion: "18295"
+    uid: 56528437-5ec7-4616-bd83-03865c6b5ba4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:23Z"
+  message: Started container controller-manager
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:23Z"
+    name: controller-manager-68cd57859c-xsrz2.18f20e513f4a437f
+    namespace: openshift-controller-manager
+    resourceVersion: "18323"
+    uid: 345322f3-1f9d-4ae9-b2a6-30932d6d90f4
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:21Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-68cd57859c-xsrz2
+    namespace: openshift-controller-manager
+    resourceVersion: "18295"
+    uid: 56528437-5ec7-4616-bd83-03865c6b5ba4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:21Z"
+  message: Stopping container controller-manager
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:21Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:21Z"
+    name: controller-manager-68cd57859c-xsrz2.18f20e9692fdfad4
+    namespace: openshift-controller-manager
+    resourceVersion: "24833"
+    uid: f11cbafa-c638-4f5c-9f95-0355b4549c11
+  reason: Killing
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:09Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-68cd57859c
+    namespace: openshift-controller-manager
+    resourceVersion: "17844"
+    uid: 83ff5f98-9c72-471f-b3c7-b7dde4aa1f76
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:09Z"
+  message: 'Created pod: controller-manager-68cd57859c-9ltf2'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:09Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:09Z"
+    name: controller-manager-68cd57859c.18f20e4df7798116
+    namespace: openshift-controller-manager
+    resourceVersion: "17857"
+    uid: 9952e0e9-abcb-48e5-8487-8dabd74a2008
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:16Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-68cd57859c
+    namespace: openshift-controller-manager
+    resourceVersion: "18083"
+    uid: 83ff5f98-9c72-471f-b3c7-b7dde4aa1f76
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:16Z"
+  message: 'Created pod: controller-manager-68cd57859c-m9sgl'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:16Z"
+    name: controller-manager-68cd57859c.18f20e4f91805841
+    namespace: openshift-controller-manager
+    resourceVersion: "18091"
+    uid: f9cec045-6b58-445b-bf00-5d0f164ccaf0
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:22Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-68cd57859c
+    namespace: openshift-controller-manager
+    resourceVersion: "18273"
+    uid: 83ff5f98-9c72-471f-b3c7-b7dde4aa1f76
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:22Z"
+  message: 'Created pod: controller-manager-68cd57859c-xsrz2'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:22Z"
+    name: controller-manager-68cd57859c.18f20e50ff731f55
+    namespace: openshift-controller-manager
+    resourceVersion: "18282"
+    uid: 8c89be45-b48b-444a-8ae3-378ddd980756
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:15Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-68cd57859c
+    namespace: openshift-controller-manager
+    resourceVersion: "24463"
+    uid: 83ff5f98-9c72-471f-b3c7-b7dde4aa1f76
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:15Z"
+  message: 'Deleted pod: controller-manager-68cd57859c-m9sgl'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:15Z"
+    name: controller-manager-68cd57859c.18f20e9529fcc949
+    namespace: openshift-controller-manager
+    resourceVersion: "24525"
+    uid: 081fe5aa-99b6-4920-8303-7eed53bb1c1d
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:21Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-68cd57859c
+    namespace: openshift-controller-manager
+    resourceVersion: "24830"
+    uid: 83ff5f98-9c72-471f-b3c7-b7dde4aa1f76
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:21Z"
+  message: 'Deleted pod: controller-manager-68cd57859c-xsrz2'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:21Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:21Z"
+    name: controller-manager-68cd57859c.18f20e9692fee17c
+    namespace: openshift-controller-manager
+    resourceVersion: "24838"
+    uid: 2f696d2c-b051-44cd-a098-013c901db092
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-68cd57859c
+    namespace: openshift-controller-manager
+    resourceVersion: "25112"
+    uid: 83ff5f98-9c72-471f-b3c7-b7dde4aa1f76
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:23Z"
+  message: 'Deleted pod: controller-manager-68cd57859c-9ltf2'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: controller-manager-68cd57859c.18f20e9733473daf
+    namespace: openshift-controller-manager
+    resourceVersion: "25119"
+    uid: 5f3dd530-29f0-4510-8295-525b9df9646d
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- action: Scheduling
+  apiVersion: v1
+  eventTime: "2026-12-17T13:42:09.168670Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-7547855db-vcxzb
+    namespace: openshift-controller-manager
+    resourceVersion: "17806"
+    uid: d2324aca-2f94-4f17-84cb-3a9a701d7dc3
+  kind: Event
+  lastTimestamp: null
+  message: '0/4 nodes are available: 1 node(s) didn''t match Pod''s node affinity/selector,
+    3 node(s) didn''t match pod anti-affinity rules. no new claims to deallocate,
+    preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling,
+    3 node(s) didn''t match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:09Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:09Z"
+    name: controller-manager-7547855db-vcxzb.18f20e4def8f6a7b
+    namespace: openshift-controller-manager
+    resourceVersion: "17813"
+    uid: 6800d3ed-e8e0-4c90-a237-138e3bd8e23b
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-44-181
+  source: {}
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:09Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-7547855db-vcxzb
+    namespace: openshift-controller-manager
+    resourceVersion: "17806"
+    uid: d2324aca-2f94-4f17-84cb-3a9a701d7dc3
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:09Z"
+  message: '0/4 nodes are available: 1 node(s) didn''t match Pod''s node affinity/selector,
+    3 node(s) didn''t match pod anti-affinity rules. no new claims to deallocate,
+    preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling,
+    3 node(s) didn''t match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:09Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:09Z"
+    name: controller-manager-7547855db-vcxzb.18f20e4def99e13f
+    namespace: openshift-controller-manager
+    resourceVersion: "17815"
+    uid: 3b7adde0-fdcd-412e-a0f4-6e436707e4ba
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:42:10.207610Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-7547855db-vcxzb
+    namespace: openshift-controller-manager
+    resourceVersion: "17814"
+    uid: d2324aca-2f94-4f17-84cb-3a9a701d7dc3
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-controller-manager/controller-manager-7547855db-vcxzb
+    to ip-10-0-3-90.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:10Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:10Z"
+    name: controller-manager-7547855db-vcxzb.18f20e4e2d7c6723
+    namespace: openshift-controller-manager
+    resourceVersion: "17898"
+    uid: c26ada1d-e76c-4150-8095-8009b180537c
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-44-181
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:10Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-7547855db-vcxzb
+    namespace: openshift-controller-manager
+    resourceVersion: "17814"
+    uid: d2324aca-2f94-4f17-84cb-3a9a701d7dc3
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:10Z"
+  message: 'running Bind plugin "DefaultBinder": Operation cannot be fulfilled on
+    pods/binding "controller-manager-7547855db-vcxzb": pod controller-manager-7547855db-vcxzb
+    is already assigned to node "ip-10-0-3-90.us-west-1.compute.internal"'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:10Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:42:10Z"
+    name: controller-manager-7547855db-vcxzb.18f20e4e2dbb76dd
+    namespace: openshift-controller-manager
+    resourceVersion: "17903"
+    uid: 70b30ac1-eb2b-4eb2-b0fc-8afa17a1b727
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:10Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-7547855db-vcxzb
+    namespace: openshift-controller-manager
+    resourceVersion: "17907"
+    uid: d2324aca-2f94-4f17-84cb-3a9a701d7dc3
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:10Z"
+  message: Add eth0 [10.129.0.44/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:10Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:42:10Z"
+    name: controller-manager-7547855db-vcxzb.18f20e4e50e103bb
+    namespace: openshift-controller-manager
+    resourceVersion: "17935"
+    uid: 23a69b9f-a6ce-4f47-b67d-918745493137
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:10Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-7547855db-vcxzb
+    namespace: openshift-controller-manager
+    resourceVersion: "17895"
+    uid: d2324aca-2f94-4f17-84cb-3a9a701d7dc3
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:10Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:79fd0c4bc02abe078afb24274b68f61a7d20886b0d1bd7bbb1b932114b87b809"
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:10Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:10Z"
+    name: controller-manager-7547855db-vcxzb.18f20e4e52a5e49f
+    namespace: openshift-controller-manager
+    resourceVersion: "17939"
+    uid: 90918c59-3d9d-46b2-bb97-4c2daa021b67
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:13Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-7547855db-vcxzb
+    namespace: openshift-controller-manager
+    resourceVersion: "17895"
+    uid: d2324aca-2f94-4f17-84cb-3a9a701d7dc3
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:13Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:79fd0c4bc02abe078afb24274b68f61a7d20886b0d1bd7bbb1b932114b87b809"
+    in 2.691s (2.691s including waiting). Image size: 343513233 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:13Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:13Z"
+    name: controller-manager-7547855db-vcxzb.18f20e4ef31624c9
+    namespace: openshift-controller-manager
+    resourceVersion: "17974"
+    uid: 294a8247-745a-407a-bc44-3d8915592eb0
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:13Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-7547855db-vcxzb
+    namespace: openshift-controller-manager
+    resourceVersion: "17895"
+    uid: d2324aca-2f94-4f17-84cb-3a9a701d7dc3
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:13Z"
+  message: 'Created container: controller-manager'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:13Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:13Z"
+    name: controller-manager-7547855db-vcxzb.18f20e4ef778d80a
+    namespace: openshift-controller-manager
+    resourceVersion: "17976"
+    uid: 2ac18340-fe80-4504-be67-232c0cdb0b54
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:13Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-7547855db-vcxzb
+    namespace: openshift-controller-manager
+    resourceVersion: "17895"
+    uid: d2324aca-2f94-4f17-84cb-3a9a701d7dc3
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:13Z"
+  message: Started container controller-manager
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:13Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:13Z"
+    name: controller-manager-7547855db-vcxzb.18f20e4ef8124df5
+    namespace: openshift-controller-manager
+    resourceVersion: "17977"
+    uid: b1e4c485-b130-45ab-9a3e-3365ea019d86
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:22Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-7547855db-vcxzb
+    namespace: openshift-controller-manager
+    resourceVersion: "17895"
+    uid: d2324aca-2f94-4f17-84cb-3a9a701d7dc3
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:22Z"
+  message: Stopping container controller-manager
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:22Z"
+    name: controller-manager-7547855db-vcxzb.18f20e50fdef698f
+    namespace: openshift-controller-manager
+    resourceVersion: "18269"
+    uid: 006c0f7e-d307-43f3-989c-f5895f9c9c4b
+  reason: Killing
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:09Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-7547855db
+    namespace: openshift-controller-manager
+    resourceVersion: "17796"
+    uid: dc06172c-72b1-44f3-9f0b-c9787019efa4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:09Z"
+  message: 'Created pod: controller-manager-7547855db-vcxzb'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:09Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:09Z"
+    name: controller-manager-7547855db.18f20e4def903f1c
+    namespace: openshift-controller-manager
+    resourceVersion: "17811"
+    uid: d40ac3f7-02b4-49b2-9494-454e4ba8da3f
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:22Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-7547855db
+    namespace: openshift-controller-manager
+    resourceVersion: "18264"
+    uid: dc06172c-72b1-44f3-9f0b-c9787019efa4
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:22Z"
+  message: 'Deleted pod: controller-manager-7547855db-vcxzb'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:22Z"
+    name: controller-manager-7547855db.18f20e50fdc0ae07
+    namespace: openshift-controller-manager
+    resourceVersion: "18270"
+    uid: 3ff84e6b-ddb0-4da2-b014-a3c909153afd
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:47:19.122286Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-78cb6b597d-c8lk6
+    namespace: openshift-controller-manager
+    resourceVersion: "24532"
+    uid: 38717dd4-2d81-49ca-a043-26734d7326b7
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-controller-manager/controller-manager-78cb6b597d-c8lk6
+    to ip-10-0-44-181.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:19Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:47:19Z"
+    name: controller-manager-78cb6b597d-c8lk6.18f20e961a3c4074
+    namespace: openshift-controller-manager
+    resourceVersion: "24652"
+    uid: b973562e-7294-4d5b-b84a-a004b0204389
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-96-3
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:19Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-78cb6b597d-c8lk6
+    namespace: openshift-controller-manager
+    resourceVersion: "24669"
+    uid: 38717dd4-2d81-49ca-a043-26734d7326b7
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:19Z"
+  message: Add eth0 [10.130.0.62/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:47:19Z"
+    name: controller-manager-78cb6b597d-c8lk6.18f20e963e96c56d
+    namespace: openshift-controller-manager
+    resourceVersion: "24699"
+    uid: 89708e39-77ad-4da8-83af-a9712bbe13dd
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-c8lk6
+    namespace: openshift-controller-manager
+    resourceVersion: "24645"
+    uid: 38717dd4-2d81-49ca-a043-26734d7326b7
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:19Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:79fd0c4bc02abe078afb24274b68f61a7d20886b0d1bd7bbb1b932114b87b809"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:19Z"
+    name: controller-manager-78cb6b597d-c8lk6.18f20e9640e703e0
+    namespace: openshift-controller-manager
+    resourceVersion: "24704"
+    uid: d62acd29-916b-49e6-aade-3123094089cd
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-c8lk6
+    namespace: openshift-controller-manager
+    resourceVersion: "24645"
+    uid: 38717dd4-2d81-49ca-a043-26734d7326b7
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:19Z"
+  message: 'Created container: controller-manager'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:19Z"
+    name: controller-manager-78cb6b597d-c8lk6.18f20e964591740d
+    namespace: openshift-controller-manager
+    resourceVersion: "24715"
+    uid: 10730f07-50db-4939-8382-9d33987aa55f
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-c8lk6
+    namespace: openshift-controller-manager
+    resourceVersion: "24645"
+    uid: 38717dd4-2d81-49ca-a043-26734d7326b7
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:19Z"
+  message: Started container controller-manager
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:19Z"
+    name: controller-manager-78cb6b597d-c8lk6.18f20e96467cc478
+    namespace: openshift-controller-manager
+    resourceVersion: "24717"
+    uid: c0801ae0-66d3-4e26-af75-d95248a45618
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-c8lk6
+    namespace: openshift-controller-manager
+    resourceVersion: "24645"
+    uid: 38717dd4-2d81-49ca-a043-26734d7326b7
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:19Z"
+  message: "Readiness probe error: Get \"https://10.130.0.62:8443/healthz\": dial
+    tcp 10.130.0.62:8443: connect: connection refused\nbody: \n"
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:19Z"
+    name: controller-manager-78cb6b597d-c8lk6.18f20e964e24411d
+    namespace: openshift-controller-manager
+    resourceVersion: "24732"
+    uid: e8746361-9f89-472a-8db5-0b143b928ec6
+  reason: ProbeError
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:19Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-c8lk6
+    namespace: openshift-controller-manager
+    resourceVersion: "24645"
+    uid: 38717dd4-2d81-49ca-a043-26734d7326b7
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:19Z"
+  message: 'Readiness probe failed: Get "https://10.130.0.62:8443/healthz": dial tcp
+    10.130.0.62:8443: connect: connection refused'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:20Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:20Z"
+    name: controller-manager-78cb6b597d-c8lk6.18f20e964e24c9df
+    namespace: openshift-controller-manager
+    resourceVersion: "24736"
+    uid: eca20053-1f37-44cd-823f-8171a71dc801
+  reason: Unhealthy
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Warning
+- action: Scheduling
+  apiVersion: v1
+  eventTime: "2026-12-17T13:47:23.894400Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-78cb6b597d-f6mpd
+    namespace: openshift-controller-manager
+    resourceVersion: "25125"
+    uid: 7e17761a-abb6-44a1-8348-3b273597ba23
+  kind: Event
+  lastTimestamp: null
+  message: '0/6 nodes are available: 3 node(s) didn''t match Pod''s node affinity/selector,
+    3 node(s) didn''t match pod anti-affinity rules. no new claims to deallocate,
+    preemption: 0/6 nodes are available: 3 Preemption is not helpful for scheduling,
+    3 node(s) didn''t match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: controller-manager-78cb6b597d-f6mpd.18f20e9736acf780
+    namespace: openshift-controller-manager
+    resourceVersion: "25127"
+    uid: 0adff47a-18ab-4003-999b-19674ffd4ce1
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-96-3
+  source: {}
+  type: Warning
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:47:24.669913Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-78cb6b597d-f6mpd
+    namespace: openshift-controller-manager
+    resourceVersion: "25130"
+    uid: 7e17761a-abb6-44a1-8348-3b273597ba23
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-controller-manager/controller-manager-78cb6b597d-f6mpd
+    to ip-10-0-96-3.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:24Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:47:24Z"
+    name: controller-manager-78cb6b597d-f6mpd.18f20e9764e65e79
+    namespace: openshift-controller-manager
+    resourceVersion: "25197"
+    uid: f5d5ac20-c0d5-4f1e-af16-2ee425adaef5
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-96-3
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:25Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-78cb6b597d-f6mpd
+    namespace: openshift-controller-manager
+    resourceVersion: "25200"
+    uid: 7e17761a-abb6-44a1-8348-3b273597ba23
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:25Z"
+  message: Add eth0 [10.128.0.77/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:25Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:47:25Z"
+    name: controller-manager-78cb6b597d-f6mpd.18f20e978d687794
+    namespace: openshift-controller-manager
+    resourceVersion: "25262"
+    uid: 9eaff149-ed3a-4786-ac13-08d64ec0e019
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:25Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-f6mpd
+    namespace: openshift-controller-manager
+    resourceVersion: "25196"
+    uid: 7e17761a-abb6-44a1-8348-3b273597ba23
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:25Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:79fd0c4bc02abe078afb24274b68f61a7d20886b0d1bd7bbb1b932114b87b809"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:25Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:25Z"
+    name: controller-manager-78cb6b597d-f6mpd.18f20e97942f3624
+    namespace: openshift-controller-manager
+    resourceVersion: "25268"
+    uid: 678b2e09-dcff-4e48-9b51-db23829f54b2
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:25Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-f6mpd
+    namespace: openshift-controller-manager
+    resourceVersion: "25196"
+    uid: 7e17761a-abb6-44a1-8348-3b273597ba23
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:25Z"
+  message: 'Created container: controller-manager'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:25Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:25Z"
+    name: controller-manager-78cb6b597d-f6mpd.18f20e979b52bec4
+    namespace: openshift-controller-manager
+    resourceVersion: "25273"
+    uid: 532796e5-5c6e-4222-8bf9-5cbc7230e8ad
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:25Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-f6mpd
+    namespace: openshift-controller-manager
+    resourceVersion: "25196"
+    uid: 7e17761a-abb6-44a1-8348-3b273597ba23
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:25Z"
+  message: Started container controller-manager
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:25Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:25Z"
+    name: controller-manager-78cb6b597d-f6mpd.18f20e979c0d4f65
+    namespace: openshift-controller-manager
+    resourceVersion: "25274"
+    uid: df9ac479-d88d-429b-b4de-660fbf9f01e2
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- action: Scheduling
+  apiVersion: v1
+  eventTime: "2026-12-17T13:47:21.241771Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-78cb6b597d-xcj8t
+    namespace: openshift-controller-manager
+    resourceVersion: "24849"
+    uid: b618d274-b912-4611-9241-28677c3ae91d
+  kind: Event
+  lastTimestamp: null
+  message: '0/6 nodes are available: 1 node(s) had untolerated taint(s), 2 node(s)
+    didn''t match Pod''s node affinity/selector, 3 node(s) didn''t match pod anti-affinity
+    rules. no new claims to deallocate, preemption: 0/6 nodes are available: 3 Preemption
+    is not helpful for scheduling, 3 node(s) didn''t match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:21Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:47:21Z"
+    name: controller-manager-78cb6b597d-xcj8t.18f20e96989113e2
+    namespace: openshift-controller-manager
+    resourceVersion: "24852"
+    uid: 8a34b229-78cd-4429-a067-6307c7b6a5a4
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-96-3
+  source: {}
+  type: Warning
+- action: Binding
+  apiVersion: v1
+  eventTime: "2026-12-17T13:47:21.608890Z"
+  firstTimestamp: null
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-78cb6b597d-xcj8t
+    namespace: openshift-controller-manager
+    resourceVersion: "24854"
+    uid: b618d274-b912-4611-9241-28677c3ae91d
+  kind: Event
+  lastTimestamp: null
+  message: Successfully assigned openshift-controller-manager/controller-manager-78cb6b597d-xcj8t
+    to ip-10-0-3-90.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:21Z"
+    managedFields:
+    - apiVersion: events.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:action: {}
+        f:eventTime: {}
+        f:note: {}
+        f:reason: {}
+        f:regarding: {}
+        f:reportingController: {}
+        f:reportingInstance: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:47:21Z"
+    name: controller-manager-78cb6b597d-xcj8t.18f20e96ae72ddf2
+    namespace: openshift-controller-manager
+    resourceVersion: "24877"
+    uid: 7e3d9baa-6034-44a3-b39e-51475c3ab005
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: default-scheduler-ip-10-0-96-3
+  source: {}
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:22Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-78cb6b597d-xcj8t
+    namespace: openshift-controller-manager
+    resourceVersion: "24881"
+    uid: b618d274-b912-4611-9241-28677c3ae91d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:22Z"
+  message: Add eth0 [10.129.0.61/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:47:22Z"
+    name: controller-manager-78cb6b597d-xcj8t.18f20e96d4921ff4
+    namespace: openshift-controller-manager
+    resourceVersion: "24957"
+    uid: f5f239a7-5f64-41c4-b6d6-95386815638c
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:22Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-xcj8t
+    namespace: openshift-controller-manager
+    resourceVersion: "24876"
+    uid: b618d274-b912-4611-9241-28677c3ae91d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:22Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:79fd0c4bc02abe078afb24274b68f61a7d20886b0d1bd7bbb1b932114b87b809"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:22Z"
+    name: controller-manager-78cb6b597d-xcj8t.18f20e96dcddcc74
+    namespace: openshift-controller-manager
+    resourceVersion: "24969"
+    uid: dd1ed3fd-2324-4e75-9a9d-5557fa864c29
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:22Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-xcj8t
+    namespace: openshift-controller-manager
+    resourceVersion: "24876"
+    uid: b618d274-b912-4611-9241-28677c3ae91d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:22Z"
+  message: 'Created container: controller-manager'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:22Z"
+    name: controller-manager-78cb6b597d-xcj8t.18f20e96e8ee51bc
+    namespace: openshift-controller-manager
+    resourceVersion: "24975"
+    uid: 8c27d432-af4c-4e32-9fe8-396ce9ae95af
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:22Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-xcj8t
+    namespace: openshift-controller-manager
+    resourceVersion: "24876"
+    uid: b618d274-b912-4611-9241-28677c3ae91d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:22Z"
+  message: Started container controller-manager
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:22Z"
+    name: controller-manager-78cb6b597d-xcj8t.18f20e96e9cbee1f
+    namespace: openshift-controller-manager
+    resourceVersion: "24976"
+    uid: aaaa8a43-0c46-425e-bee2-2b7209f86a2a
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:22Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-xcj8t
+    namespace: openshift-controller-manager
+    resourceVersion: "24876"
+    uid: b618d274-b912-4611-9241-28677c3ae91d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:22Z"
+  message: "Readiness probe error: Get \"https://10.129.0.61:8443/healthz\": dial
+    tcp 10.129.0.61:8443: connect: connection refused\nbody: \n"
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:22Z"
+    name: controller-manager-78cb6b597d-xcj8t.18f20e96f2f2ab13
+    namespace: openshift-controller-manager
+    resourceVersion: "24978"
+    uid: 5db99a72-a4b7-4f9c-b87c-e659237bd053
+  reason: ProbeError
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:22Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{controller-manager}
+    kind: Pod
+    name: controller-manager-78cb6b597d-xcj8t
+    namespace: openshift-controller-manager
+    resourceVersion: "24876"
+    uid: b618d274-b912-4611-9241-28677c3ae91d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:22Z"
+  message: 'Readiness probe failed: Get "https://10.129.0.61:8443/healthz": dial tcp
+    10.129.0.61:8443: connect: connection refused'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:47:22Z"
+    name: controller-manager-78cb6b597d-xcj8t.18f20e96f2f33458
+    namespace: openshift-controller-manager
+    resourceVersion: "24985"
+    uid: e8806161-0224-4b5e-bd7e-943bd03fc026
+  reason: Unhealthy
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:15Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-78cb6b597d
+    namespace: openshift-controller-manager
+    resourceVersion: "24501"
+    uid: 76ddf277-f571-4b5a-b7ca-bcbdc3cf927e
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:15Z"
+  message: 'Created pod: controller-manager-78cb6b597d-c8lk6'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:15Z"
+    name: controller-manager-78cb6b597d.18f20e953af84d65
+    namespace: openshift-controller-manager
+    resourceVersion: "24540"
+    uid: f44b98cf-8076-4415-ac2a-5e2417be13b9
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:21Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-78cb6b597d
+    namespace: openshift-controller-manager
+    resourceVersion: "24846"
+    uid: 76ddf277-f571-4b5a-b7ca-bcbdc3cf927e
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:21Z"
+  message: 'Created pod: controller-manager-78cb6b597d-xcj8t'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:21Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:21Z"
+    name: controller-manager-78cb6b597d.18f20e96988260ef
+    namespace: openshift-controller-manager
+    resourceVersion: "24850"
+    uid: 738d1c8d-0c90-4ad7-a82a-fc13fdac9bfe
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-78cb6b597d
+    namespace: openshift-controller-manager
+    resourceVersion: "25120"
+    uid: 76ddf277-f571-4b5a-b7ca-bcbdc3cf927e
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:23Z"
+  message: 'Created pod: controller-manager-78cb6b597d-f6mpd'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: controller-manager-78cb6b597d.18f20e9736aa58f0
+    namespace: openshift-controller-manager
+    resourceVersion: "25128"
+    uid: 0cbd6807-cc31-4b6e-9a8d-645342696ba0
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:50Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-84b99dd6fc-f7sp2
+    namespace: openshift-controller-manager
+    resourceVersion: "5723"
+    uid: be0f0e88-f5c2-4e48-8d80-d23d22e6a326
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:50Z"
+  message: '0/3 nodes are available: 3 node(s) didn''t match pod anti-affinity rules.
+    no new claims to deallocate, preemption: 0/3 nodes are available: 3 node(s) didn''t
+    match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:50Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:31:50Z"
+    name: controller-manager-84b99dd6fc-f7sp2.18f20dbdebe2581c
+    namespace: openshift-controller-manager
+    resourceVersion: "5742"
+    uid: d53054b9-0597-4301-a4e7-5a74e6464f99
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:52Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-84b99dd6fc-f7sp2
+    namespace: openshift-controller-manager
+    resourceVersion: "5734"
+    uid: be0f0e88-f5c2-4e48-8d80-d23d22e6a326
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:52Z"
+  message: Successfully assigned openshift-controller-manager/controller-manager-84b99dd6fc-f7sp2
+    to ip-10-0-3-90.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:31:52Z"
+    name: controller-manager-84b99dd6fc-f7sp2.18f20dbe51fd529a
+    namespace: openshift-controller-manager
+    resourceVersion: "5883"
+    uid: 28b260c2-1e4b-4f20-b2c5-b88ca29fc0f5
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 4
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:52Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-84b99dd6fc-f7sp2
+    namespace: openshift-controller-manager
+    resourceVersion: "5882"
+    uid: be0f0e88-f5c2-4e48-8d80-d23d22e6a326
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:56Z"
+  message: 'MountVolume.SetUp failed for volume "serving-cert" : secret "serving-cert"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:56Z"
+    name: controller-manager-84b99dd6fc-f7sp2.18f20dbe5a7aaa6b
+    namespace: openshift-controller-manager
+    resourceVersion: "6258"
+    uid: 9ec36133-4faf-46ac-93f8-a0d8083de4c7
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 13
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:52Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-84b99dd6fc-f7sp2
+    namespace: openshift-controller-manager
+    resourceVersion: "5882"
+    uid: be0f0e88-f5c2-4e48-8d80-d23d22e6a326
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:08Z"
+  message: 'MountVolume.SetUp failed for volume "client-ca" : configmap "client-ca"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:08Z"
+    name: controller-manager-84b99dd6fc-f7sp2.18f20dbe5a7bc8b7
+    namespace: openshift-controller-manager
+    resourceVersion: "17758"
+    uid: 14665dd1-f647-4c44-bf17-759b526cad7f
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-3-90.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-3-90.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:50Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-84b99dd6fc
+    namespace: openshift-controller-manager
+    resourceVersion: "5711"
+    uid: 8f208623-2d12-48ed-869a-290880bbbe3f
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:50Z"
+  message: 'Created pod: controller-manager-84b99dd6fc-f7sp2'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:50Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:50Z"
+    name: controller-manager-84b99dd6fc.18f20dbdec075703
+    namespace: openshift-controller-manager
+    resourceVersion: "5741"
+    uid: 1cd82a74-9251-4e3a-9f25-5584e795214c
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:09Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-84b99dd6fc
+    namespace: openshift-controller-manager
+    resourceVersion: "17786"
+    uid: 8f208623-2d12-48ed-869a-290880bbbe3f
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:09Z"
+  message: 'Deleted pod: controller-manager-84b99dd6fc-f7sp2'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:09Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:09Z"
+    name: controller-manager-84b99dd6fc.18f20e4decabc371
+    namespace: openshift-controller-manager
+    resourceVersion: "17793"
+    uid: f1bae951-a9a4-49e6-9bcd-e1e77134ebc7
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:52Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-97555dcb9-l75mf
+    namespace: openshift-controller-manager
+    resourceVersion: "5903"
+    uid: b9ccf8b3-4457-4fd4-88b3-9c6d3775aa75
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:52Z"
+  message: '0/3 nodes are available: 3 node(s) didn''t match pod anti-affinity rules.
+    no new claims to deallocate, preemption: 0/3 nodes are available: 3 node(s) didn''t
+    match pod anti-affinity rules.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:31:52Z"
+    name: controller-manager-97555dcb9-l75mf.18f20dbe55a54b7c
+    namespace: openshift-controller-manager
+    resourceVersion: "5905"
+    uid: fc9d5fa8-8677-4089-b439-eb3638dc9135
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:54Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-97555dcb9-l75mf
+    namespace: openshift-controller-manager
+    resourceVersion: "5910"
+    uid: b9ccf8b3-4457-4fd4-88b3-9c6d3775aa75
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:54Z"
+  message: Successfully assigned openshift-controller-manager/controller-manager-97555dcb9-l75mf
+    to ip-10-0-96-3.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:54Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:31:54Z"
+    name: controller-manager-97555dcb9-l75mf.18f20dbebb75a93b
+    namespace: openshift-controller-manager
+    resourceVersion: "6040"
+    uid: b8171968-905b-44b1-92a4-b0f2504ce3f3
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 4
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:54Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-97555dcb9-l75mf
+    namespace: openshift-controller-manager
+    resourceVersion: "6038"
+    uid: b9ccf8b3-4457-4fd4-88b3-9c6d3775aa75
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:57Z"
+  message: 'MountVolume.SetUp failed for volume "serving-cert" : secret "serving-cert"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:54Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:57Z"
+    name: controller-manager-97555dcb9-l75mf.18f20dbeca926ea6
+    namespace: openshift-controller-manager
+    resourceVersion: "6414"
+    uid: 26d2e2bd-5bb9-45c9-8461-31c5667bc6ed
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 12
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:54Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: controller-manager-97555dcb9-l75mf
+    namespace: openshift-controller-manager
+    resourceVersion: "6038"
+    uid: b9ccf8b3-4457-4fd4-88b3-9c6d3775aa75
+  kind: Event
+  lastTimestamp: "2026-12-17T13:40:08Z"
+  message: 'MountVolume.SetUp failed for volume "client-ca" : configmap "client-ca"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:54Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:40:08Z"
+    name: controller-manager-97555dcb9-l75mf.18f20dbecaa2bcdc
+    namespace: openshift-controller-manager
+    resourceVersion: "16902"
+    uid: 3ef30535-1d05-48cf-9b0b-d1bdc56561c3
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:52Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-97555dcb9
+    namespace: openshift-controller-manager
+    resourceVersion: "5900"
+    uid: a4aabc1c-93f3-4709-821b-2b39ee9bea8d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:52Z"
+  message: 'Created pod: controller-manager-97555dcb9-l75mf'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:52Z"
+    name: controller-manager-97555dcb9.18f20dbe559fc458
+    namespace: openshift-controller-manager
+    resourceVersion: "5907"
+    uid: c2923bdf-f319-4da6-bc4e-fa915ad4c57d
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:09Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: controller-manager-97555dcb9
+    namespace: openshift-controller-manager
+    resourceVersion: "17831"
+    uid: a4aabc1c-93f3-4709-821b-2b39ee9bea8d
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:09Z"
+  message: 'Deleted pod: controller-manager-97555dcb9-l75mf'
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:09Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:09Z"
+    name: controller-manager-97555dcb9.18f20e4df6313f7b
+    namespace: openshift-controller-manager
+    resourceVersion: "17845"
+    uid: f7b73716-336e-4964-ba96-e0aeceaa1cf5
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:49Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "5426"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:49Z"
+  message: Scaled up replica set controller-manager-5b5b68dd6f from 0 to 3
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:49Z"
+    name: controller-manager.18f20dbd8c8b633b
+    namespace: openshift-controller-manager
+    resourceVersion: "5429"
+    uid: dcba5d94-7fe8-4707-899f-6cfd1b73e2c7
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:50Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "5693"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:50Z"
+  message: Scaled down replica set controller-manager-5b5b68dd6f from 3 to 2
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:50Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:50Z"
+    name: controller-manager.18f20dbde9156891
+    namespace: openshift-controller-manager
+    resourceVersion: "5703"
+    uid: dfbc81e3-427a-4515-9c88-1d9d14f544bb
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:50Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "5698"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:50Z"
+  message: Scaled up replica set controller-manager-84b99dd6fc from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:50Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:50Z"
+    name: controller-manager.18f20dbdeab176da
+    namespace: openshift-controller-manager
+    resourceVersion: "5720"
+    uid: 3268cb66-5b42-4ad6-8485-0ff96213dc54
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:52Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "5886"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:52Z"
+  message: Scaled down replica set controller-manager-5b5b68dd6f from 2 to 1
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:52Z"
+    name: controller-manager.18f20dbe5432b9f7
+    namespace: openshift-controller-manager
+    resourceVersion: "5896"
+    uid: a55e3e3b-3816-4be2-9b52-daead006d46d
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:52Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "5893"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:52Z"
+  message: Scaled up replica set controller-manager-97555dcb9 from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:31:52Z"
+    name: controller-manager.18f20dbe550d3f27
+    namespace: openshift-controller-manager
+    resourceVersion: "5901"
+    uid: c5a3ac31-42f9-4b2e-88f9-44ee525a642b
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:08Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "7259"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:08Z"
+  message: Scaled down replica set controller-manager-5b5b68dd6f from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:08Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:08Z"
+    name: controller-manager.18f20dc225292bbb
+    namespace: openshift-controller-manager
+    resourceVersion: "7268"
+    uid: b27d2714-536b-4350-b80c-87c3d42e1430
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:08Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "7265"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:08Z"
+  message: Scaled up replica set controller-manager-58ddc88596 from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:08Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:08Z"
+    name: controller-manager.18f20dc225fed0e4
+    namespace: openshift-controller-manager
+    resourceVersion: "7273"
+    uid: 00950600-d26a-4e99-80be-92a0d49630b5
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:09Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "17778"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:09Z"
+  message: Scaled down replica set controller-manager-84b99dd6fc from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:09Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:09Z"
+    name: controller-manager.18f20e4deba90b1d
+    namespace: openshift-controller-manager
+    resourceVersion: "17788"
+    uid: 0479e7b5-1bda-4b8c-9a29-f334adfd5e3c
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:09Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "17782"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:09Z"
+  message: Scaled up replica set controller-manager-7547855db from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:09Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:09Z"
+    name: controller-manager.18f20e4dedf18762
+    namespace: openshift-controller-manager
+    resourceVersion: "17802"
+    uid: 15dda089-bde1-4133-843d-6f591bed3431
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:09Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "17824"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:09Z"
+  message: Scaled down replica set controller-manager-97555dcb9 from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:09Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:09Z"
+    name: controller-manager.18f20e4df53645a5
+    namespace: openshift-controller-manager
+    resourceVersion: "17836"
+    uid: 29357436-aaf7-4960-9a17-c4111259a61e
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:09Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "17829"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:09Z"
+  message: Scaled up replica set controller-manager-68cd57859c from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:09Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:09Z"
+    name: controller-manager.18f20e4df6afaaeb
+    namespace: openshift-controller-manager
+    resourceVersion: "17851"
+    uid: 62d39e71-8758-43d4-b3b5-9e91314f375d
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:16Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "18001"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:16Z"
+  message: Scaled down replica set controller-manager-58ddc88596 from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:16Z"
+    name: controller-manager.18f20e4f8c9d62d1
+    namespace: openshift-controller-manager
+    resourceVersion: "18076"
+    uid: f034b34f-a330-48d5-91ed-b562658da300
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:16Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "18077"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:16Z"
+  message: Scaled up replica set controller-manager-68cd57859c from 1 to 2
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:16Z"
+    name: controller-manager.18f20e4f909efa00
+    namespace: openshift-controller-manager
+    resourceVersion: "18085"
+    uid: 2eb6cf9b-6d25-427e-b075-60111f8ffab7
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:22Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "18097"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:22Z"
+  message: Scaled down replica set controller-manager-7547855db from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:22Z"
+    name: controller-manager.18f20e50fd1f3ad3
+    namespace: openshift-controller-manager
+    resourceVersion: "18265"
+    uid: 7701f8ab-ccf2-4eb4-a7af-f3a6c2ba4ef4
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:22Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "18097"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:22Z"
+  message: Scaled up replica set controller-manager-68cd57859c from 2 to 3
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:22Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:22Z"
+    name: controller-manager.18f20e50febf02b4
+    namespace: openshift-controller-manager
+    resourceVersion: "18275"
+    uid: e0fb23df-ac00-402c-b46c-1c327479f393
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:15Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "24372"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:15Z"
+  message: Scaled down replica set controller-manager-68cd57859c from 3 to 2
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:15Z"
+    name: controller-manager.18f20e9525ae226a
+    namespace: openshift-controller-manager
+    resourceVersion: "24502"
+    uid: d4287c56-660a-47c3-9046-19e0fa2c65f7
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:15Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "24451"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:15Z"
+  message: Scaled up replica set controller-manager-78cb6b597d from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:15Z"
+    name: controller-manager.18f20e953185ae23
+    namespace: openshift-controller-manager
+    resourceVersion: "24521"
+    uid: 53e9199c-7132-4b28-967a-895a33cd38f6
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:21Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "24546"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:21Z"
+  message: Scaled down replica set controller-manager-68cd57859c from 2 to 1
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:21Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:21Z"
+    name: controller-manager.18f20e969307b06e
+    namespace: openshift-controller-manager
+    resourceVersion: "24840"
+    uid: 2c67b2a8-6379-4e4c-bad2-133150e869b5
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:21Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "24842"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:21Z"
+  message: Scaled up replica set controller-manager-78cb6b597d from 1 to 2
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:21Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:21Z"
+    name: controller-manager.18f20e9697970829
+    namespace: openshift-controller-manager
+    resourceVersion: "24847"
+    uid: d7acdde8-f69d-4edb-a7de-24e9cae6ce00
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "24857"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:23Z"
+  message: Scaled down replica set controller-manager-68cd57859c from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: controller-manager.18f20e973244a957
+    namespace: openshift-controller-manager
+    resourceVersion: "25113"
+    uid: 1ea51687-c7a0-435d-9535-a2d3f61bff99
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: controller-manager
+    namespace: openshift-controller-manager
+    resourceVersion: "25115"
+    uid: 39438a12-0aa0-422c-821d-ba549184f9fb
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:23Z"
+  message: Scaled up replica set controller-manager-78cb6b597d from 2 to 3
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: controller-manager.18f20e97359bbb93
+    namespace: openshift-controller-manager
+    resourceVersion: "25123"
+    uid: efd57f5b-6b52-4d65-95dd-f377a2f608a6
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:13Z"
+  involvedObject:
+    apiVersion: coordination.k8s.io/v1
+    kind: Lease
+    name: openshift-master-controllers
+    namespace: openshift-controller-manager
+    resourceVersion: "17985"
+    uid: 28d7b28f-c129-4380-ad63-d1344d055167
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:13Z"
+  message: controller-manager-7547855db-vcxzb_73613522-5661-49d6-9e23-d0492c742ec0
+    became leader
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:13Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: openshift-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:13Z"
+    name: openshift-master-controllers.18f20e4f0e28b921
+    namespace: openshift-controller-manager
+    resourceVersion: "17987"
+    uid: 2832ce8b-62e0-412c-b482-2e94daa20a47
+  reason: LeaderElection
+  reportingComponent: openshift-controller-manager
+  reportingInstance: ""
+  source:
+    component: openshift-controller-manager
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:42:23Z"
+  involvedObject:
+    apiVersion: coordination.k8s.io/v1
+    kind: Lease
+    name: openshift-master-controllers
+    namespace: openshift-controller-manager
+    resourceVersion: "18325"
+    uid: 28d7b28f-c129-4380-ad63-d1344d055167
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:23Z"
+  message: controller-manager-68cd57859c-xsrz2_b402e58e-3568-42a1-bbb4-b7a50d236f7b
+    became leader
+  metadata:
+    creationTimestamp: "2026-12-17T13:42:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: openshift-controller-manager
+      operation: Update
+      time: "2026-12-17T13:42:23Z"
+    name: openshift-master-controllers.18f20e514aaef8aa
+    namespace: openshift-controller-manager
+    resourceVersion: "18327"
+    uid: 6eb00727-796a-4d3e-9b08-4f880f400a77
+  reason: LeaderElection
+  reportingComponent: openshift-controller-manager
+  reportingInstance: ""
+  source:
+    component: openshift-controller-manager
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:23Z"
+  involvedObject:
+    apiVersion: coordination.k8s.io/v1
+    kind: Lease
+    name: openshift-master-controllers
+    namespace: openshift-controller-manager
+    resourceVersion: "25103"
+    uid: 28d7b28f-c129-4380-ad63-d1344d055167
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:23Z"
+  message: controller-manager-78cb6b597d-xcj8t_4d1203de-93d3-40e8-afb6-bfa33bf471d3
+    became leader
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:23Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: openshift-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:23Z"
+    name: openshift-master-controllers.18f20e9728d60ddd
+    namespace: openshift-controller-manager
+    resourceVersion: "25104"
+    uid: 7989899e-c28d-470e-9442-e8b56f0c7fe8
+  reason: LeaderElection
+  reportingComponent: openshift-controller-manager
+  reportingInstance: ""
+  source:
+    component: openshift-controller-manager
+  type: Normal
+kind: EventList
+metadata:
+  resourceVersion: "42365"

@@ -1,0 +1,253 @@
+2026-12-17T13:31:53.546884110Z W1217 13:31:53.546782       1 cmd.go:257] Using insecure, self-signed certificates
+2026-12-17T13:31:53.547033193Z I1217 13:31:53.547013       1 crypto.go:601] Generating new CA for service-ca-controller-signer@1797514313 cert, and key in /tmp/serving-cert-4087111614/serving-signer.crt, /tmp/serving-cert-4087111614/serving-signer.key
+2026-12-17T13:31:53.547033193Z Validity period of the certificate for "service-ca-controller-signer@1797514313" is unset, resetting to 157680000000000000 years!
+2026-12-17T13:31:54.185780654Z I1217 13:31:54.185730       1 leaderelection.go:121] The leader election gives 4 retries and allows for 30s of clock skew. The kube-apiserver downtime tolerance is 78s. Worst non-graceful lease acquisition is 2m43s. Worst graceful lease acquisition is {26s}.
+2026-12-17T13:31:54.186047970Z I1217 13:31:54.186017       1 observer_polling.go:159] Starting file observer
+2026-12-17T13:31:54.186115442Z I1217 13:31:54.186090       1 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+2026-12-17T13:31:54.186115442Z I1217 13:31:54.186109       1 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+2026-12-17T13:31:54.186133112Z I1217 13:31:54.186117       1 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:31:54.186133112Z I1217 13:31:54.186123       1 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:31:54.202480355Z I1217 13:31:54.202451       1 builder.go:304] service-ca-controller version -
+2026-12-17T13:31:54.203450587Z I1217 13:31:54.203423       1 dynamic_serving_content.go:116] "Loaded a new cert/key pair" name="serving-cert::/tmp/serving-cert-4087111614/tls.crt::/tmp/serving-cert-4087111614/tls.key"
+2026-12-17T13:31:54.316635737Z I1217 13:31:54.316607       1 requestheader_controller.go:255] Loaded a new request header values for RequestHeaderAuthRequestController
+2026-12-17T13:31:54.318808027Z I1217 13:31:54.318785       1 maxinflight.go:139] "Initialized nonMutatingChan" len=400
+2026-12-17T13:31:54.318808027Z I1217 13:31:54.318798       1 maxinflight.go:145] "Initialized mutatingChan" len=200
+2026-12-17T13:31:54.318828987Z I1217 13:31:54.318816       1 maxinflight.go:116] "Set denominator for readonly requests" limit=400
+2026-12-17T13:31:54.318828987Z I1217 13:31:54.318821       1 maxinflight.go:120] "Set denominator for mutating requests" limit=200
+2026-12-17T13:31:54.321117369Z I1217 13:31:54.321083       1 secure_serving.go:57] Forcing use of http/1.1 only
+2026-12-17T13:31:54.321117369Z W1217 13:31:54.321102       1 secure_serving.go:69] Use of insecure cipher 'TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256' detected.
+2026-12-17T13:31:54.321117369Z I1217 13:31:54.321107       1 genericapiserver.go:535] MuxAndDiscoveryComplete has all endpoints registered and discovery information is complete
+2026-12-17T13:31:54.321117369Z W1217 13:31:54.321108       1 secure_serving.go:69] Use of insecure cipher 'TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256' detected.
+2026-12-17T13:31:54.321138930Z W1217 13:31:54.321124       1 secure_serving.go:69] Use of insecure cipher 'TLS_RSA_WITH_AES_128_GCM_SHA256' detected.
+2026-12-17T13:31:54.321138930Z W1217 13:31:54.321129       1 secure_serving.go:69] Use of insecure cipher 'TLS_RSA_WITH_AES_256_GCM_SHA384' detected.
+2026-12-17T13:31:54.321138930Z W1217 13:31:54.321133       1 secure_serving.go:69] Use of insecure cipher 'TLS_RSA_WITH_AES_128_CBC_SHA' detected.
+2026-12-17T13:31:54.321138930Z W1217 13:31:54.321136       1 secure_serving.go:69] Use of insecure cipher 'TLS_RSA_WITH_AES_256_CBC_SHA' detected.
+2026-12-17T13:31:54.322639364Z I1217 13:31:54.322618       1 requestheader_controller.go:180] Starting RequestHeaderAuthRequestController
+2026-12-17T13:31:54.322699475Z I1217 13:31:54.322627       1 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
+2026-12-17T13:31:54.322733066Z I1217 13:31:54.322721       1 shared_informer.go:313] Waiting for caches to sync for client-ca::kube-system::extension-apiserver-authentication::client-ca-file
+2026-12-17T13:31:54.322784087Z I1217 13:31:54.322643       1 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file"
+2026-12-17T13:31:54.322814528Z I1217 13:31:54.322803       1 shared_informer.go:313] Waiting for caches to sync for client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file
+2026-12-17T13:31:54.322917550Z I1217 13:31:54.322686       1 shared_informer.go:313] Waiting for caches to sync for RequestHeaderAuthRequestController
+2026-12-17T13:31:54.323004942Z I1217 13:31:54.322981       1 tlsconfig.go:203] "Loaded serving cert" certName="serving-cert::/tmp/serving-cert-4087111614/tls.crt::/tmp/serving-cert-4087111614/tls.key" certDetail="\"localhost\" [serving] validServingFor=[localhost] issuer=\"service-ca-controller-signer@1797514313\" (2026-12-17 13:31:53 +0000 UTC to 2026-12-17 13:31:54 +0000 UTC (now=2026-12-17 13:31:54.322957551 +0000 UTC))"
+2026-12-17T13:31:54.323322930Z I1217 13:31:54.323032       1 dynamic_serving_content.go:135] "Starting controller" name="serving-cert::/tmp/serving-cert-4087111614/tls.crt::/tmp/serving-cert-4087111614/tls.key"
+2026-12-17T13:31:54.323610176Z I1217 13:31:54.323592       1 named_certificates.go:53] "Loaded SNI cert" index=0 certName="self-signed loopback" certDetail="\"apiserver-loopback-client@1797514314\" [serving] validServingFor=[apiserver-loopback-client] issuer=\"apiserver-loopback-client-ca@1797514314\" (2026-12-17 12:31:54 +0000 UTC to 2027-12-17 12:31:54 +0000 UTC (now=2026-12-17 13:31:54.323566575 +0000 UTC))"
+2026-12-17T13:31:54.323673758Z I1217 13:31:54.323660       1 secure_serving.go:213] Serving securely on [::]:8443
+2026-12-17T13:31:54.323715448Z I1217 13:31:54.323705       1 genericapiserver.go:685] [graceful-termination] waiting for shutdown to be initiated
+2026-12-17T13:31:54.323822141Z I1217 13:31:54.323809       1 tlsconfig.go:243] "Starting DynamicServingCertificateController"
+2026-12-17T13:31:54.324457045Z I1217 13:31:54.324435       1 leaderelection.go:257] attempting to acquire leader lease openshift-service-ca/service-ca-controller-lock...
+2026-12-17T13:31:54.324565098Z I1217 13:31:54.324544       1 reflector.go:376] Caches populated for *v1.ConfigMap from k8s.io/client-go@v0.32.2/tools/cache/reflector.go:251
+2026-12-17T13:31:54.324663100Z I1217 13:31:54.324438       1 reflector.go:376] Caches populated for *v1.ConfigMap from k8s.io/client-go@v0.32.2/tools/cache/reflector.go:251
+2026-12-17T13:31:54.324719711Z I1217 13:31:54.324450       1 reflector.go:376] Caches populated for *v1.ConfigMap from k8s.io/client-go@v0.32.2/tools/cache/reflector.go:251
+2026-12-17T13:31:54.329508740Z I1217 13:31:54.329469       1 leaderelection.go:271] successfully acquired lease openshift-service-ca/service-ca-controller-lock
+2026-12-17T13:31:54.329681684Z I1217 13:31:54.329639       1 event.go:377] Event(v1.ObjectReference{Kind:"Lease", Namespace:"openshift-service-ca", Name:"service-ca-controller-lock", UID:"69c519f5-9cba-4f6e-b7f3-e3472f5f5e70", APIVersion:"coordination.k8s.io/v1", ResourceVersion:"6058", FieldPath:""}): type: 'Normal' reason: 'LeaderElection' service-ca-5769487fdc-cs6lz_9435474f-968c-49c5-8841-97eb3ebc7a22 became leader
+2026-12-17T13:31:54.330627436Z I1217 13:31:54.330605       1 base_controller.go:76] Waiting for caches to sync for ConfigMapCABundleInjector
+2026-12-17T13:31:54.330710848Z I1217 13:31:54.330696       1 base_controller.go:76] Waiting for caches to sync for APIServiceCABundleInjector
+2026-12-17T13:31:54.330759549Z I1217 13:31:54.330610       1 base_controller.go:76] Waiting for caches to sync for MutatingWebhookCABundleInjector
+2026-12-17T13:31:54.330802150Z I1217 13:31:54.330619       1 base_controller.go:76] Waiting for caches to sync for CRDCABundleInjector
+2026-12-17T13:31:54.330876822Z I1217 13:31:54.330634       1 base_controller.go:76] Waiting for caches to sync for ValidatingWebhookCABundleInjector
+2026-12-17T13:31:54.330919883Z I1217 13:31:54.330891       1 base_controller.go:76] Waiting for caches to sync for LegacyVulnerableConfigMapCABundleInjector
+2026-12-17T13:31:54.331041946Z I1217 13:31:54.331021       1 starter.go:62] Setting certificate lifetime to 17520h0m0s, refresh certificate at 1h0m0s
+2026-12-17T13:31:54.331314862Z I1217 13:31:54.331288       1 base_controller.go:76] Waiting for caches to sync for ServiceServingCertUpdateController
+2026-12-17T13:31:54.331446555Z I1217 13:31:54.331404       1 base_controller.go:76] Waiting for caches to sync for ServiceServingCertController
+2026-12-17T13:31:54.331661690Z I1217 13:31:54.331639       1 reflector.go:376] Caches populated for *v1.APIService from k8s.io/client-go@v0.32.2/tools/cache/reflector.go:251
+2026-12-17T13:31:54.331858824Z I1217 13:31:54.331840       1 reflector.go:376] Caches populated for *v1.MutatingWebhookConfiguration from k8s.io/client-go@v0.32.2/tools/cache/reflector.go:251
+2026-12-17T13:31:54.338883474Z I1217 13:31:54.338862       1 reflector.go:376] Caches populated for *v1.Service from k8s.io/client-go@v0.32.2/tools/cache/reflector.go:251
+2026-12-17T13:31:54.341934484Z I1217 13:31:54.341891       1 reflector.go:376] Caches populated for *v1.ValidatingWebhookConfiguration from k8s.io/client-go@v0.32.2/tools/cache/reflector.go:251
+2026-12-17T13:31:54.342358073Z I1217 13:31:54.342330       1 reflector.go:376] Caches populated for *v1.Secret from k8s.io/client-go@v0.32.2/tools/cache/reflector.go:251
+2026-12-17T13:31:54.408573173Z I1217 13:31:54.408535       1 reflector.go:376] Caches populated for *v1.ConfigMap from k8s.io/client-go@v0.32.2/tools/cache/reflector.go:251
+2026-12-17T13:31:54.423518154Z I1217 13:31:54.423492       1 shared_informer.go:320] Caches are synced for client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file
+2026-12-17T13:31:54.423587335Z I1217 13:31:54.423514       1 shared_informer.go:320] Caches are synced for client-ca::kube-system::extension-apiserver-authentication::client-ca-file
+2026-12-17T13:31:54.423664987Z I1217 13:31:54.423532       1 shared_informer.go:320] Caches are synced for RequestHeaderAuthRequestController
+2026-12-17T13:31:54.423720578Z I1217 13:31:54.423701       1 tlsconfig.go:181] "Loaded client CA" index=0 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"aggregator-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:03 +0000 UTC to 2026-12-18 13:17:03 +0000 UTC (now=2026-12-17 13:31:54.423677027 +0000 UTC))"
+2026-12-17T13:31:54.424006494Z I1217 13:31:54.423978       1 tlsconfig.go:203] "Loaded serving cert" certName="serving-cert::/tmp/serving-cert-4087111614/tls.crt::/tmp/serving-cert-4087111614/tls.key" certDetail="\"localhost\" [serving] validServingFor=[localhost] issuer=\"service-ca-controller-signer@1797514313\" (2026-12-17 13:31:53 +0000 UTC to 2026-12-17 13:31:54 +0000 UTC (now=2026-12-17 13:31:54.423964744 +0000 UTC))"
+2026-12-17T13:31:54.424160928Z I1217 13:31:54.424131       1 named_certificates.go:53] "Loaded SNI cert" index=0 certName="self-signed loopback" certDetail="\"apiserver-loopback-client@1797514314\" [serving] validServingFor=[apiserver-loopback-client] issuer=\"apiserver-loopback-client-ca@1797514314\" (2026-12-17 12:31:54 +0000 UTC to 2027-12-17 12:31:54 +0000 UTC (now=2026-12-17 13:31:54.424120257 +0000 UTC))"
+2026-12-17T13:31:54.424333442Z I1217 13:31:54.424275       1 tlsconfig.go:181] "Loaded client CA" index=0 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"admin-kubeconfig-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:01 +0000 UTC to 2036-12-14 13:17:01 +0000 UTC (now=2026-12-17 13:31:54.42425726 +0000 UTC))"
+2026-12-17T13:31:54.424333442Z I1217 13:31:54.424294       1 tlsconfig.go:181] "Loaded client CA" index=1 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"kubelet-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:04 +0000 UTC to 2026-12-18 13:17:04 +0000 UTC (now=2026-12-17 13:31:54.424286631 +0000 UTC))"
+2026-12-17T13:31:54.424333442Z I1217 13:31:54.424316       1 tlsconfig.go:181] "Loaded client CA" index=2 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"kube-control-plane-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:05 +0000 UTC to 2027-12-17 13:17:05 +0000 UTC (now=2026-12-17 13:31:54.424298741 +0000 UTC))"
+2026-12-17T13:31:54.424374883Z I1217 13:31:54.424334       1 tlsconfig.go:181] "Loaded client CA" index=3 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"kube-apiserver-to-kubelet-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:05 +0000 UTC to 2027-12-17 13:17:05 +0000 UTC (now=2026-12-17 13:31:54.424322052 +0000 UTC))"
+2026-12-17T13:31:54.424388473Z I1217 13:31:54.424352       1 tlsconfig.go:181] "Loaded client CA" index=4 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"kubelet-bootstrap-kubeconfig-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:02 +0000 UTC to 2036-12-14 13:17:02 +0000 UTC (now=2026-12-17 13:31:54.424340382 +0000 UTC))"
+2026-12-17T13:31:54.424401514Z I1217 13:31:54.424391       1 tlsconfig.go:181] "Loaded client CA" index=5 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"aggregator-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:03 +0000 UTC to 2026-12-18 13:17:03 +0000 UTC (now=2026-12-17 13:31:54.424377603 +0000 UTC))"
+2026-12-17T13:31:54.424575167Z I1217 13:31:54.424549       1 tlsconfig.go:203] "Loaded serving cert" certName="serving-cert::/tmp/serving-cert-4087111614/tls.crt::/tmp/serving-cert-4087111614/tls.key" certDetail="\"localhost\" [serving] validServingFor=[localhost] issuer=\"service-ca-controller-signer@1797514313\" (2026-12-17 13:31:53 +0000 UTC to 2026-12-17 13:31:54 +0000 UTC (now=2026-12-17 13:31:54.424525966 +0000 UTC))"
+2026-12-17T13:31:54.424706001Z I1217 13:31:54.424676       1 named_certificates.go:53] "Loaded SNI cert" index=0 certName="self-signed loopback" certDetail="\"apiserver-loopback-client@1797514314\" [serving] validServingFor=[apiserver-loopback-client] issuer=\"apiserver-loopback-client-ca@1797514314\" (2026-12-17 12:31:54 +0000 UTC to 2027-12-17 12:31:54 +0000 UTC (now=2026-12-17 13:31:54.42466758 +0000 UTC))"
+2026-12-17T13:31:54.431356822Z I1217 13:31:54.431332       1 base_controller.go:82] Caches are synced for MutatingWebhookCABundleInjector 
+2026-12-17T13:31:54.431407203Z I1217 13:31:54.431393       1 base_controller.go:119] Starting #1 worker of MutatingWebhookCABundleInjector controller ...
+2026-12-17T13:31:54.431436504Z I1217 13:31:54.431425       1 base_controller.go:119] Starting #2 worker of MutatingWebhookCABundleInjector controller ...
+2026-12-17T13:31:54.431463895Z I1217 13:31:54.431453       1 base_controller.go:119] Starting #3 worker of MutatingWebhookCABundleInjector controller ...
+2026-12-17T13:31:54.431489455Z I1217 13:31:54.431479       1 base_controller.go:119] Starting #4 worker of MutatingWebhookCABundleInjector controller ...
+2026-12-17T13:31:54.431513926Z I1217 13:31:54.431504       1 base_controller.go:119] Starting #5 worker of MutatingWebhookCABundleInjector controller ...
+2026-12-17T13:31:54.431546066Z I1217 13:31:54.431455       1 base_controller.go:82] Caches are synced for ConfigMapCABundleInjector 
+2026-12-17T13:31:54.431571997Z I1217 13:31:54.431562       1 base_controller.go:119] Starting #1 worker of ConfigMapCABundleInjector controller ...
+2026-12-17T13:31:54.431597767Z I1217 13:31:54.431587       1 base_controller.go:119] Starting #2 worker of ConfigMapCABundleInjector controller ...
+2026-12-17T13:31:54.431623288Z I1217 13:31:54.431613       1 base_controller.go:119] Starting #3 worker of ConfigMapCABundleInjector controller ...
+2026-12-17T13:31:54.431648039Z I1217 13:31:54.431638       1 base_controller.go:119] Starting #4 worker of ConfigMapCABundleInjector controller ...
+2026-12-17T13:31:54.431674219Z I1217 13:31:54.431664       1 base_controller.go:119] Starting #5 worker of ConfigMapCABundleInjector controller ...
+2026-12-17T13:31:54.431773662Z I1217 13:31:54.431756       1 configmap.go:109] updating configmap default/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.431826333Z I1217 13:31:54.431804       1 configmap.go:109] updating configmap kube-node-lease/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.432011077Z I1217 13:31:54.431995       1 configmap.go:109] updating configmap kube-public/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.432132000Z I1217 13:31:54.432111       1 configmap.go:109] updating configmap kube-system/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.432213272Z I1217 13:31:54.432196       1 configmap.go:109] updating configmap openshift-apiserver-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.432244612Z I1217 13:31:54.431433       1 base_controller.go:82] Caches are synced for ServiceServingCertUpdateController 
+2026-12-17T13:31:54.432277603Z I1217 13:31:54.432265       1 base_controller.go:119] Starting #1 worker of ServiceServingCertUpdateController controller ...
+2026-12-17T13:31:54.432308104Z I1217 13:31:54.432297       1 base_controller.go:119] Starting #2 worker of ServiceServingCertUpdateController controller ...
+2026-12-17T13:31:54.432335294Z I1217 13:31:54.432325       1 base_controller.go:119] Starting #3 worker of ServiceServingCertUpdateController controller ...
+2026-12-17T13:31:54.432364895Z I1217 13:31:54.432354       1 base_controller.go:119] Starting #4 worker of ServiceServingCertUpdateController controller ...
+2026-12-17T13:31:54.432391056Z I1217 13:31:54.432381       1 base_controller.go:119] Starting #5 worker of ServiceServingCertUpdateController controller ...
+2026-12-17T13:31:54.432437837Z I1217 13:31:54.431509       1 base_controller.go:82] Caches are synced for APIServiceCABundleInjector 
+2026-12-17T13:31:54.432464247Z I1217 13:31:54.432454       1 base_controller.go:119] Starting #1 worker of APIServiceCABundleInjector controller ...
+2026-12-17T13:31:54.432498008Z I1217 13:31:54.432488       1 base_controller.go:119] Starting #2 worker of APIServiceCABundleInjector controller ...
+2026-12-17T13:31:54.432522869Z I1217 13:31:54.432512       1 base_controller.go:119] Starting #3 worker of APIServiceCABundleInjector controller ...
+2026-12-17T13:31:54.432547649Z I1217 13:31:54.432538       1 base_controller.go:119] Starting #4 worker of APIServiceCABundleInjector controller ...
+2026-12-17T13:31:54.432571460Z I1217 13:31:54.432562       1 base_controller.go:119] Starting #5 worker of APIServiceCABundleInjector controller ...
+2026-12-17T13:31:54.432633331Z I1217 13:31:54.432007       1 base_controller.go:82] Caches are synced for ServiceServingCertController 
+2026-12-17T13:31:54.432659122Z I1217 13:31:54.432649       1 base_controller.go:119] Starting #1 worker of ServiceServingCertController controller ...
+2026-12-17T13:31:54.432685142Z I1217 13:31:54.431342       1 base_controller.go:82] Caches are synced for LegacyVulnerableConfigMapCABundleInjector 
+2026-12-17T13:31:54.432730543Z I1217 13:31:54.432719       1 base_controller.go:119] Starting #1 worker of LegacyVulnerableConfigMapCABundleInjector controller ...
+2026-12-17T13:31:54.432757684Z I1217 13:31:54.432747       1 base_controller.go:119] Starting #2 worker of LegacyVulnerableConfigMapCABundleInjector controller ...
+2026-12-17T13:31:54.432782434Z I1217 13:31:54.432772       1 base_controller.go:119] Starting #3 worker of LegacyVulnerableConfigMapCABundleInjector controller ...
+2026-12-17T13:31:54.432806125Z I1217 13:31:54.432797       1 base_controller.go:119] Starting #4 worker of LegacyVulnerableConfigMapCABundleInjector controller ...
+2026-12-17T13:31:54.432829186Z I1217 13:31:54.432820       1 base_controller.go:119] Starting #5 worker of LegacyVulnerableConfigMapCABundleInjector controller ...
+2026-12-17T13:31:54.432904437Z I1217 13:31:54.431447       1 base_controller.go:82] Caches are synced for ValidatingWebhookCABundleInjector 
+2026-12-17T13:31:54.432933718Z I1217 13:31:54.432924       1 base_controller.go:119] Starting #1 worker of ValidatingWebhookCABundleInjector controller ...
+2026-12-17T13:31:54.432958149Z I1217 13:31:54.432949       1 base_controller.go:119] Starting #2 worker of ValidatingWebhookCABundleInjector controller ...
+2026-12-17T13:31:54.432981059Z I1217 13:31:54.432972       1 base_controller.go:119] Starting #3 worker of ValidatingWebhookCABundleInjector controller ...
+2026-12-17T13:31:54.433003830Z I1217 13:31:54.432995       1 base_controller.go:119] Starting #4 worker of ValidatingWebhookCABundleInjector controller ...
+2026-12-17T13:31:54.433026560Z I1217 13:31:54.433017       1 base_controller.go:119] Starting #5 worker of ValidatingWebhookCABundleInjector controller ...
+2026-12-17T13:31:54.433121752Z I1217 13:31:54.433108       1 admissionwebhook.go:116] updating validatingwebhookconfiguration multus.openshift.io with the service signing CA bundle
+2026-12-17T13:31:54.433444520Z I1217 13:31:54.432674       1 base_controller.go:119] Starting #2 worker of ServiceServingCertController controller ...
+2026-12-17T13:31:54.433475740Z I1217 13:31:54.433465       1 base_controller.go:119] Starting #3 worker of ServiceServingCertController controller ...
+2026-12-17T13:31:54.433499141Z I1217 13:31:54.433490       1 base_controller.go:119] Starting #4 worker of ServiceServingCertController controller ...
+2026-12-17T13:31:54.433521771Z I1217 13:31:54.433512       1 base_controller.go:119] Starting #5 worker of ServiceServingCertController controller ...
+2026-12-17T13:31:54.435783503Z I1217 13:31:54.435749       1 admissionwebhook.go:116] updating validatingwebhookconfiguration performance-addon-operator with the service signing CA bundle
+2026-12-17T13:31:54.447926620Z I1217 13:31:54.447901       1 configmap.go:109] updating configmap openshift-apiserver/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.448187286Z I1217 13:31:54.448168       1 configmap.go:109] updating configmap openshift-authentication-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.448408461Z I1217 13:31:54.448392       1 configmap.go:109] updating configmap openshift-authentication-operator/service-ca-bundle with the service signing CA bundle
+2026-12-17T13:31:54.448646826Z I1217 13:31:54.448629       1 configmap.go:109] updating configmap openshift-cloud-controller-manager-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.448855741Z I1217 13:31:54.448839       1 configmap.go:109] updating configmap openshift-cloud-controller-manager/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.463671109Z I1217 13:31:54.463649       1 reflector.go:376] Caches populated for *v1.CustomResourceDefinition from k8s.io/client-go@v0.32.2/tools/cache/reflector.go:251
+2026-12-17T13:31:54.464107688Z I1217 13:31:54.464089       1 configmap.go:109] updating configmap openshift-cloud-credential-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.464203871Z I1217 13:31:54.464188       1 configmap.go:109] updating configmap openshift-cloud-network-config-controller/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.464327954Z I1217 13:31:54.464311       1 configmap.go:109] updating configmap openshift-cloud-platform-infra/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.464406446Z I1217 13:31:54.464393       1 configmap.go:109] updating configmap openshift-cluster-csi-drivers/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.532497738Z I1217 13:31:54.532473       1 base_controller.go:82] Caches are synced for CRDCABundleInjector 
+2026-12-17T13:31:54.532541589Z I1217 13:31:54.532528       1 base_controller.go:119] Starting #1 worker of CRDCABundleInjector controller ...
+2026-12-17T13:31:54.532569709Z I1217 13:31:54.532560       1 base_controller.go:119] Starting #2 worker of CRDCABundleInjector controller ...
+2026-12-17T13:31:54.532592890Z I1217 13:31:54.532584       1 base_controller.go:119] Starting #3 worker of CRDCABundleInjector controller ...
+2026-12-17T13:31:54.532616210Z I1217 13:31:54.532607       1 base_controller.go:119] Starting #4 worker of CRDCABundleInjector controller ...
+2026-12-17T13:31:54.532638751Z I1217 13:31:54.532630       1 base_controller.go:119] Starting #5 worker of CRDCABundleInjector controller ...
+2026-12-17T13:31:54.532684172Z I1217 13:31:54.532673       1 crd.go:69] updating customresourcedefinition alertmanagerconfigs.monitoring.coreos.com conversion webhook config with the service signing CA bundle
+2026-12-17T13:31:54.540895299Z W1217 13:31:54.540869       1 crd.go:61] customresourcedefinition consoleplugins.console.openshift.io is annotated for ca bundle injection but does not use strategy "Webhook"
+2026-12-17T13:31:54.540941440Z I1217 13:31:54.540929       1 crd.go:69] updating customresourcedefinition performanceprofiles.performance.openshift.io conversion webhook config with the service signing CA bundle
+2026-12-17T13:31:54.573668386Z I1217 13:31:54.573647       1 configmap.go:109] updating configmap openshift-cluster-machine-approver/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.754920948Z I1217 13:31:54.754895       1 configmap.go:109] updating configmap openshift-cluster-node-tuning-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:54.950941997Z I1217 13:31:54.950910       1 configmap.go:109] updating configmap openshift-cluster-olm-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:55.146463684Z I1217 13:31:55.146420       1 configmap.go:109] updating configmap openshift-cluster-samples-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:55.368044795Z I1217 13:31:55.368012       1 configmap.go:109] updating configmap openshift-cluster-storage-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:55.534801186Z I1217 13:31:55.534753       1 configmap.go:109] updating configmap openshift-cluster-version/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:55.735546633Z I1217 13:31:55.735482       1 configmap.go:109] updating configmap openshift-config-managed/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:55.936662368Z I1217 13:31:55.936609       1 configmap.go:109] updating configmap openshift-config-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:56.161465392Z I1217 13:31:56.161409       1 configmap.go:109] updating configmap openshift-config/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:56.339771797Z I1217 13:31:56.339688       1 configmap.go:109] updating configmap openshift-console-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:56.536760128Z I1217 13:31:56.536690       1 configmap.go:109] updating configmap openshift-console-user-settings/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:56.735576940Z I1217 13:31:56.735542       1 configmap.go:109] updating configmap openshift-console/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:56.935330653Z I1217 13:31:56.935258       1 configmap.go:109] updating configmap openshift-controller-manager-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:57.134622896Z I1217 13:31:57.134579       1 configmap.go:109] updating configmap openshift-controller-manager/openshift-service-ca with the service signing CA bundle
+2026-12-17T13:31:57.334755539Z I1217 13:31:57.334701       1 configmap.go:109] updating configmap openshift-controller-manager/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:57.535442494Z I1217 13:31:57.535395       1 configmap.go:109] updating configmap openshift-dns-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:57.736503377Z I1217 13:31:57.736417       1 configmap.go:109] updating configmap openshift-e2e-loki/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:57.935615178Z I1217 13:31:57.935548       1 configmap.go:109] updating configmap openshift-etcd-operator/etcd-service-ca-bundle with the service signing CA bundle
+2026-12-17T13:31:58.135921462Z I1217 13:31:58.135874       1 configmap.go:109] updating configmap openshift-etcd-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:58.334783356Z I1217 13:31:58.334701       1 configmap.go:109] updating configmap openshift-etcd/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:58.536421315Z I1217 13:31:58.536340       1 configmap.go:109] updating configmap openshift-host-network/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:58.734292123Z I1217 13:31:58.734256       1 configmap.go:109] updating configmap openshift-image-registry/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:58.943268227Z I1217 13:31:58.943148       1 configmap.go:109] updating configmap openshift-infra/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:59.135810637Z I1217 13:31:59.135773       1 configmap.go:109] updating configmap openshift-ingress-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:59.334249360Z I1217 13:31:59.334210       1 configmap.go:109] updating configmap openshift-insights/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:59.535043997Z I1217 13:31:59.535011       1 configmap.go:109] updating configmap openshift-kni-infra/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:59.734825151Z I1217 13:31:59.734795       1 configmap.go:109] updating configmap openshift-kube-apiserver-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:31:59.935606390Z I1217 13:31:59.935550       1 configmap.go:109] updating configmap openshift-kube-apiserver/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:00.139147884Z I1217 13:32:00.139055       1 configmap.go:109] updating configmap openshift-kube-controller-manager-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:00.345831080Z I1217 13:32:00.345772       1 configmap.go:109] updating configmap openshift-kube-controller-manager/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:00.535336009Z I1217 13:32:00.535270       1 configmap.go:109] updating configmap openshift-kube-scheduler-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:00.736083970Z I1217 13:32:00.736044       1 configmap.go:109] updating configmap openshift-kube-scheduler/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:00.936189146Z I1217 13:32:00.936140       1 configmap.go:109] updating configmap openshift-kube-storage-version-migrator-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:01.135305399Z I1217 13:32:01.135229       1 configmap.go:109] updating configmap openshift-kube-storage-version-migrator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:01.335951817Z I1217 13:32:01.335900       1 configmap.go:109] updating configmap openshift-machine-api/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:01.535137512Z I1217 13:32:01.535093       1 configmap.go:109] updating configmap openshift-machine-config-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:01.736564657Z I1217 13:32:01.736448       1 configmap.go:109] updating configmap openshift-marketplace/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:01.936188661Z I1217 13:32:01.936119       1 configmap.go:109] updating configmap openshift-monitoring/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:02.135503168Z I1217 13:32:02.135426       1 configmap.go:109] updating configmap openshift-multus/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:02.333813813Z I1217 13:32:02.333777       1 configmap.go:109] updating configmap openshift-network-console/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:02.535993095Z I1217 13:32:02.535947       1 configmap.go:109] updating configmap openshift-network-diagnostics/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:02.734120575Z I1217 13:32:02.734087       1 configmap.go:109] updating configmap openshift-network-node-identity/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:02.935620923Z I1217 13:32:02.935565       1 configmap.go:109] updating configmap openshift-network-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:03.137514289Z I1217 13:32:03.137479       1 configmap.go:109] updating configmap openshift-nutanix-infra/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:03.335521746Z I1217 13:32:03.335479       1 configmap.go:109] updating configmap openshift-openstack-infra/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:03.536382599Z I1217 13:32:03.536327       1 configmap.go:109] updating configmap openshift-operator-lifecycle-manager/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:03.735965672Z I1217 13:32:03.735915       1 configmap.go:109] updating configmap openshift-operators/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:03.934995901Z I1217 13:32:03.934956       1 configmap.go:109] updating configmap openshift-ovirt-infra/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:04.138599338Z I1217 13:32:04.138556       1 configmap.go:109] updating configmap openshift-ovn-kubernetes/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:04.336451732Z I1217 13:32:04.336399       1 configmap.go:109] updating configmap openshift-route-controller-manager/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:04.534702664Z I1217 13:32:04.534638       1 configmap.go:109] updating configmap openshift-service-ca-operator/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:04.735570807Z I1217 13:32:04.735517       1 configmap.go:109] updating configmap openshift-service-ca/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:04.935182200Z I1217 13:32:04.935115       1 configmap.go:109] updating configmap openshift-user-workload-monitoring/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:05.135385268Z I1217 13:32:05.135320       1 configmap.go:109] updating configmap openshift-vsphere-infra/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:05.335771780Z I1217 13:32:05.335733       1 configmap.go:109] updating configmap openshift-oauth-apiserver/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:05.535669671Z I1217 13:32:05.535572       1 configmap.go:109] updating configmap openshift-catalogd/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:05.734323753Z I1217 13:32:05.734289       1 configmap.go:109] updating configmap openshift-operator-controller/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:05.937414597Z I1217 13:32:05.937376       1 configmap.go:109] updating configmap openshift-authentication/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:06.527588701Z I1217 13:32:06.527530       1 admissionwebhook.go:116] updating mutatingwebhookconfiguration catalogd-mutating-webhook-configuration with the service signing CA bundle
+2026-12-17T13:32:12.059096290Z I1217 13:32:12.059037       1 configmap.go:109] updating configmap openshift/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:12.075516536Z I1217 13:32:12.075466       1 configmap.go:109] updating configmap openshift-node/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:14.144475614Z I1217 13:32:14.144441       1 configmap.go:109] updating configmap openshift-dns/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:32:18.872498655Z I1217 13:32:18.872027       1 configmap.go:109] updating configmap openshift-authentication/v4-0-config-system-service-ca with the service signing CA bundle
+2026-12-17T13:33:38.138338591Z I1217 13:33:38.137852       1 configmap.go:109] updating configmap openshift-image-registry/serviceca with the service signing CA bundle
+2026-12-17T13:33:38.382567993Z I1217 13:33:38.382526       1 admissionwebhook.go:116] updating validatingwebhookconfiguration cluster-baremetal-validating-webhook-configuration with the service signing CA bundle
+2026-12-17T13:33:39.382930219Z I1217 13:33:39.382881       1 admissionwebhook.go:116] updating validatingwebhookconfiguration autoscaling.openshift.io with the service signing CA bundle
+2026-12-17T13:33:40.074269577Z I1217 13:33:40.074229       1 admissionwebhook.go:116] updating validatingwebhookconfiguration machine-api with the service signing CA bundle
+2026-12-17T13:33:40.090669268Z I1217 13:33:40.090635       1 admissionwebhook.go:116] updating mutatingwebhookconfiguration machine-api with the service signing CA bundle
+2026-12-17T13:33:40.728312320Z I1217 13:33:40.728262       1 configmap.go:109] updating configmap openshift-ingress/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:33:40.787060990Z I1217 13:33:40.787015       1 configmap.go:109] updating configmap openshift-ingress/service-ca-bundle with the service signing CA bundle
+2026-12-17T13:33:44.840763848Z I1217 13:33:44.840656       1 configmap.go:109] updating configmap openshift-insights/service-ca-bundle with the service signing CA bundle
+2026-12-17T13:37:21.974828671Z I1217 13:37:21.974788       1 tlsconfig.go:181] "Loaded client CA" index=0 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"admin-kubeconfig-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:01 +0000 UTC to 2036-12-14 13:17:01 +0000 UTC (now=2026-12-17 13:37:21.974749769 +0000 UTC))"
+2026-12-17T13:37:21.975060626Z I1217 13:37:21.975030       1 tlsconfig.go:181] "Loaded client CA" index=1 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"kubelet-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:04 +0000 UTC to 2026-12-18 13:17:04 +0000 UTC (now=2026-12-17 13:37:21.975007085 +0000 UTC))"
+2026-12-17T13:37:21.975159069Z I1217 13:37:21.975143       1 tlsconfig.go:181] "Loaded client CA" index=2 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"kube-control-plane-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:05 +0000 UTC to 2027-12-17 13:17:05 +0000 UTC (now=2026-12-17 13:37:21.975117178 +0000 UTC))"
+2026-12-17T13:37:21.975216810Z I1217 13:37:21.975200       1 tlsconfig.go:181] "Loaded client CA" index=3 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"kube-apiserver-to-kubelet-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:05 +0000 UTC to 2027-12-17 13:17:05 +0000 UTC (now=2026-12-17 13:37:21.975183889 +0000 UTC))"
+2026-12-17T13:37:21.975266861Z I1217 13:37:21.975253       1 tlsconfig.go:181] "Loaded client CA" index=4 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"kubelet-bootstrap-kubeconfig-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:02 +0000 UTC to 2036-12-14 13:17:02 +0000 UTC (now=2026-12-17 13:37:21.975237601 +0000 UTC))"
+2026-12-17T13:37:21.975314712Z I1217 13:37:21.975301       1 tlsconfig.go:181] "Loaded client CA" index=5 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"kube-csr-signer_@1797514310\" [] issuer=\"kubelet-signer\" (2026-12-17 13:31:50 +0000 UTC to 2026-12-18 13:17:04 +0000 UTC (now=2026-12-17 13:37:21.975286332 +0000 UTC))"
+2026-12-17T13:37:21.975373954Z I1217 13:37:21.975360       1 tlsconfig.go:181] "Loaded client CA" index=6 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"openshift-kube-apiserver-operator_node-system-admin-signer@1797514307\" [] issuer=\"<self>\" (2026-12-17 13:31:47 +0000 UTC to 2029-12-16 13:31:48 +0000 UTC (now=2026-12-17 13:37:21.975342053 +0000 UTC))"
+2026-12-17T13:37:21.975422405Z I1217 13:37:21.975409       1 tlsconfig.go:181] "Loaded client CA" index=7 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"aggregator-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:03 +0000 UTC to 2026-12-18 13:17:03 +0000 UTC (now=2026-12-17 13:37:21.975394824 +0000 UTC))"
+2026-12-17T13:37:21.975699041Z I1217 13:37:21.975679       1 tlsconfig.go:203] "Loaded serving cert" certName="serving-cert::/tmp/serving-cert-4087111614/tls.crt::/tmp/serving-cert-4087111614/tls.key" certDetail="\"localhost\" [serving] validServingFor=[localhost] issuer=\"service-ca-controller-signer@1797514313\" (2026-12-17 13:31:53 +0000 UTC to 2026-12-17 13:31:54 +0000 UTC (now=2026-12-17 13:37:21.97566053 +0000 UTC))"
+2026-12-17T13:37:21.975934326Z I1217 13:37:21.975919       1 named_certificates.go:53] "Loaded SNI cert" index=0 certName="self-signed loopback" certDetail="\"apiserver-loopback-client@1797514314\" [serving] validServingFor=[apiserver-loopback-client] issuer=\"apiserver-loopback-client-ca@1797514314\" (2026-12-17 12:31:54 +0000 UTC to 2027-12-17 12:31:54 +0000 UTC (now=2026-12-17 13:37:21.975900826 +0000 UTC))"
+2026-12-17T13:37:22.424059576Z I1217 13:37:22.424011       1 admissionwebhook.go:116] updating validatingwebhookconfiguration controlplanemachineset.machine.openshift.io with the service signing CA bundle
+2026-12-17T13:44:07.842446071Z I1217 13:44:07.842402       1 apiservice.go:62] updating apiservice v1.apps.openshift.io with the service signing CA bundle
+2026-12-17T13:44:07.857189661Z I1217 13:44:07.857158       1 apiservice.go:62] updating apiservice v1.authorization.openshift.io with the service signing CA bundle
+2026-12-17T13:44:07.873863676Z I1217 13:44:07.873814       1 apiservice.go:62] updating apiservice v1.build.openshift.io with the service signing CA bundle
+2026-12-17T13:44:07.893102140Z I1217 13:44:07.891226       1 apiservice.go:62] updating apiservice v1.image.openshift.io with the service signing CA bundle
+2026-12-17T13:44:07.904107155Z E1217 13:44:07.901828       1 base_controller.go:277] "Unhandled Error" err="\"APIServiceCABundleInjector\" controller failed to sync \"v1.image.openshift.io\", err: Operation cannot be fulfilled on apiservices.apiregistration.k8s.io \"v1.image.openshift.io\": the object has been modified; please apply your changes to the latest version and try again"
+2026-12-17T13:44:07.906935640Z I1217 13:44:07.906347       1 apiservice.go:62] updating apiservice v1.image.openshift.io with the service signing CA bundle
+2026-12-17T13:44:07.911830513Z I1217 13:44:07.911796       1 apiservice.go:62] updating apiservice v1.project.openshift.io with the service signing CA bundle
+2026-12-17T13:44:08.237845262Z I1217 13:44:08.237805       1 apiservice.go:62] updating apiservice v1.quota.openshift.io with the service signing CA bundle
+2026-12-17T13:44:08.638261181Z I1217 13:44:08.638211       1 apiservice.go:62] updating apiservice v1.route.openshift.io with the service signing CA bundle
+2026-12-17T13:44:09.039394695Z I1217 13:44:09.039309       1 apiservice.go:62] updating apiservice v1.security.openshift.io with the service signing CA bundle
+2026-12-17T13:44:09.438080273Z I1217 13:44:09.438011       1 apiservice.go:62] updating apiservice v1.template.openshift.io with the service signing CA bundle
+2026-12-17T13:45:28.510335250Z E1217 13:45:28.510294       1 leaderelection.go:429] Failed to update lock optimistically: Timeout: request did not complete within requested timeout - context deadline exceeded, falling back to slow path
+2026-12-17T13:46:04.343522371Z I1217 13:46:04.343481       1 admissionwebhook.go:116] updating mutatingwebhookconfiguration pod-identity-webhook with the service signing CA bundle
+2026-12-17T13:46:26.482121827Z I1217 13:46:26.482048       1 apiservice.go:62] updating apiservice v1.oauth.openshift.io with the service signing CA bundle
+2026-12-17T13:46:26.526838601Z E1217 13:46:26.526801       1 base_controller.go:277] "Unhandled Error" err="\"APIServiceCABundleInjector\" controller failed to sync \"v1.oauth.openshift.io\", err: Operation cannot be fulfilled on apiservices.apiregistration.k8s.io \"v1.oauth.openshift.io\": the object has been modified; please apply your changes to the latest version and try again"
+2026-12-17T13:46:26.531393715Z I1217 13:46:26.531356       1 apiservice.go:62] updating apiservice v1.oauth.openshift.io with the service signing CA bundle
+2026-12-17T13:46:27.687240731Z I1217 13:46:27.687191       1 apiservice.go:62] updating apiservice v1.user.openshift.io with the service signing CA bundle
+2026-12-17T13:46:27.701621340Z E1217 13:46:27.701556       1 base_controller.go:277] "Unhandled Error" err="\"APIServiceCABundleInjector\" controller failed to sync \"v1.user.openshift.io\", err: Operation cannot be fulfilled on apiservices.apiregistration.k8s.io \"v1.user.openshift.io\": the object has been modified; please apply your changes to the latest version and try again"
+2026-12-17T13:46:27.703847271Z I1217 13:46:27.703827       1 apiservice.go:62] updating apiservice v1.user.openshift.io with the service signing CA bundle
+2026-12-17T13:46:36.497326106Z I1217 13:46:36.497281       1 configmap.go:109] updating configmap openshift-ingress-canary/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T13:46:44.341480334Z I1217 13:46:44.341373       1 configmap.go:109] updating configmap openshift-console/service-ca with the service signing CA bundle
+2026-12-17T13:47:22.090330081Z I1217 13:47:22.090284       1 admissionwebhook.go:116] updating validatingwebhookconfiguration prometheusrules.openshift.io with the service signing CA bundle
+2026-12-17T13:47:22.109825687Z I1217 13:47:22.109776       1 admissionwebhook.go:116] updating validatingwebhookconfiguration alertmanagerconfigs.openshift.io with the service signing CA bundle
+2026-12-17T13:47:29.311113528Z I1217 13:47:29.311024       1 configmap.go:109] updating configmap openshift-monitoring/serving-certs-ca-bundle with the service signing CA bundle
+2026-12-17T13:48:06.547091620Z I1217 13:48:06.547015       1 apiservice.go:62] updating apiservice v1beta1.metrics.k8s.io with the service signing CA bundle
+2026-12-17T13:51:54.465990734Z W1217 13:51:54.465263       1 crd.go:61] customresourcedefinition consoleplugins.console.openshift.io is annotated for ca bundle injection but does not use strategy "Webhook"
+2026-12-17T13:54:19.142271098Z I1217 13:54:19.142204       1 admissionwebhook.go:116] updating validatingwebhookconfiguration monitoringconfigmaps.openshift.io with the service signing CA bundle
+2026-12-17T14:11:54.465500975Z W1217 14:11:54.465444       1 crd.go:61] customresourcedefinition consoleplugins.console.openshift.io is annotated for ca bundle injection but does not use strategy "Webhook"
+2026-12-17T14:31:54.466480595Z W1217 14:31:54.466417       1 crd.go:61] customresourcedefinition consoleplugins.console.openshift.io is annotated for ca bundle injection but does not use strategy "Webhook"
+2026-12-17T14:33:18.546763552Z I1217 14:33:18.546719       1 configmap.go:109] updating configmap myapps/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T14:33:39.724924408Z I1217 14:33:39.724865       1 configmap.go:109] updating configmap cve-test/openshift-service-ca.crt with the service signing CA bundle
+2026-12-17T14:41:31.389412349Z I1217 14:41:31.389339       1 configmap.go:109] updating configmap openshift-must-gather-qc6df/openshift-service-ca.crt with the service signing CA bundle

@@ -1,0 +1,55 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:29:56Z"
+    creationTimestamp: "2026-12-17T13:29:52Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      k8s-app: aws-cloud-controller-manager
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:k8s-app: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:29:56Z"
+    name: aws-cloud-controller-manager
+    namespace: openshift-cloud-controller-manager
+    resourceVersion: "3082"
+    uid: 2f853830-e3d7-4cfe-96de-d97902865bb6
+  subsets:
+  - addresses:
+    - ip: 10.0.3.90
+      nodeName: ip-10-0-3-90.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: aws-cloud-controller-manager-5bc57f8b9b-htg5n
+        namespace: openshift-cloud-controller-manager
+        uid: 8d15a46a-b677-4d87-b08a-6a4fd0fc6ded
+    - ip: 10.0.96.3
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: aws-cloud-controller-manager-5bc57f8b9b-2jl2p
+        namespace: openshift-cloud-controller-manager
+        uid: 4cf2a7e4-0db7-47bd-bdbe-c2acd2b7fb0e
+    ports:
+    - name: https
+      port: 10258
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42150"

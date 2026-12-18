@@ -1,0 +1,402 @@
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  annotations:
+    openshift.io/display-name: Nginx HTTP server and a reverse proxy
+    openshift.io/image.dockerRepositoryCheck: "2026-12-17T13:46:40Z"
+    samples.operator.openshift.io/version: 4.21.42
+  creationTimestamp: "2026-12-17T13:46:33Z"
+  generation: 2
+  labels:
+    samples.operator.openshift.io/managed: "true"
+  managedFields:
+  - apiVersion: image.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/display-name: {}
+          f:samples.operator.openshift.io/version: {}
+        f:labels:
+          .: {}
+          f:samples.operator.openshift.io/managed: {}
+      f:spec:
+        f:tags:
+          .: {}
+          k:{"name":"1.20-ubi9"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"1.22-ubi8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"1.22-ubi9"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"1.24-ubi8"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"1.24-ubi9"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"1.26-ubi9"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"1.26-ubi10"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+          k:{"name":"latest"}:
+            .: {}
+            f:annotations:
+              .: {}
+              f:description: {}
+              f:iconClass: {}
+              f:openshift.io/display-name: {}
+              f:openshift.io/provider-display-name: {}
+              f:sampleRepo: {}
+              f:tags: {}
+              f:version: {}
+            f:from: {}
+            f:generation: {}
+            f:importPolicy:
+              .: {}
+              f:importMode: {}
+            f:name: {}
+            f:referencePolicy:
+              .: {}
+              f:type: {}
+    manager: cluster-samples-operator
+    operation: Update
+    time: "2026-12-17T13:46:33Z"
+  name: nginx
+  namespace: openshift
+  resourceVersion: "23269"
+  uid: 9842907f-34da-4b92-b37c-3c2397dfc3fc
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+  - annotations:
+      description: Build and serve static content via Nginx HTTP Server and a reverse
+        proxy (nginx) on UBI 9. For more information about using this builder image,
+        including OpenShift considerations, see https://github.com/sclorg/nginx-container/blob/master/1.20/README.md.
+      iconClass: icon-nginx
+      openshift.io/display-name: Nginx HTTP server and a reverse proxy 1.20 (UBI 9)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/nginx-ex.git
+      tags: builder,nginx
+      version: "1.20"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi9/nginx-120:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 1.20-ubi9
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and serve static content via Nginx HTTP Server and a reverse
+        proxy (nginx) on UBI 8. For more information about using this builder image,
+        including OpenShift considerations, see https://github.com/sclorg/nginx-container/blob/master/1.22/README.md.
+      iconClass: icon-nginx
+      openshift.io/display-name: Nginx HTTP server and a reverse proxy 1.22 (UBI 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/nginx-ex.git
+      tags: builder,nginx
+      version: "1.22"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi8/nginx-122:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 1.22-ubi8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and serve static content via Nginx HTTP Server and a reverse
+        proxy (nginx) on UBI 9. For more information about using this builder image,
+        including OpenShift considerations, see https://github.com/sclorg/nginx-container/blob/master/1.22/README.md.
+      iconClass: icon-nginx
+      openshift.io/display-name: Nginx HTTP server and a reverse proxy 1.22 (UBI 9)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/nginx-ex.git
+      tags: builder,nginx
+      version: "1.22"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi9/nginx-122:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 1.22-ubi9
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and serve static content via Nginx HTTP Server and a reverse
+        proxy (nginx) on UBI 8. For more information about using this builder image,
+        including OpenShift considerations, see https://github.com/sclorg/nginx-container/blob/master/1.24/README.md.
+      iconClass: icon-nginx
+      openshift.io/display-name: Nginx HTTP server and a reverse proxy 1.24 (UBI 8)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/nginx-ex.git
+      tags: builder,nginx
+      version: "1.24"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi8/nginx-124:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 1.24-ubi8
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and serve static content via Nginx HTTP Server and a reverse
+        proxy (nginx) on UBI 9. For more information about using this builder image,
+        including OpenShift considerations, see https://github.com/sclorg/nginx-container/blob/master/1.24/README.md.
+      iconClass: icon-nginx
+      openshift.io/display-name: Nginx HTTP server and a reverse proxy 1.24 (UBI 9)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/nginx-ex.git
+      tags: builder,nginx
+      version: "1.24"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi9/nginx-124:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 1.24-ubi9
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and serve static content via Nginx HTTP Server and a reverse
+        proxy (nginx) on UBI 10. For more information about using this builder image,
+        including OpenShift considerations, see https://github.com/sclorg/nginx-container/blob/master/1.26/README.md.
+      iconClass: icon-nginx
+      openshift.io/display-name: Nginx HTTP server and a reverse proxy 1.26 (UBI 10)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/nginx-ex.git
+      tags: builder,nginx
+      version: "1.26"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi10/nginx-126:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 1.26-ubi10
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: Build and serve static content via Nginx HTTP Server and a reverse
+        proxy (nginx) on UBI 9. For more information about using this builder image,
+        including OpenShift considerations, see https://github.com/sclorg/nginx-container/blob/master/1.26/README.md.
+      iconClass: icon-nginx
+      openshift.io/display-name: Nginx HTTP server and a reverse proxy 1.26 (UBI 9)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/nginx-ex.git
+      tags: builder,nginx
+      version: "1.26"
+    from:
+      kind: DockerImage
+      name: registry.redhat.io/ubi9/nginx-126:latest
+    generation: 2
+    importPolicy:
+      importMode: Legacy
+    name: 1.26-ubi9
+    referencePolicy:
+      type: Local
+  - annotations:
+      description: |
+        Build and serve static content via Nginx HTTP Server and a reverse proxy (nginx) on UBI 9. For more information about using this builder image, including OpenShift considerations, see https://github.com/sclorg/nginx-container/blob/master/1.26/README.md.
+
+        WARNING: By selecting this tag, your application will automatically update to use the latest version available on OpenShift, including major version updates.
+      iconClass: icon-nginx
+      openshift.io/display-name: Nginx HTTP server and a reverse proxy 1.26 (Latest)
+      openshift.io/provider-display-name: Red Hat, Inc.
+      sampleRepo: https://github.com/sclorg/nginx-ex.git
+      tags: builder,nginx
+      version: "1.26"
+    from:
+      kind: ImageStreamTag
+      name: 1.26-ubi9
+    generation: 1
+    importPolicy:
+      importMode: Legacy
+    name: latest
+    referencePolicy:
+      type: Local
+status:
+  dockerImageRepository: image-registry.openshift-image-registry.svc:5000/openshift/nginx
+  tags:
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.redhat.io/ubi9/nginx-120@sha256:585c9cd9c34175deca7104a191bf61dafd3fa9871eb62a62c33041705c466c6d
+      generation: 2
+      image: sha256:585c9cd9c34175deca7104a191bf61dafd3fa9871eb62a62c33041705c466c6d
+    tag: 1.20-ubi9
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.redhat.io/ubi8/nginx-122@sha256:abe58a16720c2ebd3b6823531fe5a1346bc512f561349c740c0dce0a407d2fd9
+      generation: 2
+      image: sha256:abe58a16720c2ebd3b6823531fe5a1346bc512f561349c740c0dce0a407d2fd9
+    tag: 1.22-ubi8
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.redhat.io/ubi9/nginx-122@sha256:dd967356e3148c1cf13d2a72c2b22dc4d02813e2ce726274c64a33033701051e
+      generation: 2
+      image: sha256:dd967356e3148c1cf13d2a72c2b22dc4d02813e2ce726274c64a33033701051e
+    tag: 1.22-ubi9
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.redhat.io/ubi8/nginx-124@sha256:50cebf0d42906a2f436346825461793f15c7c3ebf3512f32930d62ec6bd3f014
+      generation: 2
+      image: sha256:50cebf0d42906a2f436346825461793f15c7c3ebf3512f32930d62ec6bd3f014
+    tag: 1.24-ubi8
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.redhat.io/ubi9/nginx-124@sha256:415f1de906b83042d1e3344b25fbee6eee0869417faefb7a33deacdc7165a248
+      generation: 2
+      image: sha256:415f1de906b83042d1e3344b25fbee6eee0869417faefb7a33deacdc7165a248
+    tag: 1.24-ubi9
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.redhat.io/ubi10/nginx-126@sha256:0fb7a392c1b4285965e74d4937997b59994b5a5b3a78425b62e4115b35ad2458
+      generation: 2
+      image: sha256:0fb7a392c1b4285965e74d4937997b59994b5a5b3a78425b62e4115b35ad2458
+    tag: 1.26-ubi10
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.redhat.io/ubi9/nginx-126@sha256:19a72923422e5c80f8d72b871f12fffc1d1ca73716ca17a9f99f8af1f9275160
+      generation: 2
+      image: sha256:19a72923422e5c80f8d72b871f12fffc1d1ca73716ca17a9f99f8af1f9275160
+    tag: 1.26-ubi9
+  - items:
+    - created: "2026-12-17T13:46:40Z"
+      dockerImageReference: registry.redhat.io/ubi9/nginx-126@sha256:19a72923422e5c80f8d72b871f12fffc1d1ca73716ca17a9f99f8af1f9275160
+      generation: 2
+      image: sha256:19a72923422e5c80f8d72b871f12fffc1d1ca73716ca17a9f99f8af1f9275160
+    tag: latest

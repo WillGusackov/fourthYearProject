@@ -1,0 +1,61 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  annotations:
+    openshift.io/node-selector: ""
+    openshift.io/sa.scc.mcs: s0:c25,c10
+    openshift.io/sa.scc.supplemental-groups: 1000620000/10000
+    openshift.io/sa.scc.uid-range: 1000620000/10000
+    workload.openshift.io/allowed: management
+  creationTimestamp: "2026-12-17T13:31:48Z"
+  labels:
+    kubernetes.io/metadata.name: openshift-controller-manager
+    olm.operatorgroup.uid/33ef0956-e1db-45ab-be85-a67c6b8b934b: ""
+    openshift.io/cluster-monitoring: "true"
+    openshift.io/run-level: ""
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:openshift.io/sa.scc.mcs: {}
+          f:openshift.io/sa.scc.supplemental-groups: {}
+          f:openshift.io/sa.scc.uid-range: {}
+    manager: cluster-policy-controller
+    operation: Apply
+    time: "2026-12-17T13:31:48Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:openshift.io/node-selector: {}
+          f:workload.openshift.io/allowed: {}
+        f:labels:
+          .: {}
+          f:kubernetes.io/metadata.name: {}
+          f:openshift.io/cluster-monitoring: {}
+          f:openshift.io/run-level: {}
+    manager: cluster-openshift-controller-manager-operator
+    operation: Update
+    time: "2026-12-17T13:31:48Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          f:olm.operatorgroup.uid/33ef0956-e1db-45ab-be85-a67c6b8b934b: {}
+    manager: olm
+    operation: Update
+    time: "2026-12-17T13:33:39Z"
+  name: openshift-controller-manager
+  resourceVersion: "10623"
+  uid: c0b45618-e8dd-468f-868c-fb45a765413e
+spec:
+  finalizers:
+  - kubernetes
+status:
+  phase: Active

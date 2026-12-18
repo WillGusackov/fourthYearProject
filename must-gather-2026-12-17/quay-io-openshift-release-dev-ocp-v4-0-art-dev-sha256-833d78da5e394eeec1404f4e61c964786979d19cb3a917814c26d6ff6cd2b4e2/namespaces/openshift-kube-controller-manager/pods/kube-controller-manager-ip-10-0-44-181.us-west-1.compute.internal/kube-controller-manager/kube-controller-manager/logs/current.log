@@ -1,0 +1,378 @@
+2026-12-17T13:51:53.897227401Z + timeout 3m /bin/bash -exuo pipefail -c 'while [ -n "$(ss -Htanop \( sport = 10257 \))" ]; do sleep 1; done'
+2026-12-17T13:51:53.900682028Z ++ ss -Htanop '(' sport = 10257 ')'
+2026-12-17T13:51:53.909283462Z + '[' -n '' ']'
+2026-12-17T13:51:53.909774193Z + '[' -f /etc/kubernetes/static-pod-certs/configmaps/trusted-ca-bundle/ca-bundle.crt ']'
+2026-12-17T13:51:53.909774193Z + echo 'Copying system trust bundle'
+2026-12-17T13:51:53.909790604Z Copying system trust bundle
+2026-12-17T13:51:53.909797974Z + cp -f /etc/kubernetes/static-pod-certs/configmaps/trusted-ca-bundle/ca-bundle.crt /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+2026-12-17T13:51:53.912380772Z + '[' -f /etc/kubernetes/static-pod-resources/configmaps/cloud-config/ca-bundle.pem ']'
+2026-12-17T13:51:53.912848203Z + exec hyperkube kube-controller-manager --openshift-config=/etc/kubernetes/static-pod-resources/configmaps/config/config.yaml --kubeconfig=/etc/kubernetes/static-pod-resources/configmaps/controller-manager-kubeconfig/kubeconfig --authentication-kubeconfig=/etc/kubernetes/static-pod-resources/configmaps/controller-manager-kubeconfig/kubeconfig --authorization-kubeconfig=/etc/kubernetes/static-pod-resources/configmaps/controller-manager-kubeconfig/kubeconfig --client-ca-file=/etc/kubernetes/static-pod-certs/configmaps/client-ca/ca-bundle.crt --requestheader-client-ca-file=/etc/kubernetes/static-pod-certs/configmaps/aggregator-client-ca/ca-bundle.crt -v=2 --tls-cert-file=/etc/kubernetes/static-pod-resources/secrets/serving-cert/tls.crt --tls-private-key-file=/etc/kubernetes/static-pod-resources/secrets/serving-cert/tls.key --allocate-node-cidrs=false --cert-dir=/var/run/kubernetes --cluster-cidr=10.128.0.0/14 --cluster-name=ci-ln-vvyxwr2-76ef8-hszvl --cluster-signing-cert-file=/etc/kubernetes/static-pod-certs/secrets/csr-signer/tls.crt --cluster-signing-duration=720h --cluster-signing-key-file=/etc/kubernetes/static-pod-certs/secrets/csr-signer/tls.key '--controllers=*' --controllers=-bootstrapsigner --controllers=-tokencleaner --controllers=-ttl --controllers=selinux-warning-controller --enable-dynamic-provisioning=true --feature-gates=AWSClusterHostedDNS=false --feature-gates=AWSClusterHostedDNSInstall=false --feature-gates=AWSDedicatedHosts=false --feature-gates=AWSDualStackInstall=false --feature-gates=AWSServiceLBNetworkSecurityGroup=false --feature-gates=AdditionalRoutingCapabilities=true --feature-gates=AdminNetworkPolicy=true --feature-gates=AlibabaPlatform=true --feature-gates=AutomatedEtcdBackup=false --feature-gates=AzureClusterHostedDNSInstall=false --feature-gates=AzureDedicatedHosts=false --feature-gates=AzureDualStackInstall=false --feature-gates=AzureMultiDisk=false --feature-gates=AzureWorkloadIdentity=true --feature-gates=BootImageSkewEnforcement=false --feature-gates=BootcNodeManagement=false --feature-gates=BuildCSIVolumes=true --feature-gates=CBORServingAndStorage=false --feature-gates=CPMSMachineNamePrefix=true --feature-gates=CRDCompatibilityRequirementOperator=false --feature-gates=ClientsAllowCBOR=false --feature-gates=ClientsPreferCBOR=false --feature-gates=ClusterAPIInstall=false --feature-gates=ClusterAPIInstallIBMCloud=false --feature-gates=ClusterAPIMachineManagement=false --feature-gates=ClusterAPIMachineManagementVSphere=false --feature-gates=ClusterMonitoringConfig=false --feature-gates=ClusterVersionOperatorConfiguration=false --feature-gates=ConsolePluginContentSecurityPolicy=true --feature-gates=DNSNameResolver=false --feature-gates=DualReplica=false --feature-gates=DyanmicServiceEndpointIBMCloud=false --feature-gates=EtcdBackendQuota=false --feature-gates=EventTTL=true --feature-gates=EventedPLEG=false --feature-gates=Example2=false --feature-gates=Example=false --feature-gates=ExternalOIDC=true --feature-gates=ExternalOIDCWithUIDAndExtraClaimMappings=true --feature-gates=ExternalSnapshotMetadata=false --feature-gates=GCPClusterHostedDNS=false --feature-gates=GCPClusterHostedDNSInstall=true --feature-gates=GCPCustomAPIEndpoints=false --feature-gates=GCPCustomAPIEndpointsInstall=false --feature-gates=GCPDualStackInstall=false --feature-gates=GatewayAPI=true --feature-gates=GatewayAPIController=true --feature-gates=GatewayAPIWithoutOLM=true --feature-gates=HighlyAvailableArbiter=true --feature-gates=HyperShiftOnlyDynamicResourceAllocation=false --feature-gates=ImageModeStatusReporting=false --feature-gates=ImageStreamImportMode=true --feature-gates=ImageVolume=true --feature-gates=IngressControllerDynamicConfigurationManager=false --feature-gates=InsightsConfig=false --feature-gates=InsightsOnDemandDataGather=false --feature-gates=IrreconcilableMachineConfig=false --feature-gates=KMSEncryption=false --feature-gates=KMSEncryptionProvider=false --feature-gates=KMSv1=true --feature-gates=MachineAPIMigration=false --feature-gates=MachineAPIOperatorDisableMachineHealthCheckController=false --feature-gates=MachineConfigNodes=true --feature-gates=ManagedBootImages=true --feature-gates=ManagedBootImagesAWS=true --feature-gates=ManagedBootImagesAzure=true --feature-gates=ManagedBootImagesCPMS=false --feature-gates=ManagedBootImagesvSphere=true --feature-gates=MaxUnavailableStatefulSet=false --feature-gates=MetricsCollectionProfiles=true --feature-gates=MinimumKubeletVersion=false --feature-gates=MixedCPUsAllocation=false --feature-gates=MultiArchInstallAzure=false --feature-gates=MultiDiskSetup=false --feature-gates=MutableCSINodeAllocatableCount=false --feature-gates=MutatingAdmissionPolicy=false --feature-gates=NetworkDiagnosticsConfig=true --feature-gates=NetworkLiveMigration=true --feature-gates=NetworkSegmentation=true --feature-gates=NewOLM=true --feature-gates=NewOLMBoxCutterRuntime=false --feature-gates=NewOLMCatalogdAPIV1Metas=false --feature-gates=NewOLMOwnSingleNamespace=false --feature-gates=NewOLMPreflightPermissionChecks=false --feature-gates=NewOLMWebhookProviderOpenshiftServiceCA=true --feature-gates=NoRegistryClusterInstall=false --feature-gates=NutanixMultiSubnets=false --feature-gates=OSStreams=false --feature-gates=OVNObservability=false --feature-gates=OnPremDNSRecords=false --feature-gates=OpenShiftPodSecurityAdmission=false --feature-gates=PinnedImages=true --feature-gates=PreconfiguredUDNAddresses=true --feature-gates=ProcMountType=true --feature-gates=ProvisioningRequestAvailable=false --feature-gates=RouteAdvertisements=true --feature-gates=RouteExternalCertificate=true --feature-gates=SELinuxMount=false --feature-gates=ServiceAccountTokenNodeBinding=true --feature-gates=ShortCertRotation=false --feature-gates=SignatureStores=false --feature-gates=SigstoreImageVerification=true --feature-gates=SigstoreImageVerificationPKI=true --feature-gates=StoragePerformantSecurityPolicy=true --feature-gates=TranslateStreamCloseWebsocketRequests=false --feature-gates=UpgradeStatus=true --feature-gates=UserNamespacesPodSecurityStandards=true --feature-gates=UserNamespacesSupport=true --feature-gates=VSphereConfigurableMaxAllowedBlockVolumesPerNode=false --feature-gates=VSphereHostVMGroupZonal=false --feature-gates=VSphereMixedNodeEnv=false --feature-gates=VSphereMultiDisk=true --feature-gates=VSphereMultiNetworks=true --feature-gates=VSphereMultiVCenterDay2=false --feature-gates=VolumeAttributesClass=true --feature-gates=VolumeGroupSnapshot=false --flex-volume-plugin-dir=/etc/kubernetes/kubelet-plugins/volume/exec --kube-api-burst=300 --kube-api-qps=150 --leader-elect-renew-deadline=12s --leader-elect-resource-lock=leases --leader-elect-retry-period=3s --leader-elect=true --pv-recycler-pod-template-filepath-hostpath=/etc/kubernetes/static-pod-resources/configmaps/recycler-config/recycler-pod.yaml --pv-recycler-pod-template-filepath-nfs=/etc/kubernetes/static-pod-resources/configmaps/recycler-config/recycler-pod.yaml --root-ca-file=/etc/kubernetes/static-pod-resources/configmaps/serviceaccount-ca/ca-bundle.crt --secure-port=10257 --service-account-private-key-file=/etc/kubernetes/static-pod-resources/secrets/service-account-private-key/service-account.key --service-cluster-ip-range=172.30.0.0/16 --use-service-account-credentials=true --tls-cipher-suites=TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 --tls-min-version=VersionTLS12
+2026-12-17T13:51:53.990626715Z W1217 13:51:53.990553       1 feature_gate.go:328] unrecognized feature gate: AWSClusterHostedDNS
+2026-12-17T13:51:53.990691846Z W1217 13:51:53.990679       1 feature_gate.go:328] unrecognized feature gate: OnPremDNSRecords
+2026-12-17T13:51:53.990722067Z W1217 13:51:53.990711       1 feature_gate.go:328] unrecognized feature gate: GCPDualStackInstall
+2026-12-17T13:51:53.990748008Z W1217 13:51:53.990737       1 feature_gate.go:328] unrecognized feature gate: ShortCertRotation
+2026-12-17T13:51:53.990772868Z W1217 13:51:53.990762       1 feature_gate.go:328] unrecognized feature gate: PinnedImages
+2026-12-17T13:51:53.990797539Z W1217 13:51:53.990787       1 feature_gate.go:328] unrecognized feature gate: EtcdBackendQuota
+2026-12-17T13:51:53.990822189Z W1217 13:51:53.990812       1 feature_gate.go:328] unrecognized feature gate: GCPClusterHostedDNS
+2026-12-17T13:51:53.990846930Z W1217 13:51:53.990837       1 feature_gate.go:328] unrecognized feature gate: GCPClusterHostedDNSInstall
+2026-12-17T13:51:53.990871780Z W1217 13:51:53.990861       1 feature_gate.go:328] unrecognized feature gate: GatewayAPI
+2026-12-17T13:51:53.990896181Z W1217 13:51:53.990886       1 feature_gate.go:328] unrecognized feature gate: NetworkDiagnosticsConfig
+2026-12-17T13:51:53.990921281Z W1217 13:51:53.990911       1 feature_gate.go:328] unrecognized feature gate: ClusterVersionOperatorConfiguration
+2026-12-17T13:51:53.990948792Z W1217 13:51:53.990937       1 feature_gate.go:351] Setting GA feature gate VolumeAttributesClass=true. It will be removed in a future release.
+2026-12-17T13:51:53.990974923Z W1217 13:51:53.990964       1 feature_gate.go:328] unrecognized feature gate: MetricsCollectionProfiles
+2026-12-17T13:51:53.991000173Z W1217 13:51:53.990990       1 feature_gate.go:328] unrecognized feature gate: ClusterAPIMachineManagementVSphere
+2026-12-17T13:51:53.991025494Z W1217 13:51:53.991015       1 feature_gate.go:328] unrecognized feature gate: AzureDualStackInstall
+2026-12-17T13:51:53.991050404Z W1217 13:51:53.991040       1 feature_gate.go:328] unrecognized feature gate: ProvisioningRequestAvailable
+2026-12-17T13:51:53.991101045Z W1217 13:51:53.991087       1 feature_gate.go:328] unrecognized feature gate: SigstoreImageVerificationPKI
+2026-12-17T13:51:53.991133996Z W1217 13:51:53.991123       1 feature_gate.go:328] unrecognized feature gate: IrreconcilableMachineConfig
+2026-12-17T13:51:53.991159797Z W1217 13:51:53.991149       1 feature_gate.go:328] unrecognized feature gate: DualReplica
+2026-12-17T13:51:53.991184227Z W1217 13:51:53.991174       1 feature_gate.go:328] unrecognized feature gate: GCPCustomAPIEndpointsInstall
+2026-12-17T13:51:53.991208438Z W1217 13:51:53.991199       1 feature_gate.go:328] unrecognized feature gate: DNSNameResolver
+2026-12-17T13:51:53.991233628Z W1217 13:51:53.991223       1 feature_gate.go:328] unrecognized feature gate: MixedCPUsAllocation
+2026-12-17T13:51:53.991258189Z W1217 13:51:53.991248       1 feature_gate.go:328] unrecognized feature gate: MachineAPIMigration
+2026-12-17T13:51:53.991282110Z W1217 13:51:53.991272       1 feature_gate.go:328] unrecognized feature gate: AlibabaPlatform
+2026-12-17T13:51:53.991306350Z W1217 13:51:53.991296       1 feature_gate.go:328] unrecognized feature gate: RouteAdvertisements
+2026-12-17T13:51:53.991341471Z W1217 13:51:53.991331       1 feature_gate.go:328] unrecognized feature gate: ImageModeStatusReporting
+2026-12-17T13:51:53.991378312Z W1217 13:51:53.991366       1 feature_gate.go:328] unrecognized feature gate: ExternalSnapshotMetadata
+2026-12-17T13:51:53.991405012Z W1217 13:51:53.991395       1 feature_gate.go:328] unrecognized feature gate: ManagedBootImagesCPMS
+2026-12-17T13:51:53.991430633Z W1217 13:51:53.991420       1 feature_gate.go:328] unrecognized feature gate: ManagedBootImagesAWS
+2026-12-17T13:51:53.991454824Z W1217 13:51:53.991445       1 feature_gate.go:328] unrecognized feature gate: OVNObservability
+2026-12-17T13:51:53.991479524Z W1217 13:51:53.991469       1 feature_gate.go:328] unrecognized feature gate: NewOLMWebhookProviderOpenshiftServiceCA
+2026-12-17T13:51:53.991503125Z W1217 13:51:53.991493       1 feature_gate.go:328] unrecognized feature gate: AWSDedicatedHosts
+2026-12-17T13:51:53.991527855Z W1217 13:51:53.991517       1 feature_gate.go:328] unrecognized feature gate: AutomatedEtcdBackup
+2026-12-17T13:51:53.991553106Z W1217 13:51:53.991542       1 feature_gate.go:328] unrecognized feature gate: MultiDiskSetup
+2026-12-17T13:51:53.991577956Z W1217 13:51:53.991567       1 feature_gate.go:328] unrecognized feature gate: GCPCustomAPIEndpoints
+2026-12-17T13:51:53.991602777Z W1217 13:51:53.991593       1 feature_gate.go:328] unrecognized feature gate: VSphereMultiDisk
+2026-12-17T13:51:53.991627868Z W1217 13:51:53.991618       1 feature_gate.go:328] unrecognized feature gate: NewOLMOwnSingleNamespace
+2026-12-17T13:51:53.991655498Z W1217 13:51:53.991645       1 feature_gate.go:351] Setting GA feature gate ServiceAccountTokenNodeBinding=true. It will be removed in a future release.
+2026-12-17T13:51:53.991680969Z W1217 13:51:53.991671       1 feature_gate.go:328] unrecognized feature gate: DyanmicServiceEndpointIBMCloud
+2026-12-17T13:51:53.991705559Z W1217 13:51:53.991695       1 feature_gate.go:328] unrecognized feature gate: ClusterAPIInstall
+2026-12-17T13:51:53.991731010Z W1217 13:51:53.991720       1 feature_gate.go:328] unrecognized feature gate: AWSDualStackInstall
+2026-12-17T13:51:53.991757850Z W1217 13:51:53.991747       1 feature_gate.go:328] unrecognized feature gate: VSphereMultiNetworks
+2026-12-17T13:51:53.991784071Z W1217 13:51:53.991774       1 feature_gate.go:328] unrecognized feature gate: AdditionalRoutingCapabilities
+2026-12-17T13:51:53.991862233Z W1217 13:51:53.991849       1 feature_gate.go:328] unrecognized feature gate: MachineAPIOperatorDisableMachineHealthCheckController
+2026-12-17T13:51:53.991889733Z W1217 13:51:53.991879       1 feature_gate.go:328] unrecognized feature gate: OSStreams
+2026-12-17T13:51:53.991915304Z W1217 13:51:53.991905       1 feature_gate.go:328] unrecognized feature gate: ConsolePluginContentSecurityPolicy
+2026-12-17T13:51:53.991940995Z W1217 13:51:53.991931       1 feature_gate.go:328] unrecognized feature gate: KMSEncryptionProvider
+2026-12-17T13:51:53.991966335Z W1217 13:51:53.991956       1 feature_gate.go:328] unrecognized feature gate: GatewayAPIWithoutOLM
+2026-12-17T13:51:53.991992686Z W1217 13:51:53.991982       1 feature_gate.go:328] unrecognized feature gate: InsightsConfig
+2026-12-17T13:51:53.992018626Z W1217 13:51:53.992008       1 feature_gate.go:328] unrecognized feature gate: NewOLM
+2026-12-17T13:51:53.992043757Z W1217 13:51:53.992033       1 feature_gate.go:328] unrecognized feature gate: ImageStreamImportMode
+2026-12-17T13:51:53.992099808Z W1217 13:51:53.992059       1 feature_gate.go:328] unrecognized feature gate: ClusterMonitoringConfig
+2026-12-17T13:51:53.992134029Z W1217 13:51:53.992122       1 feature_gate.go:328] unrecognized feature gate: AWSServiceLBNetworkSecurityGroup
+2026-12-17T13:51:53.992167769Z W1217 13:51:53.992156       1 feature_gate.go:328] unrecognized feature gate: ExternalOIDCWithUIDAndExtraClaimMappings
+2026-12-17T13:51:53.992192960Z W1217 13:51:53.992183       1 feature_gate.go:328] unrecognized feature gate: ClusterAPIMachineManagement
+2026-12-17T13:51:53.992218151Z W1217 13:51:53.992208       1 feature_gate.go:328] unrecognized feature gate: SignatureStores
+2026-12-17T13:51:53.992242521Z W1217 13:51:53.992233       1 feature_gate.go:328] unrecognized feature gate: NoRegistryClusterInstall
+2026-12-17T13:51:53.992266762Z W1217 13:51:53.992257       1 feature_gate.go:328] unrecognized feature gate: AzureClusterHostedDNSInstall
+2026-12-17T13:51:53.992291122Z W1217 13:51:53.992281       1 feature_gate.go:328] unrecognized feature gate: HighlyAvailableArbiter
+2026-12-17T13:51:53.992331783Z W1217 13:51:53.992320       1 feature_gate.go:328] unrecognized feature gate: NetworkSegmentation
+2026-12-17T13:51:53.992358974Z W1217 13:51:53.992348       1 feature_gate.go:328] unrecognized feature gate: IngressControllerDynamicConfigurationManager
+2026-12-17T13:51:53.992383434Z W1217 13:51:53.992373       1 feature_gate.go:328] unrecognized feature gate: OpenShiftPodSecurityAdmission
+2026-12-17T13:51:53.992407485Z W1217 13:51:53.992397       1 feature_gate.go:328] unrecognized feature gate: CPMSMachineNamePrefix
+2026-12-17T13:51:53.992431506Z W1217 13:51:53.992421       1 feature_gate.go:328] unrecognized feature gate: NetworkLiveMigration
+2026-12-17T13:51:53.992456196Z W1217 13:51:53.992446       1 feature_gate.go:328] unrecognized feature gate: HyperShiftOnlyDynamicResourceAllocation
+2026-12-17T13:51:53.992480747Z W1217 13:51:53.992470       1 feature_gate.go:328] unrecognized feature gate: ManagedBootImagesvSphere
+2026-12-17T13:51:53.992507307Z W1217 13:51:53.992496       1 feature_gate.go:328] unrecognized feature gate: BuildCSIVolumes
+2026-12-17T13:51:53.992532578Z W1217 13:51:53.992522       1 feature_gate.go:328] unrecognized feature gate: AzureDedicatedHosts
+2026-12-17T13:51:53.992558428Z W1217 13:51:53.992548       1 feature_gate.go:328] unrecognized feature gate: NewOLMBoxCutterRuntime
+2026-12-17T13:51:53.992582969Z W1217 13:51:53.992573       1 feature_gate.go:328] unrecognized feature gate: Example
+2026-12-17T13:51:53.992607659Z W1217 13:51:53.992598       1 feature_gate.go:328] unrecognized feature gate: ExternalOIDC
+2026-12-17T13:51:53.992632300Z W1217 13:51:53.992622       1 feature_gate.go:328] unrecognized feature gate: AzureWorkloadIdentity
+2026-12-17T13:51:53.992656471Z W1217 13:51:53.992646       1 feature_gate.go:328] unrecognized feature gate: BootcNodeManagement
+2026-12-17T13:51:53.992682111Z W1217 13:51:53.992671       1 feature_gate.go:328] unrecognized feature gate: EventTTL
+2026-12-17T13:51:53.992707102Z W1217 13:51:53.992696       1 feature_gate.go:328] unrecognized feature gate: GatewayAPIController
+2026-12-17T13:51:53.992746163Z W1217 13:51:53.992735       1 feature_gate.go:328] unrecognized feature gate: PreconfiguredUDNAddresses
+2026-12-17T13:51:53.992770783Z W1217 13:51:53.992761       1 feature_gate.go:328] unrecognized feature gate: ManagedBootImagesAzure
+2026-12-17T13:51:53.992796394Z W1217 13:51:53.992786       1 feature_gate.go:328] unrecognized feature gate: AdminNetworkPolicy
+2026-12-17T13:51:53.992822494Z W1217 13:51:53.992811       1 feature_gate.go:328] unrecognized feature gate: InsightsOnDemandDataGather
+2026-12-17T13:51:53.992849545Z W1217 13:51:53.992839       1 feature_gate.go:328] unrecognized feature gate: ManagedBootImages
+2026-12-17T13:51:53.992874476Z W1217 13:51:53.992864       1 feature_gate.go:328] unrecognized feature gate: MachineConfigNodes
+2026-12-17T13:51:53.992906796Z W1217 13:51:53.992896       1 feature_gate.go:328] unrecognized feature gate: VolumeGroupSnapshot
+2026-12-17T13:51:53.992931997Z W1217 13:51:53.992922       1 feature_gate.go:328] unrecognized feature gate: VSphereConfigurableMaxAllowedBlockVolumesPerNode
+2026-12-17T13:51:53.992955947Z W1217 13:51:53.992946       1 feature_gate.go:328] unrecognized feature gate: BootImageSkewEnforcement
+2026-12-17T13:51:53.992980688Z W1217 13:51:53.992970       1 feature_gate.go:328] unrecognized feature gate: MultiArchInstallAzure
+2026-12-17T13:51:53.993005208Z W1217 13:51:53.992995       1 feature_gate.go:328] unrecognized feature gate: SigstoreImageVerification
+2026-12-17T13:51:53.993029289Z W1217 13:51:53.993019       1 feature_gate.go:328] unrecognized feature gate: VSphereHostVMGroupZonal
+2026-12-17T13:51:53.993053780Z W1217 13:51:53.993044       1 feature_gate.go:328] unrecognized feature gate: AzureMultiDisk
+2026-12-17T13:51:53.993097450Z W1217 13:51:53.993085       1 feature_gate.go:328] unrecognized feature gate: ClusterAPIInstallIBMCloud
+2026-12-17T13:51:53.993129451Z W1217 13:51:53.993118       1 feature_gate.go:328] unrecognized feature gate: VSphereMultiVCenterDay2
+2026-12-17T13:51:53.993155272Z W1217 13:51:53.993145       1 feature_gate.go:328] unrecognized feature gate: Example2
+2026-12-17T13:51:53.993179582Z W1217 13:51:53.993170       1 feature_gate.go:328] unrecognized feature gate: AWSClusterHostedDNSInstall
+2026-12-17T13:51:53.993214673Z W1217 13:51:53.993203       1 feature_gate.go:328] unrecognized feature gate: CRDCompatibilityRequirementOperator
+2026-12-17T13:51:53.993241134Z W1217 13:51:53.993231       1 feature_gate.go:328] unrecognized feature gate: VSphereMixedNodeEnv
+2026-12-17T13:51:53.993267864Z W1217 13:51:53.993257       1 feature_gate.go:328] unrecognized feature gate: NewOLMCatalogdAPIV1Metas
+2026-12-17T13:51:53.993293495Z W1217 13:51:53.993283       1 feature_gate.go:328] unrecognized feature gate: NutanixMultiSubnets
+2026-12-17T13:51:53.993319035Z W1217 13:51:53.993309       1 feature_gate.go:328] unrecognized feature gate: NewOLMPreflightPermissionChecks
+2026-12-17T13:51:53.993343536Z W1217 13:51:53.993333       1 feature_gate.go:328] unrecognized feature gate: UpgradeStatus
+2026-12-17T13:51:53.993368067Z W1217 13:51:53.993358       1 feature_gate.go:328] unrecognized feature gate: KMSEncryption
+2026-12-17T13:51:53.993395207Z W1217 13:51:53.993384       1 feature_gate.go:349] Setting deprecated feature gate KMSv1=true. It will be removed in a future release.
+2026-12-17T13:51:53.993523790Z I1217 13:51:53.993506       1 flags.go:64] FLAG: --allocate-node-cidrs="false"
+2026-12-17T13:51:53.993565341Z I1217 13:51:53.993544       1 flags.go:64] FLAG: --allow-metric-labels="[]"
+2026-12-17T13:51:53.993595102Z I1217 13:51:53.993582       1 flags.go:64] FLAG: --allow-metric-labels-manifest=""
+2026-12-17T13:51:53.993621322Z I1217 13:51:53.993610       1 flags.go:64] FLAG: --allow-untagged-cloud="false"
+2026-12-17T13:51:53.993648243Z I1217 13:51:53.993636       1 flags.go:64] FLAG: --attach-detach-reconcile-sync-period="1m0s"
+2026-12-17T13:51:53.993675154Z I1217 13:51:53.993663       1 flags.go:64] FLAG: --authentication-kubeconfig="/etc/kubernetes/static-pod-resources/configmaps/controller-manager-kubeconfig/kubeconfig"
+2026-12-17T13:51:53.993700244Z I1217 13:51:53.993690       1 flags.go:64] FLAG: --authentication-skip-lookup="false"
+2026-12-17T13:51:53.993724815Z I1217 13:51:53.993714       1 flags.go:64] FLAG: --authentication-token-webhook-cache-ttl="10s"
+2026-12-17T13:51:53.993750905Z I1217 13:51:53.993740       1 flags.go:64] FLAG: --authentication-tolerate-lookup-failure="false"
+2026-12-17T13:51:53.993793916Z I1217 13:51:53.993773       1 flags.go:64] FLAG: --authorization-always-allow-paths="[/healthz,/readyz,/livez]"
+2026-12-17T13:51:53.993821937Z I1217 13:51:53.993810       1 flags.go:64] FLAG: --authorization-kubeconfig="/etc/kubernetes/static-pod-resources/configmaps/controller-manager-kubeconfig/kubeconfig"
+2026-12-17T13:51:53.993848878Z I1217 13:51:53.993837       1 flags.go:64] FLAG: --authorization-webhook-cache-authorized-ttl="10s"
+2026-12-17T13:51:53.993874318Z I1217 13:51:53.993863       1 flags.go:64] FLAG: --authorization-webhook-cache-unauthorized-ttl="10s"
+2026-12-17T13:51:53.993901919Z I1217 13:51:53.993889       1 flags.go:64] FLAG: --bind-address="0.0.0.0"
+2026-12-17T13:51:53.993927129Z I1217 13:51:53.993916       1 flags.go:64] FLAG: --cert-dir="/var/run/kubernetes"
+2026-12-17T13:51:53.993952530Z I1217 13:51:53.993941       1 flags.go:64] FLAG: --cidr-allocator-type="RangeAllocator"
+2026-12-17T13:51:53.993978410Z I1217 13:51:53.993967       1 flags.go:64] FLAG: --client-ca-file="/etc/kubernetes/static-pod-certs/configmaps/client-ca/ca-bundle.crt"
+2026-12-17T13:51:53.994004471Z I1217 13:51:53.993994       1 flags.go:64] FLAG: --cloud-config=""
+2026-12-17T13:51:53.994028791Z I1217 13:51:53.994019       1 flags.go:64] FLAG: --cloud-provider=""
+2026-12-17T13:51:53.994053752Z I1217 13:51:53.994043       1 flags.go:64] FLAG: --cluster-cidr="10.128.0.0/14"
+2026-12-17T13:51:53.994102533Z I1217 13:51:53.994089       1 flags.go:64] FLAG: --cluster-name="ci-ln-vvyxwr2-76ef8-hszvl"
+2026-12-17T13:51:53.994135594Z I1217 13:51:53.994123       1 flags.go:64] FLAG: --cluster-signing-cert-file="/etc/kubernetes/static-pod-certs/secrets/csr-signer/tls.crt"
+2026-12-17T13:51:53.994162494Z I1217 13:51:53.994151       1 flags.go:64] FLAG: --cluster-signing-duration="720h0m0s"
+2026-12-17T13:51:53.994188955Z I1217 13:51:53.994177       1 flags.go:64] FLAG: --cluster-signing-key-file="/etc/kubernetes/static-pod-certs/secrets/csr-signer/tls.key"
+2026-12-17T13:51:53.994214536Z I1217 13:51:53.994204       1 flags.go:64] FLAG: --cluster-signing-kube-apiserver-client-cert-file=""
+2026-12-17T13:51:53.994251036Z I1217 13:51:53.994239       1 flags.go:64] FLAG: --cluster-signing-kube-apiserver-client-key-file=""
+2026-12-17T13:51:53.994276997Z I1217 13:51:53.994266       1 flags.go:64] FLAG: --cluster-signing-kubelet-client-cert-file=""
+2026-12-17T13:51:53.994302798Z I1217 13:51:53.994292       1 flags.go:64] FLAG: --cluster-signing-kubelet-client-key-file=""
+2026-12-17T13:51:53.994327778Z I1217 13:51:53.994317       1 flags.go:64] FLAG: --cluster-signing-kubelet-serving-cert-file=""
+2026-12-17T13:51:53.994352969Z I1217 13:51:53.994342       1 flags.go:64] FLAG: --cluster-signing-kubelet-serving-key-file=""
+2026-12-17T13:51:53.994377369Z I1217 13:51:53.994367       1 flags.go:64] FLAG: --cluster-signing-legacy-unknown-cert-file=""
+2026-12-17T13:51:53.994402370Z I1217 13:51:53.994392       1 flags.go:64] FLAG: --cluster-signing-legacy-unknown-key-file=""
+2026-12-17T13:51:53.994429511Z I1217 13:51:53.994417       1 flags.go:64] FLAG: --concurrent-cron-job-syncs="5"
+2026-12-17T13:51:53.994454931Z I1217 13:51:53.994444       1 flags.go:64] FLAG: --concurrent-daemonset-syncs="2"
+2026-12-17T13:51:53.994479722Z I1217 13:51:53.994469       1 flags.go:64] FLAG: --concurrent-deployment-syncs="5"
+2026-12-17T13:51:53.994504272Z I1217 13:51:53.994494       1 flags.go:64] FLAG: --concurrent-endpoint-syncs="5"
+2026-12-17T13:51:53.994529873Z I1217 13:51:53.994519       1 flags.go:64] FLAG: --concurrent-ephemeralvolume-syncs="5"
+2026-12-17T13:51:53.994555923Z I1217 13:51:53.994545       1 flags.go:64] FLAG: --concurrent-gc-syncs="20"
+2026-12-17T13:51:53.994588394Z I1217 13:51:53.994577       1 flags.go:64] FLAG: --concurrent-horizontal-pod-autoscaler-syncs="5"
+2026-12-17T13:51:53.994613875Z I1217 13:51:53.994603       1 flags.go:64] FLAG: --concurrent-job-syncs="5"
+2026-12-17T13:51:53.994638315Z I1217 13:51:53.994628       1 flags.go:64] FLAG: --concurrent-namespace-syncs="10"
+2026-12-17T13:51:53.994663016Z I1217 13:51:53.994653       1 flags.go:64] FLAG: --concurrent-rc-syncs="5"
+2026-12-17T13:51:53.994687206Z I1217 13:51:53.994677       1 flags.go:64] FLAG: --concurrent-replicaset-syncs="5"
+2026-12-17T13:51:53.994712487Z I1217 13:51:53.994702       1 flags.go:64] FLAG: --concurrent-resource-quota-syncs="5"
+2026-12-17T13:51:53.994737527Z I1217 13:51:53.994727       1 flags.go:64] FLAG: --concurrent-service-endpoint-syncs="5"
+2026-12-17T13:51:53.994763268Z I1217 13:51:53.994752       1 flags.go:64] FLAG: --concurrent-service-syncs="1"
+2026-12-17T13:51:53.994790319Z I1217 13:51:53.994779       1 flags.go:64] FLAG: --concurrent-serviceaccount-token-syncs="5"
+2026-12-17T13:51:53.994818499Z I1217 13:51:53.994807       1 flags.go:64] FLAG: --concurrent-statefulset-syncs="5"
+2026-12-17T13:51:53.994843550Z I1217 13:51:53.994833       1 flags.go:64] FLAG: --concurrent-ttl-after-finished-syncs="5"
+2026-12-17T13:51:53.994870601Z I1217 13:51:53.994859       1 flags.go:64] FLAG: --concurrent-validating-admission-policy-status-syncs="5"
+2026-12-17T13:51:53.994896921Z I1217 13:51:53.994886       1 flags.go:64] FLAG: --configure-cloud-routes="true"
+2026-12-17T13:51:53.994922332Z I1217 13:51:53.994912       1 flags.go:64] FLAG: --contention-profiling="false"
+2026-12-17T13:51:53.994949382Z I1217 13:51:53.994938       1 flags.go:64] FLAG: --controller-start-interval="0s"
+2026-12-17T13:51:53.995014314Z I1217 13:51:53.994965       1 flags.go:64] FLAG: --controllers="[*,-bootstrapsigner,-tokencleaner,-ttl,selinux-warning-controller]"
+2026-12-17T13:51:53.995044554Z I1217 13:51:53.995032       1 flags.go:64] FLAG: --disable-attach-detach-reconcile-sync="false"
+2026-12-17T13:51:53.995090215Z I1217 13:51:53.995061       1 flags.go:64] FLAG: --disable-force-detach-on-timeout="false"
+2026-12-17T13:51:53.995123216Z I1217 13:51:53.995111       1 flags.go:64] FLAG: --disable-http2-serving="false"
+2026-12-17T13:51:53.995157367Z I1217 13:51:53.995139       1 flags.go:64] FLAG: --disabled-metrics="[]"
+2026-12-17T13:51:53.995198358Z I1217 13:51:53.995181       1 flags.go:64] FLAG: --emulated-version="[]"
+2026-12-17T13:51:53.995224778Z I1217 13:51:53.995214       1 flags.go:64] FLAG: --enable-dynamic-provisioning="true"
+2026-12-17T13:51:53.995250859Z I1217 13:51:53.995240       1 flags.go:64] FLAG: --enable-garbage-collector="true"
+2026-12-17T13:51:53.995276880Z I1217 13:51:53.995266       1 flags.go:64] FLAG: --enable-hostpath-provisioner="false"
+2026-12-17T13:51:53.995302120Z I1217 13:51:53.995291       1 flags.go:64] FLAG: --enable-leader-migration="false"
+2026-12-17T13:51:53.995327451Z I1217 13:51:53.995316       1 flags.go:64] FLAG: --endpoint-updates-batch-period="0s"
+2026-12-17T13:51:53.995352421Z I1217 13:51:53.995342       1 flags.go:64] FLAG: --endpointslice-updates-batch-period="0s"
+2026-12-17T13:51:53.995377682Z I1217 13:51:53.995366       1 flags.go:64] FLAG: --external-cloud-volume-plugin=""
+2026-12-17T13:51:53.995535956Z I1217 13:51:53.995393       1 flags.go:64] FLAG: --feature-gates=":AWSClusterHostedDNS=false,:AWSClusterHostedDNSInstall=false,:AWSDedicatedHosts=false,:AWSDualStackInstall=false,:AWSServiceLBNetworkSecurityGroup=false,:AdditionalRoutingCapabilities=true,:AdminNetworkPolicy=true,:AlibabaPlatform=true,:AutomatedEtcdBackup=false,:AzureClusterHostedDNSInstall=false,:AzureDedicatedHosts=false,:AzureDualStackInstall=false,:AzureMultiDisk=false,:AzureWorkloadIdentity=true,:BootImageSkewEnforcement=false,:BootcNodeManagement=false,:BuildCSIVolumes=true,:CBORServingAndStorage=false,:CPMSMachineNamePrefix=true,:CRDCompatibilityRequirementOperator=false,:ClientsAllowCBOR=false,:ClientsPreferCBOR=false,:ClusterAPIInstall=false,:ClusterAPIInstallIBMCloud=false,:ClusterAPIMachineManagement=false,:ClusterAPIMachineManagementVSphere=false,:ClusterMonitoringConfig=false,:ClusterVersionOperatorConfiguration=false,:ConsolePluginContentSecurityPolicy=true,:DNSNameResolver=false,:DualReplica=false,:DyanmicServiceEndpointIBMCloud=false,:EtcdBackendQuota=false,:EventTTL=true,:EventedPLEG=false,:Example2=false,:Example=false,:ExternalOIDC=true,:ExternalOIDCWithUIDAndExtraClaimMappings=true,:ExternalSnapshotMetadata=false,:GCPClusterHostedDNS=false,:GCPClusterHostedDNSInstall=true,:GCPCustomAPIEndpoints=false,:GCPCustomAPIEndpointsInstall=false,:GCPDualStackInstall=false,:GatewayAPI=true,:GatewayAPIController=true,:GatewayAPIWithoutOLM=true,:HighlyAvailableArbiter=true,:HyperShiftOnlyDynamicResourceAllocation=false,:ImageModeStatusReporting=false,:ImageStreamImportMode=true,:ImageVolume=true,:IngressControllerDynamicConfigurationManager=false,:InsightsConfig=false,:InsightsOnDemandDataGather=false,:IrreconcilableMachineConfig=false,:KMSEncryption=false,:KMSEncryptionProvider=false,:KMSv1=true,:MachineAPIMigration=false,:MachineAPIOperatorDisableMachineHealthCheckController=false,:MachineConfigNodes=true,:ManagedBootImages=true,:ManagedBootImagesAWS=true,:ManagedBootImagesAzure=true,:ManagedBootImagesCPMS=false,:ManagedBootImagesvSphere=true,:MaxUnavailableStatefulSet=false,:MetricsCollectionProfiles=true,:MinimumKubeletVersion=false,:MixedCPUsAllocation=false,:MultiArchInstallAzure=false,:MultiDiskSetup=false,:MutableCSINodeAllocatableCount=false,:MutatingAdmissionPolicy=false,:NetworkDiagnosticsConfig=true,:NetworkLiveMigration=true,:NetworkSegmentation=true,:NewOLM=true,:NewOLMBoxCutterRuntime=false,:NewOLMCatalogdAPIV1Metas=false,:NewOLMOwnSingleNamespace=false,:NewOLMPreflightPermissionChecks=false,:NewOLMWebhookProviderOpenshiftServiceCA=true,:NoRegistryClusterInstall=false,:NutanixMultiSubnets=false,:OSStreams=false,:OVNObservability=false,:OnPremDNSRecords=false,:OpenShiftPodSecurityAdmission=false,:PinnedImages=true,:PreconfiguredUDNAddresses=true,:ProcMountType=true,:ProvisioningRequestAvailable=false,:RouteAdvertisements=true,:RouteExternalCertificate=true,:SELinuxMount=false,:ServiceAccountTokenNodeBinding=true,:ShortCertRotation=false,:SignatureStores=false,:SigstoreImageVerification=true,:SigstoreImageVerificationPKI=true,:StoragePerformantSecurityPolicy=true,:TranslateStreamCloseWebsocketRequests=false,:UpgradeStatus=true,:UserNamespacesPodSecurityStandards=true,:UserNamespacesSupport=true,:VSphereConfigurableMaxAllowedBlockVolumesPerNode=false,:VSphereHostVMGroupZonal=false,:VSphereMixedNodeEnv=false,:VSphereMultiDisk=true,:VSphereMultiNetworks=true,:VSphereMultiVCenterDay2=false,:VolumeAttributesClass=true,:VolumeGroupSnapshot=false"
+2026-12-17T13:51:53.995577456Z I1217 13:51:53.995562       1 flags.go:64] FLAG: --flex-volume-plugin-dir="/etc/kubernetes/kubelet-plugins/volume/exec"
+2026-12-17T13:51:53.995604217Z I1217 13:51:53.995593       1 flags.go:64] FLAG: --help="false"
+2026-12-17T13:51:53.995630487Z I1217 13:51:53.995619       1 flags.go:64] FLAG: --horizontal-pod-autoscaler-cpu-initialization-period="5m0s"
+2026-12-17T13:51:53.995657638Z I1217 13:51:53.995646       1 flags.go:64] FLAG: --horizontal-pod-autoscaler-downscale-stabilization="5m0s"
+2026-12-17T13:51:53.995683499Z I1217 13:51:53.995672       1 flags.go:64] FLAG: --horizontal-pod-autoscaler-initial-readiness-delay="30s"
+2026-12-17T13:51:53.995708989Z I1217 13:51:53.995698       1 flags.go:64] FLAG: --horizontal-pod-autoscaler-sync-period="15s"
+2026-12-17T13:51:53.995742750Z I1217 13:51:53.995729       1 flags.go:64] FLAG: --horizontal-pod-autoscaler-tolerance="0.1"
+2026-12-17T13:51:53.995769611Z I1217 13:51:53.995758       1 flags.go:64] FLAG: --http2-max-streams-per-connection="0"
+2026-12-17T13:51:53.995796111Z I1217 13:51:53.995784       1 flags.go:64] FLAG: --kube-api-burst="300"
+2026-12-17T13:51:53.995822642Z I1217 13:51:53.995811       1 flags.go:64] FLAG: --kube-api-content-type="application/vnd.kubernetes.protobuf"
+2026-12-17T13:51:53.995849732Z I1217 13:51:53.995837       1 flags.go:64] FLAG: --kube-api-qps="150"
+2026-12-17T13:51:53.995879023Z I1217 13:51:53.995866       1 flags.go:64] FLAG: --kubeconfig="/etc/kubernetes/static-pod-resources/configmaps/controller-manager-kubeconfig/kubeconfig"
+2026-12-17T13:51:53.995903944Z I1217 13:51:53.995893       1 flags.go:64] FLAG: --large-cluster-size-threshold="50"
+2026-12-17T13:51:53.995928654Z I1217 13:51:53.995918       1 flags.go:64] FLAG: --leader-elect="true"
+2026-12-17T13:51:53.995954805Z I1217 13:51:53.995943       1 flags.go:64] FLAG: --leader-elect-lease-duration="15s"
+2026-12-17T13:51:53.995981606Z I1217 13:51:53.995970       1 flags.go:64] FLAG: --leader-elect-renew-deadline="12s"
+2026-12-17T13:51:53.996009816Z I1217 13:51:53.995998       1 flags.go:64] FLAG: --leader-elect-resource-lock="leases"
+2026-12-17T13:51:53.996036587Z I1217 13:51:53.996025       1 flags.go:64] FLAG: --leader-elect-resource-name="kube-controller-manager"
+2026-12-17T13:51:53.996061097Z I1217 13:51:53.996051       1 flags.go:64] FLAG: --leader-elect-resource-namespace="kube-system"
+2026-12-17T13:51:53.996126279Z I1217 13:51:53.996112       1 flags.go:64] FLAG: --leader-elect-retry-period="3s"
+2026-12-17T13:51:53.996153749Z I1217 13:51:53.996143       1 flags.go:64] FLAG: --leader-migration-config=""
+2026-12-17T13:51:53.996177420Z I1217 13:51:53.996167       1 flags.go:64] FLAG: --legacy-service-account-token-clean-up-period="8760h0m0s"
+2026-12-17T13:51:53.996201310Z I1217 13:51:53.996191       1 flags.go:64] FLAG: --log-flush-frequency="5s"
+2026-12-17T13:51:53.996230951Z I1217 13:51:53.996216       1 flags.go:64] FLAG: --log-json-info-buffer-size="0"
+2026-12-17T13:51:53.996275372Z I1217 13:51:53.996261       1 flags.go:64] FLAG: --log-json-split-stream="false"
+2026-12-17T13:51:53.996304423Z I1217 13:51:53.996293       1 flags.go:64] FLAG: --log-text-info-buffer-size="0"
+2026-12-17T13:51:53.996330763Z I1217 13:51:53.996320       1 flags.go:64] FLAG: --log-text-split-stream="false"
+2026-12-17T13:51:53.996401635Z I1217 13:51:53.996386       1 flags.go:64] FLAG: --logging-format="text"
+2026-12-17T13:51:53.996430596Z I1217 13:51:53.996419       1 flags.go:64] FLAG: --master=""
+2026-12-17T13:51:53.996456556Z I1217 13:51:53.996446       1 flags.go:64] FLAG: --max-endpoints-per-slice="100"
+2026-12-17T13:51:53.996483177Z I1217 13:51:53.996471       1 flags.go:64] FLAG: --min-resync-period="12h0m0s"
+2026-12-17T13:51:53.996508897Z I1217 13:51:53.996498       1 flags.go:64] FLAG: --mirroring-concurrent-service-endpoint-syncs="5"
+2026-12-17T13:51:53.996534718Z I1217 13:51:53.996524       1 flags.go:64] FLAG: --mirroring-endpointslice-updates-batch-period="0s"
+2026-12-17T13:51:53.996560328Z I1217 13:51:53.996549       1 flags.go:64] FLAG: --mirroring-max-endpoints-per-subset="1000"
+2026-12-17T13:51:53.996585959Z I1217 13:51:53.996575       1 flags.go:64] FLAG: --namespace-sync-period="5m0s"
+2026-12-17T13:51:53.996610940Z I1217 13:51:53.996600       1 flags.go:64] FLAG: --node-cidr-mask-size="0"
+2026-12-17T13:51:53.996635810Z I1217 13:51:53.996625       1 flags.go:64] FLAG: --node-cidr-mask-size-ipv4="0"
+2026-12-17T13:51:53.996660511Z I1217 13:51:53.996650       1 flags.go:64] FLAG: --node-cidr-mask-size-ipv6="0"
+2026-12-17T13:51:53.996694222Z I1217 13:51:53.996681       1 flags.go:64] FLAG: --node-eviction-rate="0.1"
+2026-12-17T13:51:53.996728822Z I1217 13:51:53.996709       1 flags.go:64] FLAG: --node-monitor-grace-period="50s"
+2026-12-17T13:51:53.996755933Z I1217 13:51:53.996745       1 flags.go:64] FLAG: --node-monitor-period="5s"
+2026-12-17T13:51:53.996781293Z I1217 13:51:53.996770       1 flags.go:64] FLAG: --node-startup-grace-period="1m0s"
+2026-12-17T13:51:53.996807034Z I1217 13:51:53.996796       1 flags.go:64] FLAG: --node-sync-period="0s"
+2026-12-17T13:51:53.996835665Z I1217 13:51:53.996823       1 flags.go:64] FLAG: --openshift-config="/etc/kubernetes/static-pod-resources/configmaps/config/config.yaml"
+2026-12-17T13:51:53.996862955Z I1217 13:51:53.996851       1 flags.go:64] FLAG: --permit-address-sharing="false"
+2026-12-17T13:51:53.996889586Z I1217 13:51:53.996879       1 flags.go:64] FLAG: --permit-port-sharing="false"
+2026-12-17T13:51:53.996916207Z I1217 13:51:53.996905       1 flags.go:64] FLAG: --profiling="true"
+2026-12-17T13:51:53.996943737Z I1217 13:51:53.996932       1 flags.go:64] FLAG: --pv-recycler-increment-timeout-nfs="30"
+2026-12-17T13:51:53.996970888Z I1217 13:51:53.996960       1 flags.go:64] FLAG: --pv-recycler-minimum-timeout-hostpath="60"
+2026-12-17T13:51:53.996997698Z I1217 13:51:53.996986       1 flags.go:64] FLAG: --pv-recycler-minimum-timeout-nfs="300"
+2026-12-17T13:51:53.997025339Z I1217 13:51:53.997012       1 flags.go:64] FLAG: --pv-recycler-pod-template-filepath-hostpath="/etc/kubernetes/static-pod-resources/configmaps/recycler-config/recycler-pod.yaml"
+2026-12-17T13:51:53.997053120Z I1217 13:51:53.997040       1 flags.go:64] FLAG: --pv-recycler-pod-template-filepath-nfs="/etc/kubernetes/static-pod-resources/configmaps/recycler-config/recycler-pod.yaml"
+2026-12-17T13:51:53.997100341Z I1217 13:51:53.997086       1 flags.go:64] FLAG: --pv-recycler-timeout-increment-hostpath="30"
+2026-12-17T13:51:53.997134941Z I1217 13:51:53.997122       1 flags.go:64] FLAG: --pvclaimbinder-sync-period="15s"
+2026-12-17T13:51:53.997171572Z I1217 13:51:53.997151       1 flags.go:64] FLAG: --requestheader-allowed-names="[]"
+2026-12-17T13:51:53.997202293Z I1217 13:51:53.997189       1 flags.go:64] FLAG: --requestheader-client-ca-file="/etc/kubernetes/static-pod-certs/configmaps/aggregator-client-ca/ca-bundle.crt"
+2026-12-17T13:51:53.997240044Z I1217 13:51:53.997219       1 flags.go:64] FLAG: --requestheader-extra-headers-prefix="[x-remote-extra-]"
+2026-12-17T13:51:53.997316105Z I1217 13:51:53.997296       1 flags.go:64] FLAG: --requestheader-group-headers="[x-remote-group]"
+2026-12-17T13:51:53.997356117Z I1217 13:51:53.997335       1 flags.go:64] FLAG: --requestheader-uid-headers="[]"
+2026-12-17T13:51:53.997401467Z I1217 13:51:53.997374       1 flags.go:64] FLAG: --requestheader-username-headers="[x-remote-user]"
+2026-12-17T13:51:53.997431078Z I1217 13:51:53.997419       1 flags.go:64] FLAG: --resource-quota-sync-period="5m0s"
+2026-12-17T13:51:53.997459759Z I1217 13:51:53.997447       1 flags.go:64] FLAG: --root-ca-file="/etc/kubernetes/static-pod-resources/configmaps/serviceaccount-ca/ca-bundle.crt"
+2026-12-17T13:51:53.997487829Z I1217 13:51:53.997476       1 flags.go:64] FLAG: --route-reconciliation-period="10s"
+2026-12-17T13:51:53.997515560Z I1217 13:51:53.997503       1 flags.go:64] FLAG: --secondary-node-eviction-rate="0.01"
+2026-12-17T13:51:53.997542131Z I1217 13:51:53.997531       1 flags.go:64] FLAG: --secure-port="10257"
+2026-12-17T13:51:53.997569991Z I1217 13:51:53.997558       1 flags.go:64] FLAG: --service-account-private-key-file="/etc/kubernetes/static-pod-resources/secrets/service-account-private-key/service-account.key"
+2026-12-17T13:51:53.997604782Z I1217 13:51:53.997593       1 flags.go:64] FLAG: --service-cluster-ip-range="172.30.0.0/16"
+2026-12-17T13:51:53.997650093Z I1217 13:51:53.997637       1 flags.go:64] FLAG: --show-hidden-metrics-for-version=""
+2026-12-17T13:51:53.997679164Z I1217 13:51:53.997667       1 flags.go:64] FLAG: --terminated-pod-gc-threshold="12500"
+2026-12-17T13:51:53.997707374Z I1217 13:51:53.997695       1 flags.go:64] FLAG: --tls-cert-file="/etc/kubernetes/static-pod-resources/secrets/serving-cert/tls.crt"
+2026-12-17T13:51:53.997751395Z I1217 13:51:53.997723       1 flags.go:64] FLAG: --tls-cipher-suites="[TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256]"
+2026-12-17T13:51:53.997783216Z I1217 13:51:53.997770       1 flags.go:64] FLAG: --tls-min-version="VersionTLS12"
+2026-12-17T13:51:53.997812047Z I1217 13:51:53.997799       1 flags.go:64] FLAG: --tls-private-key-file="/etc/kubernetes/static-pod-resources/secrets/serving-cert/tls.key"
+2026-12-17T13:51:53.997841247Z I1217 13:51:53.997828       1 flags.go:64] FLAG: --tls-sni-cert-key="[]"
+2026-12-17T13:51:53.997869698Z I1217 13:51:53.997857       1 flags.go:64] FLAG: --unhealthy-zone-threshold="0.55"
+2026-12-17T13:51:53.997897749Z I1217 13:51:53.997886       1 flags.go:64] FLAG: --unsupported-kube-api-over-localhost="false"
+2026-12-17T13:51:53.997925079Z I1217 13:51:53.997914       1 flags.go:64] FLAG: --use-service-account-credentials="true"
+2026-12-17T13:51:53.997954280Z I1217 13:51:53.997941       1 flags.go:64] FLAG: --v="2"
+2026-12-17T13:51:53.997992661Z I1217 13:51:53.997971       1 flags.go:64] FLAG: --version="false"
+2026-12-17T13:51:53.998022461Z I1217 13:51:53.998009       1 flags.go:64] FLAG: --vmodule=""
+2026-12-17T13:51:53.998233046Z W1217 13:51:53.998219       1 feature_gate.go:328] unrecognized feature gate: MixedCPUsAllocation
+2026-12-17T13:51:53.998262247Z W1217 13:51:53.998253       1 feature_gate.go:328] unrecognized feature gate: MachineAPIMigration
+2026-12-17T13:51:53.998280767Z W1217 13:51:53.998273       1 feature_gate.go:328] unrecognized feature gate: AlibabaPlatform
+2026-12-17T13:51:53.998297268Z W1217 13:51:53.998290       1 feature_gate.go:328] unrecognized feature gate: RouteAdvertisements
+2026-12-17T13:51:53.998313468Z W1217 13:51:53.998306       1 feature_gate.go:328] unrecognized feature gate: ImageModeStatusReporting
+2026-12-17T13:51:53.998329438Z W1217 13:51:53.998323       1 feature_gate.go:328] unrecognized feature gate: ExternalSnapshotMetadata
+2026-12-17T13:51:53.998345539Z W1217 13:51:53.998339       1 feature_gate.go:328] unrecognized feature gate: ManagedBootImagesCPMS
+2026-12-17T13:51:53.998361529Z W1217 13:51:53.998355       1 feature_gate.go:328] unrecognized feature gate: ManagedBootImagesAWS
+2026-12-17T13:51:53.998377600Z W1217 13:51:53.998371       1 feature_gate.go:328] unrecognized feature gate: OVNObservability
+2026-12-17T13:51:53.998393550Z W1217 13:51:53.998387       1 feature_gate.go:328] unrecognized feature gate: NewOLMWebhookProviderOpenshiftServiceCA
+2026-12-17T13:51:53.998416390Z W1217 13:51:53.998409       1 feature_gate.go:328] unrecognized feature gate: AWSDedicatedHosts
+2026-12-17T13:51:53.998433171Z W1217 13:51:53.998426       1 feature_gate.go:328] unrecognized feature gate: AutomatedEtcdBackup
+2026-12-17T13:51:53.998449461Z W1217 13:51:53.998442       1 feature_gate.go:328] unrecognized feature gate: MultiDiskSetup
+2026-12-17T13:51:53.998472271Z W1217 13:51:53.998465       1 feature_gate.go:328] unrecognized feature gate: GCPCustomAPIEndpoints
+2026-12-17T13:51:53.998489312Z W1217 13:51:53.998482       1 feature_gate.go:328] unrecognized feature gate: VSphereMultiDisk
+2026-12-17T13:51:53.998505382Z W1217 13:51:53.998498       1 feature_gate.go:328] unrecognized feature gate: NewOLMOwnSingleNamespace
+2026-12-17T13:51:53.998523363Z W1217 13:51:53.998516       1 feature_gate.go:351] Setting GA feature gate ServiceAccountTokenNodeBinding=true. It will be removed in a future release.
+2026-12-17T13:51:53.998540083Z W1217 13:51:53.998533       1 feature_gate.go:328] unrecognized feature gate: DyanmicServiceEndpointIBMCloud
+2026-12-17T13:51:53.998556584Z W1217 13:51:53.998549       1 feature_gate.go:328] unrecognized feature gate: ClusterAPIInstall
+2026-12-17T13:51:53.998572594Z W1217 13:51:53.998566       1 feature_gate.go:328] unrecognized feature gate: AWSDualStackInstall
+2026-12-17T13:51:53.998588804Z W1217 13:51:53.998582       1 feature_gate.go:328] unrecognized feature gate: VSphereMultiNetworks
+2026-12-17T13:51:53.998604914Z W1217 13:51:53.998598       1 feature_gate.go:328] unrecognized feature gate: AdditionalRoutingCapabilities
+2026-12-17T13:51:53.998620955Z W1217 13:51:53.998614       1 feature_gate.go:328] unrecognized feature gate: MachineAPIOperatorDisableMachineHealthCheckController
+2026-12-17T13:51:53.998636935Z W1217 13:51:53.998630       1 feature_gate.go:328] unrecognized feature gate: OSStreams
+2026-12-17T13:51:53.998653016Z W1217 13:51:53.998646       1 feature_gate.go:328] unrecognized feature gate: ConsolePluginContentSecurityPolicy
+2026-12-17T13:51:53.998669096Z W1217 13:51:53.998662       1 feature_gate.go:328] unrecognized feature gate: KMSEncryptionProvider
+2026-12-17T13:51:53.998686546Z W1217 13:51:53.998678       1 feature_gate.go:328] unrecognized feature gate: GatewayAPIWithoutOLM
+2026-12-17T13:51:53.998713137Z W1217 13:51:53.998702       1 feature_gate.go:328] unrecognized feature gate: InsightsConfig
+2026-12-17T13:51:53.998753958Z W1217 13:51:53.998725       1 feature_gate.go:328] unrecognized feature gate: NewOLM
+2026-12-17T13:51:53.998753958Z W1217 13:51:53.998735       1 feature_gate.go:328] unrecognized feature gate: ImageStreamImportMode
+2026-12-17T13:51:53.998753958Z W1217 13:51:53.998739       1 feature_gate.go:328] unrecognized feature gate: ClusterMonitoringConfig
+2026-12-17T13:51:53.998753958Z W1217 13:51:53.998742       1 feature_gate.go:328] unrecognized feature gate: AWSServiceLBNetworkSecurityGroup
+2026-12-17T13:51:53.998753958Z W1217 13:51:53.998746       1 feature_gate.go:328] unrecognized feature gate: ExternalOIDCWithUIDAndExtraClaimMappings
+2026-12-17T13:51:53.998753958Z W1217 13:51:53.998749       1 feature_gate.go:328] unrecognized feature gate: ClusterAPIMachineManagement
+2026-12-17T13:51:53.998768628Z W1217 13:51:53.998754       1 feature_gate.go:328] unrecognized feature gate: SignatureStores
+2026-12-17T13:51:53.998768628Z W1217 13:51:53.998758       1 feature_gate.go:328] unrecognized feature gate: NoRegistryClusterInstall
+2026-12-17T13:51:53.998768628Z W1217 13:51:53.998761       1 feature_gate.go:328] unrecognized feature gate: AzureClusterHostedDNSInstall
+2026-12-17T13:51:53.998768628Z W1217 13:51:53.998765       1 feature_gate.go:328] unrecognized feature gate: HighlyAvailableArbiter
+2026-12-17T13:51:53.998779938Z W1217 13:51:53.998768       1 feature_gate.go:328] unrecognized feature gate: NetworkSegmentation
+2026-12-17T13:51:53.998779938Z W1217 13:51:53.998771       1 feature_gate.go:328] unrecognized feature gate: IngressControllerDynamicConfigurationManager
+2026-12-17T13:51:53.998779938Z W1217 13:51:53.998775       1 feature_gate.go:328] unrecognized feature gate: OpenShiftPodSecurityAdmission
+2026-12-17T13:51:53.998796579Z W1217 13:51:53.998778       1 feature_gate.go:328] unrecognized feature gate: CPMSMachineNamePrefix
+2026-12-17T13:51:53.998796579Z W1217 13:51:53.998781       1 feature_gate.go:328] unrecognized feature gate: NetworkLiveMigration
+2026-12-17T13:51:53.998807239Z W1217 13:51:53.998795       1 feature_gate.go:328] unrecognized feature gate: HyperShiftOnlyDynamicResourceAllocation
+2026-12-17T13:51:53.998807239Z W1217 13:51:53.998799       1 feature_gate.go:328] unrecognized feature gate: ManagedBootImagesvSphere
+2026-12-17T13:51:53.998807239Z W1217 13:51:53.998802       1 feature_gate.go:328] unrecognized feature gate: BuildCSIVolumes
+2026-12-17T13:51:53.998820610Z W1217 13:51:53.998813       1 feature_gate.go:328] unrecognized feature gate: AzureDedicatedHosts
+2026-12-17T13:51:53.998820610Z W1217 13:51:53.998816       1 feature_gate.go:328] unrecognized feature gate: NewOLMBoxCutterRuntime
+2026-12-17T13:51:53.998830780Z W1217 13:51:53.998819       1 feature_gate.go:328] unrecognized feature gate: Example
+2026-12-17T13:51:53.998830780Z W1217 13:51:53.998823       1 feature_gate.go:328] unrecognized feature gate: ExternalOIDC
+2026-12-17T13:51:53.998830780Z W1217 13:51:53.998826       1 feature_gate.go:328] unrecognized feature gate: AzureWorkloadIdentity
+2026-12-17T13:51:53.998841660Z W1217 13:51:53.998829       1 feature_gate.go:328] unrecognized feature gate: BootcNodeManagement
+2026-12-17T13:51:53.998841660Z W1217 13:51:53.998833       1 feature_gate.go:328] unrecognized feature gate: EventTTL
+2026-12-17T13:51:53.998841660Z W1217 13:51:53.998836       1 feature_gate.go:328] unrecognized feature gate: GatewayAPIController
+2026-12-17T13:51:53.998852250Z W1217 13:51:53.998839       1 feature_gate.go:328] unrecognized feature gate: PreconfiguredUDNAddresses
+2026-12-17T13:51:53.998852250Z W1217 13:51:53.998843       1 feature_gate.go:328] unrecognized feature gate: ManagedBootImagesAzure
+2026-12-17T13:51:53.998852250Z W1217 13:51:53.998846       1 feature_gate.go:328] unrecognized feature gate: AdminNetworkPolicy
+2026-12-17T13:51:53.998852250Z W1217 13:51:53.998850       1 feature_gate.go:328] unrecognized feature gate: InsightsOnDemandDataGather
+2026-12-17T13:51:53.998863360Z W1217 13:51:53.998853       1 feature_gate.go:328] unrecognized feature gate: ManagedBootImages
+2026-12-17T13:51:53.998863360Z W1217 13:51:53.998856       1 feature_gate.go:328] unrecognized feature gate: MachineConfigNodes
+2026-12-17T13:51:53.998863360Z W1217 13:51:53.998860       1 feature_gate.go:328] unrecognized feature gate: VolumeGroupSnapshot
+2026-12-17T13:51:53.998873901Z W1217 13:51:53.998863       1 feature_gate.go:328] unrecognized feature gate: VSphereConfigurableMaxAllowedBlockVolumesPerNode
+2026-12-17T13:51:53.998873901Z W1217 13:51:53.998866       1 feature_gate.go:328] unrecognized feature gate: BootImageSkewEnforcement
+2026-12-17T13:51:53.998873901Z W1217 13:51:53.998870       1 feature_gate.go:328] unrecognized feature gate: MultiArchInstallAzure
+2026-12-17T13:51:53.998884461Z W1217 13:51:53.998873       1 feature_gate.go:328] unrecognized feature gate: SigstoreImageVerification
+2026-12-17T13:51:53.998884461Z W1217 13:51:53.998877       1 feature_gate.go:328] unrecognized feature gate: VSphereHostVMGroupZonal
+2026-12-17T13:51:53.998884461Z W1217 13:51:53.998880       1 feature_gate.go:328] unrecognized feature gate: AzureMultiDisk
+2026-12-17T13:51:53.998894921Z W1217 13:51:53.998883       1 feature_gate.go:328] unrecognized feature gate: ClusterAPIInstallIBMCloud
+2026-12-17T13:51:53.998894921Z W1217 13:51:53.998887       1 feature_gate.go:328] unrecognized feature gate: VSphereMultiVCenterDay2
+2026-12-17T13:51:53.998894921Z W1217 13:51:53.998890       1 feature_gate.go:328] unrecognized feature gate: Example2
+2026-12-17T13:51:53.998910001Z W1217 13:51:53.998893       1 feature_gate.go:328] unrecognized feature gate: AWSClusterHostedDNSInstall
+2026-12-17T13:51:53.998910001Z W1217 13:51:53.998897       1 feature_gate.go:328] unrecognized feature gate: CRDCompatibilityRequirementOperator
+2026-12-17T13:51:53.998910001Z W1217 13:51:53.998900       1 feature_gate.go:328] unrecognized feature gate: VSphereMixedNodeEnv
+2026-12-17T13:51:53.998910001Z W1217 13:51:53.998904       1 feature_gate.go:328] unrecognized feature gate: NewOLMCatalogdAPIV1Metas
+2026-12-17T13:51:53.998910001Z W1217 13:51:53.998907       1 feature_gate.go:328] unrecognized feature gate: NutanixMultiSubnets
+2026-12-17T13:51:53.998922292Z W1217 13:51:53.998911       1 feature_gate.go:328] unrecognized feature gate: NewOLMPreflightPermissionChecks
+2026-12-17T13:51:53.998932402Z W1217 13:51:53.998921       1 feature_gate.go:328] unrecognized feature gate: UpgradeStatus
+2026-12-17T13:51:53.998932402Z W1217 13:51:53.998924       1 feature_gate.go:328] unrecognized feature gate: KMSEncryption
+2026-12-17T13:51:53.998932402Z W1217 13:51:53.998930       1 feature_gate.go:349] Setting deprecated feature gate KMSv1=true. It will be removed in a future release.
+2026-12-17T13:51:53.998942982Z W1217 13:51:53.998935       1 feature_gate.go:328] unrecognized feature gate: AWSClusterHostedDNS
+2026-12-17T13:51:53.998942982Z W1217 13:51:53.998938       1 feature_gate.go:328] unrecognized feature gate: OnPremDNSRecords
+2026-12-17T13:51:53.998955462Z W1217 13:51:53.998947       1 feature_gate.go:328] unrecognized feature gate: GCPDualStackInstall
+2026-12-17T13:51:53.998955462Z W1217 13:51:53.998951       1 feature_gate.go:328] unrecognized feature gate: ShortCertRotation
+2026-12-17T13:51:53.998965453Z W1217 13:51:53.998954       1 feature_gate.go:328] unrecognized feature gate: PinnedImages
+2026-12-17T13:51:53.998965453Z W1217 13:51:53.998957       1 feature_gate.go:328] unrecognized feature gate: EtcdBackendQuota
+2026-12-17T13:51:53.998965453Z W1217 13:51:53.998961       1 feature_gate.go:328] unrecognized feature gate: GCPClusterHostedDNS
+2026-12-17T13:51:53.998976803Z W1217 13:51:53.998964       1 feature_gate.go:328] unrecognized feature gate: GCPClusterHostedDNSInstall
+2026-12-17T13:51:53.998976803Z W1217 13:51:53.998968       1 feature_gate.go:328] unrecognized feature gate: GatewayAPI
+2026-12-17T13:51:53.998976803Z W1217 13:51:53.998972       1 feature_gate.go:328] unrecognized feature gate: NetworkDiagnosticsConfig
+2026-12-17T13:51:53.998987343Z W1217 13:51:53.998975       1 feature_gate.go:328] unrecognized feature gate: ClusterVersionOperatorConfiguration
+2026-12-17T13:51:53.998987343Z W1217 13:51:53.998980       1 feature_gate.go:351] Setting GA feature gate VolumeAttributesClass=true. It will be removed in a future release.
+2026-12-17T13:51:53.998987343Z W1217 13:51:53.998984       1 feature_gate.go:328] unrecognized feature gate: MetricsCollectionProfiles
+2026-12-17T13:51:53.998997923Z W1217 13:51:53.998988       1 feature_gate.go:328] unrecognized feature gate: ClusterAPIMachineManagementVSphere
+2026-12-17T13:51:53.998997923Z W1217 13:51:53.998992       1 feature_gate.go:328] unrecognized feature gate: AzureDualStackInstall
+2026-12-17T13:51:53.998997923Z W1217 13:51:53.998995       1 feature_gate.go:328] unrecognized feature gate: ProvisioningRequestAvailable
+2026-12-17T13:51:53.999008484Z W1217 13:51:53.998998       1 feature_gate.go:328] unrecognized feature gate: SigstoreImageVerificationPKI
+2026-12-17T13:51:53.999008484Z W1217 13:51:53.999002       1 feature_gate.go:328] unrecognized feature gate: IrreconcilableMachineConfig
+2026-12-17T13:51:53.999008484Z W1217 13:51:53.999005       1 feature_gate.go:328] unrecognized feature gate: DualReplica
+2026-12-17T13:51:53.999025964Z W1217 13:51:53.999009       1 feature_gate.go:328] unrecognized feature gate: GCPCustomAPIEndpointsInstall
+2026-12-17T13:51:53.999025964Z W1217 13:51:53.999012       1 feature_gate.go:328] unrecognized feature gate: DNSNameResolver
+2026-12-17T13:51:53.999369172Z W1217 13:51:53.999340       1 registry.go:412] component has alpha features enabled in emulated version, this is unsupported: features=[StoragePerformantSecurityPolicy UserNamespacesPodSecurityStandards RouteExternalCertificate]
+2026-12-17T13:51:54.002020382Z I1217 13:51:54.001990       1 dynamic_serving_content.go:116] "Loaded a new cert/key pair" name="serving-cert::/etc/kubernetes/static-pod-resources/secrets/serving-cert/tls.crt::/etc/kubernetes/static-pod-resources/secrets/serving-cert/tls.key"
+2026-12-17T13:51:55.015712988Z I1217 13:51:55.015662       1 dynamic_cafile_content.go:123] "Loaded a new CA Bundle and Verifier" name="client-ca-bundle::/etc/kubernetes/static-pod-certs/configmaps/client-ca/ca-bundle.crt"
+2026-12-17T13:51:55.015771350Z I1217 13:51:55.015751       1 dynamic_cafile_content.go:123] "Loaded a new CA Bundle and Verifier" name="request-header::/etc/kubernetes/static-pod-certs/configmaps/aggregator-client-ca/ca-bundle.crt"
+2026-12-17T13:51:55.019465643Z I1217 13:51:55.019435       1 controllermanager.go:205] "Starting" version="v1.34.9"
+2026-12-17T13:51:55.019465643Z I1217 13:51:55.019449       1 controllermanager.go:207] "Golang settings" GOGC="" GOMAXPROCS="" GOTRACEBACK=""
+2026-12-17T13:51:55.020480176Z I1217 13:51:55.020445       1 dynamic_cafile_content.go:161] "Starting controller" name="request-header::/etc/kubernetes/static-pod-certs/configmaps/aggregator-client-ca/ca-bundle.crt"
+2026-12-17T13:51:55.020536927Z I1217 13:51:55.020497       1 dynamic_cafile_content.go:161] "Starting controller" name="client-ca-bundle::/etc/kubernetes/static-pod-certs/configmaps/client-ca/ca-bundle.crt"
+2026-12-17T13:51:55.020829374Z I1217 13:51:55.020785       1 tlsconfig.go:181] "Loaded client CA" index=0 certName="client-ca-bundle::/etc/kubernetes/static-pod-certs/configmaps/client-ca/ca-bundle.crt,request-header::/etc/kubernetes/static-pod-certs/configmaps/aggregator-client-ca/ca-bundle.crt" certDetail="\"admin-kubeconfig-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:01 +0000 UTC to 2036-12-14 13:17:01 +0000 UTC (now=2026-12-17 13:51:55.020746902 +0000 UTC))"
+2026-12-17T13:51:55.020921976Z I1217 13:51:55.020886       1 tlsconfig.go:181] "Loaded client CA" index=1 certName="client-ca-bundle::/etc/kubernetes/static-pod-certs/configmaps/client-ca/ca-bundle.crt,request-header::/etc/kubernetes/static-pod-certs/configmaps/aggregator-client-ca/ca-bundle.crt" certDetail="\"kube-csr-signer_@1797514310\" [] issuer=\"kubelet-signer\" (2026-12-17 13:31:50 +0000 UTC to 2026-12-18 13:17:04 +0000 UTC (now=2026-12-17 13:51:55.020867675 +0000 UTC))"
+2026-12-17T13:51:55.020947086Z I1217 13:51:55.020921       1 tlsconfig.go:181] "Loaded client CA" index=2 certName="client-ca-bundle::/etc/kubernetes/static-pod-certs/configmaps/client-ca/ca-bundle.crt,request-header::/etc/kubernetes/static-pod-certs/configmaps/aggregator-client-ca/ca-bundle.crt" certDetail="\"kubelet-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:04 +0000 UTC to 2026-12-18 13:17:04 +0000 UTC (now=2026-12-17 13:51:55.020915156 +0000 UTC))"
+2026-12-17T13:51:55.021017198Z I1217 13:51:55.020951       1 tlsconfig.go:181] "Loaded client CA" index=3 certName="client-ca-bundle::/etc/kubernetes/static-pod-certs/configmaps/client-ca/ca-bundle.crt,request-header::/etc/kubernetes/static-pod-certs/configmaps/aggregator-client-ca/ca-bundle.crt" certDetail="\"kube-apiserver-to-kubelet-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:05 +0000 UTC to 2027-12-17 13:17:05 +0000 UTC (now=2026-12-17 13:51:55.020939296 +0000 UTC))"
+2026-12-17T13:51:55.021172421Z I1217 13:51:55.021150       1 tlsconfig.go:181] "Loaded client CA" index=4 certName="client-ca-bundle::/etc/kubernetes/static-pod-certs/configmaps/client-ca/ca-bundle.crt,request-header::/etc/kubernetes/static-pod-certs/configmaps/aggregator-client-ca/ca-bundle.crt" certDetail="\"kube-control-plane-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:05 +0000 UTC to 2027-12-17 13:17:05 +0000 UTC (now=2026-12-17 13:51:55.021021158 +0000 UTC))"
+2026-12-17T13:51:55.021235543Z I1217 13:51:55.020794       1 dynamic_serving_content.go:135] "Starting controller" name="serving-cert::/etc/kubernetes/static-pod-resources/secrets/serving-cert/tls.crt::/etc/kubernetes/static-pod-resources/secrets/serving-cert/tls.key"
+2026-12-17T13:51:55.021288334Z I1217 13:51:55.021254       1 tlsconfig.go:181] "Loaded client CA" index=5 certName="client-ca-bundle::/etc/kubernetes/static-pod-certs/configmaps/client-ca/ca-bundle.crt,request-header::/etc/kubernetes/static-pod-certs/configmaps/aggregator-client-ca/ca-bundle.crt" certDetail="\"kubelet-bootstrap-kubeconfig-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:02 +0000 UTC to 2036-12-14 13:17:02 +0000 UTC (now=2026-12-17 13:51:55.021215622 +0000 UTC))"
+2026-12-17T13:51:55.021355386Z I1217 13:51:55.021321       1 tlsconfig.go:181] "Loaded client CA" index=6 certName="client-ca-bundle::/etc/kubernetes/static-pod-certs/configmaps/client-ca/ca-bundle.crt,request-header::/etc/kubernetes/static-pod-certs/configmaps/aggregator-client-ca/ca-bundle.crt" certDetail="\"openshift-kube-apiserver-operator_node-system-admin-signer@1797514307\" [] issuer=\"<self>\" (2026-12-17 13:31:47 +0000 UTC to 2029-12-16 13:31:48 +0000 UTC (now=2026-12-17 13:51:55.021275684 +0000 UTC))"
+2026-12-17T13:51:55.021409467Z I1217 13:51:55.021376       1 tlsconfig.go:181] "Loaded client CA" index=7 certName="client-ca-bundle::/etc/kubernetes/static-pod-certs/configmaps/client-ca/ca-bundle.crt,request-header::/etc/kubernetes/static-pod-certs/configmaps/aggregator-client-ca/ca-bundle.crt" certDetail="\"aggregator-signer\" [] issuer=\"<self>\" (2026-12-17 13:17:03 +0000 UTC to 2026-12-18 13:17:03 +0000 UTC (now=2026-12-17 13:51:55.021358075 +0000 UTC))"
+2026-12-17T13:51:55.021788475Z I1217 13:51:55.021748       1 tlsconfig.go:203] "Loaded serving cert" certName="serving-cert::/etc/kubernetes/static-pod-resources/secrets/serving-cert/tls.crt::/etc/kubernetes/static-pod-resources/secrets/serving-cert/tls.key" certDetail="\"kube-controller-manager.openshift-kube-controller-manager.svc\" [serving] validServingFor=[kube-controller-manager.openshift-kube-controller-manager.svc,kube-controller-manager.openshift-kube-controller-manager.svc.cluster.local] issuer=\"openshift-service-serving-signer@1797514308\" (2026-12-17 13:32:10 +0000 UTC to 2028-12-16 13:32:11 +0000 UTC (now=2026-12-17 13:51:55.02155908 +0000 UTC))"
+2026-12-17T13:51:55.022116353Z I1217 13:51:55.022056       1 named_certificates.go:53] "Loaded SNI cert" index=0 certName="self-signed loopback" certDetail="\"apiserver-loopback-client@1797515515\" [serving] validServingFor=[apiserver-loopback-client] issuer=\"apiserver-loopback-client-ca@1797515514\" (2026-12-17 12:51:54 +0000 UTC to 2029-12-17 12:51:54 +0000 UTC (now=2026-12-17 13:51:55.022036681 +0000 UTC))"
+2026-12-17T13:51:55.022171534Z I1217 13:51:55.022157       1 secure_serving.go:211] Serving securely on [::]:10257
+2026-12-17T13:51:55.022671805Z I1217 13:51:55.022655       1 leaderelection.go:257] attempting to acquire leader lease kube-system/kube-controller-manager...
+2026-12-17T13:51:55.023428042Z I1217 13:51:55.023411       1 tlsconfig.go:243] "Starting DynamicServingCertificateController"

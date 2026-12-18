@@ -1,0 +1,83 @@
+---
+apiVersion: certificates.k8s.io/v1
+kind: CertificateSigningRequest
+metadata:
+  creationTimestamp: "2026-12-17T13:31:53Z"
+  generateName: system:openshift:openshift-authenticator-
+  labels:
+    authentication.openshift.io/csr: openshift-authenticator
+  managedFields:
+  - apiVersion: certificates.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:generateName: {}
+        f:labels:
+          .: {}
+          f:authentication.openshift.io/csr: {}
+    manager: authentication-operator
+    operation: Update
+    time: "2026-12-17T13:31:53Z"
+  - apiVersion: certificates.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          .: {}
+          k:{"type":"Approved"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:lastUpdateTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: authentication-operator
+    operation: Update
+    subresource: approval
+    time: "2026-12-17T13:31:53Z"
+  - apiVersion: certificates.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:certificate: {}
+    manager: kube-controller-manager
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:31:53Z"
+  name: system:openshift:openshift-authenticator-2vm2p
+  resourceVersion: "6023"
+  uid: 3e55012e-3f08-4752-a2d9-b7dceb571cb6
+spec:
+  extra:
+    authentication.kubernetes.io/credential-id:
+    - JTI=c5c4f5ef-5da5-4ed4-ad6c-7657705b9122
+    authentication.kubernetes.io/node-name:
+    - ip-10-0-96-3.us-west-1.compute.internal
+    authentication.kubernetes.io/node-uid:
+    - 433ca764-6d27-4de2-b5b7-5c046cc22398
+    authentication.kubernetes.io/pod-name:
+    - authentication-operator-5b4c467c95-tjmlc
+    authentication.kubernetes.io/pod-uid:
+    - a56131ad-2446-48ee-8a0c-e4dfb6b6ef20
+  groups:
+  - system:serviceaccounts
+  - system:serviceaccounts:openshift-authentication-operator
+  - system:authenticated
+  request: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURSBSRVFVRVNULS0tLS0KTUlJQkREQ0J0QUlCQURCU01WQXdUZ1lEVlFRREUwZHplWE4wWlcwNmMyVnlkbWxqWldGalkyOTFiblE2YjNCbApibk5vYVdaMExXOWhkWFJvTFdGd2FYTmxjblpsY2pwdmNHVnVjMmhwWm5RdFlYVjBhR1Z1ZEdsallYUnZjakJaCk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkw4ZXVtdzROMUlqWnNYSFUrQkQ5a3k4d2N0MXkvR3QKSWxVS1grSHJFdTNiSmlxMVpjckxBWU42TlpCbTVERHU1Q3NCbHhMbnp1S3pYMk9ITkN6UnhPU2dBREFLQmdncQpoa2pPUFFRREFnTkhBREJFQWlCZUNQdDlWZnNVY1lET3JNRzAyVC9ONWUrVE5DeU1JdUVZYUlnOTgwZ1hmZ0lnClZ4NmxxanN1WjFFblU3a0doU0xFL2JFMzFjOGV3bEM4REYzcnR3NXV6WjQ9Ci0tLS0tRU5EIENFUlRJRklDQVRFIFJFUVVFU1QtLS0tLQo=
+  signerName: kubernetes.io/kube-apiserver-client
+  uid: bdad6d65-c1f8-4c08-b55c-77079053fa56
+  usages:
+  - digital signature
+  - key encipherment
+  - client auth
+  username: system:serviceaccount:openshift-authentication-operator:authentication-operator
+status:
+  certificate: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNsVENDQVgyZ0F3SUJBZ0lSQVBndDE2OWVqTm9VUVNYbHdsUVY2TUl3RFFZSktvWklodmNOQVFFTEJRQXcKTFRFU01CQUdBMVVFQ3hNSmIzQmxibk5vYVdaME1SY3dGUVlEVlFRREV3NXJkV0psYkdWMExYTnBaMjVsY2pBZQpGdzB5TmpFeU1UY3hNekkyTlROYUZ3MHlOakV5TVRneE16RTNNRFJhTUZJeFVEQk9CZ05WQkFNVFIzTjVjM1JsCmJUcHpaWEoyYVdObFlXTmpiM1Z1ZERwdmNHVnVjMmhwWm5RdGIyRjFkR2d0WVhCcGMyVnlkbVZ5T205d1pXNXoKYUdsbWRDMWhkWFJvWlc1MGFXTmhkRzl5TUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFdng2NgpiRGczVWlObXhjZFQ0RVAyVEx6QnkzWEw4YTBpVlFwZjRlc1M3ZHNtS3JWbHlzc0JnM28xa0dia01PN2tLd0dYCkV1Zk80ck5mWTRjMExOSEU1S05XTUZRd0RnWURWUjBQQVFIL0JBUURBZ1dnTUJNR0ExVWRKUVFNTUFvR0NDc0cKQVFVRkJ3TUNNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVUvdjB3SDBwSHBjM3lXU25JdEVpQQpuQ20yT2tRd0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFDYWIwa3pmWWdJNlpGcnlNbkxKR2hRL2VHMjdLbHozClNqWmkwR0dud1lES0czYy81QXdiOWxFWUlhZW1aN2loeXBkOVAyUFk3eVM1QVJzNE9jcVlzN3l6N2owVnpHYUsKeVZVRnhPNC9Nb3ZZam9RZXcza0tlQVdBVCthWnR5TXp4RThZTGhGbFlUenVxRDlFKzFSMHNjUVdLdDRtMDB4NwpuVHQ5MkJteUlwSnY2aERTSUtDMlYveHlKeExiM2FNSkRHaWdmQ1d4Tlo2M3F2ck5UK0dpVEwxYVB5dkJqdWxSCkVudC9EUXFmUmlPNmhzdEpueW5VMzRpa0UrS0d0MGczRHkwWWdFbjk5N3BPRkRvNGlGVU5LM3BZUHNEc2FjcmEKcTdtYTkxTExCdyt0NHlpZm9BQm96M3JCRXRDT0tQanFpMGFSUkQ5SVJXSjJNWm1jM0hiMmVHND0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:31:53Z"
+    lastUpdateTime: "2026-12-17T13:31:53Z"
+    message: Auto-approved CSR "system:openshift:openshift-authenticator-2vm2p"
+    reason: AutoApproved
+    status: "True"
+    type: Approved

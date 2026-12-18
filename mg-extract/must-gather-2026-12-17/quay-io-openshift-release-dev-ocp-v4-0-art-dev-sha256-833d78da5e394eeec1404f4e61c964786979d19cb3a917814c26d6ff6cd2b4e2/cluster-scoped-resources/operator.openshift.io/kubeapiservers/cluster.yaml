@@ -1,0 +1,1116 @@
+---
+apiVersion: operator.openshift.io/v1
+kind: KubeAPIServer
+metadata:
+  annotations:
+    include.release.openshift.io/ibm-cloud-managed: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+    include.release.openshift.io/single-node-developer: "true"
+    release.openshift.io/create-only: "true"
+  creationTimestamp: "2026-12-17T13:29:13Z"
+  generation: 9
+  managedFields:
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"InstallerPodContainerWaitingDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"InstallerPodNetworkingDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"InstallerPodPendingDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: kube-apiserver-InstallerState
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:47Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"NodeControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+        f:nodeStatuses:
+          k:{"nodeName":"ip-10-0-3-90.us-west-1.compute.internal"}:
+            .: {}
+            f:nodeName: {}
+          k:{"nodeName":"ip-10-0-44-181.us-west-1.compute.internal"}:
+            .: {}
+            f:nodeName: {}
+          k:{"nodeName":"ip-10-0-96-3.us-west-1.compute.internal"}:
+            .: {}
+            f:nodeName: {}
+    manager: kube-apiserver-Node
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:47Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"UnsupportedConfigOverridesUpgradeable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: cluster-kube-apiserver-operator-UnsupportedConfigOverrides
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:48Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"StartupMonitorPodContainerExcessiveRestartsDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"StartupMonitorPodDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: kube-apiserver-StartupMonitorPodCondition
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:48Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"Encrypted"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-kube-apiserver-EncryptionCondition
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"EncryptionKeyControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-kube-apiserver-EncryptionKey
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"EncryptionMigrationControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"EncryptionMigrationControllerProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-kube-apiserver-EncryptionMigration
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"EncryptionPruneControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-kube-apiserver-EncryptionPrune
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"EncryptionStateControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: openshift-kube-apiserver-EncryptionState
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:49Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"WorkerLatencyProfileComplete"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"WorkerLatencyProfileProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: kube-apiserver-LatencyProfile
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:50Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"MissingStaticPodControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: MissingStaticPodController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:51Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"WorkerLatencyProfileDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: WorkerLatencyProfile-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:31:51Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ResourceSyncControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: kube-apiserver-ResourceSync
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:32:05Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"ConfigObservationDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: kube-apiserver-ConfigObserver
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:32:19Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"StaticPodFallbackRevisionDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: kube-apiserver-StaticPodStateFallback
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:33:41Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"NodeKubeconfigControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: NodeKubeconfigController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:23Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"RevisionControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: RevisionController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:24Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"AuditPolicyDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: kube-apiserver-AuditPolicy
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:24Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"BackingResourceControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: BackingResourceController-StaticResources
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:25Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"KubeAPIServerStaticResourcesDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: KubeAPIServerStaticResources-StaticResources
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:46:29Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:latestAvailableRevision: {}
+    manager: kube-apiserver-RevisionController
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:47:01Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"StaticPodsDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+    manager: kube-apiserver-StaticPodState
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:50:15Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"GuardControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+    manager: GuardController-reportDegraded
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:58:07Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"InstallerControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"NodeInstallerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"NodeInstallerProgressing"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"StaticPodsAvailable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+        f:nodeStatuses:
+          k:{"nodeName":"ip-10-0-3-90.us-west-1.compute.internal"}:
+            .: {}
+            f:currentRevision: {}
+            f:lastFailedCount: {}
+            f:lastFailedReason: {}
+            f:lastFailedRevision: {}
+            f:lastFallbackCount: {}
+            f:nodeName: {}
+            f:targetRevision: {}
+          k:{"nodeName":"ip-10-0-44-181.us-west-1.compute.internal"}:
+            .: {}
+            f:currentRevision: {}
+            f:lastFailedCount: {}
+            f:lastFailedReason: {}
+            f:lastFailedRevision: {}
+            f:lastFallbackCount: {}
+            f:nodeName: {}
+            f:targetRevision: {}
+          k:{"nodeName":"ip-10-0-96-3.us-west-1.compute.internal"}:
+            .: {}
+            f:currentRevision: {}
+            f:lastFailedCount: {}
+            f:lastFailedReason: {}
+            f:lastFailedRevision: {}
+            f:lastFallbackCount: {}
+            f:nodeName: {}
+            f:targetRevision: {}
+    manager: kube-apiserver-Installer
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:58:47Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:include.release.openshift.io/ibm-cloud-managed: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:include.release.openshift.io/single-node-developer: {}
+          f:release.openshift.io/create-only: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+      f:spec:
+        .: {}
+        f:logLevel: {}
+        f:managementState: {}
+        f:operatorLogLevel: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:29:13Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"CRDConversionWebhookConfigurationError"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotation_AggregatorProxyClientCert_Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotation_CheckEndpointsClient_Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotation_ControlPlaneNodeAdminClient_Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotation_ExternalLoadBalancerServing_Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotation_InternalLoadBalancerServing_Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotation_KubeAPIServerToKubeletClientCert_Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotation_KubeControllerManagerClient_Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotation_KubeSchedulerClient_Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotation_LocalhostRecoveryServing_Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotation_LocalhostServing_Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotation_NodeSystemAdminClient_Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotation_ServiceNetworkServing_Degraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"CertRotationTimeUpgradeable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"KubeletMinorVersionUpgradeable"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"MutatingAdmissionWebhookConfigurationError"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodSecurityDisabledSyncerEvaluationConditionsDetected"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodSecurityInconclusiveEvaluationConditionsDetected"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodSecurityOpenshiftEvaluationConditionsDetected"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodSecurityRunLevelZeroEvaluationConditionsDetected"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodSecurityUnknownEvaluationConditionsDetected"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"PodSecurityUserSCCEvaluationConditionsDetected"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:reason: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"TargetConfigControllerDegraded"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"ValidatingAdmissionWebhookConfigurationError"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+          k:{"type":"VirtualResourceAdmissionError"}:
+            .: {}
+            f:lastTransitionTime: {}
+            f:status: {}
+            f:type: {}
+        f:readyReplicas: {}
+        f:serviceAccountIssuers: {}
+    manager: cluster-kube-apiserver-operator
+    operation: Update
+    subresource: status
+    time: "2026-12-17T13:46:26Z"
+  - apiVersion: operator.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        f:observedConfig:
+          .: {}
+          f:admission:
+            .: {}
+            f:pluginConfig:
+              .: {}
+              f:PodSecurity:
+                .: {}
+                f:configuration:
+                  .: {}
+                  f:defaults:
+                    .: {}
+                    f:audit: {}
+                    f:audit-version: {}
+                    f:enforce: {}
+                    f:enforce-version: {}
+                    f:warn: {}
+                    f:warn-version: {}
+              f:network.openshift.io/ExternalIPRanger:
+                .: {}
+                f:configuration:
+                  .: {}
+                  f:allowIngressIP: {}
+                  f:apiVersion: {}
+                  f:kind: {}
+              f:network.openshift.io/RestrictedEndpointsAdmission:
+                .: {}
+                f:configuration:
+                  .: {}
+                  f:apiVersion: {}
+                  f:kind: {}
+                  f:restrictedCIDRs: {}
+          f:apiServerArguments:
+            .: {}
+            f:api-audiences: {}
+            f:authentication-token-webhook-config-file: {}
+            f:authentication-token-webhook-version: {}
+            f:authorization-mode: {}
+            f:enable-admission-plugins: {}
+            f:etcd-servers: {}
+            f:feature-gates: {}
+            f:goaway-chance: {}
+            f:send-retry-after-while-not-ready-once: {}
+            f:service-account-issuer: {}
+            f:service-account-jwks-uri: {}
+            f:shutdown-delay-duration: {}
+          f:authConfig:
+            .: {}
+            f:oauthMetadataFile: {}
+          f:corsAllowedOrigins: {}
+          f:gracefulTerminationDuration: {}
+          f:imagePolicyConfig:
+            .: {}
+            f:internalRegistryHostname: {}
+          f:servicesSubnet: {}
+          f:servingInfo:
+            .: {}
+            f:bindAddress: {}
+            f:bindNetwork: {}
+            f:cipherSuites: {}
+            f:minTLSVersion: {}
+            f:namedCertificates: {}
+        f:unsupportedConfigOverrides: {}
+    manager: cluster-kube-apiserver-operator
+    operation: Update
+    time: "2026-12-17T13:46:32Z"
+  name: cluster
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "31016"
+  uid: 037e180a-7bfd-4e44-a11b-c3b6fbc2cfa9
+spec:
+  logLevel: Normal
+  managementState: Managed
+  observedConfig:
+    admission:
+      pluginConfig:
+        PodSecurity:
+          configuration:
+            defaults:
+              audit: restricted
+              audit-version: latest
+              enforce: privileged
+              enforce-version: latest
+              warn: restricted
+              warn-version: latest
+        network.openshift.io/ExternalIPRanger:
+          configuration:
+            allowIngressIP: false
+            apiVersion: network.openshift.io/v1
+            kind: ExternalIPRangerAdmissionConfig
+        network.openshift.io/RestrictedEndpointsAdmission:
+          configuration:
+            apiVersion: network.openshift.io/v1
+            kind: RestrictedEndpointsAdmissionConfig
+            restrictedCIDRs:
+            - 10.128.0.0/14
+            - 172.30.0.0/16
+    apiServerArguments:
+      api-audiences:
+      - https://kubernetes.default.svc
+      authentication-token-webhook-config-file:
+      - /etc/kubernetes/static-pod-resources/secrets/webhook-authenticator/kubeConfig
+      authentication-token-webhook-version:
+      - v1
+      authorization-mode:
+      - Scope
+      - SystemMasters
+      - RBAC
+      - Node
+      enable-admission-plugins:
+      - authorization.openshift.io/RestrictSubjectBindings
+      - authorization.openshift.io/ValidateRoleBindingRestriction
+      etcd-servers:
+      - https://10.0.3.90:2379
+      - https://10.0.44.181:2379
+      - https://10.0.96.3:2379
+      - https://localhost:2379
+      feature-gates:
+      - AdditionalRoutingCapabilities=true
+      - AdminNetworkPolicy=true
+      - AlibabaPlatform=true
+      - AzureWorkloadIdentity=true
+      - BuildCSIVolumes=true
+      - CPMSMachineNamePrefix=true
+      - ConsolePluginContentSecurityPolicy=true
+      - EventTTL=true
+      - ExternalOIDC=true
+      - ExternalOIDCWithUIDAndExtraClaimMappings=true
+      - GCPClusterHostedDNSInstall=true
+      - GatewayAPI=true
+      - GatewayAPIController=true
+      - GatewayAPIWithoutOLM=true
+      - HighlyAvailableArbiter=true
+      - ImageStreamImportMode=true
+      - ImageVolume=true
+      - KMSv1=true
+      - MachineConfigNodes=true
+      - ManagedBootImages=true
+      - ManagedBootImagesAWS=true
+      - ManagedBootImagesAzure=true
+      - ManagedBootImagesvSphere=true
+      - MetricsCollectionProfiles=true
+      - NetworkDiagnosticsConfig=true
+      - NetworkLiveMigration=true
+      - NetworkSegmentation=true
+      - NewOLM=true
+      - NewOLMWebhookProviderOpenshiftServiceCA=true
+      - PinnedImages=true
+      - PreconfiguredUDNAddresses=true
+      - ProcMountType=true
+      - RouteAdvertisements=true
+      - RouteExternalCertificate=true
+      - ServiceAccountTokenNodeBinding=true
+      - SigstoreImageVerification=true
+      - SigstoreImageVerificationPKI=true
+      - StoragePerformantSecurityPolicy=true
+      - UpgradeStatus=true
+      - UserNamespacesPodSecurityStandards=true
+      - UserNamespacesSupport=true
+      - VSphereMultiDisk=true
+      - VSphereMultiNetworks=true
+      - VolumeAttributesClass=true
+      - AWSClusterHostedDNS=false
+      - AWSClusterHostedDNSInstall=false
+      - AWSDedicatedHosts=false
+      - AWSDualStackInstall=false
+      - AWSServiceLBNetworkSecurityGroup=false
+      - AutomatedEtcdBackup=false
+      - AzureClusterHostedDNSInstall=false
+      - AzureDedicatedHosts=false
+      - AzureDualStackInstall=false
+      - AzureMultiDisk=false
+      - BootImageSkewEnforcement=false
+      - BootcNodeManagement=false
+      - CBORServingAndStorage=false
+      - CRDCompatibilityRequirementOperator=false
+      - ClientsAllowCBOR=false
+      - ClientsPreferCBOR=false
+      - ClusterAPIInstall=false
+      - ClusterAPIInstallIBMCloud=false
+      - ClusterAPIMachineManagement=false
+      - ClusterAPIMachineManagementVSphere=false
+      - ClusterMonitoringConfig=false
+      - ClusterVersionOperatorConfiguration=false
+      - DNSNameResolver=false
+      - DualReplica=false
+      - DyanmicServiceEndpointIBMCloud=false
+      - EtcdBackendQuota=false
+      - EventedPLEG=false
+      - Example=false
+      - Example2=false
+      - ExternalSnapshotMetadata=false
+      - GCPClusterHostedDNS=false
+      - GCPCustomAPIEndpoints=false
+      - GCPCustomAPIEndpointsInstall=false
+      - GCPDualStackInstall=false
+      - HyperShiftOnlyDynamicResourceAllocation=false
+      - ImageModeStatusReporting=false
+      - IngressControllerDynamicConfigurationManager=false
+      - InsightsConfig=false
+      - InsightsOnDemandDataGather=false
+      - IrreconcilableMachineConfig=false
+      - KMSEncryption=false
+      - KMSEncryptionProvider=false
+      - MachineAPIMigration=false
+      - MachineAPIOperatorDisableMachineHealthCheckController=false
+      - ManagedBootImagesCPMS=false
+      - MaxUnavailableStatefulSet=false
+      - MinimumKubeletVersion=false
+      - MixedCPUsAllocation=false
+      - MultiArchInstallAzure=false
+      - MultiDiskSetup=false
+      - MutableCSINodeAllocatableCount=false
+      - MutatingAdmissionPolicy=false
+      - NewOLMBoxCutterRuntime=false
+      - NewOLMCatalogdAPIV1Metas=false
+      - NewOLMOwnSingleNamespace=false
+      - NewOLMPreflightPermissionChecks=false
+      - NoRegistryClusterInstall=false
+      - NutanixMultiSubnets=false
+      - OSStreams=false
+      - OVNObservability=false
+      - OnPremDNSRecords=false
+      - OpenShiftPodSecurityAdmission=false
+      - ProvisioningRequestAvailable=false
+      - SELinuxMount=false
+      - ShortCertRotation=false
+      - SignatureStores=false
+      - TranslateStreamCloseWebsocketRequests=false
+      - VSphereConfigurableMaxAllowedBlockVolumesPerNode=false
+      - VSphereHostVMGroupZonal=false
+      - VSphereMixedNodeEnv=false
+      - VSphereMultiVCenterDay2=false
+      - VolumeGroupSnapshot=false
+      goaway-chance:
+      - "0.001"
+      send-retry-after-while-not-ready-once:
+      - "false"
+      service-account-issuer:
+      - https://kubernetes.default.svc
+      service-account-jwks-uri:
+      - https://api.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org:6443/openid/v1/jwks
+      shutdown-delay-duration:
+      - 129s
+    authConfig:
+      oauthMetadataFile: /etc/kubernetes/static-pod-resources/configmaps/oauth-metadata/oauthMetadata
+    corsAllowedOrigins:
+    - //127\.0\.0\.1(:|$)
+    - //localhost(:|$)
+    gracefulTerminationDuration: "194"
+    imagePolicyConfig:
+      internalRegistryHostname: image-registry.openshift-image-registry.svc:5000
+    servicesSubnet: 172.30.0.0/16
+    servingInfo:
+      bindAddress: 0.0.0.0:6443
+      bindNetwork: tcp4
+      cipherSuites:
+      - TLS_AES_128_GCM_SHA256
+      - TLS_AES_256_GCM_SHA384
+      - TLS_CHACHA20_POLY1305_SHA256
+      - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+      - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+      - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+      - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+      - TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+      - TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+      minTLSVersion: VersionTLS12
+      namedCertificates:
+      - certFile: /etc/kubernetes/static-pod-certs/secrets/localhost-serving-cert-certkey/tls.crt
+        keyFile: /etc/kubernetes/static-pod-certs/secrets/localhost-serving-cert-certkey/tls.key
+      - certFile: /etc/kubernetes/static-pod-certs/secrets/service-network-serving-certkey/tls.crt
+        keyFile: /etc/kubernetes/static-pod-certs/secrets/service-network-serving-certkey/tls.key
+      - certFile: /etc/kubernetes/static-pod-certs/secrets/external-loadbalancer-serving-certkey/tls.crt
+        keyFile: /etc/kubernetes/static-pod-certs/secrets/external-loadbalancer-serving-certkey/tls.key
+      - certFile: /etc/kubernetes/static-pod-certs/secrets/internal-loadbalancer-serving-certkey/tls.crt
+        keyFile: /etc/kubernetes/static-pod-certs/secrets/internal-loadbalancer-serving-certkey/tls.key
+      - certFile: /etc/kubernetes/static-pod-resources/secrets/localhost-recovery-serving-certkey/tls.crt
+        keyFile: /etc/kubernetes/static-pod-resources/secrets/localhost-recovery-serving-certkey/tls.key
+  operatorLogLevel: Normal
+  unsupportedConfigOverrides: null
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-17T13:33:41Z"
+    status: "False"
+    type: StaticPodFallbackRevisionDegraded
+  - lastTransitionTime: "2026-12-17T13:31:47Z"
+    status: "False"
+    type: InstallerPodPendingDegraded
+  - lastTransitionTime: "2026-12-17T13:31:47Z"
+    status: "False"
+    type: InstallerPodContainerWaitingDegraded
+  - lastTransitionTime: "2026-12-17T13:31:47Z"
+    status: "False"
+    type: InstallerPodNetworkingDegraded
+  - lastTransitionTime: "2026-12-17T13:31:47Z"
+    message: Kubelet and API server minor versions are synced.
+    reason: KubeletMinorVersionsSynced
+    status: "True"
+    type: KubeletMinorVersionUpgradeable
+  - lastTransitionTime: "2026-12-17T13:32:40Z"
+    status: "False"
+    type: MutatingAdmissionWebhookConfigurationError
+  - lastTransitionTime: "2026-12-17T13:34:01Z"
+    status: "False"
+    type: ValidatingAdmissionWebhookConfigurationError
+  - lastTransitionTime: "2026-12-17T13:43:44Z"
+    status: "False"
+    type: CRDConversionWebhookConfigurationError
+  - lastTransitionTime: "2026-12-17T13:31:47Z"
+    status: "False"
+    type: VirtualResourceAdmissionError
+  - lastTransitionTime: "2026-12-17T13:31:47Z"
+    message: All master nodes are ready
+    reason: MasterNodesReady
+    status: "False"
+    type: NodeControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:48Z"
+    reason: NoUnsupportedConfigOverrides
+    status: "True"
+    type: UnsupportedConfigOverridesUpgradeable
+  - lastTransitionTime: "2026-12-17T13:58:07Z"
+    reason: AsExpected
+    status: "False"
+    type: GuardControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:46:25Z"
+    status: "False"
+    type: StaticPodsDegraded
+  - lastTransitionTime: "2026-12-17T13:31:47Z"
+    status: "False"
+    type: StartupMonitorPodContainerExcessiveRestartsDegraded
+  - lastTransitionTime: "2026-12-17T13:31:47Z"
+    status: "False"
+    type: StartupMonitorPodDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    reason: DefaultCertRotationBase
+    status: "True"
+    type: CertRotationTimeUpgradeable
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: Encrypted
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionKeyControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionStateControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionPruneControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionMigrationControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: EncryptionMigrationControllerProgressing
+  - lastTransitionTime: "2026-12-17T13:46:23Z"
+    reason: AsExpected
+    status: "False"
+    type: NodeKubeconfigControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:50Z"
+    reason: AsExpected
+    status: "False"
+    type: MissingStaticPodControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    message: latency profile not set on cluster
+    reason: ProfileEmpty
+    status: "True"
+    type: WorkerLatencyProfileComplete
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    reason: ProfileEmpty
+    status: "False"
+    type: WorkerLatencyProfileProgressing
+  - lastTransitionTime: "2026-12-17T13:36:35Z"
+    status: "False"
+    type: InstallerControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:49Z"
+    status: "False"
+    type: NodeInstallerDegraded
+  - lastTransitionTime: "2026-12-17T13:58:47Z"
+    message: 3 nodes are at revision 4
+    reason: AllNodesAtLatestRevision
+    status: "False"
+    type: NodeInstallerProgressing
+  - lastTransitionTime: "2026-12-17T13:38:05Z"
+    message: 3 nodes are active; 3 nodes are at revision 4
+    reason: ""
+    status: "True"
+    type: StaticPodsAvailable
+  - lastTransitionTime: "2026-12-17T13:46:24Z"
+    reason: AsExpected
+    status: "False"
+    type: RevisionControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:31:50Z"
+    reason: AsExpected
+    status: "False"
+    type: WorkerLatencyProfileDegraded
+  - lastTransitionTime: "2026-12-17T13:46:24Z"
+    status: "False"
+    type: AuditPolicyDegraded
+  - lastTransitionTime: "2026-12-17T13:46:25Z"
+    reason: AsExpected
+    status: "False"
+    type: BackingResourceControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:32:03Z"
+    status: "False"
+    type: ResourceSyncControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:46:28Z"
+    message: ""
+    reason: AsExpected
+    status: "False"
+    type: KubeAPIServerStaticResourcesDegraded
+  - lastTransitionTime: "2026-12-17T13:32:10Z"
+    reason: ExpectedReason
+    status: "False"
+    type: PodSecurityUnknownEvaluationConditionsDetected
+  - lastTransitionTime: "2026-12-17T13:32:10Z"
+    reason: ExpectedReason
+    status: "False"
+    type: PodSecurityOpenshiftEvaluationConditionsDetected
+  - lastTransitionTime: "2026-12-17T13:32:10Z"
+    reason: ExpectedReason
+    status: "False"
+    type: PodSecurityRunLevelZeroEvaluationConditionsDetected
+  - lastTransitionTime: "2026-12-17T13:32:10Z"
+    reason: ExpectedReason
+    status: "False"
+    type: PodSecurityDisabledSyncerEvaluationConditionsDetected
+  - lastTransitionTime: "2026-12-17T13:32:10Z"
+    reason: ExpectedReason
+    status: "False"
+    type: PodSecurityUserSCCEvaluationConditionsDetected
+  - lastTransitionTime: "2026-12-17T13:33:54Z"
+    reason: ExpectedReason
+    status: "False"
+    type: PodSecurityInconclusiveEvaluationConditionsDetected
+  - lastTransitionTime: "2026-12-17T13:32:16Z"
+    status: "False"
+    type: ConfigObservationDegraded
+  - lastTransitionTime: "2026-12-17T13:46:26Z"
+    status: "False"
+    type: TargetConfigControllerDegraded
+  - lastTransitionTime: "2026-12-17T13:44:22Z"
+    status: "False"
+    type: CertRotation_NodeSystemAdminClient_Degraded
+  - lastTransitionTime: "2026-12-17T13:44:22Z"
+    status: "False"
+    type: CertRotation_LocalhostRecoveryServing_Degraded
+  - lastTransitionTime: "2026-12-17T13:44:22Z"
+    status: "False"
+    type: CertRotation_KubeSchedulerClient_Degraded
+  - lastTransitionTime: "2026-12-17T13:44:24Z"
+    status: "False"
+    type: CertRotation_InternalLoadBalancerServing_Degraded
+  - lastTransitionTime: "2026-12-17T13:44:26Z"
+    status: "False"
+    type: CertRotation_ExternalLoadBalancerServing_Degraded
+  - lastTransitionTime: "2026-12-17T13:44:41Z"
+    status: "False"
+    type: CertRotation_KubeAPIServerToKubeletClientCert_Degraded
+  - lastTransitionTime: "2026-12-17T13:44:41Z"
+    status: "False"
+    type: CertRotation_ControlPlaneNodeAdminClient_Degraded
+  - lastTransitionTime: "2026-12-17T13:44:41Z"
+    status: "False"
+    type: CertRotation_ServiceNetworkServing_Degraded
+  - lastTransitionTime: "2026-12-17T13:44:41Z"
+    status: "False"
+    type: CertRotation_CheckEndpointsClient_Degraded
+  - lastTransitionTime: "2026-12-17T13:44:41Z"
+    status: "False"
+    type: CertRotation_AggregatorProxyClientCert_Degraded
+  - lastTransitionTime: "2026-12-17T13:44:43Z"
+    status: "False"
+    type: CertRotation_KubeControllerManagerClient_Degraded
+  - lastTransitionTime: "2026-12-17T13:45:23Z"
+    status: "False"
+    type: CertRotation_LocalhostServing_Degraded
+  latestAvailableRevision: 4
+  nodeStatuses:
+  - currentRevision: 4
+    lastFailedCount: 0
+    lastFailedReason: ""
+    lastFailedRevision: 0
+    lastFallbackCount: 0
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    targetRevision: 0
+  - currentRevision: 4
+    lastFailedCount: 0
+    lastFailedReason: ""
+    lastFailedRevision: 0
+    lastFallbackCount: 0
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRevision: 0
+  - currentRevision: 4
+    lastFailedCount: 0
+    lastFailedReason: ""
+    lastFailedRevision: 0
+    lastFallbackCount: 0
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRevision: 0
+  readyReplicas: 0
+  serviceAccountIssuers:
+  - name: https://kubernetes.default.svc

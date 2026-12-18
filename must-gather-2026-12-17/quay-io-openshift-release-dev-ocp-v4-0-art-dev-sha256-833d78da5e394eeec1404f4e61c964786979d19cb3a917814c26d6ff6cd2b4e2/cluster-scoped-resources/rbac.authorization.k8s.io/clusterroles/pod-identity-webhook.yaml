@@ -1,0 +1,25 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  creationTimestamp: "2026-12-17T13:45:59Z"
+  managedFields:
+  - apiVersion: rbac.authorization.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:rules: {}
+    manager: cloud-credential-operator
+    operation: Update
+    time: "2026-12-17T13:45:59Z"
+  name: pod-identity-webhook
+  resourceVersion: "21226"
+  uid: f47c431b-798a-4d53-840e-7fba5ceab86c
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - serviceaccounts
+  verbs:
+  - get
+  - watch
+  - list

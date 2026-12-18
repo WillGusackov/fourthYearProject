@@ -1,0 +1,117 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:24Z"
+    creationTimestamp: "2026-12-17T13:33:40Z"
+    labels:
+      app: router
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      ingresscontroller.operator.openshift.io/owning-ingresscontroller: default
+      router: router-default
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:ingresscontroller.operator.openshift.io/owning-ingresscontroller: {}
+            f:router: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:24Z"
+    name: router-default
+    namespace: openshift-ingress
+    resourceVersion: "25215"
+    uid: b877f415-6067-4c29-b11c-f0c150414775
+  subsets:
+  - addresses:
+    - ip: 10.128.2.9
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: router-default-74747b6fc7-czlpp
+        namespace: openshift-ingress
+        uid: 4629b306-25aa-491a-a637-cbc1b0c06ebc
+    - ip: 10.131.0.8
+      nodeName: ip-10-0-36-117.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: router-default-74747b6fc7-nl7nb
+        namespace: openshift-ingress
+        uid: 22ab1efa-d9d5-4a1e-8605-835204506baa
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+    - name: http
+      port: 80
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:24Z"
+    creationTimestamp: "2026-12-17T13:33:40Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+      ingresscontroller.operator.openshift.io/owning-ingresscontroller: default
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+            f:ingresscontroller.operator.openshift.io/owning-ingresscontroller: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:24Z"
+    name: router-internal-default
+    namespace: openshift-ingress
+    resourceVersion: "25218"
+    uid: e6bac39f-ed64-4dfd-9565-6ebdb25bb383
+  subsets:
+  - addresses:
+    - ip: 10.128.2.9
+      nodeName: ip-10-0-123-247.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: router-default-74747b6fc7-czlpp
+        namespace: openshift-ingress
+        uid: 4629b306-25aa-491a-a637-cbc1b0c06ebc
+    - ip: 10.131.0.8
+      nodeName: ip-10-0-36-117.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: router-default-74747b6fc7-nl7nb
+        namespace: openshift-ingress
+        uid: 22ab1efa-d9d5-4a1e-8605-835204506baa
+    ports:
+    - name: metrics
+      port: 1936
+      protocol: TCP
+    - name: https
+      port: 443
+      protocol: TCP
+    - name: http
+      port: 80
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42053"

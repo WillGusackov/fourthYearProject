@@ -1,0 +1,1159 @@
+---
+apiVersion: monitoring.coreos.com/v1
+items:
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:48:31Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: alert-router
+      app.kubernetes.io/instance: main
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: alertmanager
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 0.29.0
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/instance: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:namespaceSelector: {}
+          f:scrapeClass: {}
+          f:selector: {}
+          f:serviceDiscoveryRole: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:48:31Z"
+    name: alertmanager-main
+    namespace: openshift-monitoring
+    resourceVersion: "26931"
+    uid: 527df525-f426-46a9-b0c5-36ff2a84ede6
+  spec:
+    endpoints:
+    - interval: 30s
+      port: metrics
+      scheme: https
+      tlsConfig:
+        ca: {}
+        cert: {}
+        insecureSkipVerify: false
+        serverName: alertmanager-main.openshift-monitoring.svc
+    namespaceSelector: {}
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        app.kubernetes.io/component: alert-router
+        app.kubernetes.io/instance: main
+        app.kubernetes.io/name: alertmanager
+        app.kubernetes.io/part-of: openshift-monitoring
+    serviceDiscoveryRole: EndpointSlice
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:32Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: cluster-monitoring-operator
+      app.kubernetes.io/part-of: openshift-monitoring
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:namespaceSelector: {}
+          f:scrapeClass: {}
+          f:selector: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:32Z"
+    name: cluster-monitoring-operator
+    namespace: openshift-monitoring
+    resourceVersion: "25720"
+    uid: 4f50c4ec-d296-4640-8147-21ca889f0db6
+  spec:
+    endpoints:
+    - metricRelabelings:
+      - action: drop
+        regex: (apiserver|go_sched|workqueue)_.+
+        sourceLabels:
+        - __name__
+      port: https
+      scheme: https
+      tlsConfig:
+        ca: {}
+        cert: {}
+        insecureSkipVerify: false
+        serverName: cluster-monitoring-operator.openshift-monitoring.svc
+    namespaceSelector: {}
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        app.kubernetes.io/name: cluster-monitoring-operator
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:42Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: exporter
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: kube-state-metrics
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 2.17.0
+      monitoring.openshift.io/collection-profile: full
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+            f:monitoring.openshift.io/collection-profile: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:jobLabel: {}
+          f:namespaceSelector: {}
+          f:scrapeClass: {}
+          f:selector: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:42Z"
+    name: kube-state-metrics
+    namespace: openshift-monitoring
+    resourceVersion: "26266"
+    uid: c442e443-6251-4ea2-956a-28cf13a64bc8
+  spec:
+    endpoints:
+    - honorLabels: true
+      interval: 1m
+      metricRelabelings:
+      - action: labeldrop
+        regex: instance
+      port: https-main
+      relabelings:
+      - action: labeldrop
+        regex: pod
+      scheme: https
+      scrapeTimeout: 1m
+      tlsConfig:
+        ca: {}
+        cert: {}
+        insecureSkipVerify: false
+        serverName: kube-state-metrics.openshift-monitoring.svc
+    - interval: 1m
+      port: https-self
+      scheme: https
+      scrapeTimeout: 1m
+      tlsConfig:
+        ca: {}
+        cert: {}
+        insecureSkipVerify: false
+        serverName: kube-state-metrics.openshift-monitoring.svc
+    jobLabel: app.kubernetes.io/name
+    namespaceSelector: {}
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        app.kubernetes.io/component: exporter
+        app.kubernetes.io/name: kube-state-metrics
+        app.kubernetes.io/part-of: openshift-monitoring
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:42Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: exporter
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: kube-state-metrics
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 2.17.0
+      monitoring.openshift.io/collection-profile: minimal
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+            f:monitoring.openshift.io/collection-profile: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:jobLabel: {}
+          f:namespaceSelector: {}
+          f:scrapeClass: {}
+          f:selector: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:42Z"
+    name: kube-state-metrics-minimal
+    namespace: openshift-monitoring
+    resourceVersion: "26273"
+    uid: 023c99fd-5322-4643-9d00-16c21f967820
+  spec:
+    endpoints:
+    - honorLabels: true
+      interval: 1m
+      metricRelabelings:
+      - action: labeldrop
+        regex: instance
+      - action: keep
+        regex: (kube_daemonset_status_current_number_scheduled|kube_daemonset_status_desired_number_scheduled|kube_daemonset_status_number_available|kube_daemonset_status_number_misscheduled|kube_daemonset_status_updated_number_scheduled|kube_deployment_metadata_generation|kube_deployment_spec_replicas|kube_deployment_status_observed_generation|kube_deployment_status_replicas_available|kube_deployment_status_replicas_updated|kube_horizontalpodautoscaler_spec_max_replicas|kube_horizontalpodautoscaler_spec_min_replicas|kube_horizontalpodautoscaler_status_current_replicas|kube_horizontalpodautoscaler_status_desired_replicas|kube_job_failed|kube_job_status_active|kube_job_status_start_time|kube_node_info|kube_node_labels|kube_node_role|kube_node_spec_taint|kube_node_spec_unschedulable|kube_node_status_allocatable|kube_node_status_capacity|kube_node_status_condition|kube_persistentvolume_info|kube_persistentvolume_status_phase|kube_persistentvolumeclaim_access_mode|kube_persistentvolumeclaim_info|kube_persistentvolumeclaim_labels|kube_persistentvolumeclaim_resource_requests_storage_bytes|kube_pod_container_resource_limits|kube_pod_container_resource_requests|kube_pod_container_status_last_terminated_reason|kube_pod_container_status_restarts_total|kube_pod_container_status_waiting_reason|kube_pod_info|kube_pod_labels|kube_pod_owner|kube_pod_status_phase|kube_pod_status_ready|kube_pod_status_unschedulable|kube_poddisruptionbudget_status_current_healthy|kube_poddisruptionbudget_status_desired_healthy|kube_poddisruptionbudget_status_expected_pods|kube_replicaset_owner|kube_replicationcontroller_owner|kube_resourcequota|kube_state_metrics_list_total|kube_state_metrics_watch_total|kube_statefulset_metadata_generation|kube_statefulset_replicas|kube_statefulset_status_current_revision|kube_statefulset_status_observed_generation|kube_statefulset_status_replicas|kube_statefulset_status_replicas_ready|kube_statefulset_status_replicas_updated|kube_statefulset_status_update_revision|kube_storageclass_info|process_start_time_seconds)
+        sourceLabels:
+        - __name__
+      port: https-main
+      relabelings:
+      - action: labeldrop
+        regex: pod
+      scheme: https
+      scrapeTimeout: 1m
+      tlsConfig:
+        ca: {}
+        cert: {}
+        insecureSkipVerify: false
+        serverName: kube-state-metrics.openshift-monitoring.svc
+    - interval: 1m
+      metricRelabelings:
+      - action: keep
+        regex: (kube_daemonset_status_current_number_scheduled|kube_daemonset_status_desired_number_scheduled|kube_daemonset_status_number_available|kube_daemonset_status_number_misscheduled|kube_daemonset_status_updated_number_scheduled|kube_deployment_metadata_generation|kube_deployment_spec_replicas|kube_deployment_status_observed_generation|kube_deployment_status_replicas_available|kube_deployment_status_replicas_updated|kube_horizontalpodautoscaler_spec_max_replicas|kube_horizontalpodautoscaler_spec_min_replicas|kube_horizontalpodautoscaler_status_current_replicas|kube_horizontalpodautoscaler_status_desired_replicas|kube_job_failed|kube_job_status_active|kube_job_status_start_time|kube_node_info|kube_node_labels|kube_node_role|kube_node_spec_taint|kube_node_spec_unschedulable|kube_node_status_allocatable|kube_node_status_capacity|kube_node_status_condition|kube_persistentvolume_info|kube_persistentvolume_status_phase|kube_persistentvolumeclaim_access_mode|kube_persistentvolumeclaim_info|kube_persistentvolumeclaim_labels|kube_persistentvolumeclaim_resource_requests_storage_bytes|kube_pod_container_resource_limits|kube_pod_container_resource_requests|kube_pod_container_status_last_terminated_reason|kube_pod_container_status_restarts_total|kube_pod_container_status_waiting_reason|kube_pod_info|kube_pod_labels|kube_pod_owner|kube_pod_status_phase|kube_pod_status_ready|kube_pod_status_unschedulable|kube_poddisruptionbudget_status_current_healthy|kube_poddisruptionbudget_status_desired_healthy|kube_poddisruptionbudget_status_expected_pods|kube_replicaset_owner|kube_replicationcontroller_owner|kube_resourcequota|kube_state_metrics_list_total|kube_state_metrics_watch_total|kube_statefulset_metadata_generation|kube_statefulset_replicas|kube_statefulset_status_current_revision|kube_statefulset_status_observed_generation|kube_statefulset_status_replicas|kube_statefulset_status_replicas_ready|kube_statefulset_status_replicas_updated|kube_statefulset_status_update_revision|kube_storageclass_info|process_start_time_seconds)
+        sourceLabels:
+        - __name__
+      port: https-self
+      scheme: https
+      scrapeTimeout: 1m
+      tlsConfig:
+        ca: {}
+        cert: {}
+        insecureSkipVerify: false
+        serverName: kube-state-metrics.openshift-monitoring.svc
+    jobLabel: app.kubernetes.io/name
+    namespaceSelector: {}
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        app.kubernetes.io/component: exporter
+        app.kubernetes.io/name: kube-state-metrics
+        app.kubernetes.io/part-of: openshift-monitoring
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: kubernetes
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: kubelet
+      app.kubernetes.io/part-of: openshift-monitoring
+      k8s-app: kubelet
+      monitoring.openshift.io/collection-profile: full
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:k8s-app: {}
+            f:monitoring.openshift.io/collection-profile: {}
+        f:spec:
+          .: {}
+          f:attachMetadata:
+            .: {}
+            f:node: {}
+          f:endpoints: {}
+          f:jobLabel: {}
+          f:namespaceSelector:
+            .: {}
+            f:matchNames: {}
+          f:scrapeClass: {}
+          f:selector: {}
+          f:serviceDiscoveryRole: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:29Z"
+    name: kubelet
+    namespace: openshift-monitoring
+    resourceVersion: "25382"
+    uid: 59c66d6a-c886-4861-9ee5-db9856dc3a8b
+  spec:
+    attachMetadata:
+      node: true
+    endpoints:
+    - honorLabels: true
+      interval: 30s
+      metricRelabelings:
+      - action: drop
+        regex: kubelet_(pod_worker_latency_microseconds|pod_start_latency_microseconds|cgroup_manager_latency_microseconds|pod_worker_start_latency_microseconds|pleg_relist_latency_microseconds|pleg_relist_interval_microseconds|runtime_operations|runtime_operations_latency_microseconds|runtime_operations_errors|eviction_stats_age_microseconds|device_plugin_registration_count|device_plugin_alloc_latency_microseconds|network_plugin_operations_latency_microseconds)
+        sourceLabels:
+        - __name__
+      - action: drop
+        regex: scheduler_(e2e_scheduling_latency_microseconds|scheduling_algorithm_predicate_evaluation|scheduling_algorithm_priority_evaluation|scheduling_algorithm_preemption_evaluation|scheduling_algorithm_latency_microseconds|binding_latency_microseconds|scheduling_latency_seconds)
+        sourceLabels:
+        - __name__
+      - action: drop
+        regex: apiserver_(request_count|request_latencies|request_latencies_summary|dropped_requests|storage_data_key_generation_latencies_microseconds|storage_transformation_failures_total|storage_transformation_latencies_microseconds|proxy_tunnel_sync_latency_secs|longrunning_gauge|registered_watchers|storage_db_total_size_in_bytes|flowcontrol_request_concurrency_limit|flowcontrol_request_concurrency_in_use)
+        sourceLabels:
+        - __name__
+      - action: drop
+        regex: kubelet_docker_(operations|operations_latency_microseconds|operations_errors|operations_timeout)
+        sourceLabels:
+        - __name__
+      - action: drop
+        regex: reflector_(items_per_list|items_per_watch|list_duration_seconds|lists_total|short_watches_total|watch_duration_seconds|watches_total)
+        sourceLabels:
+        - __name__
+      - action: drop
+        regex: etcd_(helper_cache_hit_count|helper_cache_miss_count|helper_cache_entry_count|object_counts|request_cache_get_latencies_summary|request_cache_add_latencies_summary|request_latencies_summary)
+        sourceLabels:
+        - __name__
+      - action: drop
+        regex: transformation_(transformation_latencies_microseconds|failures_total)
+        sourceLabels:
+        - __name__
+      - action: drop
+        regex: (admission_quota_controller_adds|admission_quota_controller_depth|admission_quota_controller_longest_running_processor_microseconds|admission_quota_controller_queue_latency|admission_quota_controller_unfinished_work_seconds|admission_quota_controller_work_duration|APIServiceOpenAPIAggregationControllerQueue1_adds|APIServiceOpenAPIAggregationControllerQueue1_depth|APIServiceOpenAPIAggregationControllerQueue1_longest_running_processor_microseconds|APIServiceOpenAPIAggregationControllerQueue1_queue_latency|APIServiceOpenAPIAggregationControllerQueue1_retries|APIServiceOpenAPIAggregationControllerQueue1_unfinished_work_seconds|APIServiceOpenAPIAggregationControllerQueue1_work_duration|APIServiceRegistrationController_adds|APIServiceRegistrationController_depth|APIServiceRegistrationController_longest_running_processor_microseconds|APIServiceRegistrationController_queue_latency|APIServiceRegistrationController_retries|APIServiceRegistrationController_unfinished_work_seconds|APIServiceRegistrationController_work_duration|autoregister_adds|autoregister_depth|autoregister_longest_running_processor_microseconds|autoregister_queue_latency|autoregister_retries|autoregister_unfinished_work_seconds|autoregister_work_duration|AvailableConditionController_adds|AvailableConditionController_depth|AvailableConditionController_longest_running_processor_microseconds|AvailableConditionController_queue_latency|AvailableConditionController_retries|AvailableConditionController_unfinished_work_seconds|AvailableConditionController_work_duration|crd_autoregistration_controller_adds|crd_autoregistration_controller_depth|crd_autoregistration_controller_longest_running_processor_microseconds|crd_autoregistration_controller_queue_latency|crd_autoregistration_controller_retries|crd_autoregistration_controller_unfinished_work_seconds|crd_autoregistration_controller_work_duration|crdEstablishing_adds|crdEstablishing_depth|crdEstablishing_longest_running_processor_microseconds|crdEstablishing_queue_latency|crdEstablishing_retries|crdEstablishing_unfinished_work_seconds|crdEstablishing_work_duration|crd_finalizer_adds|crd_finalizer_depth|crd_finalizer_longest_running_processor_microseconds|crd_finalizer_queue_latency|crd_finalizer_retries|crd_finalizer_unfinished_work_seconds|crd_finalizer_work_duration|crd_naming_condition_controller_adds|crd_naming_condition_controller_depth|crd_naming_condition_controller_longest_running_processor_microseconds|crd_naming_condition_controller_queue_latency|crd_naming_condition_controller_retries|crd_naming_condition_controller_unfinished_work_seconds|crd_naming_condition_controller_work_duration|crd_openapi_controller_adds|crd_openapi_controller_depth|crd_openapi_controller_longest_running_processor_microseconds|crd_openapi_controller_queue_latency|crd_openapi_controller_retries|crd_openapi_controller_unfinished_work_seconds|crd_openapi_controller_work_duration|DiscoveryController_adds|DiscoveryController_depth|DiscoveryController_longest_running_processor_microseconds|DiscoveryController_queue_latency|DiscoveryController_retries|DiscoveryController_unfinished_work_seconds|DiscoveryController_work_duration|kubeproxy_sync_proxy_rules_latency_microseconds|non_structural_schema_condition_controller_adds|non_structural_schema_condition_controller_depth|non_structural_schema_condition_controller_longest_running_processor_microseconds|non_structural_schema_condition_controller_queue_latency|non_structural_schema_condition_controller_retries|non_structural_schema_condition_controller_unfinished_work_seconds|non_structural_schema_condition_controller_work_duration|rest_client_request_latency_seconds|storage_operation_errors_total|storage_operation_status_count)
+        sourceLabels:
+        - __name__
+      port: https-metrics
+      relabelings:
+      - action: replace
+        sourceLabels:
+        - __metrics_path__
+        targetLabel: metrics_path
+      scheme: https
+      scrapeTimeout: 30s
+      tlsConfig:
+        ca: {}
+        caFile: /etc/prometheus/configmaps/kubelet-serving-ca-bundle/ca-bundle.crt
+        cert: {}
+        insecureSkipVerify: false
+    - honorLabels: true
+      honorTimestamps: true
+      interval: 30s
+      metricRelabelings:
+      - action: drop
+        regex: container_(network_tcp_usage_total|network_udp_usage_total|tasks_state|cpu_load_average_10s)
+        sourceLabels:
+        - __name__
+      - action: drop
+        regex: (container_spec_.*|container_file_descriptors|container_sockets|container_threads_max|container_threads|container_start_time_seconds|container_last_seen);;
+        sourceLabels:
+        - __name__
+        - pod
+        - namespace
+      - action: drop
+        regex: (container_blkio_device_usage_total);.+
+        sourceLabels:
+        - __name__
+        - container
+      - action: drop
+        regex: container_memory_failures_total
+        sourceLabels:
+        - __name__
+      - action: replace
+        regex: container_fs_usage_bytes
+        replacement: "true"
+        sourceLabels:
+        - __name__
+        targetLabel: __tmp_keep_metric
+      - action: drop
+        regex: ;(container_fs_.*);.+
+        sourceLabels:
+        - __tmp_keep_metric
+        - __name__
+        - container
+      - action: labeldrop
+        regex: __tmp_keep_metric
+      path: /metrics/cadvisor
+      port: https-metrics
+      relabelings:
+      - action: replace
+        sourceLabels:
+        - __metrics_path__
+        targetLabel: metrics_path
+      scheme: https
+      scrapeTimeout: 30s
+      tlsConfig:
+        ca: {}
+        caFile: /etc/prometheus/configmaps/kubelet-serving-ca-bundle/ca-bundle.crt
+        cert: {}
+        insecureSkipVerify: false
+      trackTimestampsStaleness: true
+    - honorLabels: true
+      interval: 30s
+      path: /metrics/probes
+      port: https-metrics
+      relabelings:
+      - action: replace
+        sourceLabels:
+        - __metrics_path__
+        targetLabel: metrics_path
+      scheme: https
+      scrapeTimeout: 30s
+      tlsConfig:
+        ca: {}
+        caFile: /etc/prometheus/configmaps/kubelet-serving-ca-bundle/ca-bundle.crt
+        cert: {}
+        insecureSkipVerify: false
+    - interval: 30s
+      port: https-metrics
+      relabelings:
+      - action: keep
+        regex: (linux|)
+        sourceLabels:
+        - __meta_kubernetes_node_label_kubernetes_io_os
+      - action: replace
+        regex: (.+)(?::\d+)
+        replacement: $1:9637
+        sourceLabels:
+        - __address__
+        targetLabel: __address__
+      - action: replace
+        replacement: crio
+        sourceLabels:
+        - endpoint
+        targetLabel: endpoint
+      - action: replace
+        replacement: crio
+        targetLabel: job
+      scheme: https
+      tlsConfig:
+        ca: {}
+        caFile: /etc/prometheus/configmaps/kubelet-serving-ca-bundle/ca-bundle.crt
+        cert: {}
+        insecureSkipVerify: false
+    jobLabel: k8s-app
+    namespaceSelector:
+      matchNames:
+      - kube-system
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        k8s-app: kubelet
+    serviceDiscoveryRole: EndpointSlice
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: kubernetes
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: kubelet
+      app.kubernetes.io/part-of: openshift-monitoring
+      k8s-app: kubelet
+      monitoring.openshift.io/collection-profile: minimal
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:k8s-app: {}
+            f:monitoring.openshift.io/collection-profile: {}
+        f:spec:
+          .: {}
+          f:attachMetadata:
+            .: {}
+            f:node: {}
+          f:endpoints: {}
+          f:jobLabel: {}
+          f:namespaceSelector:
+            .: {}
+            f:matchNames: {}
+          f:scrapeClass: {}
+          f:selector: {}
+          f:serviceDiscoveryRole: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:29Z"
+    name: kubelet-minimal
+    namespace: openshift-monitoring
+    resourceVersion: "25383"
+    uid: 2aedd054-34bd-4a0d-a7ad-00e77b36a799
+  spec:
+    attachMetadata:
+      node: true
+    endpoints:
+    - honorLabels: true
+      interval: 30s
+      metricRelabelings:
+      - action: keep
+        regex: (apiserver_audit_event_total|container_cpu_cfs_periods_total|container_cpu_cfs_throttled_periods_total|container_cpu_usage_seconds_total|container_fs_reads_bytes_total|container_fs_reads_total|container_fs_usage_bytes|container_fs_writes_bytes_total|container_fs_writes_total|container_memory_cache|container_memory_rss|container_memory_swap|container_memory_usage_bytes|container_memory_working_set_bytes|container_network_receive_bytes_total|container_network_receive_packets_dropped_total|container_network_receive_packets_total|container_network_transmit_bytes_total|container_network_transmit_packets_dropped_total|container_network_transmit_packets_total|container_spec_cpu_shares|kubelet_certificate_manager_client_expiration_renew_errors|kubelet_containers_per_pod_count_sum|kubelet_node_name|kubelet_pleg_relist_duration_seconds_bucket|kubelet_pod_worker_duration_seconds_bucket|kubelet_server_expiration_renew_errors|kubelet_volume_stats_available_bytes|kubelet_volume_stats_capacity_bytes|kubelet_volume_stats_inodes|kubelet_volume_stats_inodes_free|kubelet_volume_stats_inodes_used|kubelet_volume_stats_used_bytes|machine_cpu_cores|machine_memory_bytes|process_start_time_seconds|rest_client_requests_total|storage_operation_duration_seconds_count)
+        sourceLabels:
+        - __name__
+      port: https-metrics
+      relabelings:
+      - action: replace
+        sourceLabels:
+        - __metrics_path__
+        targetLabel: metrics_path
+      scheme: https
+      scrapeTimeout: 30s
+      tlsConfig:
+        ca: {}
+        caFile: /etc/prometheus/configmaps/kubelet-serving-ca-bundle/ca-bundle.crt
+        cert: {}
+        insecureSkipVerify: false
+    - honorLabels: true
+      honorTimestamps: true
+      interval: 30s
+      metricRelabelings:
+      - action: labeldrop
+        regex: __tmp_keep_metric
+      - action: keep
+        regex: (apiserver_audit_event_total|container_cpu_cfs_periods_total|container_cpu_cfs_throttled_periods_total|container_cpu_usage_seconds_total|container_fs_reads_bytes_total|container_fs_reads_total|container_fs_usage_bytes|container_fs_writes_bytes_total|container_fs_writes_total|container_memory_cache|container_memory_rss|container_memory_swap|container_memory_usage_bytes|container_memory_working_set_bytes|container_network_receive_bytes_total|container_network_receive_packets_dropped_total|container_network_receive_packets_total|container_network_transmit_bytes_total|container_network_transmit_packets_dropped_total|container_network_transmit_packets_total|container_spec_cpu_shares|kubelet_certificate_manager_client_expiration_renew_errors|kubelet_containers_per_pod_count_sum|kubelet_node_name|kubelet_pleg_relist_duration_seconds_bucket|kubelet_pod_worker_duration_seconds_bucket|kubelet_server_expiration_renew_errors|kubelet_volume_stats_available_bytes|kubelet_volume_stats_capacity_bytes|kubelet_volume_stats_inodes|kubelet_volume_stats_inodes_free|kubelet_volume_stats_inodes_used|kubelet_volume_stats_used_bytes|machine_cpu_cores|machine_memory_bytes|process_start_time_seconds|rest_client_requests_total|storage_operation_duration_seconds_count)
+        sourceLabels:
+        - __name__
+      path: /metrics/cadvisor
+      port: https-metrics
+      relabelings:
+      - action: replace
+        sourceLabels:
+        - __metrics_path__
+        targetLabel: metrics_path
+      scheme: https
+      scrapeTimeout: 30s
+      tlsConfig:
+        ca: {}
+        caFile: /etc/prometheus/configmaps/kubelet-serving-ca-bundle/ca-bundle.crt
+        cert: {}
+        insecureSkipVerify: false
+      trackTimestampsStaleness: true
+    - honorLabels: true
+      interval: 30s
+      metricRelabelings:
+      - action: keep
+        regex: (apiserver_audit_event_total|container_cpu_cfs_periods_total|container_cpu_cfs_throttled_periods_total|container_cpu_usage_seconds_total|container_fs_reads_bytes_total|container_fs_reads_total|container_fs_usage_bytes|container_fs_writes_bytes_total|container_fs_writes_total|container_memory_cache|container_memory_rss|container_memory_swap|container_memory_usage_bytes|container_memory_working_set_bytes|container_network_receive_bytes_total|container_network_receive_packets_dropped_total|container_network_receive_packets_total|container_network_transmit_bytes_total|container_network_transmit_packets_dropped_total|container_network_transmit_packets_total|container_spec_cpu_shares|kubelet_certificate_manager_client_expiration_renew_errors|kubelet_containers_per_pod_count_sum|kubelet_node_name|kubelet_pleg_relist_duration_seconds_bucket|kubelet_pod_worker_duration_seconds_bucket|kubelet_server_expiration_renew_errors|kubelet_volume_stats_available_bytes|kubelet_volume_stats_capacity_bytes|kubelet_volume_stats_inodes|kubelet_volume_stats_inodes_free|kubelet_volume_stats_inodes_used|kubelet_volume_stats_used_bytes|machine_cpu_cores|machine_memory_bytes|process_start_time_seconds|rest_client_requests_total|storage_operation_duration_seconds_count)
+        sourceLabels:
+        - __name__
+      path: /metrics/probes
+      port: https-metrics
+      relabelings:
+      - action: replace
+        sourceLabels:
+        - __metrics_path__
+        targetLabel: metrics_path
+      scheme: https
+      scrapeTimeout: 30s
+      tlsConfig:
+        ca: {}
+        caFile: /etc/prometheus/configmaps/kubelet-serving-ca-bundle/ca-bundle.crt
+        cert: {}
+        insecureSkipVerify: false
+    - interval: 30s
+      metricRelabelings:
+      - action: keep
+        regex: (apiserver_audit_event_total|container_cpu_cfs_periods_total|container_cpu_cfs_throttled_periods_total|container_cpu_usage_seconds_total|container_fs_reads_bytes_total|container_fs_reads_total|container_fs_usage_bytes|container_fs_writes_bytes_total|container_fs_writes_total|container_memory_cache|container_memory_rss|container_memory_swap|container_memory_usage_bytes|container_memory_working_set_bytes|container_network_receive_bytes_total|container_network_receive_packets_dropped_total|container_network_receive_packets_total|container_network_transmit_bytes_total|container_network_transmit_packets_dropped_total|container_network_transmit_packets_total|container_spec_cpu_shares|kubelet_certificate_manager_client_expiration_renew_errors|kubelet_containers_per_pod_count_sum|kubelet_node_name|kubelet_pleg_relist_duration_seconds_bucket|kubelet_pod_worker_duration_seconds_bucket|kubelet_server_expiration_renew_errors|kubelet_volume_stats_available_bytes|kubelet_volume_stats_capacity_bytes|kubelet_volume_stats_inodes|kubelet_volume_stats_inodes_free|kubelet_volume_stats_inodes_used|kubelet_volume_stats_used_bytes|machine_cpu_cores|machine_memory_bytes|process_start_time_seconds|rest_client_requests_total|storage_operation_duration_seconds_count)
+        sourceLabels:
+        - __name__
+      port: https-metrics
+      relabelings:
+      - action: keep
+        regex: (linux|)
+        sourceLabels:
+        - __meta_kubernetes_node_label_kubernetes_io_os
+      - action: replace
+        regex: (.+)(?::\d+)
+        replacement: $1:9637
+        sourceLabels:
+        - __address__
+        targetLabel: __address__
+      - action: replace
+        replacement: crio
+        sourceLabels:
+        - endpoint
+        targetLabel: endpoint
+      - action: replace
+        replacement: crio
+        targetLabel: job
+      scheme: https
+      tlsConfig:
+        ca: {}
+        caFile: /etc/prometheus/configmaps/kubelet-serving-ca-bundle/ca-bundle.crt
+        cert: {}
+        insecureSkipVerify: false
+    jobLabel: k8s-app
+    namespaceSelector:
+      matchNames:
+      - kube-system
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        k8s-app: kubelet
+    serviceDiscoveryRole: EndpointSlice
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:48:06Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: metrics-server
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: metrics-server
+      app.kubernetes.io/part-of: openshift-monitoring
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:namespaceSelector: {}
+          f:scrapeClass: {}
+          f:selector: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:48:06Z"
+    name: metrics-server
+    namespace: openshift-monitoring
+    resourceVersion: "26680"
+    uid: eb3221ab-7b7c-43c5-b930-edc9e43e83d4
+  spec:
+    endpoints:
+    - port: https
+      scheme: https
+      tlsConfig:
+        ca: {}
+        cert: {}
+        insecureSkipVerify: false
+        serverName: metrics-server.openshift-monitoring.svc
+    namespaceSelector: {}
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        app.kubernetes.io/component: metrics-server
+        app.kubernetes.io/name: metrics-server
+        app.kubernetes.io/part-of: openshift-monitoring
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:39Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: exporter
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: node-exporter
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 1.10.2
+      monitoring.openshift.io/collection-profile: full
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+            f:monitoring.openshift.io/collection-profile: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:jobLabel: {}
+          f:namespaceSelector: {}
+          f:scrapeClass: {}
+          f:selector: {}
+          f:serviceDiscoveryRole: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:39Z"
+    name: node-exporter
+    namespace: openshift-monitoring
+    resourceVersion: "26134"
+    uid: 1f9f3f02-dec7-464c-a51f-cfa4533d9fd8
+  spec:
+    endpoints:
+    - interval: 15s
+      metricRelabelings:
+      - action: replace
+        regex: (node_mountstats_nfs_read_bytes_total|node_mountstats_nfs_write_bytes_total|node_mountstats_nfs_operations_requests_total)
+        replacement: "true"
+        sourceLabels:
+        - __name__
+        targetLabel: __tmp_keep
+      - action: drop
+        regex: node_mountstats_nfs_.+;
+        sourceLabels:
+        - __name__
+        - __tmp_keep
+      - action: labeldrop
+        regex: __tmp_keep
+      port: https
+      relabelings:
+      - action: replace
+        regex: (.*)
+        replacement: $1
+        sourceLabels:
+        - __meta_kubernetes_pod_node_name
+        targetLabel: instance
+      scheme: https
+      tlsConfig:
+        ca: {}
+        cert: {}
+        insecureSkipVerify: false
+        serverName: node-exporter.openshift-monitoring.svc
+    jobLabel: app.kubernetes.io/name
+    namespaceSelector: {}
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        app.kubernetes.io/component: exporter
+        app.kubernetes.io/name: node-exporter
+        app.kubernetes.io/part-of: openshift-monitoring
+    serviceDiscoveryRole: EndpointSlice
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:39Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: exporter
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: node-exporter
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 1.10.2
+      monitoring.openshift.io/collection-profile: minimal
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+            f:monitoring.openshift.io/collection-profile: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:jobLabel: {}
+          f:namespaceSelector: {}
+          f:scrapeClass: {}
+          f:selector: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:39Z"
+    name: node-exporter-minimal
+    namespace: openshift-monitoring
+    resourceVersion: "26135"
+    uid: d7818025-340f-4395-ab9a-6fd5c94d13ef
+  spec:
+    endpoints:
+    - interval: 15s
+      metricRelabelings:
+      - action: keep
+        regex: (node_cpu_info|node_cpu_seconds_total|node_disk_io_time_seconds_total|node_disk_io_time_weighted_seconds_total|node_disk_read_time_seconds_total|node_disk_reads_completed_total|node_disk_write_time_seconds_total|node_disk_writes_completed_total|node_filefd_allocated|node_filefd_maximum|node_filesystem_avail_bytes|node_filesystem_files|node_filesystem_files_free|node_filesystem_free_bytes|node_filesystem_readonly|node_filesystem_size_bytes|node_load1|node_memory_Buffers_bytes|node_memory_Cached_bytes|node_memory_MemAvailable_bytes|node_memory_MemFree_bytes|node_memory_MemTotal_bytes|node_memory_Slab_bytes|node_netstat_TcpExt_TCPSynRetrans|node_netstat_Tcp_OutSegs|node_netstat_Tcp_RetransSegs|node_network_receive_bytes_total|node_network_receive_drop_total|node_network_receive_errs_total|node_network_receive_packets_total|node_network_transmit_bytes_total|node_network_transmit_drop_total|node_network_transmit_errs_total|node_network_transmit_packets_total|node_network_up|node_nf_conntrack_entries|node_nf_conntrack_entries_limit|node_textfile_scrape_error|node_timex_maxerror_seconds|node_timex_offset_seconds|node_timex_sync_status|node_vmstat_pgmajfault|process_start_time_seconds|virt_platform)
+        sourceLabels:
+        - __name__
+      port: https
+      relabelings:
+      - action: replace
+        regex: (.*)
+        replacement: $1
+        sourceLabels:
+        - __meta_kubernetes_pod_node_name
+        targetLabel: instance
+      scheme: https
+      tlsConfig:
+        ca: {}
+        cert: {}
+        insecureSkipVerify: false
+        serverName: node-exporter.openshift-monitoring.svc
+    jobLabel: app.kubernetes.io/name
+    namespaceSelector: {}
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        app.kubernetes.io/component: exporter
+        app.kubernetes.io/name: node-exporter
+        app.kubernetes.io/part-of: openshift-monitoring
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:41Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/part-of: openshift-monitoring
+      k8s-app: openshift-state-metrics
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/part-of: {}
+            f:k8s-app: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:jobLabel: {}
+          f:namespaceSelector: {}
+          f:scrapeClass: {}
+          f:selector: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:41Z"
+    name: openshift-state-metrics
+    namespace: openshift-monitoring
+    resourceVersion: "26222"
+    uid: 0d256305-82e9-4fc0-9a80-aac2f41403e7
+  spec:
+    endpoints:
+    - honorLabels: true
+      interval: 2m
+      port: https-main
+      scheme: https
+      scrapeTimeout: 2m
+      tlsConfig:
+        ca: {}
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        cert: {}
+        insecureSkipVerify: false
+        serverName: openshift-state-metrics.openshift-monitoring.svc
+    - interval: 2m
+      port: https-self
+      scheme: https
+      scrapeTimeout: 2m
+      tlsConfig:
+        ca: {}
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        cert: {}
+        insecureSkipVerify: false
+        serverName: openshift-state-metrics.openshift-monitoring.svc
+    jobLabel: k8s-app
+    namespaceSelector: {}
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        k8s-app: openshift-state-metrics
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:52:41Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: prometheus
+      app.kubernetes.io/instance: k8s
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: prometheus
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 3.7.3
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/instance: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:namespaceSelector: {}
+          f:scrapeClass: {}
+          f:selector: {}
+          f:serviceDiscoveryRole: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:52:41Z"
+    name: prometheus-k8s
+    namespace: openshift-monitoring
+    resourceVersion: "28935"
+    uid: 3a62fc66-2123-4a6b-b4cc-71cfb460ddca
+  spec:
+    endpoints:
+    - interval: 30s
+      port: metrics
+      scheme: https
+      tlsConfig:
+        ca: {}
+        cert: {}
+        insecureSkipVerify: false
+        serverName: prometheus-k8s.openshift-monitoring.svc
+    namespaceSelector: {}
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        app.kubernetes.io/component: prometheus
+        app.kubernetes.io/instance: k8s
+        app.kubernetes.io/name: prometheus
+        app.kubernetes.io/part-of: openshift-monitoring
+    serviceDiscoveryRole: EndpointSlice
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: controller
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: prometheus-operator
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 0.87.0
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:namespaceSelector: {}
+          f:scrapeClass: {}
+          f:selector: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:29Z"
+    name: prometheus-operator
+    namespace: openshift-monitoring
+    resourceVersion: "25355"
+    uid: f7570792-738a-4672-98bd-c69de0c04cec
+  spec:
+    endpoints:
+    - honorLabels: true
+      port: https
+      scheme: https
+      tlsConfig:
+        ca: {}
+        cert: {}
+        insecureSkipVerify: false
+        serverName: prometheus-operator.openshift-monitoring.svc
+    namespaceSelector: {}
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/name: prometheus-operator
+        app.kubernetes.io/part-of: openshift-monitoring
+        app.kubernetes.io/version: 0.87.0
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:28:59Z"
+    generation: 1
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:namespaceSelector:
+            .: {}
+            f:matchNames: {}
+          f:selector: {}
+      manager: cluster-bootstrap
+      operation: Update
+      time: "2026-12-17T13:28:59Z"
+    name: promtail-monitor
+    namespace: openshift-monitoring
+    resourceVersion: "1889"
+    uid: 96807e44-bc8e-4bc4-8313-90185685eb01
+  spec:
+    endpoints:
+    - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+      bearerTokenSecret:
+        key: ""
+        name: ""
+      interval: 30s
+      port: metrics
+      scheme: https
+      targetPort: 9001
+      tlsConfig:
+        ca: {}
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        cert: {}
+        serverName: promtail.openshift-e2e-loki.svc
+    namespaceSelector:
+      matchNames:
+      - openshift-e2e-loki
+    selector: {}
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:49Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: query-layer
+      app.kubernetes.io/instance: thanos-querier
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: thanos-query
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 0.39.2
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/instance: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:namespaceSelector: {}
+          f:scrapeClass: {}
+          f:selector: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:47:49Z"
+    name: thanos-querier
+    namespace: openshift-monitoring
+    resourceVersion: "26519"
+    uid: d0b65f19-7e60-4cd2-b708-4ecc7b2bc2d3
+  spec:
+    endpoints:
+    - interval: 30s
+      port: metrics
+      scheme: https
+      tlsConfig:
+        ca: {}
+        cert: {}
+        insecureSkipVerify: false
+        serverName: thanos-querier.openshift-monitoring.svc
+    namespaceSelector: {}
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        app.kubernetes.io/component: query-layer
+        app.kubernetes.io/instance: thanos-querier
+        app.kubernetes.io/name: thanos-query
+        app.kubernetes.io/part-of: openshift-monitoring
+- apiVersion: monitoring.coreos.com/v1
+  kind: ServiceMonitor
+  metadata:
+    creationTimestamp: "2026-12-17T13:52:41Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/component: thanos-sidecar
+      app.kubernetes.io/instance: k8s
+      app.kubernetes.io/managed-by: cluster-monitoring-operator
+      app.kubernetes.io/name: prometheus
+      app.kubernetes.io/part-of: openshift-monitoring
+      app.kubernetes.io/version: 3.7.3
+    managedFields:
+    - apiVersion: monitoring.coreos.com/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/component: {}
+            f:app.kubernetes.io/instance: {}
+            f:app.kubernetes.io/managed-by: {}
+            f:app.kubernetes.io/name: {}
+            f:app.kubernetes.io/part-of: {}
+            f:app.kubernetes.io/version: {}
+        f:spec:
+          .: {}
+          f:endpoints: {}
+          f:namespaceSelector: {}
+          f:scrapeClass: {}
+          f:selector: {}
+          f:serviceDiscoveryRole: {}
+      manager: operator
+      operation: Update
+      time: "2026-12-17T13:52:41Z"
+    name: thanos-sidecar
+    namespace: openshift-monitoring
+    resourceVersion: "28936"
+    uid: f2fde9b7-f349-4713-ad58-1dde26cf635b
+  spec:
+    endpoints:
+    - interval: 30s
+      port: thanos-proxy
+      scheme: https
+      tlsConfig:
+        ca: {}
+        caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
+        cert: {}
+        certFile: /etc/prometheus/secrets/metrics-client-certs/tls.crt
+        insecureSkipVerify: false
+        keyFile: /etc/prometheus/secrets/metrics-client-certs/tls.key
+        serverName: prometheus-k8s-thanos-sidecar.openshift-monitoring.svc
+    namespaceSelector: {}
+    scrapeClass: tls-client-certificate-auth
+    selector:
+      matchLabels:
+        app.kubernetes.io/component: thanos-sidecar
+    serviceDiscoveryRole: EndpointSlice
+kind: ServiceMonitorList
+metadata:
+  continue: ""
+  resourceVersion: "42190"

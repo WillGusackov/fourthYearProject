@@ -1,0 +1,48 @@
+2026-12-17T13:32:27.868169384Z I1217 13:32:27.867945    5378 controller.go:1667] starting in-cluster ocp-tuned 7a3e51ce
+2026-12-17T13:32:27.920473953Z I1217 13:32:27.920446    5378 controller.go:671] writing /var/lib/ocp-tuned/image.env
+2026-12-17T13:32:27.922614682Z E1217 13:32:27.922586    5378 controller.go:1712] error repacking the profile: open /etc/tuned/recommend.d/50-openshift.conf: no such file or directory
+2026-12-17T13:32:27.922765045Z I1217 13:32:27.922753    5378 controller.go:1713] deferred updates likely broken
+2026-12-17T13:32:27.922801576Z I1217 13:32:27.922789    5378 controller.go:1729] starting: profile unpacked is "" fingerprint "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-17T13:32:27.922843757Z I1217 13:32:27.922833    5378 controller.go:1425] recover: no pending deferred change
+2026-12-17T13:32:27.922871038Z I1217 13:32:27.922861    5378 controller.go:1735] starting: no pending deferred update
+2026-12-17T13:32:27.929915229Z I1217 13:32:27.929896    5378 controller.go:382] disabling system tuned...
+2026-12-17T13:32:28.023920633Z I1217 13:32:28.023871    5378 controller.go:1547] started events processors
+2026-12-17T13:32:28.023970024Z I1217 13:32:28.023944    5378 controller.go:1568] monitoring filesystem events on "/etc/tuned/bootcmdline"
+2026-12-17T13:32:28.023970024Z I1217 13:32:28.023959    5378 controller.go:1571] started controller
+2026-12-17T13:32:28.024052726Z I1217 13:32:28.024037    5378 controller.go:359] set log level 0
+2026-12-17T13:32:28.024191069Z I1217 13:32:28.024175    5378 controller.go:614] providerExtract(): extracting cloud provider name to /var/lib/ocp-tuned/provider
+2026-12-17T13:32:28.024376074Z I1217 13:32:28.024359    5378 controller.go:692] tunedRecommendFileWrite(): written "/etc/tuned/recommend.d/50-openshift.conf" to set TuneD profile openshift-control-plane
+2026-12-17T13:32:28.024403594Z I1217 13:32:28.024394    5378 controller.go:417] profilesExtract(): extracting 1 TuneD profiles (recommended=openshift-control-plane)
+2026-12-17T13:32:28.094291516Z I1217 13:32:28.094235    5378 controller.go:462] profilesExtract(): recommended TuneD profile openshift-control-plane content changed [openshift]
+2026-12-17T13:32:28.094396898Z I1217 13:32:28.094371    5378 controller.go:478] profilesExtract(): fingerprint of extracted profiles: "3d0c4b179e02d27e7c0c64d8a4cfe6b3e85ae111f1d1202b6362f4bb92dbc627"
+2026-12-17T13:32:28.094438909Z I1217 13:32:28.094421    5378 controller.go:818] tunedReload()
+2026-12-17T13:32:28.094527111Z I1217 13:32:28.094504    5378 controller.go:745] starting tuned...
+2026-12-17T13:32:28.094527111Z I1217 13:32:28.094517    5378 run.go:121] running cmd...
+2026-12-17T13:32:28.376231116Z 2026-12-17 13:32:28,375 INFO     tuned.daemon.application: TuneD: 2.28.0, kernel: 5.14.0-570.154.1.el9_6.x86_64
+2026-12-17T13:32:28.376287128Z 2026-12-17 13:32:28,375 INFO     tuned.daemon.application: dynamic tuning is globally disabled
+2026-12-17T13:32:28.392251703Z 2026-12-17 13:32:28,391 INFO     tuned.daemon.daemon: using sleep interval of 1 second(s)
+2026-12-17T13:32:28.392687473Z 2026-12-17 13:32:28,392 INFO     tuned.daemon.daemon: Running in automatic mode, checking what profile is recommended for your configuration.
+2026-12-17T13:32:28.393689526Z 2026-12-17 13:32:28,393 INFO     tuned.daemon.daemon: Using 'openshift-control-plane' profile
+2026-12-17T13:32:28.395204521Z 2026-12-17 13:32:28,395 INFO     tuned.profiles.loader: loading profile: openshift-control-plane
+2026-12-17T13:32:28.477982438Z 2026-12-17 13:32:28,477 INFO     tuned.daemon.controller: starting controller
+2026-12-17T13:32:28.478098770Z 2026-12-17 13:32:28,477 INFO     tuned.daemon.controller: waiting for udev to settle
+2026-12-17T13:32:29.482568467Z 2026-12-17 13:32:29,482 INFO     tuned.daemon.controller: udev settled
+2026-12-17T13:32:29.482762642Z 2026-12-17 13:32:29,482 INFO     tuned.daemon.daemon: starting tuning
+2026-12-17T13:32:29.736365393Z 2026-12-17 13:32:29,735 INFO     tuned.plugins.base: instance cpu: assigning devices cpu0, cpu1, cpu3, cpu2
+2026-12-17T13:32:29.736579018Z 2026-12-17 13:32:29,736 INFO     tuned.plugins.plugin_cpu: We are running on an x86 AuthenticAMD platform
+2026-12-17T13:32:29.738865650Z 2026-12-17 13:32:29,738 INFO     tuned.plugins.base: instance disk: assigning devices loop0, nvme0n1
+2026-12-17T13:32:29.739078475Z 2026-12-17 13:32:29,738 WARNING  tuned.plugins.base: instance video: no matching devices available
+2026-12-17T13:32:29.742223487Z 2026-12-17 13:32:29,742 INFO     tuned.plugins.base: instance net: assigning devices ens5
+2026-12-17T13:32:29.743842294Z 2026-12-17 13:32:29,743 WARNING  tuned.plugins.plugin_cpu: Unable to set boost on cpu 'cpu0'. Neither per-policy boost nor intel_pstate no_turbo is available.
+2026-12-17T13:32:29.743992288Z 2026-12-17 13:32:29,743 WARNING  tuned.plugins.plugin_cpu: Unable to set boost on cpu 'cpu1'. Neither per-policy boost nor intel_pstate no_turbo is available.
+2026-12-17T13:32:29.744230023Z 2026-12-17 13:32:29,744 WARNING  tuned.plugins.plugin_cpu: Unable to set boost on cpu 'cpu3'. Neither per-policy boost nor intel_pstate no_turbo is available.
+2026-12-17T13:32:29.744387797Z 2026-12-17 13:32:29,744 WARNING  tuned.plugins.plugin_cpu: Unable to set boost on cpu 'cpu2'. Neither per-policy boost nor intel_pstate no_turbo is available.
+2026-12-17T13:32:29.744982330Z 2026-12-17 13:32:29,744 INFO     tuned.plugins.plugin_vm: Setting option 'dirty_ratio' to '30'.
+2026-12-17T13:32:29.745170375Z 2026-12-17 13:32:29,745 INFO     tuned.plugins.plugin_vm: Not setting option 'dirty_background_ratio' to '10', already set.
+2026-12-17T13:32:29.768392297Z 2026-12-17 13:32:29,768 INFO     tuned.plugins.plugin_sysctl: reapplying system sysctl
+2026-12-17T13:32:29.828162466Z 2026-12-17 13:32:29,828 INFO     tuned.daemon.daemon: static tuning from profile 'openshift-control-plane' applied
+2026-12-17T13:32:29.828376901Z I1217 13:32:29.828339    5378 controller.go:702] tunedRecommendFileRead(): read "openshift-control-plane" from "/etc/tuned/recommend.d/50-openshift.conf"
+2026-12-17T13:32:29.845188106Z I1217 13:32:29.845167    5378 controller.go:359] set log level 0
+2026-12-17T13:32:29.849865394Z I1217 13:32:29.849839    5378 controller.go:417] profilesExtract(): extracting 1 TuneD profiles (recommended=openshift-control-plane)
+2026-12-17T13:32:29.913014061Z I1217 13:32:29.912980    5378 controller.go:462] profilesExtract(): recommended TuneD profile openshift-control-plane content unchanged [openshift]
+2026-12-17T13:32:29.918537727Z I1217 13:32:29.918506    5378 controller.go:478] profilesExtract(): fingerprint of extracted profiles: "3d0c4b179e02d27e7c0c64d8a4cfe6b3e85ae111f1d1202b6362f4bb92dbc627"

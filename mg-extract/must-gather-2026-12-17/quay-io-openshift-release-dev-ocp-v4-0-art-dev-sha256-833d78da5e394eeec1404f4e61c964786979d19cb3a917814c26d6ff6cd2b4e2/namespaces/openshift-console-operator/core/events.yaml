@@ -1,0 +1,2488 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:29:19Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "2722"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:29:19Z"
+  message: '0/3 nodes are available: 3 node(s) had untolerated taint(s). no new claims
+    to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful
+    for scheduling.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:29:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:29:19Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20d9ad012db2b
+    namespace: openshift-console-operator
+    resourceVersion: "2724"
+    uid: 2b6a4121-6019-451f-bc4e-e3823b110322
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:27Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "2726"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:27Z"
+  message: Successfully assigned openshift-console-operator/console-operator-5df6c7959d-2s9jt
+    to ip-10-0-96-3.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:27Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:31:27Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20db871765e9e
+    namespace: openshift-console-operator
+    resourceVersion: "4754"
+    uid: d5b157e2-ec32-41eb-9980-4da682d80f15
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:28Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4712"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:28Z"
+  message: Add eth0 [10.128.0.28/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:28Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:31:28Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20db8dc64748d
+    namespace: openshift-console-operator
+    resourceVersion: "4854"
+    uid: c673a344-aaf6-42af-a8d1-bcc9fd9abc72
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:28Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{console-operator}
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4679"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:45Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca0a7d6343fd360663cfeef101a14adb4cc7a92377e1178492423d9eef99a395"
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:28Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:45Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20db8ddbfc29c
+    namespace: openshift-console-operator
+    resourceVersion: "5146"
+    uid: 9b8f5ade-c8c7-4bc4-bc12-761395e964ed
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:28Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{console-operator}
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4679"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:28Z"
+  message: 'Failed to pull image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca0a7d6343fd360663cfeef101a14adb4cc7a92377e1178492423d9eef99a395":
+    pull QPS exceeded'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:28Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:28Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20db8ddbffb9a
+    namespace: openshift-console-operator
+    resourceVersion: "4867"
+    uid: 24f86984-f61c-4cae-9891-f2d2f538b408
+  reason: Failed
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:28Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{console-operator}
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4679"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:28Z"
+  message: 'Error: ErrImagePull'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:28Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:28Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20db8ddc03592
+    namespace: openshift-console-operator
+    resourceVersion: "4869"
+    uid: 2d8290ea-05db-40b1-afd9-75a3eff62bc6
+  reason: Failed
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:29Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{console-operator}
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4679"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:30Z"
+  message: Back-off pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca0a7d6343fd360663cfeef101a14adb4cc7a92377e1178492423d9eef99a395"
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:29Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:30Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20db904b2988e
+    namespace: openshift-console-operator
+    resourceVersion: "4937"
+    uid: e3f48c05-5005-400f-9854-9c2036752126
+  reason: BackOff
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:29Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{console-operator}
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4679"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:30Z"
+  message: 'Error: ImagePullBackOff'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:29Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:30Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20db904b2db32
+    namespace: openshift-console-operator
+    resourceVersion: "4938"
+    uid: 85a4502a-1ff4-4dbf-a428-3dfe62b44d79
+  reason: Failed
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:52Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{console-operator}
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4679"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:52Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca0a7d6343fd360663cfeef101a14adb4cc7a92377e1178492423d9eef99a395"
+    in 7.558s (7.558s including waiting). Image size: 325999174 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:52Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20dbe65c5c03a
+    namespace: openshift-console-operator
+    resourceVersion: "5937"
+    uid: ef03f274-9eb0-4ef9-bc73-54108fa185ed
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 4
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:52Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{console-operator}
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4679"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:15Z"
+  message: 'Created container: console-operator'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:15Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20dbe70ba1654
+    namespace: openshift-console-operator
+    resourceVersion: "18045"
+    uid: d2016e4d-749f-4c73-b957-a4f551fd75f4
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 4
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:52Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{console-operator}
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4679"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:15Z"
+  message: Started container console-operator
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:15Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20dbe75382979
+    namespace: openshift-console-operator
+    resourceVersion: "18047"
+    uid: 79757e6e-8098-4046-9b02-917f12710ece
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 3
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:53Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{console-operator}
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4679"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:42:15Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca0a7d6343fd360663cfeef101a14adb4cc7a92377e1178492423d9eef99a395"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:53Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:42:15Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20dbe7d39e548
+    namespace: openshift-console-operator
+    resourceVersion: "18031"
+    uid: 77ac7558-3f53-42a9-a439-4178b25b0fb6
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:54Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{console-operator}
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4679"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:54Z"
+  message: "Readiness probe error: Get \"https://10.128.0.28:8443/readyz\": dial tcp
+    10.128.0.28:8443: connect: connection refused\nbody: \n"
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:54Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:54Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20dbeb9862b7a
+    namespace: openshift-console-operator
+    resourceVersion: "6032"
+    uid: 933b2040-501e-48dd-ba18-518b86c54b93
+  reason: ProbeError
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:54Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{console-operator}
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4679"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:54Z"
+  message: 'Readiness probe failed: Get "https://10.128.0.28:8443/readyz": dial tcp
+    10.128.0.28:8443: connect: connection refused'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:54Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:54Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20dbeb986a0ab
+    namespace: openshift-console-operator
+    resourceVersion: "6033"
+    uid: 882b21f5-f427-40be-9942-1ed1a3c6fbfe
+  reason: Unhealthy
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 3
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:55Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{console-operator}
+    kind: Pod
+    name: console-operator-5df6c7959d-2s9jt
+    namespace: openshift-console-operator
+    resourceVersion: "4679"
+    uid: 60803d41-38c3-4fbc-af9e-dbee71db0717
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:58Z"
+  message: Back-off restarting failed container console-operator in pod console-operator-5df6c7959d-2s9jt_openshift-console-operator(60803d41-38c3-4fbc-af9e-dbee71db0717)
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:55Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:58Z"
+    name: console-operator-5df6c7959d-2s9jt.18f20dbef583b891
+    namespace: openshift-console-operator
+    resourceVersion: "6479"
+    uid: 06d4625a-6ba9-4324-b26a-d1301f4e81f4
+  reason: BackOff
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:29:19Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: console-operator-5df6c7959d
+    namespace: openshift-console-operator
+    resourceVersion: "2719"
+    uid: d914abcc-5891-4a4d-a91c-5e7f165747e2
+  kind: Event
+  lastTimestamp: "2026-12-17T13:29:19Z"
+  message: 'Created pod: console-operator-5df6c7959d-2s9jt'
+  metadata:
+    creationTimestamp: "2026-12-17T13:29:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:29:19Z"
+    name: console-operator-5df6c7959d.18f20d9ad00c5dee
+    namespace: openshift-console-operator
+    resourceVersion: "2723"
+    uid: eb265127-8f37-4acc-9f30-9a0f68f5a27b
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: coordination.k8s.io/v1
+    kind: Lease
+    name: console-operator-lock
+    namespace: openshift-console-operator
+    resourceVersion: "7994"
+    uid: 705af023-a225-4ee3-9f8e-eed6415bee1f
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: console-operator-5df6c7959d-2s9jt_7e6b5264-dfa1-4778-89ef-c7e2ed6cc7f4
+    became leader
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: console-operator-lock.18f20dc3a0097a13
+    namespace: openshift-console-operator
+    resourceVersion: "8004"
+    uid: d4cefc50-735a-40e5-be9b-1132960bfdd7
+  reason: LeaderElection
+  reportingComponent: console-operator
+  reportingInstance: ""
+  source:
+    component: console-operator
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:44:51Z"
+  involvedObject:
+    apiVersion: coordination.k8s.io/v1
+    kind: Lease
+    name: console-operator-lock
+    namespace: openshift-console-operator
+    resourceVersion: "20766"
+    uid: 705af023-a225-4ee3-9f8e-eed6415bee1f
+  kind: Event
+  lastTimestamp: "2026-12-17T13:44:51Z"
+  message: console-operator-5df6c7959d-2s9jt_75aa8828-f9e1-49cd-bf33-3f6e407a593a
+    became leader
+  metadata:
+    creationTimestamp: "2026-12-17T13:44:51Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:44:51Z"
+    name: console-operator-lock.18f20e739ff121c9
+    namespace: openshift-console-operator
+    resourceVersion: "20768"
+    uid: 83c15061-922f-4e91-a3d7-448cb6a34b83
+  reason: LeaderElection
+  reportingComponent: console-operator
+  reportingInstance: ""
+  source:
+    component: console-operator
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:29:19Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    resourceVersion: "2718"
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:29:19Z"
+  message: Scaled up replica set console-operator-5df6c7959d from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-17T13:29:19Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:29:19Z"
+    name: console-operator.18f20d9acf870a23
+    namespace: openshift-console-operator
+    resourceVersion: "2720"
+    uid: fbaebd3a-49c6-4d3b-801f-b14f87835f5d
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: FeatureGates updated to featuregates.Features{Enabled:[]v1.FeatureGateName{"AdditionalRoutingCapabilities",
+    "AdminNetworkPolicy", "AlibabaPlatform", "AzureWorkloadIdentity", "BuildCSIVolumes",
+    "CPMSMachineNamePrefix", "ConsolePluginContentSecurityPolicy", "EventTTL", "ExternalOIDC",
+    "ExternalOIDCWithUIDAndExtraClaimMappings", "GCPClusterHostedDNSInstall", "GatewayAPI",
+    "GatewayAPIController", "GatewayAPIWithoutOLM", "HighlyAvailableArbiter", "ImageStreamImportMode",
+    "ImageVolume", "KMSv1", "MachineConfigNodes", "ManagedBootImages", "ManagedBootImagesAWS",
+    "ManagedBootImagesAzure", "ManagedBootImagesvSphere", "MetricsCollectionProfiles",
+    "NetworkDiagnosticsConfig", "NetworkLiveMigration", "NetworkSegmentation", "NewOLM",
+    "NewOLMWebhookProviderOpenshiftServiceCA", "PinnedImages", "PreconfiguredUDNAddresses",
+    "ProcMountType", "RouteAdvertisements", "RouteExternalCertificate", "ServiceAccountTokenNodeBinding",
+    "SigstoreImageVerification", "SigstoreImageVerificationPKI", "StoragePerformantSecurityPolicy",
+    "UpgradeStatus", "UserNamespacesPodSecurityStandards", "UserNamespacesSupport",
+    "VSphereMultiDisk", "VSphereMultiNetworks", "VolumeAttributesClass"}, Disabled:[]v1.FeatureGateName{"AWSClusterHostedDNS",
+    "AWSClusterHostedDNSInstall", "AWSDedicatedHosts", "AWSDualStackInstall", "AWSServiceLBNetworkSecurityGroup",
+    "AutomatedEtcdBackup", "AzureClusterHostedDNSInstall", "AzureDedicatedHosts",
+    "AzureDualStackInstall", "AzureMultiDisk", "BootImageSkewEnforcement", "BootcNodeManagement",
+    "CBORServingAndStorage", "CRDCompatibilityRequirementOperator", "ClientsAllowCBOR",
+    "ClientsPreferCBOR", "ClusterAPIInstall", "ClusterAPIInstallIBMCloud", "ClusterAPIMachineManagement",
+    "ClusterAPIMachineManagementVSphere", "ClusterMonitoringConfig", "ClusterVersionOperatorConfiguration",
+    "DNSNameResolver", "DualReplica", "DyanmicServiceEndpointIBMCloud", "EtcdBackendQuota",
+    "EventedPLEG", "Example", "Example2", "ExternalSnapshotMetadata", "GCPClusterHostedDNS",
+    "GCPCustomAPIEndpoints", "GCPCustomAPIEndpointsInstall", "GCPDualStackInstall",
+    "HyperShiftOnlyDynamicResourceAllocation", "ImageModeStatusReporting", "IngressControllerDynamicConfigurationManager",
+    "InsightsConfig", "InsightsOnDemandDataGather", "IrreconcilableMachineConfig",
+    "KMSEncryption", "KMSEncryptionProvider", "MachineAPIMigration", "MachineAPIOperatorDisableMachineHealthCheckController",
+    "ManagedBootImagesCPMS", "MaxUnavailableStatefulSet", "MinimumKubeletVersion",
+    "MixedCPUsAllocation", "MultiArchInstallAzure", "MultiDiskSetup", "MutableCSINodeAllocatableCount",
+    "MutatingAdmissionPolicy", "NewOLMBoxCutterRuntime", "NewOLMCatalogdAPIV1Metas",
+    "NewOLMOwnSingleNamespace", "NewOLMPreflightPermissionChecks", "NoRegistryClusterInstall",
+    "NutanixMultiSubnets", "OSStreams", "OVNObservability", "OnPremDNSRecords", "OpenShiftPodSecurityAdmission",
+    "ProvisioningRequestAvailable", "SELinuxMount", "ShortCertRotation", "SignatureStores",
+    "TranslateStreamCloseWebsocketRequests", "VSphereConfigurableMaxAllowedBlockVolumesPerNode",
+    "VSphereHostVMGroupZonal", "VSphereMixedNodeEnv", "VSphereMultiVCenterDay2", "VolumeGroupSnapshot"}}
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: console-operator.18f20dc3a0f7325b
+    namespace: openshift-console-operator
+    resourceVersion: "8009"
+    uid: 193db1aa-ba0d-48b5-be57-45ff0eb24513
+  reason: FeatureGatesInitialized
+  reportingComponent: console-operator
+  reportingInstance: ""
+  source:
+    component: console-operator
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: clusteroperator/console version "operator" changed from "" to "4.21.42"
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: console-operator.18f20dc3ae6c9e2f
+    namespace: openshift-console-operator
+    resourceVersion: "8116"
+    uid: ceff0869-5d17-4e69-a701-1fc7e80a1d9c
+  reason: OperatorVersionChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: Created PodDisruptionBudget.policy/downloads -n openshift-console because
+    it was missing
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: console-operator.18f20dc3af62966f
+    namespace: openshift-console-operator
+    resourceVersion: "8054"
+    uid: abbf7356-5bf2-4dcb-911d-4a3a6b92cef0
+  reason: PodDisruptionBudgetCreated
+  reportingComponent: console-operator-downloads-pdb-controller-poddisruptionbudgetcontroller
+  reportingInstance: ""
+  source:
+    component: console-operator-downloads-pdb-controller-poddisruptionbudgetcontroller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: Created PodDisruptionBudget.policy/console -n openshift-console because
+    it was missing
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: console-operator.18f20dc3af804760
+    namespace: openshift-console-operator
+    resourceVersion: "8055"
+    uid: 442e1e8d-7269-48d4-aed1-ccfb5e0d628a
+  reason: PodDisruptionBudgetCreated
+  reportingComponent: console-operator-console-pdb-controller-poddisruptionbudgetcontroller
+  reportingInstance: ""
+  source:
+    component: console-operator-console-pdb-controller-poddisruptionbudgetcontroller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: Created Deployment.apps/downloads -n openshift-console because it was missing
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: console-operator.18f20dc3b049e972
+    namespace: openshift-console-operator
+    resourceVersion: "8058"
+    uid: d6e4a3c4-7704-465c-90c5-bb968f929d70
+  reason: DeploymentCreated
+  reportingComponent: console-operator-console-downloads-deployment-controller-consoledownloadsdeploymentsynccontroller
+  reportingInstance: ""
+  source:
+    component: console-operator-console-downloads-deployment-controller-consoledownloadsdeploymentsynccontroller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: 'Failed to update Deployment.apps/downloads -n openshift-console: Operation
+    cannot be fulfilled on deployments.apps "downloads": the object has been modified;
+    please apply your changes to the latest version and try again'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: console-operator.18f20dc3b74a560a
+    namespace: openshift-console-operator
+    resourceVersion: "8092"
+    uid: c214383d-2d86-4bb1-9633-0f4e64fe2936
+  reason: DeploymentUpdateFailed
+  reportingComponent: console-operator-console-downloads-deployment-controller-consoledownloadsdeploymentsynccontroller
+  reportingInstance: ""
+  source:
+    component: console-operator-console-downloads-deployment-controller-consoledownloadsdeploymentsynccontroller
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:15Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:15Z"
+  message: 'Status for clusteroperator/console changed: Degraded set to Unknown (""),Progressing
+    set to Unknown (""),Available set to Unknown (""),Upgradeable set to Unknown (""),EvaluationConditionsDetected
+    set to Unknown (""),status.relatedObjects changed from [] to [{"console.openshift.io"
+    "consoleplugins" "" "networking-console-plugin"} {"" "namespaces" "" "openshift-network-console"}
+    {"oauth.openshift.io" "oauthclients" "" "console"} {"operator.openshift.io" "consoles"
+    "" "cluster"} {"config.openshift.io" "consoles" "" "cluster"} {"config.openshift.io"
+    "infrastructures" "" "cluster"} {"config.openshift.io" "proxies" "" "cluster"}
+    {"config.openshift.io" "oauths" "" "cluster"} {"" "namespaces" "" "openshift-console-operator"}
+    {"" "namespaces" "" "openshift-console"} {"" "configmaps" "openshift-config-managed"
+    "console-public"} {"rbac.authorization.k8s.io" "clusterroles" "" "console-operator"}
+    {"rbac.authorization.k8s.io" "clusterroles" "" "console"} {"rbac.authorization.k8s.io"
+    "clusterroles" "" "helm-chartrepos-viewer"} {"rbac.authorization.k8s.io" "clusterroles"
+    "" "project-helm-chartrepository-editor"} {"rbac.authorization.k8s.io" "clusterroles"
+    "" "console-extensions-reader"}],status.versions changed from [] to [{"operator"
+    "4.21.42"}]'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:15Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:15Z"
+    name: console-operator.18f20dc3baeb8736
+    namespace: openshift-console-operator
+    resourceVersion: "8111"
+    uid: 056db2e5-7324-4aa9-9b76-deb7c6788af2
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:16Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:16Z"
+  message: 'Status for clusteroperator/console changed: Degraded changed from Unknown
+    to False ("All is well"),Progressing changed from Unknown to False ("All is well"),Upgradeable
+    changed from Unknown to True ("All is well")'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:16Z"
+    name: console-operator.18f20dc3e90d2750
+    namespace: openshift-console-operator
+    resourceVersion: "8229"
+    uid: 8aa253e6-a161-403d-bbdf-f3f5f9a837f1
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:16Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:16Z"
+  message: Created Service/console -n openshift-console because it was missing
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:16Z"
+    name: console-operator.18f20dc3f7d15c01
+    namespace: openshift-console-operator
+    resourceVersion: "8244"
+    uid: b209dc7a-a87d-4ada-8e34-2f358ec2e6fe
+  reason: ServiceCreated
+  reportingComponent: console-operator-console-service-controller-consoleservicecontroller
+  reportingInstance: ""
+  source:
+    component: console-operator-console-service-controller-consoleservicecontroller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:16Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:16Z"
+  message: Created Service/downloads -n openshift-console because it was missing
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:16Z"
+    name: console-operator.18f20dc40373c1b6
+    namespace: openshift-console-operator
+    resourceVersion: "8255"
+    uid: edc4b7b6-01e4-4ffa-b456-6b8aee0014d9
+  reason: ServiceCreated
+  reportingComponent: console-operator-console-service-controller-consoleservicecontroller
+  reportingInstance: ""
+  source:
+    component: console-operator-console-service-controller-consoleservicecontroller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:16Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:16Z"
+  message: Created Secret/console-oauth-config -n openshift-console because it was
+    missing
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:32:16Z"
+    name: console-operator.18f20dc40f1d420f
+    namespace: openshift-console-operator
+    resourceVersion: "8289"
+    uid: 3d920ac0-78b1-4c4c-a858-15b72dd6d33f
+  reason: SecretCreated
+  reportingComponent: console-operator-oauthclient-secret-controller-oauthclientsecretcontroller
+  reportingInstance: ""
+  source:
+    component: console-operator-oauthclient-secret-controller-oauthclientsecretcontroller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:33:41Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:33:41Z"
+  message: Created ConfigMap/default-ingress-cert -n openshift-console because it
+    was missing
+  metadata:
+    creationTimestamp: "2026-12-17T13:33:41Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:33:41Z"
+    name: console-operator.18f20dd7d16505dd
+    namespace: openshift-console-operator
+    resourceVersion: "10978"
+    uid: f94be4d7-9052-43a0-8302-eef2391cdf2c
+  reason: ConfigMapCreated
+  reportingComponent: console-operator-resource-sync-controller-resourcesynccontroller
+  reportingInstance: ""
+  source:
+    component: console-operator-resource-sync-controller-resourcesynccontroller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:34:00Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:34:00Z"
+  message: Created ConfigMap/oauth-serving-cert -n openshift-console because it was
+    missing
+  metadata:
+    creationTimestamp: "2026-12-17T13:34:00Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:34:00Z"
+    name: console-operator.18f20ddc37972b97
+    namespace: openshift-console-operator
+    resourceVersion: "11555"
+    uid: 316b4378-3e7c-40dc-850b-9115cbe64244
+  reason: ConfigMapCreated
+  reportingComponent: console-operator-resource-sync-controller-resourcesynccontroller
+  reportingInstance: ""
+  source:
+    component: console-operator-resource-sync-controller-resourcesynccontroller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:44:51Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:44:51Z"
+  message: FeatureGates updated to featuregates.Features{Enabled:[]v1.FeatureGateName{"AdditionalRoutingCapabilities",
+    "AdminNetworkPolicy", "AlibabaPlatform", "AzureWorkloadIdentity", "BuildCSIVolumes",
+    "CPMSMachineNamePrefix", "ConsolePluginContentSecurityPolicy", "EventTTL", "ExternalOIDC",
+    "ExternalOIDCWithUIDAndExtraClaimMappings", "GCPClusterHostedDNSInstall", "GatewayAPI",
+    "GatewayAPIController", "GatewayAPIWithoutOLM", "HighlyAvailableArbiter", "ImageStreamImportMode",
+    "ImageVolume", "KMSv1", "MachineConfigNodes", "ManagedBootImages", "ManagedBootImagesAWS",
+    "ManagedBootImagesAzure", "ManagedBootImagesvSphere", "MetricsCollectionProfiles",
+    "NetworkDiagnosticsConfig", "NetworkLiveMigration", "NetworkSegmentation", "NewOLM",
+    "NewOLMWebhookProviderOpenshiftServiceCA", "PinnedImages", "PreconfiguredUDNAddresses",
+    "ProcMountType", "RouteAdvertisements", "RouteExternalCertificate", "ServiceAccountTokenNodeBinding",
+    "SigstoreImageVerification", "SigstoreImageVerificationPKI", "StoragePerformantSecurityPolicy",
+    "UpgradeStatus", "UserNamespacesPodSecurityStandards", "UserNamespacesSupport",
+    "VSphereMultiDisk", "VSphereMultiNetworks", "VolumeAttributesClass"}, Disabled:[]v1.FeatureGateName{"AWSClusterHostedDNS",
+    "AWSClusterHostedDNSInstall", "AWSDedicatedHosts", "AWSDualStackInstall", "AWSServiceLBNetworkSecurityGroup",
+    "AutomatedEtcdBackup", "AzureClusterHostedDNSInstall", "AzureDedicatedHosts",
+    "AzureDualStackInstall", "AzureMultiDisk", "BootImageSkewEnforcement", "BootcNodeManagement",
+    "CBORServingAndStorage", "CRDCompatibilityRequirementOperator", "ClientsAllowCBOR",
+    "ClientsPreferCBOR", "ClusterAPIInstall", "ClusterAPIInstallIBMCloud", "ClusterAPIMachineManagement",
+    "ClusterAPIMachineManagementVSphere", "ClusterMonitoringConfig", "ClusterVersionOperatorConfiguration",
+    "DNSNameResolver", "DualReplica", "DyanmicServiceEndpointIBMCloud", "EtcdBackendQuota",
+    "EventedPLEG", "Example", "Example2", "ExternalSnapshotMetadata", "GCPClusterHostedDNS",
+    "GCPCustomAPIEndpoints", "GCPCustomAPIEndpointsInstall", "GCPDualStackInstall",
+    "HyperShiftOnlyDynamicResourceAllocation", "ImageModeStatusReporting", "IngressControllerDynamicConfigurationManager",
+    "InsightsConfig", "InsightsOnDemandDataGather", "IrreconcilableMachineConfig",
+    "KMSEncryption", "KMSEncryptionProvider", "MachineAPIMigration", "MachineAPIOperatorDisableMachineHealthCheckController",
+    "ManagedBootImagesCPMS", "MaxUnavailableStatefulSet", "MinimumKubeletVersion",
+    "MixedCPUsAllocation", "MultiArchInstallAzure", "MultiDiskSetup", "MutableCSINodeAllocatableCount",
+    "MutatingAdmissionPolicy", "NewOLMBoxCutterRuntime", "NewOLMCatalogdAPIV1Metas",
+    "NewOLMOwnSingleNamespace", "NewOLMPreflightPermissionChecks", "NoRegistryClusterInstall",
+    "NutanixMultiSubnets", "OSStreams", "OVNObservability", "OnPremDNSRecords", "OpenShiftPodSecurityAdmission",
+    "ProvisioningRequestAvailable", "SELinuxMount", "ShortCertRotation", "SignatureStores",
+    "TranslateStreamCloseWebsocketRequests", "VSphereConfigurableMaxAllowedBlockVolumesPerNode",
+    "VSphereHostVMGroupZonal", "VSphereMixedNodeEnv", "VSphereMultiVCenterDay2", "VolumeGroupSnapshot"}}
+  metadata:
+    creationTimestamp: "2026-12-17T13:44:51Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:44:51Z"
+    name: console-operator.18f20e73a0346f3b
+    namespace: openshift-console-operator
+    resourceVersion: "20769"
+    uid: 76f4ec48-d8d8-4bc0-b4aa-0ec26b578dc9
+  reason: FeatureGatesInitialized
+  reportingComponent: console-operator
+  reportingInstance: ""
+  source:
+    component: console-operator
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:44:52Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:44:52Z"
+  message: Controller "HealthCheckController" resync interval is set to 30s which
+    might lead to client request throttling
+  metadata:
+    creationTimestamp: "2026-12-17T13:44:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:44:52Z"
+    name: console-operator.18f20e73e40ecbc2
+    namespace: openshift-console-operator
+    resourceVersion: "20771"
+    uid: ad3944ab-a4dc-4fe4-b7a2-95d76c8daafb
+  reason: FastControllerResync
+  reportingComponent: console-operator-health-check-controller-healthcheckcontroller
+  reportingInstance: ""
+  source:
+    component: console-operator-health-check-controller-healthcheckcontroller
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:44:53Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:44:53Z"
+  message: 'Status for clusteroperator/console changed: Degraded message changed from
+    "All is well" to "RouteHealthDegraded: route.route.openshift.io \"console\" not
+    found\nConsoleDefaultRouteSyncDegraded: no ingress for host console-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    in route console in namespace openshift-console",Upgradeable changed from True
+    to False ("ConsoleDefaultRouteSyncUpgradeable: no ingress for host console-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    in route console in namespace openshift-console")'
+  metadata:
+    creationTimestamp: "2026-12-17T13:44:53Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:44:53Z"
+    name: console-operator.18f20e744aa1975d
+    namespace: openshift-console-operator
+    resourceVersion: "20782"
+    uid: bfc6aac9-7854-4913-85b3-9f8e58309f53
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:44:55Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:44:55Z"
+  message: 'Status for clusteroperator/console changed: Degraded message changed from
+    "RouteHealthDegraded: route.route.openshift.io \"console\" not found\nConsoleDefaultRouteSyncDegraded:
+    no ingress for host console-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    in route console in namespace openshift-console" to "RouteHealthDegraded: route.route.openshift.io
+    \"console\" not found\nConsoleDefaultRouteSyncDegraded: no ingress for host console-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    in route console in namespace openshift-console\nDownloadsDefaultRouteSyncDegraded:
+    no ingress for host downloads-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    in route downloads in namespace openshift-console",Upgradeable message changed
+    from "ConsoleDefaultRouteSyncUpgradeable: no ingress for host console-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    in route console in namespace openshift-console" to "ConsoleDefaultRouteSyncUpgradeable:
+    no ingress for host console-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    in route console in namespace openshift-console\nDownloadsDefaultRouteSyncUpgradeable:
+    no ingress for host downloads-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    in route downloads in namespace openshift-console"'
+  metadata:
+    creationTimestamp: "2026-12-17T13:44:55Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:44:55Z"
+    name: console-operator.18f20e74c1347a92
+    namespace: openshift-console-operator
+    resourceVersion: "20791"
+    uid: e272d9fe-9571-4a03-9855-4fbbbbf191b1
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:44:57Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:44:57Z"
+  message: 'Status for clusteroperator/console changed: Degraded message changed from
+    "RouteHealthDegraded: route.route.openshift.io \"console\" not found\nConsoleDefaultRouteSyncDegraded:
+    no ingress for host console-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    in route console in namespace openshift-console\nDownloadsDefaultRouteSyncDegraded:
+    no ingress for host downloads-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    in route downloads in namespace openshift-console" to "RouteHealthDegraded: route.route.openshift.io
+    \"console\" not found",Upgradeable changed from False to True ("All is well")'
+  metadata:
+    creationTimestamp: "2026-12-17T13:44:57Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:44:57Z"
+    name: console-operator.18f20e7508bfcab4
+    namespace: openshift-console-operator
+    resourceVersion: "20793"
+    uid: 5d2af496-8e39-4764-9b26-74f8e602efbe
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:45:01Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:45:01Z"
+  message: 'Status for clusteroperator/console changed: Degraded message changed from
+    "RouteHealthDegraded: route.route.openshift.io \"console\" not found" to "RouteHealthDegraded:
+    failed to read CA to check route health: configmap \"trusted-ca-bundle\" not found",Available
+    changed from Unknown to False ("RouteHealthAvailable: failed to read CA to check
+    route health: configmap \"trusted-ca-bundle\" not found")'
+  metadata:
+    creationTimestamp: "2026-12-17T13:45:01Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:45:01Z"
+    name: console-operator.18f20e761fc7cb30
+    namespace: openshift-console-operator
+    resourceVersion: "20811"
+    uid: cd5659a5-fbbd-4159-a041-6d429671de54
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:43Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:43Z"
+  message: 'Status for clusteroperator/console changed: Degraded message changed from
+    "RouteHealthDegraded: failed to read CA to check route health: configmap \"trusted-ca-bundle\"
+    not found" to "RouteHealthDegraded: failed to read CA to check route health: configmap
+    \"trusted-ca-bundle\" not found\nConfigMapSyncDegraded: oauthclient.oauth.openshift.io
+    \"console\" not found"'
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:43Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:46:43Z"
+    name: console-operator.18f20e8de3b72a71
+    namespace: openshift-console-operator
+    resourceVersion: "23402"
+    uid: 397e21b4-ceea-4f5c-9c01-bee49a895605
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:44Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:44Z"
+  message: Created ConfigMap/console-config -n openshift-console because it was missing
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:44Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:46:44Z"
+    name: console-operator.18f20e8e00dbf3c4
+    namespace: openshift-console-operator
+    resourceVersion: "23441"
+    uid: ba3afd40-d3da-4654-8aae-ea28cf89ee42
+  reason: ConfigMapCreated
+  reportingComponent: console-operator-console-operator-consoleoperator
+  reportingInstance: ""
+  source:
+    component: console-operator-console-operator-consoleoperator
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:44Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:44Z"
+  message: Created Deployment.apps/console -n openshift-console because it was missing
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:44Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:46:44Z"
+    name: console-operator.18f20e8e02b6b62c
+    namespace: openshift-console-operator
+    resourceVersion: "23445"
+    uid: 8c6e3f27-db95-4b8f-98fb-411ddd4e64c0
+  reason: DeploymentCreated
+  reportingComponent: console-operator-console-operator-consoleoperator
+  reportingInstance: ""
+  source:
+    component: console-operator-console-operator-consoleoperator
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:44Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:44Z"
+  message: Created ConfigMap/console-public -n openshift-config-managed because it
+    was missing
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:44Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:46:44Z"
+    name: console-operator.18f20e8e1a982948
+    namespace: openshift-console-operator
+    resourceVersion: "23501"
+    uid: c78056e7-8758-4d01-872a-b707a06d7cc9
+  reason: ConfigMapCreated
+  reportingComponent: console-operator-console-operator-consoleoperator
+  reportingInstance: ""
+  source:
+    component: console-operator-console-operator-consoleoperator
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:45Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:45Z"
+  message: 'Status for clusteroperator/console changed: Degraded message changed from
+    "RouteHealthDegraded: failed to read CA to check route health: configmap \"trusted-ca-bundle\"
+    not found\nConfigMapSyncDegraded: oauthclient.oauth.openshift.io \"console\" not
+    found" to "RouteHealthDegraded: failed to read CA to check route health: configmap
+    \"trusted-ca-bundle\" not found",Progressing changed from False to True ("SyncLoopRefreshProgressing:
+    working toward version 4.21.42, 0 replicas available"),Available message changed
+    from "RouteHealthAvailable: failed to read CA to check route health: configmap
+    \"trusted-ca-bundle\" not found" to "DeploymentAvailable: 0 replicas available
+    for console deployment\nRouteHealthAvailable: failed to read CA to check route
+    health: configmap \"trusted-ca-bundle\" not found"'
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:45Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:46:45Z"
+    name: console-operator.18f20e8e3d9ec416
+    namespace: openshift-console-operator
+    resourceVersion: "23519"
+    uid: 66ffdda0-f0a1-4b6d-ab47-ad6cb227d2cc
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 4
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:45Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:54:06Z"
+  message: Updated Deployment.apps/console -n openshift-console because it changed
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:45Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:54:06Z"
+    name: console-operator.18f20e8e3ea653b7
+    namespace: openshift-console-operator
+    resourceVersion: "29628"
+    uid: c1d9ff6a-be52-4768-a467-f1e1dbad7a5e
+  reason: DeploymentUpdated
+  reportingComponent: console-operator-console-operator-consoleoperator
+  reportingInstance: ""
+  source:
+    component: console-operator-console-operator-consoleoperator
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:52Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:52Z"
+  message: 'Status for clusteroperator/console changed: Degraded changed from False
+    to True ("RouteHealthDegraded: failed to read CA to check route health: configmap
+    \"trusted-ca-bundle\" not found")'
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:52Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:46:52Z"
+    name: console-operator.18f20e8fd6b2e445
+    namespace: openshift-console-operator
+    resourceVersion: "23863"
+    uid: 67b055ac-f568-4065-ad1f-59a56be59206
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:46:53Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:46:53Z"
+  message: 'Status for clusteroperator/console changed: Degraded message changed from
+    "RouteHealthDegraded: failed to read CA to check route health: configmap \"trusted-ca-bundle\"
+    not found" to "RouteHealthDegraded: route not yet available, https://console-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    returns ''503 Service Unavailable''",Available message changed from "DeploymentAvailable:
+    0 replicas available for console deployment\nRouteHealthAvailable: failed to read
+    CA to check route health: configmap \"trusted-ca-bundle\" not found" to "DeploymentAvailable:
+    0 replicas available for console deployment\nRouteHealthAvailable: route not yet
+    available, https://console-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    returns ''503 Service Unavailable''"'
+  metadata:
+    creationTimestamp: "2026-12-17T13:46:53Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:46:53Z"
+    name: console-operator.18f20e901ad60719
+    namespace: openshift-console-operator
+    resourceVersion: "23918"
+    uid: b5ba1a74-5ae2-423b-b11d-cb164bd52912
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:34Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:47:34Z"
+  message: 'Status for clusteroperator/console changed: status.relatedObjects changed
+    from [{"console.openshift.io" "consoleplugins" "" "networking-console-plugin"}
+    {"" "namespaces" "" "openshift-network-console"} {"oauth.openshift.io" "oauthclients"
+    "" "console"} {"operator.openshift.io" "consoles" "" "cluster"} {"config.openshift.io"
+    "consoles" "" "cluster"} {"config.openshift.io" "infrastructures" "" "cluster"}
+    {"config.openshift.io" "proxies" "" "cluster"} {"config.openshift.io" "oauths"
+    "" "cluster"} {"" "namespaces" "" "openshift-console-operator"} {"" "namespaces"
+    "" "openshift-console"} {"" "configmaps" "openshift-config-managed" "console-public"}
+    {"rbac.authorization.k8s.io" "clusterroles" "" "console-operator"} {"rbac.authorization.k8s.io"
+    "clusterroles" "" "console"} {"rbac.authorization.k8s.io" "clusterroles" "" "helm-chartrepos-viewer"}
+    {"rbac.authorization.k8s.io" "clusterroles" "" "project-helm-chartrepository-editor"}
+    {"rbac.authorization.k8s.io" "clusterroles" "" "console-extensions-reader"}] to
+    [{"console.openshift.io" "consoleplugins" "" "monitoring-plugin"} {"" "namespaces"
+    "" "openshift-monitoring"} {"console.openshift.io" "consoleplugins" "" "networking-console-plugin"}
+    {"" "namespaces" "" "openshift-network-console"} {"oauth.openshift.io" "oauthclients"
+    "" "console"} {"operator.openshift.io" "consoles" "" "cluster"} {"config.openshift.io"
+    "consoles" "" "cluster"} {"config.openshift.io" "infrastructures" "" "cluster"}
+    {"config.openshift.io" "proxies" "" "cluster"} {"config.openshift.io" "oauths"
+    "" "cluster"} {"" "namespaces" "" "openshift-console-operator"} {"" "namespaces"
+    "" "openshift-console"} {"" "configmaps" "openshift-config-managed" "console-public"}
+    {"rbac.authorization.k8s.io" "clusterroles" "" "console-operator"} {"rbac.authorization.k8s.io"
+    "clusterroles" "" "console"} {"rbac.authorization.k8s.io" "clusterroles" "" "helm-chartrepos-viewer"}
+    {"rbac.authorization.k8s.io" "clusterroles" "" "project-helm-chartrepository-editor"}
+    {"rbac.authorization.k8s.io" "clusterroles" "" "console-extensions-reader"}]'
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:34Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:47:34Z"
+    name: console-operator.18f20e99af893cf2
+    namespace: openshift-console-operator
+    resourceVersion: "25863"
+    uid: 76163d35-9a9c-4ad1-8e9a-9cfcda1956b6
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:47:34Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:54:06Z"
+  message: |-
+    Updated ConfigMap/console-config -n openshift-console:
+    cause by changes in data.console-config.yaml
+  metadata:
+    creationTimestamp: "2026-12-17T13:47:34Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:54:06Z"
+    name: console-operator.18f20e99b72cdcb4
+    namespace: openshift-console-operator
+    resourceVersion: "29589"
+    uid: 27b5af14-73bb-497e-b2b0-9b03a1a5d931
+  reason: ConfigMapUpdated
+  reportingComponent: console-operator-console-operator-consoleoperator
+  reportingInstance: ""
+  source:
+    component: console-operator-console-operator-consoleoperator
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:50:35Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:50:35Z"
+  message: 'Status for clusteroperator/console changed: Progressing message changed
+    from "SyncLoopRefreshProgressing: working toward version 4.21.42, 0 replicas available"
+    to "SyncLoopRefreshProgressing: working toward version 4.21.42, 1 replicas available",Available
+    message changed from "DeploymentAvailable: 0 replicas available for console deployment\nRouteHealthAvailable:
+    route not yet available, https://console-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    returns ''503 Service Unavailable''" to "RouteHealthAvailable: route not yet available,
+    https://console-openshift-console.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+    returns ''503 Service Unavailable''"'
+  metadata:
+    creationTimestamp: "2026-12-17T13:50:35Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:50:35Z"
+    name: console-operator.18f20ec3e330c266
+    namespace: openshift-console-operator
+    resourceVersion: "27923"
+    uid: f4f74aab-8bbb-44af-a713-daaa8ec1961c
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:50:35Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:50:35Z"
+  message: 'Status for clusteroperator/console changed: Degraded changed from True
+    to False ("All is well"),Progressing changed from True to False ("All is well"),Available
+    changed from False to True ("All is well")'
+  metadata:
+    creationTimestamp: "2026-12-17T13:50:35Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:50:35Z"
+    name: console-operator.18f20ec3e9095af4
+    namespace: openshift-console-operator
+    resourceVersion: "27928"
+    uid: 0fb429e9-9c4e-48c5-b775-14033e3d5181
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:54:06Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:54:06Z"
+  message: 'Status for clusteroperator/console changed: Progressing changed from False
+    to True ("SyncLoopRefreshProgressing: working toward version 4.21.42, 2 replicas
+    available")'
+  metadata:
+    creationTimestamp: "2026-12-17T13:54:06Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:54:06Z"
+    name: console-operator.18f20ef505c6589c
+    namespace: openshift-console-operator
+    resourceVersion: "29625"
+    uid: f45d292f-eab9-431a-8294-779a5eac1fcd
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:54:06Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:54:06Z"
+  message: 'Status for clusteroperator/console changed: Progressing message changed
+    from "SyncLoopRefreshProgressing: working toward version 4.21.42, 2 replicas available"
+    to "SyncLoopRefreshProgressing: working toward version 4.21.42, 1 replicas available"'
+  metadata:
+    creationTimestamp: "2026-12-17T13:54:06Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:54:06Z"
+    name: console-operator.18f20ef50d8a46fc
+    namespace: openshift-console-operator
+    resourceVersion: "29631"
+    uid: dbc24482-bdf9-40e7-909e-323528f0d93b
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:54:17Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: console-operator
+    namespace: openshift-console-operator
+    uid: 3c718583-cf7e-42eb-8f89-8edb98e967c0
+  kind: Event
+  lastTimestamp: "2026-12-17T13:54:17Z"
+  message: 'Status for clusteroperator/console changed: Progressing changed from True
+    to False ("All is well")'
+  metadata:
+    creationTimestamp: "2026-12-17T13:54:17Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: console
+      operation: Update
+      time: "2026-12-17T13:54:17Z"
+    name: console-operator.18f20ef7953a0653
+    namespace: openshift-console-operator
+    resourceVersion: "29770"
+    uid: 96178870-3734-4129-85f6-5466ad294400
+  reason: OperatorStatusChanged
+  reportingComponent: console-operator-status-controller-statussyncer_console
+  reportingInstance: ""
+  source:
+    component: console-operator-status-controller-statussyncer_console
+  type: Normal
+kind: EventList
+metadata:
+  resourceVersion: "42191"

@@ -1,0 +1,80 @@
+---
+apiVersion: v1
+data:
+  service-ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    MIIDUTCCAjmgAwIBAgIIO9MVnmbEyOwwDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UE
+    Awwrb3BlbnNoaWZ0LXNlcnZpY2Utc2VydmluZy1zaWduZXJAMTc5NzUxNDMwODAe
+    Fw0yNjEyMTcxMzMxNDdaFw0yOTAyMTQxMzMxNDhaMDYxNDAyBgNVBAMMK29wZW5z
+    aGlmdC1zZXJ2aWNlLXNlcnZpbmctc2lnbmVyQDE3OTc1MTQzMDgwggEiMA0GCSqG
+    SIb3DQEBAQUAA4IBDwAwggEKAoIBAQDOdIc0PuWo1HRaHYukZd67Ozghi/LiAdvM
+    iXehSQyR0L9xCWhKtj5l/saek3Ij8HG2j7VZ/WaMqCjEri8e1BlL+Emua/RLH5Zz
+    H9COg85YYog9hMvMRsPkwL+wq/E9ztC9Mi+ab7TbU9pRZmDEpnkJgdsKMlTTB96d
+    CowwTUF5p7xC2qYuuMxYE2GpdDYehqxOX2eanfihbc3dthxmogpIluL52Avt400M
+    FoBrH9B2wPfpTr18Rn1wSRfPsYJwPqgtbeOhz4XEWW+WUQ7G9T2hbka1M+2AsGZr
+    WevpaIugUf+/3m7js6xxTWvavirfS98FJSAQ6SD+/5fQ2b95hNvrAgMBAAGjYzBh
+    MA4GA1UdDwEB/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBQUsz1z
+    bST/KMu3ppHnVxKeZk5hdjAfBgNVHSMEGDAWgBQUsz1zbST/KMu3ppHnVxKeZk5h
+    djANBgkqhkiG9w0BAQsFAAOCAQEApNy8kAvzb9UsWRUQVavjT1PZti0Y9AI1rYRs
+    2HsZw0d8bRmXku9C5eUnyvU5bubyvCoEvx3hmbrb/nzv/Mnd1IbKEw7YWWwpUpvN
+    TmE9fmofbGtjLpaNUgKm1kF8cZNt0lsL3DAZap17317+W/Y5YHi+w9f06gg1ti3f
+    4AHqCC3p9O8RPlPxZHogzKVTDdw/JJx1z5Yrz3u1fZkxHjP6PFpjWD9gFfpIonnM
+    1ghjOlNebe5ZPfD6REHHHKypY2khUDLAz8dcS/FcjYmyIVjH7APBbFtCIWDyRv5w
+    Fvo9cZrkH5mlG3l1GGwje7CaODy6CoE2Rw80iHdM8PegcNmE4w==
+    -----END CERTIFICATE-----
+kind: ConfigMap
+metadata:
+  annotations:
+    capability.openshift.io/name: Insights
+    include.release.openshift.io/hypershift: "true"
+    include.release.openshift.io/ibm-cloud-managed: "true"
+    include.release.openshift.io/self-managed-high-availability: "true"
+    include.release.openshift.io/single-node-developer: "true"
+    openshift.io/description: Configmap is added/updated with a data item containing
+      the CA signing bundle that can be used to verify service-serving certificates
+    openshift.io/owning-component: service-ca
+    release.openshift.io/create-only: "true"
+    service.beta.openshift.io/inject-cabundle: "true"
+  creationTimestamp: "2026-12-17T13:33:44Z"
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:capability.openshift.io/name: {}
+          f:include.release.openshift.io/hypershift: {}
+          f:include.release.openshift.io/ibm-cloud-managed: {}
+          f:include.release.openshift.io/self-managed-high-availability: {}
+          f:include.release.openshift.io/single-node-developer: {}
+          f:release.openshift.io/create-only: {}
+          f:service.beta.openshift.io/inject-cabundle: {}
+        f:ownerReferences:
+          .: {}
+          k:{"uid":"81802a07-63ff-4a0a-8ada-b796022b82e1"}: {}
+    manager: cluster-version-operator
+    operation: Update
+    time: "2026-12-17T13:33:44Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:data:
+        .: {}
+        f:service-ca.crt: {}
+      f:metadata:
+        f:annotations:
+          f:openshift.io/description: {}
+          f:openshift.io/owning-component: {}
+    manager: service-ca-operator
+    operation: Update
+    time: "2026-12-17T13:33:44Z"
+  name: service-ca-bundle
+  namespace: openshift-insights
+  ownerReferences:
+  - apiVersion: config.openshift.io/v1
+    kind: ClusterVersion
+    name: version
+    uid: 81802a07-63ff-4a0a-8ada-b796022b82e1
+  resourceVersion: "11155"
+  uid: 766327e0-2558-4c54-be30-b69e403ecb19

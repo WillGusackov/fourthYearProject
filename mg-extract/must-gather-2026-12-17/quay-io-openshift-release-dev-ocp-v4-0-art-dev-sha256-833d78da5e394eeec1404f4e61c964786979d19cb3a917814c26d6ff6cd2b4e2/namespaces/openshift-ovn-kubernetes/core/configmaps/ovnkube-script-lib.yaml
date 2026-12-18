@@ -1,0 +1,311 @@
+---
+apiVersion: v1
+data:
+  ovnkube-lib.sh: "#!/bin/bash\nset -x\n# Add global overrides if the container has
+    mounted any\nif [[ -f \"/env/_global\" ]]; then\n  set -o allexport\n  source
+    \"/env/_global\"\n  set +o allexport\nfi\n\n# Add node-specific overrides if the
+    container has mounted any\nK8S_NODE=${K8S_NODE:-}\nif [[ -n \"${K8S_NODE}\" &&
+    -f \"/env/${K8S_NODE}\" ]]; then\n  set -o allexport\n  source \"/env/${K8S_NODE}\"\n
+    \ set +o allexport\nfi\n\nnorthd_pidfile=\"/var/run/ovn/ovn-northd.pid\"\ncontroller_pidfile=\"/var/run/ovn/ovn-controller.pid\"\ncontroller_logfile=\"/var/log/ovn/acl-audit-log.log\"\nvswitch_dbsock=\"/var/run/openvswitch/db.sock\"\nnbdb_pidfile=\"/var/run/ovn/ovnnb_db.pid\"\nnbdb_sock=\"/var/run/ovn/ovnnb_db.sock\"\nnbdb_ctl=\"/var/run/ovn/ovnnb_db.ctl\"\nsbdb_pidfile=\"/var/run/ovn/ovnsb_db.pid\"\nsbdb_sock=\"/var/run/ovn/ovnsb_db.sock\"\nsbdb_ctl=\"/var/run/ovn/ovnsb_db.ctl\"\n\n#
+    start-ovn-controller() starts ovn-controller and does not return until\n# ovn-controller
+    exits\n#\n# Requires the following volume mounts:\n#   /run/openvswitch\n#   /run/ovn/\n#
+    \  /etc/openvswitch\n#   /etc/ovn/\n#   /var/lib/openvswitch\n#   /var/log/ovn/\n#
+    \  /dev/log\nstart-ovn-controller()\n{\n  local log_level=$1\n\n  if [[ $# -ne
+    1 ]]; then\n    echo \"Expected one argument but got $#\"\n    exit 1\n  fi\n\n
+    \ echo \"$(date -Iseconds) - starting ovn-controller\"\n  exec ovn-controller
+    \\\n    unix:${vswitch_dbsock} \\\n    -vfile:off \\\n    --no-chdir \\\n    --pidfile=${controller_pidfile}
+    \\\n    --syslog-method=\"null\" \\\n    --log-file=${controller_logfile} \\\n
+    \   -vFACILITY:\"local0\" \\\n    -vconsole:\"${log_level}\" \\\n    -vconsole:\"acl_log:off\"
+    \\\n    -vPATTERN:console:\"%D{%Y-%m-%dT%H:%M:%S.###Z}|%05N|%c%T|%p|%m\" \\\n
+    \   -vsyslog:\"acl_log:info\" \\\n    -vfile:\"acl_log:info\"\n}\n\n# quit-ovn-northd()
+    will cleanly shut down ovn-northd. It is intended\n# to be run from a bash 'trap'
+    like so:\n#\n#    trap quit-ovn-northd TERM INT\nquit-ovn-northd()\n{\n  echo
+    \"$(date -Iseconds) - stopping ovn-northd\"\n  OVN_MANAGE_OVSDB=no /usr/share/ovn/scripts/ovn-ctl
+    stop_northd\n  echo \"$(date -Iseconds) - ovn-northd stopped\"\n  rm -f ${northd_pidfile}\n
+    \ exit 0\n}\n\n# run-ovn-northd() starts ovn-northd and does not return until\n#
+    northd exits.\n#\n# Requires the following volume mounts:\n#   /etc/openvswitch/\n#
+    \  /var/lib/openvswitch/\n#   /run/openvswitch/\n#   /run/ovn/\n#   /var/log/ovn/\nstart-ovn-northd()\n{\n
+    \ local log_level=$1\n\n  if [[ $# -ne 1 ]]; then\n    echo \"Expected one argument
+    but got $#\"\n    exit 1\n  fi\n\n  echo \"$(date -Iseconds) - starting ovn-northd\"\n
+    \ exec ovn-northd \\\n    --no-chdir \\\n    -vconsole:\"${log_level}\" \\\n    -vfile:off
+    \\\n    -vPATTERN:console:\"%D{%Y-%m-%dT%H:%M:%S.###Z}|%05N|%c%T|%p|%m\" \\\n
+    \   --pidfile ${northd_pidfile} \\\n    --n-threads=1 &\n  wait $!\n}\n\n# start-audit-log-rotation()
+    continuously watches ovn-controller's audit\n# log directory and deletes old logs
+    to ensure the total size of the logs\n# does not exceed a given threshold. This
+    function does not return.\n#\n# Requires the following volume mounts:\n#   /var/log/ovn/\n#
+    \  /run/ovn/\nstart-audit-log-rotation()\n{\n  if [[ \"${OVNKUBE_SH_VERBOSE:-}\"
+    != \"true\" ]]; then\n    set +x \n  fi\n  # Rotate audit log files when then
+    get to max size (in bytes)\n  MAXFILESIZE=$(( \"50\"*1000000 ))\n  MAXLOGFILES=\"5\"\n
+    \ LOGDIR=$(dirname ${controller_logfile})\n\n  # wait a bit for ovn-controller
+    to start\n  local retries=0\n  while [[ 30 -gt \"${retries}\" ]]; do\n    (( retries
+    += 1 ))\n    CONTROLLERPID=$(cat ${controller_pidfile})\n    if [[ -n \"${CONTROLLERPID}\"
+    ]]; then\n      break\n    fi\n    sleep 2\n  done\n  if [[ -z \"${CONTROLLERPID}\"
+    ]]; then\n    echo \"Timed out waiting for ${controller_pidfile}\"\n    return
+    1\n  fi\n\n  # Redirect err to null so no messages are shown upon rotation\n  tail
+    -F ${controller_logfile} 2> /dev/null &\n\n  while true\n  do\n    # Make sure
+    ovn-controller's logfile exists, and get current size in bytes\n    if [ -f \"${controller_logfile}\"
+    ]; then\n      file_size=`du -b ${controller_logfile} | tr -s '\\t' ' ' | cut
+    -d' ' -f1`\n    else\n      ovs-appctl -t /var/run/ovn/ovn-controller.${CONTROLLERPID}.ctl
+    vlog/reopen\n      file_size=`du -b ${controller_logfile} | tr -s '\\t' ' ' |
+    cut -d' ' -f1`\n    fi\n\n    if [ $file_size -gt $MAXFILESIZE ];then\n      echo
+    \"Rotating OVN ACL Log File\"\n      timestamp=`date '+%Y-%m-%dT%H-%M-%S'`\n      mv
+    ${controller_logfile} ${LOGDIR}/acl-audit-log.$timestamp.log\n      ovs-appctl
+    -t /run/ovn/ovn-controller.${CONTROLLERPID}.ctl vlog/reopen\n      CONTROLLERPID=$(cat
+    ${controller_pidfile})\n    fi\n\n    # Ensure total number of log files does
+    not exceed the maximum configured from OVNPolicyAuditMaxLogFiles\n    num_files=$(ls
+    -1 ${LOGDIR}/acl-audit-log* 2>/dev/null | wc -l)\n    if [ \"$num_files\" -gt
+    \"$MAXLOGFILES\" ]; then\n      num_to_delete=$(( num_files - ${MAXLOGFILES} ))\n
+    \     ls -1t ${LOGDIR}/acl-audit-log* 2>/dev/null | tail -$num_to_delete | xargs
+    -I {} rm {}\n    fi\n\n    # sleep for 30 seconds to avoid wasting CPU\n    sleep
+    30\n  done\n}\n\nwait-for-certs()\n{\n  local detail=$1\n  local privkey=$2\n
+    \ local clientcert=$3\n\n  if [[ $# -ne 3 ]]; then\n    echo \"Expected three
+    arguments but got $#\"\n    exit 1\n  fi\n\n  retries=0\n  TS=$(date +%s)\n  WARN_TS=$((
+    ${TS} + $(( 20 * 60)) ))\n  HAS_LOGGED_INFO=0\n  while [[ ! -f \"${privkey}\"
+    ||  ! -f \"${clientcert}\" ]] ; do\n    CUR_TS=$(date +%s)\n    if [[ \"${CUR_TS}\"
+    -gt \"WARN_TS\"  ]]; then\n      echo \"$(date -Iseconds) WARN: ${detail} certs
+    not mounted after 20 minutes.\"\n    elif [[ \"${HAS_LOGGED_INFO}\" -eq 0 ]] ;
+    then\n      echo \"$(date -Iseconds) INFO: ${detail} certs not mounted. Waiting
+    one hour.\"\n      HAS_LOGGED_INFO=1\n    fi\n    sleep 5\n  done\n}\n\n# start-rbac-proxy()
+    starts the kube-rbac-proxy to expose ovnkube metrics to\n# Prometheus on the given
+    listen_port, proxying from upstream_port. This\n# function does not return.\n#\n#
+    Requires the following volume mounts:\n#   /etc/pki/tls/metrics-cert\nstart-rbac-proxy-node()\n{\n
+    \ local detail=$1\n  local listen_port=$2\n  local upstream_port=$3\n  local privkey=$4\n
+    \ local clientcert=$5\n\n  if [[ $# -ne 5 ]]; then\n    echo \"Expected five arguments
+    but got $#\"\n    exit 1\n  fi\n\n  # As the secret mount is optional we must
+    wait for the files to be present.\n  # The service is created in monitor.yaml
+    and this is created in sdn.yaml.\n  # If it isn't created there is probably an
+    issue so we want to crashloop.\n  echo \"$(date -Iseconds) INFO: waiting for ${detail}
+    certs to be mounted\"\n  wait-for-certs \"${detail}\" \"${privkey}\" \"${clientcert}\"\n\n
+    \ echo \"$(date -Iseconds) INFO: ${detail} certs mounted, starting kube-rbac-proxy\"\n
+    \ exec /usr/bin/kube-rbac-proxy \\\n    --logtostderr \\\n    --secure-listen-address=:${listen_port}
+    \\\n    --tls-cipher-suites=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+    \\\n    --upstream=http://127.0.0.1:${upstream_port}/ \\\n    --tls-private-key-file=${privkey}
+    \\\n    --tls-cert-file=${clientcert}\n}\n\n# Adds drop flows for GARPs coming
+    from patch port to br-int for fn arg bridge name.\n# Remove when https://issues.redhat.com/browse/FDP-1537
+    lands in OVN core.\nadd_garp_drop_flow() {\n  local bridge=\"$1\"\n  local cookie=\"0x0305\"\n
+    \ local priority=\"499\"\n  # FIXME: can we generate the exact name. Its possible
+    we add these flows to the incorrect port when selecting on substring\n  for port_name
+    in $(ovs-vsctl list-ports \"$bridge\"); do\n    if [[ \"$port_name\" == *to-br-int
+    ]]; then\n      local of_port\n      of_port=$(ovs-vsctl get interface \"$port_name\"
+    ofport)\n      ovs-ofctl add-flow \"$bridge\" \"cookie=$cookie,table=0,priority=$priority,in_port=$of_port,arp,arp_op=1,actions=drop\"
+    > /dev/null\n      echo \"$(date -Iseconds) - INFO - Added GARP drop flow on $bridge
+    port $port_name (ofport=$of_port)\"\n      return 0\n    fi\n  done\n\n  # Port
+    not found\n  return 1\n}\n\n# Wait for patch port to exist and add GARP drop flow.\nwait-and-add-garp-drop-flow()
+    {\n  local bridge=\"$1\"\n  local max_retries=90\n  local retries=0\n\n  while
+    [[ \"${retries}\" -lt \"${max_retries}\" ]]; do\n    if add_garp_drop_flow \"${bridge}\";
+    then\n      return 0\n    fi\n\n    (( retries += 1 ))\n\n    # Log once after
+    30 seconds to indicate we're still waiting\n    if [[ \"${retries}\" -eq 15 ]];
+    then\n      echo \"$(date -Iseconds) - INFO - Waiting for patch port on ${bridge}
+    to be ready...\"\n    fi\n\n    sleep 2\n  done\n\n  echo \"$(date -Iseconds)
+    - WARN - Failed to add GARP drop flow on ${bridge} after ${max_retries} attempts
+    (best-effort workaround)\"\n  return 1\n}\n\n# quit-nbdb() will cleanly shut down
+    the northbound dbserver. It is intended\n# to be run from a bash 'trap' like so:\n#\n#
+    \   trap quit-nbdb TERM INT\nquit-nbdb()\n{\n  echo \"$(date -Iseconds) - stopping
+    nbdb\"\n  /usr/share/ovn/scripts/ovn-ctl stop_nb_ovsdb\n  echo \"$(date -Iseconds)
+    - nbdb stopped\"\n  rm -f ${nbdb_pidfile}\n  exit 0\n}\n\n# start-nbdb() starts
+    the OVN northbound database. This function does not\n# return.\n#\n# Requires
+    the following volume mounts:\n#   /etc/ovn\n#   /var/log/ovn\n#   /run/ovn/\nstart-nbdb()\n{\n
+    \ local log_level=$1\n\n  if [[ $# -ne 1 ]]; then\n    echo \"Expected one argument
+    but got $#\"\n    exit 1\n  fi\n\n  exec /usr/share/ovn/scripts/ovn-ctl \\\n    --no-monitor
+    \\\n    --db-nb-sock=${nbdb_sock} \\\n    --ovn-nb-log=\"-vconsole:${log_level}
+    -vfile:off -vPATTERN:console:%D{%Y-%m-%dT%H:%M:%S.###Z}|%05N|%c%T|%p|%m\" \\\n
+    \   run_nb_ovsdb &\n  wait $!\n}\n\n# retry() an operation a number of times,
+    sleeping 2 seconds between each try\nretry() {\n  local tries=${1}\n  local desc=${2}\n
+    \ local cmd=${3}\n\n  local retries=0\n  while ! ${cmd}; do\n    (( retries +=
+    1 ))\n    if [[ \"${retries}\" -gt ${tries} ]]; then\n      echo \"$(date -Iseconds)
+    - ERROR - ${desc} - too many failed attempts, giving up\"\n      return 1\n    fi\n
+    \   echo \"$(date -Iseconds) - WARN - ${desc} - failed try ${retries}, retrying...\"\n
+    \   sleep 2\n  done\n  echo \"$(date -Iseconds) - INFO - ${desc} - success\"\n
+    \ return 0\n}\n\n# nbdb-post-start() tweaks nbdb database server settings and
+    sets a number\n# of options in NB_Globals to configure OVN global settings\nnbdb-post-start()\n{\n
+    \ local northd_probe_interval=${1:-10000}\n\n  rm -f ${nbdb_pidfile}\n\n  # set
+    inactivity probe\n  if ! retry 60 \"inactivity-probe\" \"ovn-nbctl -t 5 --inactivity-probe=60000
+    set-connection punix:${nbdb_sock}\"; then\n    exit 1\n  fi\n\n  # set IC zone\n
+    \ echo \"Setting the IC zone to ${K8S_NODE}\"\n  IC_OPTION=\"name=\\\"${K8S_NODE}\\\"
+    options:name=\\\"${K8S_NODE}\\\"\"\n\n  # northd probe interval\n  echo \"Setting
+    northd probe interval to ${northd_probe_interval} ms\"\n  NORTHD_PROBE_OPTION=\"options:northd_probe_interval=${northd_probe_interval}\"\n\n
+    \ # let northd sleep so it takes less CPU\n  NORTHD_SLEEP_OPTION=\"options:northd-backoff-interval-ms=300\"\n\n
+    \ NORTHD_CT_INV_OPTION=\"\"\n\n\n  local ipsec=false\n  local ipsec_encapsulation=false\n\n
+    \ IPSEC_OPTION=\"ipsec=${ipsec} options:ipsec_encapsulation=${ipsec_encapsulation}\"\n\n
+    \ # set all the NB_GLOBAL options\n  if ! retry 20 \"nb-global options\" \"ovn-nbctl
+    -t 5 set nb_global . ${IC_OPTION} ${NORTHD_PROBE_OPTION} ${NORTHD_SLEEP_OPTION}
+    ${IPSEC_OPTION} ${NORTHD_CT_INV_OPTION}\"; then\n    exit 1\n  fi\n}\n\n# ovndb-readiness-probe()
+    checks if the the database is in the active state\n# and if not, exits with an
+    error code.\novndb-readiness-probe()\n{\n  # dbname should be 'sb' or 'nb'\n  local
+    dbname=$1\n\n  if [[ $# -ne 1 ]]; then\n    echo \"Expected one argument but got
+    $#\"\n    exit 1\n  fi\n\n  local ctlfile\n  if [[ \"${dbname}\" = \"nb\" ]];
+    then\n    ctlfile=${nbdb_ctl}\n  elif [[ \"${dbname}\" = \"sb\" ]]; then\n    ctlfile=${sbdb_ctl}\n
+    \ else\n    echo \"unknown DB name ${dbname}\"\n    exit 1\n  fi\n\n  status=$(/usr/bin/ovn-appctl
+    -t ${ctlfile} --timeout=3 ovsdb-server/sync-status  2>/dev/null | { grep \"state:
+    active\" || false; })\n  if [[ -z \"${status}\" ]]; then\n    echo \"${dbname}
+    DB is not running or active.\"\n    exit 1\n  fi\n}\n\n# quit-sbdb() will cleanly
+    shut down the southbound dbserver. It is intended\n# to be run from a bash 'trap'
+    like so:\n#\n#    trap quit-sbdb TERM INT\nquit-sbdb()\n{\n  echo \"$(date -Iseconds)
+    - stopping sbdb\"\n  /usr/share/ovn/scripts/ovn-ctl stop_sb_ovsdb\n  echo \"$(date
+    -Iseconds) - sbdb stopped\"\n  rm -f ${sbdb_pidfile}\n  exit 0\n}\n\n# start-sbdb()
+    starts the OVN southbound database. This function does not\n# return.\n#\n# Requires
+    the following volume mounts:\n#   /etc/ovn\n#   /var/log/ovn\n#   /run/ovn/\nstart-sbdb()\n{\n
+    \ local log_level=$1\n\n  if [[ $# -ne 1 ]]; then\n    echo \"Expected one argument
+    but got $#\"\n    exit 1\n  fi\n\n  exec /usr/share/ovn/scripts/ovn-ctl \\\n    --no-monitor
+    \\\n    --db-sb-sock=${sbdb_sock} \\\n    --ovn-sb-log=\"-vconsole:${log_level}
+    -vfile:off -vPATTERN:console:%D{%Y-%m-%dT%H:%M:%S.###Z}|%05N|%c%T|%p|%m\" \\\n
+    \   run_sb_ovsdb &\n  wait $!\n}\n\n# sbdb-post-start() tweaks sbdb database server
+    settings\nsbdb-post-start()\n{\n  rm -f ${sbdb_pidfile}\n\n  # set inactivity
+    probe\n  if ! retry 60 \"inactivity-probe\" \"ovn-sbctl -t 5 --inactivity-probe=180000
+    set-connection punix:${sbdb_sock}\"; then\n    exit 1\n  fi\n}\n\nfunction log()\n{\n
+    \   echo \"$(date --iso-8601=seconds) [{$1}] ${2}\"\n}\n\n# set-encap-ip-flag()
+    sets --encap-ip from the OVN_ENCAP_IP environment\n# variable when present.\nset-encap-ip-flag()\n{\n
+    \ local ovn_encap_ip_normalized\n  ovn_encap_ip_flag=\n\n  ovn_encap_ip_normalized=\"${OVN_ENCAP_IP//[[:space:]]/}\"\n\n
+    \ if [[ -n \"${ovn_encap_ip_normalized}\" ]]; then\n    log \"encapip\" \"Using
+    OVN_ENCAP_IP=${OVN_ENCAP_IP}\"\n    ovn_encap_ip_flag=\"--encap-ip=${ovn_encap_ip_normalized}\"\n
+    \ fi\n}\n\n# cni-bin-copy() detects the host OS and copies the correct shim binary
+    to\n# the CNI binary directory.\n#\n# Requires the following volume mounts:\n#
+    \  /host\n#   /cni-bin-dir\ncni-bin-copy()\n{\n  log \"cnibincopy\" \"Copying
+    /usr/libexec/cni/ovn-k8s-cni-overlay to /cni-bin-dir/\"\n  cp -f \"/usr/libexec/cni/ovn-k8s-cni-overlay\"
+    /cni-bin-dir/\n}\n\n# start-ovnkube-node starts the ovnkube-node process. This
+    function does not\n# return.\nstart-ovnkube-node()\n{\n  local log_level=$1\n
+    \ local metrics_port=$2\n  local ovn_metrics_port=$3\n\n  # Ensure ovn_advertised_udn_isolation_mode_flag
+    is always defined\n  ovn_advertised_udn_isolation_mode_flag=\n\n  # Ensure openflow_probe_flag
+    is always defined\n  openflow_probe_flag=\n\n  if [[ $# -ne 3 ]]; then\n    echo
+    \"Expected three arguments but got $#\"\n    exit 1\n  fi\n\n  # start temp work
+    around\n  # remove when https://issues.redhat.com/browse/FDP-1537 is available\n
+    \ if ovs-vsctl br-exists \"br-ex\"; then\n      (wait-and-add-garp-drop-flow br-ex
+    &)\n  fi\n  # end temp work around\n\n  # copy the right CNI shim for the host
+    OS\n  cni-bin-copy\n\n  echo \"I$(date \"+%m%d %H:%M:%S.%N\") - disable conntrack
+    on geneve port\"\n  iptables -t raw -A PREROUTING -p udp --dport 6081 -j NOTRACK\n
+    \ iptables -t raw -A OUTPUT -p udp --dport 6081 -j NOTRACK\n  ip6tables -t raw
+    -A PREROUTING -p udp --dport 6081 -j NOTRACK\n  ip6tables -t raw -A OUTPUT -p
+    udp --dport 6081 -j NOTRACK\n\n  echo \"I$(date \"+%m%d %H:%M:%S.%N\") - starting
+    ovnkube-node\"\n\n  # enable egress ip, egress firewall, egress qos, egress service\n
+    \ egress_features_enable_flag=\"--enable-egress-ip=true --enable-egress-firewall=true
+    --enable-egress-qos=true --enable-egress-service=true\"\n  ovn_eip_reachability_timeout_opt=\n\n
+    \ init_ovnkube_controller=\"--init-ovnkube-controller ${K8S_NODE}\"\n  multi_external_gateway_enable_flag=\"--enable-multi-external-gateway=true\"\n
+    \ gateway_interface=br-ex\n\n  # enable multicast\n  enable_multicast_flag=\"--enable-multicast\"\n\n
+    \ # Use OVN_NODE_MODE environment variable, default to \"full\" if not set\n  OVN_NODE_MODE=${OVN_NODE_MODE:-full}\n
+    \ # We check only dpu-host mode and not smart-nic mode here as currently we do
+    not support it yet\n  # Once we support it, we will need to check for it here
+    and add relevant code.\n  if [ \"${OVN_NODE_MODE}\" == \"dpu-host\" ]; then\n
+    \   # this is required for the dpu-host mode to configure right gateway interface\n
+    \   # https://github.com/ovn-kubernetes/ovn-kubernetes/pull/5327/files\n    gateway_interface=\"derive-from-mgmt-port\"\n
+    \   ovnkube_node_mode=\"--ovnkube-node-mode dpu-host\"\n    # disable egress ip
+    for dpu-host mode as it is not supported\n    egress_features_enable_flag=\"\"\n\n
+    \   # disable multicast for dpu-host mode as it is not supported\n    enable_multicast_flag=\"\"\n\n
+    \   # disable init-ovnkube-controller for dpu-host mode as it is not supported\n
+    \   init_ovnkube_controller=\"\"\n\n    # disable multi-external-gateway for dpu-host
+    mode as it is not supported\n    multi_external_gateway_enable_flag=\"\"\n  fi\n\n
+    \ if [ \"shared\" == \"shared\" ]; then\n    gateway_mode_flags=\"--gateway-mode
+    shared --gateway-interface ${gateway_interface}\"\n  elif [ \"shared\" == \"local\"
+    ]; then\n    gateway_mode_flags=\"--gateway-mode local --gateway-interface ${gateway_interface}\"\n
+    \ else\n    echo \"Invalid OVN_GATEWAY_MODE: \\\"shared\\\". Must be \\\"local\\\"
+    or \\\"shared\\\".\"\n    exit 1\n  fi\n\n  export_network_flows_flags=\n  if
+    [[ -n \"${NETFLOW_COLLECTORS}\" ]] ; then\n    export_network_flows_flags=\"--netflow-targets
+    ${NETFLOW_COLLECTORS}\"\n  fi\n  if [[ -n \"${SFLOW_COLLECTORS}\" ]] ; then\n
+    \   export_network_flows_flags=\"$export_network_flows_flags --sflow-targets ${SFLOW_COLLECTORS}\"\n
+    \ fi\n  if [[ -n \"${IPFIX_COLLECTORS}\" ]] ; then\n    export_network_flows_flags=\"$export_network_flows_flags
+    --ipfix-targets ${IPFIX_COLLECTORS}\"\n  fi\n  if [[ -n \"${IPFIX_CACHE_MAX_FLOWS}\"
+    ]] ; then\n    export_network_flows_flags=\"$export_network_flows_flags --ipfix-cache-max-flows
+    ${IPFIX_CACHE_MAX_FLOWS}\"\n  fi\n  if [[ -n \"${IPFIX_CACHE_ACTIVE_TIMEOUT}\"
+    ]] ; then\n    export_network_flows_flags=\"$export_network_flows_flags --ipfix-cache-active-timeout
+    ${IPFIX_CACHE_ACTIVE_TIMEOUT}\"\n  fi\n  if [[ -n \"${IPFIX_SAMPLING}\" ]] ; then\n
+    \   export_network_flows_flags=\"$export_network_flows_flags --ipfix-sampling
+    ${IPFIX_SAMPLING}\"\n  fi\n  gw_interface_flag=\n  # if br-ex1 is configured on
+    the node, we want to use it for external gateway traffic\n  if [ -d /sys/class/net/br-ex1
+    ]; then\n    gw_interface_flag=\"--exgw-interface=br-ex1\"\n  fi\n\n  node_mgmt_port_netdev_flags=\n
+    \ if [[ -n \"${OVNKUBE_NODE_MGMT_PORT_NETDEV}\" ]] ; then\n    node_mgmt_port_netdev_flags=\"--ovnkube-node-mgmt-port-netdev
+    ${OVNKUBE_NODE_MGMT_PORT_NETDEV}\"\n  fi\n  if [[ -n \"${OVNKUBE_NODE_MGMT_PORT_DP_RESOURCE_NAME}\"
+    ]] ; then\n    node_mgmt_port_netdev_flags=\"$node_mgmt_port_netdev_flags --ovnkube-node-mgmt-port-dp-resource-name
+    ${OVNKUBE_NODE_MGMT_PORT_DP_RESOURCE_NAME}\"\n  fi\n\n  multi_network_enabled_flag=\n
+    \ if [[ \"true\" == \"true\" && \"${OVN_NODE_MODE}\" != \"dpu-host\" ]]; then\n
+    \   multi_network_enabled_flag=\"--enable-multi-network\"\n  fi\n\n  network_segmentation_enabled_flag=\n
+    \ if [[ \"true\" == \"true\" && \"${OVN_NODE_MODE}\" != \"dpu-host\" ]]; then\n
+    \   multi_network_enabled_flag=\"--enable-multi-network\"\n    network_segmentation_enabled_flag=\"--enable-network-segmentation\"\n
+    \ fi\n  \n  route_advertisements_enable_flag=\n  if [[ \"false\" == \"true\" ]];
+    then\n    route_advertisements_enable_flag=\"--enable-route-advertisements\"\n
+    \ fi\n\n  preconfigured_udn_addresses_enable_flag=\n  if [[ \"true\" == \"true\"
+    ]]; then\n    preconfigured_udn_addresses_enable_flag=\"--enable-preconfigured-udn-addresses\"\n
+    \ fi\n\n  network_observability_enabled_flag=\n  if [[ \"false\" == \"true\" ]];
+    then\n    network_observability_enabled_flag=\"--enable-observability\"\n  fi\n\n
+    \ multi_network_policy_enabled_flag=\n  if [[ \"false\" == \"true\"&& \"${OVN_NODE_MODE}\"
+    != \"dpu-host\" ]]; then\n    multi_network_policy_enabled_flag=\"--enable-multi-networkpolicy\"\n
+    \ fi\n\n  admin_network_policy_enabled_flag=\n  if [[ \"true\" == \"true\" &&
+    \"${OVN_NODE_MODE}\" != \"dpu-host\" ]]; then\n    admin_network_policy_enabled_flag=\"--enable-admin-network-policy\"\n
+    \ fi\n\n  dns_name_resolver_enabled_flag=\n  if [[ \"false\" == \"true\" ]]; then\n
+    \   dns_name_resolver_enabled_flag=\"--enable-dns-name-resolver\"\n  fi\n\n  #
+    If IP Forwarding mode is global set it in the host here. IPv6 IP Forwarding shuld
+    be\n  # enabled for all interfaces at all times if cluster is configured as single
+    stack IPv6\n  # or dual stack. This will be taken care by ovn-kubernetes(ovn-org/ovn-kubernetes#4376).\n
+    \ # Setting net.ipv6.conf.all.forwarding to '0' when ipForwarding is Restricted
+    to make \n  # sure IPv6 IP Forwarding is disabled when cluster is configured as
+    single stack IPv4.\n  ip_forwarding_flag=\n  if [ \"\" == \"Global\" ]; then\n
+    \   sysctl -w net.ipv4.ip_forward=1\n    sysctl -w net.ipv6.conf.all.forwarding=1\n
+    \ else\n    ip_forwarding_flag=\"--disable-forwarding\"\n    sysctl -w net.ipv4.ip_forward=0\n
+    \   sysctl -w net.ipv6.conf.all.forwarding=0\n  fi\n\n  if [[ \"\" != \"\" ]];
+    then\n    ovn_advertised_udn_isolation_mode_flag=\"--advertised-udn-isolation-mode=\"\n
+    \ fi\n\n  if [[ \"\" != \"\" ]]; then\n    openflow_probe_flag=\"--openflow-probe=\"\n
+    \ fi\n\n  NETWORK_NODE_IDENTITY_ENABLE=\n  if [[ \"true\" == \"true\" ]]; then\n
+    \   NETWORK_NODE_IDENTITY_ENABLE=\"\n      --bootstrap-kubeconfig=/var/lib/kubelet/kubeconfig\n
+    \     --cert-dir=/etc/ovn/ovnkube-node-certs\n      --cert-duration=24h\n    \"\n
+    \ fi\n\n  ovn_v4_join_subnet_opt=\n  if [[ \"\" != \"\" ]]; then\n    ovn_v4_join_subnet_opt=\"--gateway-v4-join-subnet
+    \"\n  fi\n  ovn_v6_join_subnet_opt=\n  if [[ \"\" != \"\" ]]; then\n    ovn_v6_join_subnet_opt=\"--gateway-v6-join-subnet
+    \"\n  fi\n\n  ovn_v4_masquerade_subnet_opt=\n  if [[ \"169.254.0.0/17\" != \"\"
+    ]]; then\n    ovn_v4_masquerade_subnet_opt=\"--gateway-v4-masquerade-subnet 169.254.0.0/17\"\n
+    \ fi\n  ovn_v6_masquerade_subnet_opt=\n  if [[ \"fd69::/112\" != \"\" ]]; then\n
+    \   ovn_v6_masquerade_subnet_opt=\"--gateway-v6-masquerade-subnet fd69::/112\"\n
+    \ fi\n\n  ovn_v4_transit_switch_subnet_opt=\n  if [[ \"\" != \"\" ]]; then\n    ovn_v4_transit_switch_subnet_opt=\"--cluster-manager-v4-transit-subnet
+    \"\n  fi\n  ovn_v6_transit_switch_subnet_opt=\n  if [[ \"\" != \"\" ]]; then\n
+    \   ovn_v6_transit_switch_subnet_opt=\"--cluster-manager-v6-transit-subnet \"\n
+    \ fi\n\n  # DROP: remove when older OVN-K images that require --enable-interconnect
+    are no longer supported\n  enable_interconnect_flag=\n  if /usr/bin/ovnkube --help
+    2>&1 | grep -q -- '--enable-interconnect'; then\n    enable_interconnect_flag=\"--enable-interconnect\"\n
+    \ fi\n\n  set-encap-ip-flag\n\n  exec /usr/bin/ovnkube \\\n    ${init_ovnkube_controller}
+    \\\n    --init-node \"${K8S_NODE}\" \\\n    --config-file=/run/ovnkube-config/ovnkube.conf
+    \\\n    --ovn-empty-lb-events \\\n    --loglevel \"${log_level}\" \\\n    --inactivity-probe=\"${OVN_CONTROLLER_INACTIVITY_PROBE}\"
+    \\\n    ${gateway_mode_flags} \\\n    ${node_mgmt_port_netdev_flags} \\\n    ${ovnkube_node_mode}
+    \\\n    ${ovn_encap_ip_flag} \\\n    --metrics-bind-address \"127.0.0.1:${metrics_port}\"
+    \\\n    --ovn-metrics-bind-address \"127.0.0.1:${ovn_metrics_port}\" \\\n    --metrics-enable-pprof
+    \\\n    --metrics-enable-config-duration \\\n    --export-ovs-metrics \\\n    --disable-snat-multiple-gws
+    \\\n    ${export_network_flows_flags} \\\n    ${multi_network_enabled_flag} \\\n
+    \   ${network_segmentation_enabled_flag} \\\n    ${route_advertisements_enable_flag}
+    \\\n    ${preconfigured_udn_addresses_enable_flag} \\\n    ${multi_network_policy_enabled_flag}
+    \\\n    ${admin_network_policy_enabled_flag} \\\n    ${dns_name_resolver_enabled_flag}
+    \\\n    ${network_observability_enabled_flag} \\\n    ${enable_multicast_flag}
+    \\\n    --zone ${K8S_NODE} \\\n    ${enable_interconnect_flag} \\\n    --acl-logging-rate-limit
+    \"20\" \\\n    ${gw_interface_flag} \\\n    ${ip_forwarding_flag} \\\n    ${ovn_advertised_udn_isolation_mode_flag}
+    \\\n    ${openflow_probe_flag} \\\n    ${NETWORK_NODE_IDENTITY_ENABLE} \\\n    ${ovn_v4_join_subnet_opt}
+    \\\n    ${ovn_v6_join_subnet_opt} \\\n    ${ovn_v4_masquerade_subnet_opt} \\\n
+    \   ${ovn_v6_masquerade_subnet_opt} \\\n    ${ovn_v4_transit_switch_subnet_opt}
+    \\\n    ${ovn_v6_transit_switch_subnet_opt} \\\n    ${egress_features_enable_flag}
+    \\\n    ${multi_external_gateway_enable_flag} \\\n    ${ovn_eip_reachability_timeout_opt}\n}"
+kind: ConfigMap
+metadata:
+  annotations:
+    kubernetes.io/description: |
+      This is a script used by the ovn-kubernetes daemonset
+    release.openshift.io/version: 4.21.42
+  creationTimestamp: "2026-12-17T13:30:36Z"
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:data:
+        f:ovnkube-lib.sh: {}
+      f:metadata:
+        f:annotations:
+          f:kubernetes.io/description: {}
+          f:release.openshift.io/version: {}
+        f:ownerReferences:
+          k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+    manager: cluster-network-operator/operconfig
+    operation: Apply
+    time: "2026-12-17T13:31:07Z"
+  name: ovnkube-script-lib
+  namespace: openshift-ovn-kubernetes
+  ownerReferences:
+  - apiVersion: operator.openshift.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Network
+    name: cluster
+    uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+  resourceVersion: "4364"
+  uid: 99186639-9622-46a3-a954-a749d20b5af4

@@ -1,0 +1,50 @@
+2026-12-17T13:46:55.533148150Z ++ [[ -f /env/_global ]]
+2026-12-17T13:46:55.533148150Z ++ K8S_NODE=
+2026-12-17T13:46:55.533354074Z ++ [[ -n '' ]]
+2026-12-17T13:46:55.533354074Z ++ northd_pidfile=/var/run/ovn/ovn-northd.pid
+2026-12-17T13:46:55.533354074Z ++ controller_pidfile=/var/run/ovn/ovn-controller.pid
+2026-12-17T13:46:55.533354074Z ++ controller_logfile=/var/log/ovn/acl-audit-log.log
+2026-12-17T13:46:55.533354074Z ++ vswitch_dbsock=/var/run/openvswitch/db.sock
+2026-12-17T13:46:55.533354074Z ++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid
+2026-12-17T13:46:55.533354074Z ++ nbdb_sock=/var/run/ovn/ovnnb_db.sock
+2026-12-17T13:46:55.533354074Z ++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl
+2026-12-17T13:46:55.533354074Z ++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid
+2026-12-17T13:46:55.533354074Z ++ sbdb_sock=/var/run/ovn/ovnsb_db.sock
+2026-12-17T13:46:55.533354074Z ++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl
+2026-12-17T13:46:55.534527278Z + start-rbac-proxy-node ovn-node-metrics 9103 29103 /etc/pki/tls/metrics-cert/tls.key /etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:46:55.534527278Z + local detail=ovn-node-metrics
+2026-12-17T13:46:55.534548108Z + local listen_port=9103
+2026-12-17T13:46:55.534548108Z + local upstream_port=29103
+2026-12-17T13:46:55.534548108Z + local privkey=/etc/pki/tls/metrics-cert/tls.key
+2026-12-17T13:46:55.534560238Z + local clientcert=/etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:46:55.534560238Z + [[ 5 -ne 5 ]]
+2026-12-17T13:46:55.535058588Z ++ date -Iseconds
+2026-12-17T13:46:55.536882215Z + echo '2026-12-17T13:46:55+00:00 INFO: waiting for ovn-node-metrics certs to be mounted'
+2026-12-17T13:46:55.536915075Z 2026-12-17T13:46:55+00:00 INFO: waiting for ovn-node-metrics certs to be mounted
+2026-12-17T13:46:55.536954236Z + wait-for-certs ovn-node-metrics /etc/pki/tls/metrics-cert/tls.key /etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:46:55.536989357Z + local detail=ovn-node-metrics
+2026-12-17T13:46:55.536989357Z + local privkey=/etc/pki/tls/metrics-cert/tls.key
+2026-12-17T13:46:55.537001377Z + local clientcert=/etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:46:55.537001377Z + [[ 3 -ne 3 ]]
+2026-12-17T13:46:55.537011368Z + retries=0
+2026-12-17T13:46:55.537314474Z ++ date +%s
+2026-12-17T13:46:55.538770973Z + TS=1797515215
+2026-12-17T13:46:55.538791153Z + WARN_TS=1797516415
+2026-12-17T13:46:55.538791153Z + HAS_LOGGED_INFO=0
+2026-12-17T13:46:55.538801353Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.key ]]
+2026-12-17T13:46:55.538834314Z + [[ ! -f /etc/pki/tls/metrics-cert/tls.crt ]]
+2026-12-17T13:46:55.539148211Z ++ date -Iseconds
+2026-12-17T13:46:55.540481517Z 2026-12-17T13:46:55+00:00 INFO: ovn-node-metrics certs mounted, starting kube-rbac-proxy
+2026-12-17T13:46:55.540495467Z + echo '2026-12-17T13:46:55+00:00 INFO: ovn-node-metrics certs mounted, starting kube-rbac-proxy'
+2026-12-17T13:46:55.540508268Z + exec /usr/bin/kube-rbac-proxy --logtostderr --secure-listen-address=:9103 --tls-cipher-suites=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 --upstream=http://127.0.0.1:29103/ --tls-private-key-file=/etc/pki/tls/metrics-cert/tls.key --tls-cert-file=/etc/pki/tls/metrics-cert/tls.crt
+2026-12-17T13:46:55.565502580Z W1217 13:46:55.565368    3204 deprecated.go:66] 
+2026-12-17T13:46:55.565502580Z ==== Removed Flag Warning ======================
+2026-12-17T13:46:55.565502580Z 
+2026-12-17T13:46:55.565502580Z logtostderr is removed in the k8s upstream and has no effect any more.
+2026-12-17T13:46:55.565502580Z 
+2026-12-17T13:46:55.565502580Z ===============================================
+2026-12-17T13:46:55.565502580Z 		
+2026-12-17T13:46:55.565853897Z I1217 13:46:55.565831    3204 kube-rbac-proxy.go:235] Valid token audiences: 
+2026-12-17T13:46:55.566647353Z I1217 13:46:55.566627    3204 kube-rbac-proxy.go:349] Reading certificate files
+2026-12-17T13:46:55.566953919Z I1217 13:46:55.566924    3204 kube-rbac-proxy.go:397] Starting TCP socket on :9103
+2026-12-17T13:46:55.567380488Z I1217 13:46:55.567362    3204 kube-rbac-proxy.go:404] Listening securely on :9103

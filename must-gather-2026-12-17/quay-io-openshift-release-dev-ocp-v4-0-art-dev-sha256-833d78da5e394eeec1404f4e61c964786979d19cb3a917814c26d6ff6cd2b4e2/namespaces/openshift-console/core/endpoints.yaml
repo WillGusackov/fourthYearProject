@@ -1,0 +1,102 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:54:43Z"
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    labels:
+      app: console
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:54:43Z"
+    name: console
+    namespace: openshift-console
+    resourceVersion: "29909"
+    uid: 924f5156-34a3-47cc-a184-fa110bf58477
+  subsets:
+  - addresses:
+    - ip: 10.128.0.86
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: console-b5f7b7fc6-j6wgv
+        namespace: openshift-console
+        uid: 3b88efa3-22ce-4d7b-9276-27ccdc21a6cd
+    - ip: 10.130.0.70
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: console-b5f7b7fc6-n654c
+        namespace: openshift-console
+        uid: 13494254-d647-43d4-9f00-993aa0f1e4a4
+    ports:
+    - name: https
+      port: 8443
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:32:42Z"
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:42Z"
+    name: downloads
+    namespace: openshift-console
+    resourceVersion: "9669"
+    uid: 5acbeeb7-36ce-493d-9a90-ccf253cc20a8
+  subsets:
+  - addresses:
+    - ip: 10.128.0.45
+      nodeName: ip-10-0-96-3.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: downloads-5f4f7459-ff64p
+        namespace: openshift-console
+        uid: 8cbed781-244f-4f2d-b177-0f38c47bc43b
+    - ip: 10.130.0.16
+      nodeName: ip-10-0-44-181.us-west-1.compute.internal
+      targetRef:
+        kind: Pod
+        name: downloads-5f4f7459-nv444
+        namespace: openshift-console
+        uid: 53ecb87c-755b-4f28-8ef0-ca0ed3e6bf69
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "42193"

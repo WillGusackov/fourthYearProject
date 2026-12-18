@@ -1,0 +1,97 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.0.76
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-96-3.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: route-controller-manager-5f8fcbf-sh9k4
+      namespace: openshift-route-controller-manager
+      uid: 0a589d80-7d72-4c25-8cd7-0a58de3f93c9
+    zone: us-west-1c
+  - addresses:
+    - 10.129.0.60
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-3-90.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: route-controller-manager-5f8fcbf-lhg2j
+      namespace: openshift-route-controller-manager
+      uid: d3dcb2fd-5cdd-4456-bdbd-1c354b8eb6c2
+    zone: us-west-1a
+  - addresses:
+    - 10.130.0.64
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: route-controller-manager-5f8fcbf-jcsvm
+      namespace: openshift-route-controller-manager
+      uid: 779fe927-370c-4367-a840-0e6d42df7624
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:25Z"
+    creationTimestamp: "2026-12-17T13:31:49Z"
+    generateName: route-controller-manager-
+    generation: 22
+    labels:
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: route-controller-manager
+      prometheus: route-controller-manager
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+            f:prometheus: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"363da145-86e5-494a-99be-7ef9a4a40888"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:25Z"
+    name: route-controller-manager-9rfxw
+    namespace: openshift-route-controller-manager
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: route-controller-manager
+      uid: 363da145-86e5-494a-99be-7ef9a4a40888
+    resourceVersion: "25279"
+    uid: ccd4c42e-cdc4-4516-9016-b5acdc4ef2ee
+  ports:
+  - name: https
+    port: 8443
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42368"

@@ -1,0 +1,64 @@
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  creationTimestamp: "2026-12-17T13:30:40Z"
+  generation: 1
+  managedFields:
+  - apiVersion: admissionregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:observedGeneration: {}
+        f:typeChecking: {}
+    manager: validatingadmissionpolicy-status
+    operation: Apply
+    subresource: status
+    time: "2026-12-17T13:30:40Z"
+  - apiVersion: admissionregistration.k8s.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:ownerReferences:
+          k:{"uid":"7894eda0-5fcf-40fc-a619-3a5b3e51744f"}: {}
+      f:spec:
+        f:failurePolicy: {}
+        f:matchConstraints: {}
+        f:validations: {}
+    manager: cluster-network-operator/operconfig
+    operation: Apply
+    time: "2026-12-17T13:31:11Z"
+  name: user-defined-networks-namespace-label
+  ownerReferences:
+  - apiVersion: operator.openshift.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Network
+    name: cluster
+    uid: 7894eda0-5fcf-40fc-a619-3a5b3e51744f
+  resourceVersion: "4432"
+  uid: 8f5e929e-dac0-48c6-92bf-f7a9d94222b1
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    matchPolicy: Equivalent
+    namespaceSelector: {}
+    objectSelector: {}
+    resourceRules:
+    - apiGroups:
+      - ""
+      apiVersions:
+      - v1
+      operations:
+      - UPDATE
+      resources:
+      - namespaces
+      scope: '*'
+  validations:
+  - expression: ('k8s.ovn.org/primary-user-defined-network' in oldObject.metadata.labels)
+      == ('k8s.ovn.org/primary-user-defined-network' in object.metadata.labels)
+    message: The 'k8s.ovn.org/primary-user-defined-network' label cannot be added/removed
+      after the namespace was created
+status:
+  observedGeneration: 1
+  typeChecking: {}

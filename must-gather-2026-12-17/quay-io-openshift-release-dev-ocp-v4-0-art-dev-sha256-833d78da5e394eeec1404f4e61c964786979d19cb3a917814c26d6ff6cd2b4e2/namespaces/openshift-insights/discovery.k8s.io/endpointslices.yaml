@@ -1,0 +1,164 @@
+---
+apiVersion: discovery.k8s.io/v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.131.0.12
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-36-117.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: insights-runtime-extractor-hk6mg
+      namespace: openshift-insights
+      uid: 0d8c5cc5-7047-42fb-b518-7dbd4f7b958d
+    zone: us-west-1a
+  - addresses:
+    - 10.128.2.10
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-123-247.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: insights-runtime-extractor-94krl
+      namespace: openshift-insights
+      uid: c34009a6-bf82-4def-86fe-d7b0bf1ef490
+    zone: us-west-1c
+  - addresses:
+    - 10.129.2.7
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-1-34.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: insights-runtime-extractor-mqcfh
+      namespace: openshift-insights
+      uid: 2a4dc1fa-3c2b-4829-90e1-458b271851b1
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:47:28Z"
+    creationTimestamp: "2026-12-17T13:34:08Z"
+    generateName: exporter-
+    generation: 4
+    labels:
+      app.kubernetes.io/name: insights-runtime-extractor
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: exporter
+      service.kubernetes.io/headless: ""
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:app.kubernetes.io/name: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+            f:service.kubernetes.io/headless: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"029bf127-713e-4f57-a527-321f7edfb64b"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:47:28Z"
+    name: exporter-n2tb2
+    namespace: openshift-insights
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: exporter
+      uid: 029bf127-713e-4f57-a527-321f7edfb64b
+    resourceVersion: "25342"
+    uid: 5af4d4f0-2f48-4111-b603-56c0bc760dbc
+  ports:
+  - name: https
+    port: 8443
+    protocol: TCP
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.130.0.31
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-44-181.us-west-1.compute.internal
+    targetRef:
+      kind: Pod
+      name: insights-operator-6486479577-wl7zx
+      namespace: openshift-insights
+      uid: 93c0462d-bbab-4a3c-8f22-86b662a3a281
+    zone: us-west-1a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-17T13:34:08Z"
+    creationTimestamp: "2026-12-17T13:33:45Z"
+    generateName: metrics-
+    generation: 4
+    labels:
+      app: insights-operator
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: metrics
+    managedFields:
+    - apiVersion: discovery.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:addressType: {}
+        f:endpoints: {}
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:generateName: {}
+          f:labels:
+            .: {}
+            f:app: {}
+            f:endpointslice.kubernetes.io/managed-by: {}
+            f:kubernetes.io/service-name: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"c8c440c3-bc64-4ed3-870d-8eada19bcbe8"}: {}
+        f:ports: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:34:08Z"
+    name: metrics-cfbdj
+    namespace: openshift-insights
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: metrics
+      uid: c8c440c3-bc64-4ed3-870d-8eada19bcbe8
+    resourceVersion: "11882"
+    uid: 415196e1-9490-4aa6-8c49-8a45a16e252f
+  ports:
+  - name: https
+    port: 8443
+    protocol: TCP
+kind: EndpointSliceList
+metadata:
+  resourceVersion: "42244"

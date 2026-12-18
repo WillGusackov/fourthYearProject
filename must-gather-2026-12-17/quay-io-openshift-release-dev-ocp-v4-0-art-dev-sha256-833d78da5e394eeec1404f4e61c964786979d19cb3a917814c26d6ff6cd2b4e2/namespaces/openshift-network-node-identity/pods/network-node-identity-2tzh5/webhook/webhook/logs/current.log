@@ -1,0 +1,26 @@
+2026-12-17T13:31:03.660507710Z + [[ -f /env/_master ]]
+2026-12-17T13:31:03.660640844Z + ho_enable=--enable-hybrid-overlay
+2026-12-17T13:31:03.660678745Z + enable_interconnect_flag=
+2026-12-17T13:31:03.661002403Z + /usr/bin/ovnkube-identity --help
+2026-12-17T13:31:03.661109436Z + grep -q -- --enable-interconnect
+2026-12-17T13:31:03.694755099Z ++ date '+%m%d %H:%M:%S.%N'
+2026-12-17T13:31:03.696662066Z + echo 'I1217 13:31:03.696382319 - network-node-identity - start webhook'
+2026-12-17T13:31:03.696684827Z I1217 13:31:03.696382319 - network-node-identity - start webhook
+2026-12-17T13:31:03.696749309Z + exec /usr/bin/ovnkube-identity --k8s-apiserver=https://api-int.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org:6443 --webhook-cert-dir=/etc/webhook-cert --webhook-host=127.0.0.1 --webhook-port=9743 --enable-hybrid-overlay --disable-approver --extra-allowed-user=system:serviceaccount:openshift-ovn-kubernetes:ovn-kubernetes-control-plane --wait-for-kubernetes-api=200s --pod-admission-conditions=/var/run/ovnkube-identity-config/additional-pod-admission-cond.json --loglevel=2
+2026-12-17T13:31:03.721706054Z I1217 13:31:03.721612       1 ovnkubeidentity.go:127] Config: {kubeconfig: apiServer:https://api-int.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org:6443 logLevel:2 port:9743 host:127.0.0.1 certDir:/etc/webhook-cert metricsAddress:0 leaseNamespace: enableHybridOverlay:true disableWebhook:false disableApprover:true waitForKAPIDuration:200000000000 localKAPIPort:6443 extraAllowedUsers:{slice:[system:serviceaccount:openshift-ovn-kubernetes:ovn-kubernetes-control-plane] separator:{sep: disabled:false customized:false} hasBeenSet:true keepSpace:false} csrAcceptanceConditionFile: csrAcceptanceConditions:[] podAdmissionConditionFile:/var/run/ovnkube-identity-config/additional-pod-admission-cond.json podAdmissionConditions:[] minTLSVersion: tlsCipherSuites:{slice:[] separator:{sep: disabled:false customized:false} hasBeenSet:false keepSpace:false}}
+2026-12-17T13:31:03.721732835Z W1217 13:31:03.721703       1 client_config.go:683] Neither --kubeconfig nor --master was specified.  Using the inClusterConfig.  This might not work.
+2026-12-17T13:31:03.722144975Z I1217 13:31:03.722056       1 envvar.go:195] "Feature gate default state" feature="WatchListClient" enabled=true
+2026-12-17T13:31:03.722144975Z I1217 13:31:03.722072       1 envvar.go:195] "Feature gate default state" feature="AtomicFIFO" enabled=true
+2026-12-17T13:31:03.722144975Z I1217 13:31:03.722079       1 envvar.go:195] "Feature gate default state" feature="ClientsAllowTLSCacheGC" enabled=true
+2026-12-17T13:31:03.722144975Z I1217 13:31:03.722085       1 envvar.go:195] "Feature gate default state" feature="InOrderInformersBatchProcess" enabled=true
+2026-12-17T13:31:03.722144975Z I1217 13:31:03.722090       1 envvar.go:195] "Feature gate default state" feature="InOrderInformers" enabled=true
+2026-12-17T13:31:03.722144975Z I1217 13:31:03.722096       1 envvar.go:195] "Feature gate default state" feature="InformerResourceVersion" enabled=true
+2026-12-17T13:31:03.722144975Z I1217 13:31:03.722102       1 envvar.go:195] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+2026-12-17T13:31:03.722144975Z I1217 13:31:03.722107       1 envvar.go:195] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+2026-12-17T13:31:03.722144975Z I1217 13:31:03.722112       1 envvar.go:195] "Feature gate default state" feature="UnlockWhileProcessingFIFO" enabled=true
+2026-12-17T13:31:03.722144975Z I1217 13:31:03.722118       1 envvar.go:195] "Feature gate default state" feature="ClientsAllowCARotation" enabled=true
+2026-12-17T13:31:03.722679068Z I1217 13:31:03.722659       1 webhook.go:96] Waiting for caches to sync
+2026-12-17T13:31:03.731892099Z I1217 13:31:03.731868       1 reflector.go:507] "Caches populated" type="*v1.Node" reflector="k8s.io/client-go/informers/factory.go:177"
+2026-12-17T13:31:03.823420662Z I1217 13:31:03.823381       1 certwatcher.go:214] "Updated current TLS certificate" logger="controller-runtime.certwatcher" cert="/etc/webhook-cert/tls.crt" key="/etc/webhook-cert/tls.key"
+2026-12-17T13:31:03.823640288Z I1217 13:31:03.823608       1 certwatcher.go:136] "Starting certificate poll+watcher" logger="controller-runtime.certwatcher" cert="/etc/webhook-cert/tls.crt" key="/etc/webhook-cert/tls.key" interval="10s"
+2026-12-17T13:31:03.823822302Z I1217 13:31:03.823806       1 webhook.go:172] Starting the webhook server

@@ -1,0 +1,460 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:12Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: catalogd-controller-manager-577cfb7f77-lwxpb
+    namespace: openshift-catalogd
+    resourceVersion: "7611"
+    uid: 50518d49-0467-4a15-9d96-8821647497c9
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:12Z"
+  message: Successfully assigned openshift-catalogd/catalogd-controller-manager-577cfb7f77-lwxpb
+    to ip-10-0-44-181.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:12Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:32:12Z"
+    name: catalogd-controller-manager-577cfb7f77-lwxpb.18f20dc2f80156c1
+    namespace: openshift-catalogd
+    resourceVersion: "7616"
+    uid: 46a9b1cd-e9ca-4755-80e9-07b07499a515
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:12Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: catalogd-controller-manager-577cfb7f77-lwxpb
+    namespace: openshift-catalogd
+    resourceVersion: "7613"
+    uid: 50518d49-0467-4a15-9d96-8821647497c9
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:13Z"
+  message: 'MountVolume.SetUp failed for volume "catalogserver-certs" : secret "catalogserver-cert"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:12Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:13Z"
+    name: catalogd-controller-manager-577cfb7f77-lwxpb.18f20dc304b7da48
+    namespace: openshift-catalogd
+    resourceVersion: "7641"
+    uid: 2105b385-9a19-45ea-b7d9-4777ce81504e
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: catalogd-controller-manager-577cfb7f77-lwxpb
+    namespace: openshift-catalogd
+    resourceVersion: "7620"
+    uid: 50518d49-0467-4a15-9d96-8821647497c9
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: Add eth0 [10.130.0.12/23] from ovn-kubernetes
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: multus-daemon
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: catalogd-controller-manager-577cfb7f77-lwxpb.18f20dc373aa22f8
+    namespace: openshift-catalogd
+    resourceVersion: "7790"
+    uid: 2b31c575-5b40-42d5-b40d-bc0acde3e3e9
+  reason: AddedInterface
+  reportingComponent: multus
+  reportingInstance: ""
+  source:
+    component: multus
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{manager}
+    kind: Pod
+    name: catalogd-controller-manager-577cfb7f77-lwxpb
+    namespace: openshift-catalogd
+    resourceVersion: "7613"
+    uid: 50518d49-0467-4a15-9d96-8821647497c9
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:dc20f6605e5b2d1c4f8335544a4412b8214764d98a84902624e33ba0167c5e25"
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: catalogd-controller-manager-577cfb7f77-lwxpb.18f20dc374c744e8
+    namespace: openshift-catalogd
+    resourceVersion: "7794"
+    uid: 2ff71aa3-e701-4eee-8f3a-9a8f4d1880aa
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:16Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{manager}
+    kind: Pod
+    name: catalogd-controller-manager-577cfb7f77-lwxpb
+    namespace: openshift-catalogd
+    resourceVersion: "7613"
+    uid: 50518d49-0467-4a15-9d96-8821647497c9
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:16Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:dc20f6605e5b2d1c4f8335544a4412b8214764d98a84902624e33ba0167c5e25"
+    in 2.168s (2.168s including waiting). Image size: 258754205 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:16Z"
+    name: catalogd-controller-manager-577cfb7f77-lwxpb.18f20dc3f60f340e
+    namespace: openshift-catalogd
+    resourceVersion: "8241"
+    uid: 2a5be812-d4d0-413e-822a-33fbe7747faa
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:16Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{manager}
+    kind: Pod
+    name: catalogd-controller-manager-577cfb7f77-lwxpb
+    namespace: openshift-catalogd
+    resourceVersion: "7613"
+    uid: 50518d49-0467-4a15-9d96-8821647497c9
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:16Z"
+  message: 'Created container: manager'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:16Z"
+    name: catalogd-controller-manager-577cfb7f77-lwxpb.18f20dc405e05297
+    namespace: openshift-catalogd
+    resourceVersion: "8264"
+    uid: 2de15450-d855-4b75-8d80-437d08baf381
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:16Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{manager}
+    kind: Pod
+    name: catalogd-controller-manager-577cfb7f77-lwxpb
+    namespace: openshift-catalogd
+    resourceVersion: "7613"
+    uid: 50518d49-0467-4a15-9d96-8821647497c9
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:16Z"
+  message: Started container manager
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:16Z"
+    name: catalogd-controller-manager-577cfb7f77-lwxpb.18f20dc406e66166
+    namespace: openshift-catalogd
+    resourceVersion: "8270"
+    uid: 80f14d49-01f8-4244-bd10-7e4d729f417e
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-44-181.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-44-181.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:12Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: catalogd-controller-manager-577cfb7f77
+    namespace: openshift-catalogd
+    resourceVersion: "7607"
+    uid: 74b1e68a-0e79-4ff4-b699-aee1b8a05f5b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:12Z"
+  message: 'Created pod: catalogd-controller-manager-577cfb7f77-lwxpb'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:12Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:12Z"
+    name: catalogd-controller-manager-577cfb7f77.18f20dc2f7a20283
+    namespace: openshift-catalogd
+    resourceVersion: "7612"
+    uid: 70ea4fba-5485-401c-ab70-65dc1f85c1c8
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:12Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: catalogd-controller-manager
+    namespace: openshift-catalogd
+    resourceVersion: "7606"
+    uid: 3299b17e-d5bd-4414-96ab-33c968127f12
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:12Z"
+  message: Scaled up replica set catalogd-controller-manager-577cfb7f77 from 0 to
+    1
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:12Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:32:12Z"
+    name: catalogd-controller-manager.18f20dc2f704711a
+    namespace: openshift-catalogd
+    resourceVersion: "7609"
+    uid: 880eb2e2-56e1-4352-babb-97a90e03e6b7
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:16Z"
+  involvedObject:
+    apiVersion: coordination.k8s.io/v1
+    kind: Lease
+    name: catalogd-operator-lock
+    namespace: openshift-catalogd
+    resourceVersion: "8288"
+    uid: 78def707-7364-4e56-b224-30fd3190220e
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:16Z"
+  message: catalogd-controller-manager-577cfb7f77-lwxpb_e1d07928-eca2-45e3-b7de-2e022c2a0af5
+    became leader
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:16Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: catalogd
+      operation: Update
+      time: "2026-12-17T13:32:16Z"
+    name: catalogd-operator-lock.18f20dc40f3d70ee
+    namespace: openshift-catalogd
+    resourceVersion: "8291"
+    uid: ad5ce3d3-0d72-4a4d-afee-33ba407ba8d9
+  reason: LeaderElection
+  reportingComponent: catalogd-controller-manager-577cfb7f77-lwxpb_e1d07928-eca2-45e3-b7de-2e022c2a0af5
+  reportingInstance: ""
+  source:
+    component: catalogd-controller-manager-577cfb7f77-lwxpb_e1d07928-eca2-45e3-b7de-2e022c2a0af5
+  type: Normal
+kind: EventList
+metadata:
+  resourceVersion: "42266"

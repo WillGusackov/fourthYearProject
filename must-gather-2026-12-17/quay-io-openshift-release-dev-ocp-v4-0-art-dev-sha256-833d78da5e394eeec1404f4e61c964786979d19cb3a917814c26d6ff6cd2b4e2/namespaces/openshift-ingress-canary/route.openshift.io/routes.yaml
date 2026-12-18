@@ -1,0 +1,89 @@
+---
+apiVersion: route.openshift.io/v1
+items:
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    annotations:
+      haproxy.router.openshift.io/balance: roundrobin
+    creationTimestamp: "2026-12-17T13:46:46Z"
+    generation: 1
+    labels:
+      ingress.openshift.io/canary: canary_controller
+    managedFields:
+    - apiVersion: route.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:haproxy.router.openshift.io/balance: {}
+          f:labels:
+            .: {}
+            f:ingress.openshift.io/canary: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"d340e61b-cc6a-40dc-8d05-a532fb576b57"}: {}
+        f:spec:
+          f:port:
+            .: {}
+            f:targetPort: {}
+          f:subdomain: {}
+          f:tls:
+            .: {}
+            f:insecureEdgeTerminationPolicy: {}
+            f:termination: {}
+          f:to:
+            f:kind: {}
+            f:name: {}
+            f:weight: {}
+          f:wildcardPolicy: {}
+      manager: ingress-operator
+      operation: Update
+      time: "2026-12-17T13:46:46Z"
+    - apiVersion: route.openshift.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:spec:
+          f:host: {}
+        f:status:
+          f:ingress: {}
+      manager: openshift-router
+      operation: Update
+      subresource: status
+      time: "2026-12-17T13:46:46Z"
+    name: canary
+    namespace: openshift-ingress-canary
+    ownerReferences:
+    - apiVersion: apps/v1
+      controller: true
+      kind: daemonset
+      name: ingress-canary
+      uid: d340e61b-cc6a-40dc-8d05-a532fb576b57
+    resourceVersion: "23618"
+    uid: e2d466f7-08cb-43a9-8206-22e8089abe06
+  spec:
+    port:
+      targetPort: 8443
+    subdomain: canary-openshift-ingress-canary
+    tls:
+      insecureEdgeTerminationPolicy: Redirect
+      termination: passthrough
+    to:
+      kind: Service
+      name: ingress-canary
+      weight: 100
+    wildcardPolicy: None
+  status:
+    ingress:
+    - conditions:
+      - lastTransitionTime: "2026-12-17T13:46:46Z"
+        status: "True"
+        type: Admitted
+      host: canary-openshift-ingress-canary.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      routerCanonicalHostname: router-default.apps.ci-ln-vvyxwr2-76ef8.aws-4.ci.openshift.org
+      routerName: default
+      wildcardPolicy: None
+kind: RouteList
+metadata:
+  resourceVersion: "42242"

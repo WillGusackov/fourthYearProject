@@ -1,0 +1,819 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: coordination.k8s.io/v1
+    kind: Lease
+    name: cluster-machine-approver-leader
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "7835"
+    uid: 60c7cd0c-af80-4aa3-ad37-be7424f51c5b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: ip-10-0-96-3_37f457c2-572a-43b5-b8ab-6b022dfd3805 became leader
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: machine-approver
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: cluster-machine-approver-leader.18f20dc38058031a
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "7840"
+    uid: 63cf1b85-ec01-46ef-a3ab-2bee923b301b
+  reason: LeaderElection
+  reportingComponent: ip-10-0-96-3_37f457c2-572a-43b5-b8ab-6b022dfd3805
+  reportingInstance: ""
+  source:
+    component: ip-10-0-96-3_37f457c2-572a-43b5-b8ab-6b022dfd3805
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:30:05Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: machine-approver-675cd8984d-wq2qf
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "3149"
+    uid: b25765ef-4b36-4555-be49-970a46f27a83
+  kind: Event
+  lastTimestamp: "2026-12-17T13:30:05Z"
+  message: '0/3 nodes are available: 3 node(s) had untolerated taint(s). no new claims
+    to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful
+    for scheduling.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:30:05Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:30:05Z"
+    name: machine-approver-675cd8984d-wq2qf.18f20da56b1d7285
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "3153"
+    uid: ec6f5708-07b8-4bbc-89ac-03e2449271cc
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:27Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: machine-approver-675cd8984d-wq2qf
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "3154"
+    uid: b25765ef-4b36-4555-be49-970a46f27a83
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:27Z"
+  message: Successfully assigned openshift-cluster-machine-approver/machine-approver-675cd8984d-wq2qf
+    to ip-10-0-96-3.us-west-1.compute.internal
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:27Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:31:27Z"
+    name: machine-approver-675cd8984d-wq2qf.18f20db871c618a6
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "4755"
+    uid: 4a9d8aa9-793c-459e-92aa-eff051011343
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 6
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:27Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: machine-approver-675cd8984d-wq2qf
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "4682"
+    uid: b25765ef-4b36-4555-be49-970a46f27a83
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:43Z"
+  message: 'MountVolume.SetUp failed for volume "machine-approver-tls" : secret "machine-approver-tls"
+    not found'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:27Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:43Z"
+    name: machine-approver-675cd8984d-wq2qf.18f20db88f85bce9
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "5044"
+    uid: ba003825-77ff-4d38-9ab8-51a1a3edc68d
+  reason: FailedMount
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:59Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: machine-approver-675cd8984d-wq2qf
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "4682"
+    uid: b25765ef-4b36-4555-be49-970a46f27a83
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:59Z"
+  message: Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+    already present on machine
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:59Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:59Z"
+    name: machine-approver-675cd8984d-wq2qf.18f20dc0000a7140
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "6622"
+    uid: 06ae1265-db4c-4ae6-a3ae-3bef24016e07
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:59Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: machine-approver-675cd8984d-wq2qf
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "4682"
+    uid: b25765ef-4b36-4555-be49-970a46f27a83
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:59Z"
+  message: 'Created container: kube-rbac-proxy'
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:59Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:59Z"
+    name: machine-approver-675cd8984d-wq2qf.18f20dc008471402
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "6643"
+    uid: c13a83e7-4384-4650-addf-b146a02d4e1f
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:59Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{kube-rbac-proxy}
+    kind: Pod
+    name: machine-approver-675cd8984d-wq2qf
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "4682"
+    uid: b25765ef-4b36-4555-be49-970a46f27a83
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:59Z"
+  message: Started container kube-rbac-proxy
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:59Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:59Z"
+    name: machine-approver-675cd8984d-wq2qf.18f20dc008b9c5b7
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "6645"
+    uid: 42ec3b20-a7ea-42c9-b698-d582d398050f
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:31:59Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{machine-approver-controller}
+    kind: Pod
+    name: machine-approver-675cd8984d-wq2qf
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "4682"
+    uid: b25765ef-4b36-4555-be49-970a46f27a83
+  kind: Event
+  lastTimestamp: "2026-12-17T13:31:59Z"
+  message: Pulling image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:003ef8e40385d111fb73b43431b018b6f6f18152fc77b3250b6df963be82c3ae"
+  metadata:
+    creationTimestamp: "2026-12-17T13:31:59Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:31:59Z"
+    name: machine-approver-675cd8984d-wq2qf.18f20dc008ca689d
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "6646"
+    uid: 15101ece-00b1-4899-af92-28f0f08aa94a
+  reason: Pulling
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:13Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{machine-approver-controller}
+    kind: Pod
+    name: machine-approver-675cd8984d-wq2qf
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "4682"
+    uid: b25765ef-4b36-4555-be49-970a46f27a83
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:13Z"
+  message: 'Successfully pulled image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:003ef8e40385d111fb73b43431b018b6f6f18152fc77b3250b6df963be82c3ae"
+    in 13.712s (13.712s including waiting). Image size: 252487434 bytes.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:13Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:13Z"
+    name: machine-approver-675cd8984d-wq2qf.18f20dc33a1e889a
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "7663"
+    uid: 6ca10037-3733-4cd7-bd1a-fe0a85fa3f85
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{machine-approver-controller}
+    kind: Pod
+    name: machine-approver-675cd8984d-wq2qf
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "4682"
+    uid: b25765ef-4b36-4555-be49-970a46f27a83
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: 'Created container: machine-approver-controller'
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: machine-approver-675cd8984d-wq2qf.18f20dc365b55c31
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "7745"
+    uid: 610bf51b-3aa2-4ada-bca8-8d481779b2cc
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:32:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{machine-approver-controller}
+    kind: Pod
+    name: machine-approver-675cd8984d-wq2qf
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "4682"
+    uid: b25765ef-4b36-4555-be49-970a46f27a83
+  kind: Event
+  lastTimestamp: "2026-12-17T13:32:14Z"
+  message: Started container machine-approver-controller
+  metadata:
+    creationTimestamp: "2026-12-17T13:32:14Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:reportingInstance: {}
+        f:source:
+          f:component: {}
+          f:host: {}
+        f:type: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-17T13:32:14Z"
+    name: machine-approver-675cd8984d-wq2qf.18f20dc36881deab
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "7752"
+    uid: f6532ced-7b64-4cfc-b00a-ce180e765cf2
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: ip-10-0-96-3.us-west-1.compute.internal
+  source:
+    component: kubelet
+    host: ip-10-0-96-3.us-west-1.compute.internal
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:30:05Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: machine-approver-675cd8984d
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "3147"
+    uid: 398272fb-5f16-4add-8d95-79a941626fd5
+  kind: Event
+  lastTimestamp: "2026-12-17T13:30:05Z"
+  message: 'Created pod: machine-approver-675cd8984d-wq2qf'
+  metadata:
+    creationTimestamp: "2026-12-17T13:30:05Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:30:05Z"
+    name: machine-approver-675cd8984d.18f20da56b17c82f
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "3151"
+    uid: b4098e0f-c6f6-4bf4-8c42-8a8082ae30fb
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:29:39Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: machine-approver-849958cb6c-bnglw
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "2873"
+    uid: 15cd6ff6-f593-4da3-8d28-f51de20be6a3
+  kind: Event
+  lastTimestamp: "2026-12-17T13:29:39Z"
+  message: '0/3 nodes are available: 3 node(s) had untolerated taint(s). no new claims
+    to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful
+    for scheduling.'
+  metadata:
+    creationTimestamp: "2026-12-17T13:29:39Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-scheduler
+      operation: Update
+      time: "2026-12-17T13:29:39Z"
+    name: machine-approver-849958cb6c-bnglw.18f20d9f7db31410
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "2876"
+    uid: aa8b2ec9-d4c1-4ce4-b527-6ecc061905e1
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:29:39Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: machine-approver-849958cb6c
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "2870"
+    uid: 8eb07cbb-9a8d-4aab-962f-7c2356e5ad05
+  kind: Event
+  lastTimestamp: "2026-12-17T13:29:39Z"
+  message: 'Created pod: machine-approver-849958cb6c-bnglw'
+  metadata:
+    creationTimestamp: "2026-12-17T13:29:39Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:29:39Z"
+    name: machine-approver-849958cb6c.18f20d9f7d9c5828
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "2874"
+    uid: 53bb55a6-063f-4f85-b1eb-d997f6c91267
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:30:05Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: machine-approver-849958cb6c
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "3138"
+    uid: 8eb07cbb-9a8d-4aab-962f-7c2356e5ad05
+  kind: Event
+  lastTimestamp: "2026-12-17T13:30:05Z"
+  message: 'Deleted pod: machine-approver-849958cb6c-bnglw'
+  metadata:
+    creationTimestamp: "2026-12-17T13:30:05Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:30:05Z"
+    name: machine-approver-849958cb6c.18f20da569323bd5
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "3144"
+    uid: ec4676e3-5e46-4ac6-bf9a-077d4b9e0c0f
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:29:39Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: machine-approver
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "2869"
+    uid: 45d688c4-f542-4a2f-9a72-e8c2522d229b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:29:39Z"
+  message: Scaled up replica set machine-approver-849958cb6c from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-17T13:29:39Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:29:39Z"
+    name: machine-approver.18f20d9f7d2a3a2f
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "2871"
+    uid: 5ac08655-96dd-481f-b237-aa61142f5fee
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:30:05Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: machine-approver
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "3137"
+    uid: 45d688c4-f542-4a2f-9a72-e8c2522d229b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:30:05Z"
+  message: Scaled down replica set machine-approver-849958cb6c from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-17T13:30:05Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:30:05Z"
+    name: machine-approver.18f20da5689e0d98
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "3139"
+    uid: 50823451-1395-4e51-bc3b-67c555d37ec2
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-17T13:30:05Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: machine-approver
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "3143"
+    uid: 45d688c4-f542-4a2f-9a72-e8c2522d229b
+  kind: Event
+  lastTimestamp: "2026-12-17T13:30:05Z"
+  message: Scaled up replica set machine-approver-675cd8984d from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-17T13:30:05Z"
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:count: {}
+        f:firstTimestamp: {}
+        f:involvedObject: {}
+        f:lastTimestamp: {}
+        f:message: {}
+        f:reason: {}
+        f:reportingComponent: {}
+        f:source:
+          f:component: {}
+        f:type: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-17T13:30:05Z"
+    name: machine-approver.18f20da56abfef18
+    namespace: openshift-cluster-machine-approver
+    resourceVersion: "3148"
+    uid: a2a1658a-55b2-4806-8d8e-1f9538c2726d
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+kind: EventList
+metadata:
+  resourceVersion: "42296"
