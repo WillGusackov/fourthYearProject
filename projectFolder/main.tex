@@ -18,7 +18,7 @@
 \usepackage[hidelinks]{hyperref}
 \onehalfspacing
 
-\graphicspath{{shot/}{./}} % folder containing the screenshots
+\graphicspath{{shot/}} % folder containing the screenshots
 
 % \shot{file}{caption}{label}
 \newcommand{\shot}[3]{%
@@ -745,6 +745,21 @@ legitimate one, so no payload pattern can separate them. The generator prints
 its own coverage and the reasons for these exclusions, so the figure and its
 caveats are visible to whoever runs it rather than buried.
 
+The patterns are consumed by \texttt{digcap\_analyzer.sh}, which runs them
+over a capture with \texttt{tshark}. Running it against the capture described
+in Section~\ref{sec:faultrun} exposed two faults of its own, both now fixed
+and both instructive. It was reading a stale copy of the pattern file, so it
+checked 83 patterns where 285 were available. More seriously, its port scan
+heuristic counted every distinct destination port and warned on more than a
+hundred, which on that capture meant 616 ports and a headline reading
+``vulnerabilities detected''. Of those 616, 590 were ephemeral client ports
+belonging to ordinary replies and only 26 were services. The heuristic now
+counts service ports alone, and a traffic shape worth inspecting is reported
+as exactly that rather than as a vulnerability, since announcing a
+vulnerability for a benign capture teaches the reader to ignore the tool. This
+is the same failure mode as reporting an unscanned pod as clean, in the
+opposite direction.
+
 The patterns are also generic to the weakness class rather than specific to
 the CVE, so a match indicates a category of attempt and not that a particular
 CVE was exploited, and matching payloads at all requires unencrypted traffic.
@@ -1008,7 +1023,7 @@ matches nothing, and it caps the retained packets so that the output stays
 loadable.
 
 \subsection{The Front End}
-\texttt{topology.html} is a single file of about 1,300 lines with no external
+\texttt{topology.html} is a single file of about 1,800 lines with no external
 scripts, which sends nothing anywhere. It opens on a menu, shown in
 Figure~\ref{fig:menu}, that describes what the tool does and takes the input
 files through a file picker, a folder picker or drag and drop, one at a time or
@@ -1071,20 +1086,31 @@ cluster-wide view is forced into. The dashed box is dropped as well, since one
 node on its own has no neighbour to be separated from and the boundary costs
 room without enclosing anything.
 
+Showing a node alone must not mean showing it as though it talked to nobody.
+Almost all real traffic leaves the node it starts on, so an edge drawn only
+when both of its ends are on the focused node would hide exactly the
+connections that make the node worth looking at. An early version did this and
+drew no edges at all for five of the six nodes. The pods on other nodes that
+the focused node talks to are therefore brought in as well, in a group of
+their own labelled as peers, and the header says how many there are so that
+the count of pods on the node itself is not confused with the total drawn.
+
 Figure~\ref{fig:focus} shows the busiest node of the test cluster, 48 pods
 drawn as discs where the cluster-wide view had to compress them into rows at a
-scale of 0.78. Figure~\ref{fig:focussmall} shows an 11-pod worker, which has
-room to spare and is drawn at the maximum scale of 1.40. Clicking the
-background, pressing \texttt{Escape} or the toolbar button returns to all of
-them.
+scale of 0.78. Figure~\ref{fig:focussmall} shows the 11-pod worker that runs
+the connectivity probe, with the 17 peers it reaches on other nodes and all 18
+of its edges. Clicking the background, pressing \texttt{Escape} or the
+toolbar button returns to all of them.
 
 \shot{focus-node.png}{The busiest node of the test cluster after clicking its
 box: 48 pods as discs with no box around them, each with its replica suffix,
 namespace and address, and the orange badge marking the pod that had
 restarted.}{fig:focus}
 
-\shot{focus-small.png}{A smaller node zoomed to the same view. The red badge
-marks the pod whose connectivity probes were failing.}{fig:focussmall}
+\shot{focus-small.png}{The node running the connectivity probe, zoomed to the
+same view. The red badge marks the probe pod, and the peers it reaches on
+other nodes are drawn alongside so that none of its 18 connections is
+hidden.}{fig:focussmall}
 
 \subsubsection{Faults the Archive Already Records}
 The first version read only pods, nodes and services, which are the three
@@ -1121,6 +1147,21 @@ generic wording the capture path would generate is suppressed in favour of the
 fault entry, which names the error class and the outage. Reporting the same
 problem twice in different words would overstate how much is wrong.
 
+Two further distinctions were needed before this could be trusted. The first
+is between a probe that is failing and one that has failed. The
+\texttt{failures} list on a check is a rolling log of the last few attempts,
+not a statement about the present, so a link that dropped an hour ago and
+recovered would have been drawn in the colour reserved for one that is down. A
+check is now treated as down only if its \texttt{Reachable} condition is false
+or an outage has no end recorded; a recovered check produces a note in the past
+tense and a plain edge. The second is between a connection this tool observed
+and one the cluster merely reported. Both are drawn, because both are real,
+but the header distinguishes them: with an archive and no capture it reads
+``no capture loaded, 3 of 18 probes failing'' rather than ``3 bad flows'',
+which would have implied a capture had been taken and had found trouble. Where
+a capture does contain the probe traffic, the two records of the same
+connection are merged into one edge rather than drawn twice.
+
 Failed pods are a special case. The model deliberately excludes them, because a
 dead pod sends no traffic and cannot be attributed, but a dead pod is exactly
 what somebody looking for a fault wants to see. They are therefore drawn back
@@ -1141,7 +1182,7 @@ answered. The filter has been set to show only pods with network issues, which
 dims the rest of the graph. Figure~\ref{fig:panel-unknown} shows the same
 incident from the other end, selecting the unmatched address itself.
 
-\shot{panel-pod}{Detail panel for a pod, with the graph filtered to pods that
+\shot{panel-pod.png}{Detail panel for a pod, with the graph filtered to pods that
 have network issues. The panel lists the expectation that was violated, the
 unanswered connection, and the pod's connections with their TCP
 states.}{fig:panel-pod}
@@ -1177,6 +1218,8 @@ packet records of the sample capture, and the 914 TCP connections
 reconstructed from those packets matched \texttt{build\_data.py} exactly. The
 two implementations are therefore interchangeable on these inputs, which is
 what makes the browser route usable rather than merely available.
+Figure~\ref{fig:real} shows the cluster as the page draws it from the archive
+alone.
 
 \shot{real-cluster.png}{The 131-pod test cluster read straight from the
 \texttt{must-gather} archive in the browser, with no capture and no scan. The
@@ -1198,7 +1241,13 @@ capture, attributed seven of them to pods on the graph, and reported the eighth
 as unplaced because its pod is host-networked and therefore outside the model.
 Figure~\ref{fig:probe} shows the three probe failures in the panel of the pod
 that raised them. Setting the view filter to network issues reduces the 131
-pods to exactly those five.
+pods to exactly those five, as in Figure~\ref{fig:faults}.
+
+\shot{faults-filter.png}{The same 131-pod cluster with the view filter set to
+network issues. The five pods carrying the eight faults stay lit while the
+rest of the cluster is dimmed: the three \texttt{installer} pods on
+\texttt{ip-10-0-3-90}, the restarted \texttt{ingress-operator} pod, and the
+\texttt{network-check-source} pod whose probes were failing.}{fig:faults}
 
 This is the first partial evidence for criterion~S5, which asks that at least
 five injected faults be found with the tool. Eight were found and five pods
@@ -1232,11 +1281,103 @@ than half of the pods can be attributed from a capture at all. That figure is
 a direct, quantified answer to part of RQ1, and it is larger than anticipated
 because platform components are disproportionately host-networked.
 
-The second is that this cluster carries no user workload: all 69 namespaces
-are platform namespaces. The traffic capture and the deployment of a
-deliberately simple application, which together make the expected-connections
-rules and the fault injection meaningful, are still outstanding and remain the
-next task in block~C of Table~\ref{tab:schedule}.
+The second is that all 69 namespaces in the archive are platform namespaces.
+This was first read as meaning the cluster carried no user workload. That
+reading was wrong, and the second run described in
+Section~\ref{sec:faultrun} disproved it: \texttt{oc adm must-gather} collects
+platform namespaces only, so a user namespace is absent from the archive
+whether or not it exists. The correct tool for one is \texttt{oc adm inspect
+ns/\textless name\textgreater}, whose output has the same tree shape and can
+be merged into the must-gather before the pipeline runs. This matters beyond
+the immediate correction: any workflow built on \texttt{must-gather} alone
+cannot see user workload at all, which is the workload an operator most wants
+attributed.
+
+\subsection{Injected Faults on a Live Cluster}\label{sec:faultrun}
+A second cluster, also OpenShift 4.21 on AWS with six nodes, was used to test
+whether the tool finds faults that were put there deliberately, and to take
+the first capture of real traffic. A namespace \texttt{fyp-bank} was deployed
+with seven pods in a deliberately simple shape: three servers, two clients
+generating traffic in a loop, a decoy database and an idle pod. Four network
+faults were injected, each by a different mechanism so that each would produce
+a different TCP outcome.
+
+\begin{longtable}{@{}p{0.23\textwidth}p{0.40\textwidth}p{0.12\textwidth}p{0.17\textwidth}@{}}
+\caption{The four injected network faults and what the tool reported.}\label{tab:faults}\\
+\toprule
+\textbf{Fault} & \textbf{Mechanism} & \textbf{State} & \textbf{Found} \\ \midrule
+\endfirsthead
+\caption[]{The four injected network faults (continued).}\\
+\toprule
+\textbf{Fault} & \textbf{Mechanism} & \textbf{State} & \textbf{Found} \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+Wrong destination & Client calls a decoy database while the rules name the
+real one & SF & Yes, as a mismatch \\
+Connection refused & Client calls a live pod on a closed port & REJ & Yes \\
+Silently dropped & A NetworkPolicy drops the client's traffic to a server &
+S0 & Yes \\
+Unknown destination & Client calls an address with no pod behind it & S0 &
+Yes \\
+\end{longtable}
+
+All four were found, and the three TCP outcomes were told apart correctly:
+refused for the closed port, no reply to SYN for both the policy drop and the
+black hole, and a successful connection for the one that worked but went to
+the wrong place. The whole set was read in the browser as three files at once,
+the archive, the capture and the rules, with no console errors.
+
+Two false positives came with them, and both are worth more than the
+successes. The first is the pre-translation and post-translation problem,
+until now a predicted limitation and here demonstrated on real traffic: a
+client reaching a server through its Service appears in the capture twice,
+once to the Service address and once to the pod, so the leg addressed to the
+Service is flagged as a wrong destination although it is the same correct
+connection. Resolving it needs the Service endpoint data, so that a cluster
+address can be mapped to the pods behind it before a rule is applied. The
+second is that an expected-connections rule is coarser than the fault it is
+meant to catch: a rule naming one destination for a source and port makes
+every other destination that source reaches on that port a mismatch, so two
+faults were each reported twice, once in their own terms and once as a
+mismatch. The rule behaves as specified; the specification conflates two
+different statements.
+
+Collecting the data also corrected two assumptions. \texttt{must-gather} does
+not collect user namespaces, as described above. RHCOS carries no
+\texttt{tcpdump}, so a capture has to be taken with \texttt{oc debug node}
+using an image that provides one. That runs a privileged pod for the duration
+of the capture. Nothing is installed and the pod is removed afterwards, but it
+is privileged while it runs, and criterion~S7 should be read with that
+qualification rather than as cleanly met.
+
+\subsubsection{Vulnerabilities on the Same Run}
+Two deliberately vulnerable images were then deployed into a second namespace
+and the vulnerability half of the view exercised against the same cluster. No
+scanner could be installed in the environment used, so the findings were
+assembled from two sources that already state which CVEs affect which image,
+written in the schema the viewer reads and each carrying its own provenance.
+The larger set is Red Hat's own Container Catalog assessment of the exact
+image digest running on three of the pods, an image the catalog grades F for
+freshness, giving 92 findings. The smaller sets restate the CVE identifiers
+that the workload manifest itself annotates, with severity, CVSS and CWE
+filled in from the Red Hat feed, giving 5 and 8 findings on one pod each. The
+first of these is vendor data and can be cited as such. The second is a
+curated list and is described that way, because presenting it as a scan result
+would be the same category of error as reporting an unscanned pod as clean.
+
+Loaded together with the archive and the capture, the findings attached to
+exactly five pods of 140 and to no others, and the critical and high filter
+narrowed the view to those same five. Matching is by image digest, so the four
+pods running an unrelated image carried nothing, which is the correct result
+and the one that the digest false positive described in
+Section~\ref{sec:limits} would have broken.
+
+This is the evidence criterion~S5 asks for in substance but not yet in form:
+four network faults rather than five, vulnerabilities shown but from curated
+and vendor data rather than from a scanner run as part of the experiment, and
+no timing recorded against manual inspection. The controlled study with
+timings remains the work of block~F.
 
 \subsection{Limitations of the Current Prototype}\label{sec:limits}
 The prototype has been exercised on artificial sample data, on a single
@@ -1696,7 +1837,7 @@ Analysis}, documentation. \url{https://docs.kubeshark.co/en/cloud_forensics}
 \chapter{Additional Material}
 
 \section{Prototype Screenshots}
-\shot{panel-unknown}{The same incident selected from the other end: the
+\shot{panel-unknown.png}{The same incident selected from the other end: the
 unmatched address \texttt{10.244.3.19}, showing the inbound connection from the
 payments pod, the expectation it violated and its TCP
 state.}{fig:panel-unknown}

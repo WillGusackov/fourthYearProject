@@ -1,0 +1,166 @@
+---
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-18T15:37:16Z"
+    creationTimestamp: "2026-12-18T15:37:15Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-18T15:37:16Z"
+    name: accounts-api
+    namespace: fyp-bank
+    resourceVersion: "37393"
+    uid: ea4c2586-f795-4dd6-b697-54a2de6fef3e
+  subsets:
+  - addresses:
+    - ip: 10.131.0.21
+      nodeName: ip-10-0-119-130.ec2.internal
+      targetRef:
+        kind: Pod
+        name: accounts-api
+        namespace: fyp-bank
+        uid: 8ca0cd02-90ec-4f3d-a7b3-730edda3cb08
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-18T15:37:17Z"
+    creationTimestamp: "2026-12-18T15:37:15Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-18T15:37:17Z"
+    name: auth-svc
+    namespace: fyp-bank
+    resourceVersion: "37415"
+    uid: 11d59521-c0d1-4183-aa03-bebc83adff95
+  subsets:
+  - addresses:
+    - ip: 10.131.0.22
+      nodeName: ip-10-0-119-130.ec2.internal
+      targetRef:
+        kind: Pod
+        name: auth-svc
+        namespace: fyp-bank
+        uid: b51534a6-5e3f-4c8c-b8ad-a10166ff7441
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-18T15:37:18Z"
+    creationTimestamp: "2026-12-18T15:37:16Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-18T15:37:18Z"
+    name: decoy-db
+    namespace: fyp-bank
+    resourceVersion: "37443"
+    uid: 06de8502-e8a2-40a8-bf8d-091d467949d7
+  subsets:
+  - addresses:
+    - ip: 10.128.2.17
+      nodeName: ip-10-0-58-187.ec2.internal
+      targetRef:
+        kind: Pod
+        name: decoy-db
+        namespace: fyp-bank
+        uid: 7f59f66c-4134-4e31-b8ba-3a4e244564cb
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-18T15:37:16Z"
+    creationTimestamp: "2026-12-18T15:37:14Z"
+    labels:
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:endpoints.kubernetes.io/last-change-trigger-time: {}
+          f:labels:
+            .: {}
+            f:endpoints.kubernetes.io/managed-by: {}
+        f:subsets: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-18T15:37:16Z"
+    name: ledger-db
+    namespace: fyp-bank
+    resourceVersion: "37388"
+    uid: 30715653-334e-4e8a-931b-2b970f205f21
+  subsets:
+  - addresses:
+    - ip: 10.131.0.20
+      nodeName: ip-10-0-119-130.ec2.internal
+      targetRef:
+        kind: Pod
+        name: ledger-db
+        namespace: fyp-bank
+        uid: 8d0ca2aa-31f0-4f7e-a72d-ea54ba9330e1
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+kind: EndpointsList
+metadata:
+  resourceVersion: "40006"

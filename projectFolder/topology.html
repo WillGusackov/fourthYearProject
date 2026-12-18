@@ -155,6 +155,9 @@ pre.cmd{background:var(--bg);border:1px solid var(--line);border-radius:6px;padd
    matched to pods by image digest</span></li>
    <li><b>Red Hat CVE feed</b><span><code>.json</code> from the Security Data API. Names no pod,
    so it fills in the CWE and the CVSS score of CVEs a scan already found</span></li>
+   <li><b>Expected connections</b><span><code>.json</code> list of
+   <code>{src, dst, dport}</code>. Says which pod should be talking to which, so a
+   connection that lands somewhere else is flagged</span></li>
    <li><b>Prebuilt model</b><span><code>data.json</code> from <code>build_data.py</code>.
    Read here</span></li>
    <li><b>must-gather</b><span><code>.zip</code>, <code>.tar</code>, <code>.tar.gz</code> or the
@@ -370,10 +373,16 @@ let D,V,sel=null,tab="Overview",cweSel=null,view={x:20,y:20,k:1};
 const byId=id=>V.items.find(i=>i.id===id);
 
 function load(data){
-  for(const k of ["nodes","pods","cves","flows","packets","zeek","expected","health"]) if(!Array.isArray(data[k])) data[k]=[];
+  for(const k of ["nodes","pods","cves","flows","packets","zeek","expected","health","probes"]) if(!Array.isArray(data[k])) data[k]=[];
   D=data;
-  const items=D.pods.map(p=>({...p,cves:[],issues:[]}));
-  const have=new Set(items.map(i=>i.id));
+  /* a data.json assembled by hand, or from two overlapping sources, can repeat
+     a pod; byId would then route every finding to the first copy and draw the
+     rest looking clean, so the duplicates never become items */
+  const items=[],have=new Set();
+  for(const p of D.pods){
+    if(have.has(p.id))continue;
+    have.add(p.id);items.push({...p,cves:[],issues:[]});
+  }
   for(const f of D.flows) for(const e of [f.src,f.dst]) if(!have.has(e)){have.add(e);items.push({id:e,name:D.names?.[e]??e,ip:e,unknown:true,cves:[],issues:[]})}
   /* A pod that failed is dropped from the model, because a dead pod sends no
      traffic, but it is exactly what someone looking for a fault wants to see.
@@ -475,10 +484,39 @@ function layout(){
   V.total=V.items.length;
   if(V.focus){
     const one=groups.find(g=>g.name===V.focus);
-    if(one)groups=[one];else V.focus=null;
+    if(one){
+      /* Showing a node alone must not mean showing it as though it talked to
+         nobody. Almost all real traffic leaves the node, so an edge drawn only
+         when both ends are on it would hide the connections that are the whole
+         reason to look. The peers on other nodes come too, in their own group,
+         which also says plainly where each of them lives. */
+      const here=new Set(one.pods.map(p=>p.id));
+      const peerIds=new Set();
+      for(const f of V.flows||[]){
+        if(here.has(f.src)&&!here.has(f.dst))peerIds.add(f.dst);
+        if(here.has(f.dst)&&!here.has(f.src))peerIds.add(f.src);
+      }
+      const peers=V.items.filter(i=>peerIds.has(i.id));
+      V.peers=new Set(peers.map(p=>p.id));
+      groups=peers.length
+        ?[one,{name:"Connected from elsewhere",ip:`${peers.length} peer(s) on other nodes`,
+               pods:peers,last:true,peer:true}]
+        :[one];
+    }else V.focus=null;
   }
+  if(!V.focus)V.peers=new Set();
   const on=groups.flatMap(g=>g.pods);
   V.shown=new Set(on.map(p=>p.id));
+
+  /* An archive can legitimately yield no pods at all, for instance an inspect
+     of the control plane where every pod is host-networked. Falling through
+     here used to throw and leave whatever was on screen before, which in the
+     worst case was the built-in sample being read as the user's cluster. */
+  if(!groups.length){
+    V.style={row:false,R:38,CW:190,CH:172,trim:40};
+    V.groups=[];V.bbox={x:0,y:0,w:0,h:0};
+    return;
+  }
 
   const st=V.focus
     ?{row:false,R:32,CW:172,CH:152,trim:34,bare:true}
@@ -558,7 +596,10 @@ function path(f){
 }
 
 function draw(){
-  const vis=new Set(V.items.filter(visible).map(p=>p.id));
+  /* only what is on screen can count as a match: judging the filter against
+     pods on other nodes let a zoomed view grey out every pod it was drawing
+     and still decide it had something to show, so it explained nothing */
+  const vis=new Set(V.items.filter(p=>V.shown.has(p.id)&&visible(p)).map(p=>p.id));
   let h=`<defs>${[["a","#8a8d90"],["f","#ec7a08"],["m","#c9190b"]].map(([i,c])=>`<marker id="${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${c}"/></marker>`).join("")}</defs><g id="world" transform="translate(${view.x},${view.y}) scale(${view.k})">`;
   for(const g of V.groups){
     const b=g.box,tw=b.w-28;
@@ -622,9 +663,24 @@ ${p.cves.length?badge(-30,col,p.cves.length):""}${p.issues.length?badge(30,p.iss
   const cve=D.cves.length?`${sevCount("CRITICAL")} critical · ${sevCount("HIGH")} high`+
       (unrated?` · ${unrated} unrated`:"")
     :"no image scan loaded";
-  const flow=D.flows.length?`${bad} bad flow(s)`:"no traffic loaded";
-  const here=V.items.filter(i=>V.shown.has(i.id)&&!i.unknown).length;
-  const parts=[V.focus?`${here} of ${D.pods.length} pods`:`${D.pods.length} pods`,cve,flow];
+  /* A probe is a connection the cluster recorded, not one this tool observed.
+     Counting the two as one "flow" would let an archive with no capture in it
+     read as though a capture had been taken and found trouble. */
+  const seen=V.flows.filter(f=>!f.probe).length;
+  const flow=seen?`${bad} bad flow(s)`
+    :V.flows.length?`no capture loaded · ${bad} of ${V.flows.length} probes failing`
+    :"no traffic loaded";
+  /* "N of M" is about the node being looked at, so it must leave out both the
+     resurrected failed pods, which are not in D.pods, and the peers from other
+     nodes, which are drawn only because the focused node talks to them */
+  const mine=i=>V.shown.has(i.id)&&!V.peers.has(i.id);
+  const live=V.items.filter(i=>mine(i)&&!i.unknown&&!i.dead).length;
+  const gone=V.items.filter(i=>mine(i)&&i.dead).length;
+  /* the deduplicated count, not D.pods.length, or a repeated pod inflates it */
+  const total=V.items.filter(i=>!i.unknown&&!i.dead).length;
+  const parts=[V.focus?`${live} of ${total} pods`+(gone?` · ${gone} failed`:"")+
+      (V.peers.size?` · ${V.peers.size} peer(s) elsewhere`:"")
+    :`${total} pods`,cve,flow];
   /* A fault on a host-network pod has no pod in the model to hang off, and
      dropping it silently would be the same mistake as reporting 0 critical. */
   const lost=V.orphans.length;
@@ -639,8 +695,18 @@ ${p.cves.length?badge(-30,col,p.cves.length):""}${p.issues.length?badge(30,p.iss
 /* Why is the canvas blank? A filter with nothing behind it used to dim every pod
    and say nothing at all. */
 function nothingShown(count){
-  if(count||!V.items.length)return "";
   const c=$("canvas"),mode=$("show").value,q=$("search").value.trim();
+  /* An empty model is not an empty filter, and must not be silent: the reader
+     has to be told that their archive yielded nothing, or they will read a
+     blank canvas as a clean cluster. */
+  if(!V.items.length){
+    const said=["This data produced no pods to draw.",
+      D.nodes.length?`${D.nodes.length} node(s) were read, but no pod could be attributed to them.`
+        :"No nodes were read either.",
+      "Host-network and finished pods are left out, so an archive of only those is empty here."];
+    return box(c,"Nothing to show",said);
+  }
+  if(count)return "";
   const said=[];
   const unrated=D.cves.filter(c=>(c.sev??sevOf(c.severity))==="UNKNOWN").length;
   if(mode==="cve")said.push(D.cves.length
@@ -659,11 +725,14 @@ function nothingShown(count){
     :V.focus
     ?`Showing ${V.focus} on its own; press Escape to go back to all ${V.total} pods.`
     :`All ${V.items.length} pods are still there; clear the filter to see them.`);
+  return box(c,"Nothing matches the current view",said);
+}
+function box(c,lead,said){
   const x=(c.clientWidth||1280)/2,y=(c.clientHeight||720)/2;
-  const wide=Math.max(32,...said.map(s=>s.length))*7.6+56;
+  const wide=Math.max(32,lead.length,...said.map(s=>s.length))*7.6+56;
   const high=58+said.length*22;
   return `<rect class="emptybox" x="${x-wide/2}" y="${y-44}" width="${wide}" height="${high}" rx="10"/>`+
-    `<text class="empty" x="${x}" y="${y-10}"><tspan class="lead">Nothing matches the current view</tspan>`+
+    `<text class="empty" x="${x}" y="${y-10}"><tspan class="lead">${esc(lead)}</tspan>`+
     said.map((s,i)=>`<tspan x="${x}" dy="${i?22:28}">${esc(s)}</tspan>`).join("")+`</text>`;
 }
 
@@ -808,7 +877,9 @@ function fit(){
 }
 let drag=null;
 const svg=$("canvas");
-svg.onpointerdown=e=>{const g=e.target.closest(".pod"),b=e.target.closest(".group");
+/* a right click opens the context menu; it should not also pan the canvas */
+svg.onpointerdown=e=>{if(e.button!==0&&e.pointerType==="mouse")return;
+  const g=e.target.closest(".pod"),b=e.target.closest(".group");
   drag={id:g?.dataset.id,grp:g?null:b?.dataset.group,x:e.clientX,y:e.clientY,moved:false};
   svg.setPointerCapture(e.pointerId)};
 svg.onpointermove=e=>{
@@ -821,13 +892,27 @@ svg.onpointerup=()=>{
   if(drag&&!drag.moved){
     if(drag.id)select(drag.id);
     else if(drag.grp&&!V.focus)focusOn(drag.grp);
+    /* one click should undo one thing: dismissing the panel must not also
+       throw away the zoom the user is working inside */
+    else if(sel)close();
     else if(V.focus)unfocus();
     else close();
   }
   drag=null;
 };
+/* a cancelled gesture, such as the browser taking over for a scroll, never
+   sends pointerup, so without this the next move would pan the canvas */
+svg.onpointercancel=()=>{drag=null};
 svg.onkeydown=e=>{const g=e.target.closest(".pod");if(g&&e.key==="Enter")select(g.dataset.id)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&V?.focus&&!$("menu").classList.contains("open"))unfocus()});
+/* the layout is chosen for the window it was measured in, so a resized window
+   needs it chosen again, not merely rescaled */
+let rt=null;
+window.addEventListener("resize",()=>{
+  if(!V||!V.items)return;
+  clearTimeout(rt);
+  rt=setTimeout(()=>{layout();draw();fit()},150);
+});
 svg.addEventListener("wheel",e=>{e.preventDefault();const r=svg.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=Math.min(3,Math.max(.15,view.k*(e.deltaY<0?1.12:1/1.12)));view.x=mx-(mx-view.x)*k/view.k;view.y=my-(my-view.y)*k/view.k;view.k=k;draw()},{passive:false});
 $("tabs").onclick=e=>{const t=e.target.dataset.tab;if(t){tab=t;panel()}};
 $("content").onclick=e=>{const b=e.target.closest("[data-cwe]");if(!b)return;cweSel=b.dataset.cwe||null;panel()};
@@ -1338,25 +1423,38 @@ function readFaults(docs){
        An archive on its own therefore still has edges. */
     const ep=String(spec.targetEndpoint??"");
     const at=ep.lastIndexOf(":"),host=at>0?ep.slice(0,at):ep,port=at>0?+ep.slice(at+1):0;
+    /* status.failures is a rolling log of the last few attempts, not a
+       statement about now. A link that blipped an hour ago and recovered is
+       up, and must not be drawn in the colour reserved for one that is down.
+       Current state is the Reachable condition plus any outage still open. */
+    const open=outages.filter(o=>!o.end).length;
+    const down=reach?.status!=="True"||open>0;
+
     if(src&&host){
       const states={};
       /* an i/o timeout is a SYN that was never answered, which is what S0 means */
-      if(fails.length)states[/dns/i.test(fails[0]?.reason||"")?"OTH":"S0"]=fails.length;
-      if(wins.length)states.SF=wins.length;
-      if(!fails.length&&!wins.length)states[reach?.status==="True"?"SF":"S0"]=1;
+      if(down&&fails.length)states[/dns/i.test(fails[0]?.reason||"")?"OTH":"S0"]=fails.length;
+      if(wins.length||!down)states.SF=Math.max(1,wins.length);
+      if(!Object.keys(states).length)states[down?"S0":"SF"]=1;
       probes.push({src,host,port,states});
     }
 
-    if(reach?.status==="True"&&!fails.length)continue;
+    if(!down&&!fails.length)continue;
     const why=fails[0]?.reason||reach?.reason||"Unreachable";
     const detail=String(fails[0]?.message||reach?.message||"").split(": dial")[0];
-    const open=outages.filter(o=>!o.end).length;
-    out.push({id:src,kind:"probe",crit:true,
-      text:`cluster probe failed: cannot reach ${spec.targetEndpoint??"its target"} (${why}`+
-        `${fails.length?", "+fails.length+" failure(s)":""}`+
-        `${outages.length?", "+outages.length+" outage(s)"+(open?", still open":""):""})`+
-        (detail?`. ${detail}`:""),
-      where:m.namespace?`${m.namespace}/${spec.sourcePod??m.name}`:m.name});
+    const last=fails[0]?.time?` last at ${String(fails[0].time).replace("T"," ").replace("Z"," UTC")}`:"";
+    out.push(down
+      ?{id:src,kind:"probe",crit:true,
+        text:`cluster probe failing: cannot reach ${spec.targetEndpoint??"its target"} (${why}`+
+          `${fails.length?", "+fails.length+" failure(s)":""}`+
+          `${outages.length?", "+outages.length+" outage(s)"+(open?", still open":""):""})`+
+          (detail?`. ${detail}`:""),
+        where:m.namespace?`${m.namespace}/${spec.sourcePod??m.name}`:m.name}
+      /* worth saying, not worth alarming about: it works now */
+      :{id:src,kind:"probe",crit:false,
+        text:`cluster probe to ${spec.targetEndpoint??"its target"} recorded `+
+          `${fails.length} earlier failure(s)${last}, and is reachable now (${why})`,
+        where:m.namespace?`${m.namespace}/${spec.sourcePod??m.name}`:m.name});
   }
   for(const p of k8sObjects(docs,"Pod")){
     const m=p.metadata||{},spec=p.spec||{},st=p.status||{};
@@ -1437,23 +1535,43 @@ async function absorbCluster(model,entries,label){
     try{docs.push(parseYaml(await e.text()))}catch{failed++}
   }
   const c=readCluster(docs);
-  for(const p of c.pods)model.pods.push(p);
+  /* Two archives of one cluster, or a zip dropped alongside its unpacked
+     folder, otherwise double every pod: the counts double, each fault lands on
+     the first copy only, and the second copy is drawn looking clean. */
+  const seenPod=new Set(model.pods.map(p=>p.id));
+  let dup=0;
+  for(const p of c.pods){
+    if(seenPod.has(p.id)){dup++;continue}
+    seenPod.add(p.id);model.pods.push(p);
+  }
   for(const n of c.nodes)if(!model.nodes.some(x=>x.name===n.name))model.nodes.push(n);
   Object.assign(model.names,c.names);
+  /* faults and probes need the same guard the pods got: loading one cluster
+     from two files otherwise reports every fault twice */
   const {faults,probes}=readFaults(docs);
-  for(const f of faults)model.health.push(f);
-  for(const pr of probes)model.probes.push(pr);
+  const fkey=f=>`${f.id}|${f.kind}|${f.text}`;
+  const seenF=new Set(model.health.map(fkey));
+  for(const f of faults)if(!seenF.has(fkey(f))){seenF.add(fkey(f));model.health.push(f)}
+  const pkey=p=>`${p.src}|${p.host}|${p.port}`;
+  const seenP=new Set(model.probes.map(pkey));
+  for(const pr of probes)if(!seenP.has(pkey(pr))){seenP.add(pkey(pr));model.probes.push(pr)}
   say("ok",label,`${wanted.length} cluster files read in the page. `+
     `${c.pods.length} pods on ${c.nodes.length} nodes, ${Object.keys(c.names).length} named addresses. `+
     `Left out: ${c.host} host-network and ${c.done} finished pods, which cannot be told apart from `+
-    `their node in a capture.`+(failed?` ${failed} file(s) could not be parsed.`:""));
+    `their node in a capture.`+(dup?` ${dup} pod(s) were already loaded from another file and were not added twice.`:"")+
+    (failed?` ${failed} file(s) could not be parsed.`:""));
+  if(!c.pods.length)say("warn",label,
+    `No pod survived: every pod in it is host-network, finished, or has no address, so there is
+     nothing this view can attribute traffic to. Nodes and service names were still read.`);
   if(faults.length||probes.length){
-    const nbad=faults.filter(f=>f.kind==="probe").length;
-    say(faults.length?"warn":"ok",
+    /* count the failing probes, not every critical fault, or the dead pods are
+       counted again here and the number disagrees with the one in the header */
+    const nbad=faults.filter(f=>f.kind==="probe"&&f.crit).length;
+    say(faults.some(f=>f.crit)?"warn":"ok",
       `${probes.length} connection(s) and ${faults.length} fault(s) recorded in this archive`,
       `The cluster's own connectivity probes give ${probes.length} connection(s), ${nbad} of them
-       failing, which are drawn as edges without any capture. Pod status adds
-       ${faults.length-nbad} fault(s). Open the Network tab of a marked pod to read them.`);
+       failing now, which are drawn as edges without any capture. Pod status and recovered probes add
+       ${faults.length-nbad} more note(s). Open the Network tab of a marked pod to read them.`);
   }
   return true;
 }
@@ -1529,7 +1647,19 @@ async function intake(files){
             trivyNames.push(name);reports.push({name,json:j});
           } else if(Array.isArray(j)&&j.length&&j[0]&&("CVE" in j[0])){
             feeds.push({name,rows:j});
-          } else say("err",name,`JSON, but not a model, a Trivy report or a CVE feed.`);
+          /* The rules file build_data.py takes with --expected. Without it the
+             page can see that a connection happened but not that it went
+             somewhere it was never meant to go, which is the one fault class
+             no capture can reveal on its own. */
+          } else if(Array.isArray(j)&&j.length&&j[0]&&("src" in j[0])&&("dst" in j[0])){
+            const good=j.filter(r=>r&&r.src&&r.dst&&r.dport!=null);
+            model.expected=model.expected.concat(good);
+            say(good.length?"ok":"warn",`${name} (expected connections)`,
+              `${good.length} rule(s) read. A connection from a named source on a named port that
+               reaches anything other than the destination given here is flagged as a mismatch.`+
+              (good.length<j.length?` ${j.length-good.length} entr(ies) lacked src, dst or dport and were skipped.`:""));
+          } else say("err",name,
+            `JSON, but not a model, a Trivy report, a CVE feed or an expected-connections file.`);
         }
       }
     }catch(err){say("err",name,esc(err.message))}
@@ -1570,7 +1700,7 @@ async function intake(files){
   const flows=new Map();
   const addFlow=(src,dst,dport,proto,state,size)=>{
     const k=[src,dst,dport,proto].join("|");
-    const f=flows.get(k)||{count:0,bytes:0,states:{}};
+    const f=flows.get(k)||{count:0,bytes:0,states:{},probe:false};
     f.count++;f.bytes+=size;
     const s=proto==="tcp"?state:"OTH";f.states[s]=(f.states[s]||0)+1;
     flows.set(k,f);
@@ -1593,14 +1723,22 @@ async function intake(files){
      already resolved; known() leaves an id that is not an IP alone. Marked as
      probes so the panel does not repeat, in weaker words, what the recorded
      fault for the same connection already says. */
+  /* Keyed in the same address space the captured flows use, so that a capture
+     of the probe traffic merges with the probe record instead of drawing the
+     one connection twice and counting it twice. known() resolves both ends at
+     the end, identically for both sources.
+     A hostname endpoint deliberately gets no entry in names: an unnamed
+     endpoint already falls back to showing its own id, so naming it would only
+     repeat the text, and names has to stay exactly what build_data.py produces
+     for the two routes to remain comparable. */
+  const podIp=new Map(model.pods.map(p=>[p.id,p.ip]));
   for(const pr of model.probes){
     if(!pr.port)continue;
-    const k=[pr.src,pr.host,pr.port,"tcp"].join("|");
-    const f=flows.get(k)||{count:0,bytes:0,states:{}};
+    const k=[podIp.get(pr.src)??pr.src,pr.host,pr.port,"tcp"].join("|");
+    /* probe stays true only while nothing observed contributed to this flow */
+    const f=flows.get(k)||{count:0,bytes:0,states:{},probe:true};
     for(const [s,n] of Object.entries(pr.states)){f.states[s]=(f.states[s]||0)+n;f.count+=n}
-    f.probe=true;flows.set(k,f);
-    /* an endpoint given as a hostname resolves to no pod and has no name */
-    if(!/^[\d.]+$/.test(pr.host)&&!model.names[pr.host])model.names[pr.host]=pr.host;
+    flows.set(k,f);
   }
   const dropped=newPackets.length-kept.length;
   model.packets=model.packets.concat(kept.sort((a,b)=>a.t-b.t).slice(0,MAX_PACKETS)
@@ -1632,7 +1770,17 @@ async function intake(files){
 }
 
 function showMenu(){$("menu").classList.add("open")}
-function openStaged(data){$("menu").classList.remove("open");load(data)}
+/* If building the view ever throws, the menu must come back. Leaving a closed
+   menu over a half-built or stale graph is how the built-in sample once ended
+   up being read as the user's own cluster. */
+function openStaged(data){
+  $("menu").classList.remove("open");
+  try{load(data)}
+  catch(err){
+    $("menu").classList.add("open");
+    say("err","Could not draw that data",esc(err.message||String(err)));
+  }
+}
 
 $("pick").onchange=e=>{if(e.target.files.length)intake([...e.target.files]);e.target.value=""};
 $("pickdir").onchange=e=>{

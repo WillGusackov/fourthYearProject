@@ -1,0 +1,44 @@
+---
+apiVersion: networking.k8s.io/v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"accounts-api-allow-portal-only","namespace":"fyp-bank"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"web-portal"}}}]}],"podSelector":{"matchLabels":{"app":"accounts-api"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-18T15:37:17Z"
+    generation: 1
+    managedFields:
+    - apiVersion: networking.k8s.io/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:kubectl.kubernetes.io/last-applied-configuration: {}
+        f:spec:
+          f:ingress: {}
+          f:podSelector: {}
+          f:policyTypes: {}
+      manager: kubectl-client-side-apply
+      operation: Update
+      time: "2026-12-18T15:37:17Z"
+    name: accounts-api-allow-portal-only
+    namespace: fyp-bank
+    resourceVersion: "37423"
+    uid: edef6397-5962-4bd6-ad20-f1f83be00af5
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: web-portal
+    podSelector:
+      matchLabels:
+        app: accounts-api
+    policyTypes:
+    - Ingress
+kind: NetworkPolicyList
+metadata:
+  resourceVersion: "40006"

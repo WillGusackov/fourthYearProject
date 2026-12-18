@@ -1,0 +1,144 @@
+apiVersion: v1
+kind: List
+items:
+# ---------- servers ----------
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    name: ledger-db
+    namespace: fyp-bank
+    labels: {app: ledger-db, tier: server}
+  spec:
+    nodeName: ip-10-0-119-130.ec2.internal
+    containers:
+    - name: srv
+      image: quay.io/openshifttest/hello-openshift:multiarch
+      ports: [{containerPort: 8080}, {containerPort: 8888}]
+- apiVersion: v1
+  kind: Service
+  metadata: {name: ledger-db, namespace: fyp-bank}
+  spec:
+    selector: {app: ledger-db}
+    ports: [{name: http, port: 8080, targetPort: 8080}]
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    name: accounts-api
+    namespace: fyp-bank
+    labels: {app: accounts-api, tier: server}
+  spec:
+    nodeName: ip-10-0-119-130.ec2.internal
+    containers:
+    - name: srv
+      image: quay.io/openshifttest/hello-openshift:multiarch
+      ports: [{containerPort: 8080}, {containerPort: 8888}]
+- apiVersion: v1
+  kind: Service
+  metadata: {name: accounts-api, namespace: fyp-bank}
+  spec:
+    selector: {app: accounts-api}
+    ports: [{name: http, port: 8080, targetPort: 8080}]
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    name: auth-svc
+    namespace: fyp-bank
+    labels: {app: auth-svc, tier: server}
+  spec:
+    nodeName: ip-10-0-119-130.ec2.internal
+    containers:
+    - name: srv
+      image: quay.io/openshifttest/hello-openshift:multiarch
+      ports: [{containerPort: 8080}, {containerPort: 8888}]
+- apiVersion: v1
+  kind: Service
+  metadata: {name: auth-svc, namespace: fyp-bank}
+  spec:
+    selector: {app: auth-svc}
+    ports: [{name: http, port: 8080, targetPort: 8080}]
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    name: decoy-db
+    namespace: fyp-bank
+    labels: {app: decoy-db, tier: server}
+  spec:
+    nodeName: ip-10-0-58-187.ec2.internal
+    containers:
+    - name: srv
+      image: quay.io/openshifttest/hello-openshift:multiarch
+      ports: [{containerPort: 8080}, {containerPort: 8888}]
+- apiVersion: v1
+  kind: Service
+  metadata: {name: decoy-db, namespace: fyp-bank}
+  spec:
+    selector: {app: decoy-db}
+    ports: [{name: http, port: 8080, targetPort: 8080}]
+# ---------- clients ----------
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    name: web-portal
+    namespace: fyp-bank
+    labels: {app: web-portal, tier: client}
+  spec:
+    nodeName: ip-10-0-119-130.ec2.internal
+    containers:
+    - name: cli
+      image: registry.access.redhat.com/ubi8/ubi-minimal:8.4
+      command: ["/bin/sh","-c"]
+      args:
+      - |
+        while true; do
+          curl -s -m 3 -o /dev/null http://accounts-api.fyp-bank.svc:8080/ || true
+          curl -s -m 3 -o /dev/null http://auth-svc.fyp-bank.svc:8080/ || true
+          sleep 2
+        done
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    name: payments-api
+    namespace: fyp-bank
+    labels: {app: payments-api, tier: client}
+  spec:
+    nodeName: ip-10-0-119-130.ec2.internal
+    containers:
+    - name: cli
+      image: registry.access.redhat.com/ubi8/ubi-minimal:8.4
+      command: ["/bin/sh","-c"]
+      args:
+      - |
+        while true; do
+          # FAULT 1 wrong destination: rules expect ledger-db on 8080
+          curl -s -m 3 -o /dev/null http://decoy-db.fyp-bank.svc:8080/ || true
+          # FAULT 2 closed port on a live pod, expect RST / refused
+          curl -s -m 3 -o /dev/null http://ledger-db.fyp-bank.svc:9999/ || true
+          # FAULT 3 denied by NetworkPolicy, expect no reply to SYN
+          curl -s -m 4 -o /dev/null http://accounts-api.fyp-bank.svc:8080/ || true
+          # FAULT 4 address that matches no pod
+          curl -s -m 3 -o /dev/null http://10.0.250.250:8080/ || true
+          sleep 2
+        done
+# ---------- a pod that exists only to carry CVEs ----------
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    name: legacy-batch
+    namespace: fyp-bank
+    labels: {app: legacy-batch, tier: batch}
+  spec:
+    nodeName: ip-10-0-58-187.ec2.internal
+    containers:
+    - name: old
+      image: registry.access.redhat.com/ubi8/ubi-minimal:8.4
+      command: ["/bin/sh","-c","sleep infinity"]
+# ---------- FAULT 3: deny payments-api -> accounts-api ----------
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata: {name: accounts-api-allow-portal-only, namespace: fyp-bank}
+  spec:
+    podSelector: {matchLabels: {app: accounts-api}}
+    policyTypes: [Ingress]
+    ingress:
+    - from:
+      - podSelector: {matchLabels: {app: web-portal}}
